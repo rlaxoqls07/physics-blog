@@ -1,0 +1,61 @@
+\begin{tikzpicture}[>=latex]
+			
+			\draw[thick] (0,0) circle (4.2);
+			
+			\node at (135:4.6) {\large $T_0$};
+			
+			\node (S) at (0,0) [circle, draw, thick, minimum size=1.5cm] {\large $S$};
+			
+			\node (C1) at (0, 3.2) [circle, draw, thick, inner sep=2pt, minimum size=1.2cm] {\large $C_1$};
+			
+			\draw[thick] (-0.5, 2.0) -- (0.5, 2.0); 
+			\node at (-0.8, 2.0) { $T_1$};
+			
+			\draw[thick, <-] (C1.north) -- (0, 4.2);
+			\node at (0.7, 3.8) { $\dbar Q_1^{\circ}$};
+			
+			\draw[->, thick] (C1.east) -- ++(1.2, 0) node[right] { $\dbar W_1$};
+			
+			\draw[thick] (C1.south) -- (0, 2.0) node[midway, right] { $\dbar Q_1$};
+			\draw[thick, ->] (0, 2.0) -- (S.north) node[midway, right] { $\dbar Q_1$};
+			
+			\node (Ci) at (0, -3.2) [circle, draw, thick, inner sep=2pt, minimum size=1.2cm] { $C_i$};
+			
+			\draw[thick] (-0.5, -2.0) -- (0.5, -2.0); 
+			\node at (-0.8, -2.0) { $T_i$};
+			
+			\draw[thick, <-] (Ci.south) -- (0, -4.2);
+			\node at (0.7, -3.8) { $\dbar Q_i^{\circ}$};
+			
+			\draw[thick, ->] (Ci.west) -- ++(-1.2, 0) node[left] { $\dbar W_i$};
+			
+			\draw[thick] (Ci.north) -- (0, -2.0) node[midway, right] { $\dbar Q_i$};
+			\draw[thick, ->] (0, -2.0) -- (S.south) node[midway, right] { $\dbar Q_i$};
+			
+			\node (C2) at (45:3.2) [circle, draw, thick, inner sep=2pt, minimum size=1.2cm] { $C_2$};
+			
+			\coordinate (T2center) at (45:1.8);
+			\draw[thick] (T2center) ++(135:0.4) -- ++(-45:0.8); 
+			\node at (T2center) [anchor=north west, xshift=2mm] { $T_2$};
+			
+			\draw[thick, <-] (C2.45) -- (45:4.2);
+			\node at (45:4.6) { $\dbar Q_2^{\circ}$};
+			
+			\draw[thick, ->] (C2.0) -- ++(1.2, 0) node[right] { $\dbar W_2$};
+			
+			\draw[thick] (C2.225) -- (T2center);
+			\draw[thick, ->] (T2center) -- (S.45);
+			
+			\foreach \angle in {-15, 0, 15} {
+				\fill (\angle:3.5) circle (1.2pt);
+			}
+			
+			\foreach \angle in {165, 180, 195} {
+				\fill (\angle:3.5) circle (1.2pt);
+			}
+			
+			\foreach \angle in {210, 225, 240} {
+				\fill (\angle:3.5) circle (1.2pt);
+			}
+			
+		\end{tikzpicture}

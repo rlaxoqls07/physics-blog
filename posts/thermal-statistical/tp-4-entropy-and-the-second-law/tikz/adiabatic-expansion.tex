@@ -1,0 +1,33 @@
+\begin{tikzpicture}[
+			scale=1.3,
+			thick,
+			>=stealth,
+			dot/.style={circle, fill=black, inner sep=1.5pt}
+			]
+			
+			\draw[->] (0,0) -- (7.5,0) node[right] {$V$};
+			\draw[->] (0,0) -- (0,5.5) node[above] {$P$};
+			
+			\draw[domain=0.8:6, smooth, variable=\V, black] 
+			plot ({\V}, {4/\V}) node[right] {$T_1$};
+			
+			\draw[domain=0.4:6, smooth, variable=\V, black] 
+			plot ({\V}, {2/\V}) node[right] {$T_2$};
+			
+			\draw[domain=1:5.657, smooth, variable=\V, myred, very thick, 
+			decoration={markings, mark=at position 0.45 with {\arrow{>}}},
+			postaction={decorate}] 
+			plot ({\V}, {4/pow(\V, 1.4)});
+			
+			\node[dot, label=above right:{$A (P_1, V_1, T_1)$}] (A) at (1, 4) {};
+			
+			\node[dot] (B) at (5.657, 0.353) {};
+			
+			\draw[<-, thin, shorten <=2pt] (B) -- ++(0.5, 1.2) node[above right] {$B (P_2, V_2, T_2)$};
+			
+			\draw[dashed, thin, gray] 
+			(1,0) node[below, black] {$V_1$} -- (1,4) -- (0,4) node[left, black] {$P_1$};
+			\draw[dashed, thin, gray] 
+			(5.657,0) node[below, black] {$V_2$} -- (5.657,0.353) -- (0,0.353) node[left, black] {$P_2$};
+			
+		\end{tikzpicture}

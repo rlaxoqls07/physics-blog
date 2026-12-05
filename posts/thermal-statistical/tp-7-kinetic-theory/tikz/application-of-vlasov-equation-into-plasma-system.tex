@@ -1,0 +1,42 @@
+\begin{tikzpicture}[scale=1.2, >=stealth, thick]
+			
+			\node[anchor=west] at (-0.5, 3.2) {Plasma};
+			
+			\draw[fill=red!10] (0.2, 0.8) ellipse (0.6 and 0.35);
+			\node at (0.2, 0.8) {$+Ze$};
+			
+			\draw[fill=red!10] (1.5, 2.2) ellipse (0.6 and 0.35);
+			\node at (1.5, 2.2) {$+Ze$};
+			
+			\draw[fill=red!10] (2.8, 0.7) ellipse (0.6 and 0.35);
+			\node at (2.8, 0.7) {$+Ze$};
+			
+			\node at (0.5, 2.0) {$e^-$};
+			\node at (1.2, 0.6) {$e^-$};
+			\node at (3.5, 2.0) {$e^-$};
+			\node at (1.4, -0.2) {$e^-$};
+			
+			\node at (4.5, 1.2) {\huge $\Rightarrow$};
+			
+			
+			\fill[red!10, rounded corners=20pt] (5.2, -0.8) rectangle (10.8, 3.0);
+			
+			\draw[red!30, very thick] (5.5, 0.5) 
+			.. controls (6.0, 3.0) and (6.5, -0.5) .. (7.0, 1.5) 
+			.. controls (7.5, 3.5) and (8.0, 0.0) .. (8.5, 1.5) 
+			.. controls (9.0, 3.0) and (9.5, 0.0) .. (10.5, 0.5);
+			
+			\draw[red!30, very thick] (5.8, -0.2) 
+			.. controls (6.3, 2.5) and (6.8, -0.8) .. (7.3, 1.0) 
+			.. controls (7.8, 2.8) and (8.3, -0.5) .. (8.8, 1.0) 
+			.. controls (9.3, 2.5) and (9.8, -0.5) .. (10.5, -0.2);
+			
+			\node at (6.8, 2.2) {$e^-$};
+			\node at (6.2, 1.0) {$e^-$};
+			\node at (8.0, 1.6) {$e^-$};
+			\node at (9.4, 0.8) {$e^-$};
+			
+			\node[align=center] (bg_text) at (9.0, 3.8) {positively charged \\ background};
+			\draw[->] (bg_text) to[out=270, in=90] (8.5, 2.8);
+			
+		\end{tikzpicture}

@@ -1,0 +1,42 @@
+\begin{tikzpicture}[>=latex]
+			\tikzstyle{every node}=[font=\normalsize]
+			
+			\node[circle, draw, minimum size=1.5cm] (S) at (0,0) {S};
+			
+			\coordinate (P1) at (-3, 3);
+			\coordinate (P2) at (-1.5, 3);
+			\coordinate (P3) at (0, 3);
+			\coordinate (P4) at (1.5, 3);
+			
+			\node[above] (T1text) at (P1) {$T_1$};
+			\draw[thick] (-3.4, 2.9) -- (-2.6, 2.9); 
+			
+			\node[above] (T2text) at (P2) {$T_2$};
+			\draw[thick] (-1.9, 2.9) -- (-1.1, 2.9);
+			
+			\node[above] (T3text) at (P3) {$T_3$};
+			\draw[thick] (-0.4, 2.9) -- (0.4, 2.9);
+			
+			\node[above] (T4text) at (P4) {$T_4$};
+			\draw[thick] (1.1, 2.9) -- (1.9, 2.9);
+			
+			\node[scale=1.5] at (3,3.3) {$\dots$};
+			
+			\draw[->] (-3, 2.9) -- (S) node[near start, left=2mm] {$\dbar Q_1$};
+			\draw[->] (-1.5, 2.9) -- (S) node[near start, left=2mm] {$\dbar Q_2$};
+			\draw[->] (0, 2.9) -- (S) node[near start, left=2mm] {$\dbar Q_3$};
+			\draw[->] (1.5, 2.9) -- (S) node[near start, right=2mm] {$\dbar Q_4$};
+			
+			\coordinate (PI) at (0, -3);
+			
+			\node[below] (Titext) at (PI) {$T_i \; \cdots$}; 
+			\draw[thick] (-0.5, -2.9) -- (0.5, -2.9);
+			
+			\draw[->] (0, -2.9) -- (S) node[near start, left=2mm] {$\dbar Q_i$};
+			
+			\node[scale=1.5] at (-4.5, 0) {$\vdots$};
+			\node[scale=1.5] at (4.5, 0) {$\vdots$};
+			
+			\draw[->] (0.75, 0) -- (2.75, 0) node[midway, above] {$W_S$};
+			
+		\end{tikzpicture}

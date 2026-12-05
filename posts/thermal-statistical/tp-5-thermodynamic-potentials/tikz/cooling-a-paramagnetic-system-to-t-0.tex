@@ -1,0 +1,41 @@
+\begin{tikzpicture}[scale=1.5, font=\large]
+		\draw[->, thick] (0,0) -- (6.5,0) node[right] {$x$};
+		\draw[->, thick] (0,0) -- (0,4.5) node[left] {$S$};
+		
+		\coordinate (T0) at (0,0);
+		\coordinate (T1) at (0.6, 0.3);
+		\coordinate (T2) at (1.6, 1.0);
+		\coordinate (T3) at (3.0, 2.2);
+		\coordinate (T4) at (4.8, 4.0);
+		\coordinate (T5) at (5.5, 4.8);
+		
+		\coordinate (B0) at (0,0);
+		\coordinate (B1) at (1.6, 0.3);
+		\coordinate (B2) at (3.0, 1.0);
+		\coordinate (B3) at (4.8, 2.2);
+		\coordinate (B4) at (6.0, 3.1);
+		
+		\draw[thick, smooth] plot coordinates {(T0) (T1) (T2) (T3) (T4) (T5)} node[right] {$H=0$};
+		\draw[thick, smooth] plot coordinates {(B0) (B1) (B2) (B3) (B4)} node[right] {$H \ne 0$};
+		
+		\draw[thick, -stealth] (T4) -- (4.8, 3.1);
+		\draw[thick] (4.8, 3.1) -- (B3);
+		
+		\draw[thick, -stealth] (B3) -- (3.9, 2.2);
+		\draw[thick] (3.9, 2.2) -- (T3);
+		
+		\draw[thick, -stealth] (T3) -- (3.0, 1.6);
+		\draw[thick] (3.0, 1.6) -- (B2);
+		
+		\draw[thick, -stealth] (B2) -- (2.3, 1.0);
+		\draw[thick] (2.3, 1.0) -- (T2);
+		
+		\draw[thick, -stealth] (T2) -- (1.6, 0.65);
+		\draw[thick] (1.6, 0.65) -- (B1);
+		
+		\draw[thick, -stealth] (B1) -- (1.1, 0.3);
+		\draw[thick] (1.1, 0.3) -- (T1);
+		
+		\node[rotate=20] at (0.7, 0.15) {$\cdots$};
+		
+	\end{tikzpicture}

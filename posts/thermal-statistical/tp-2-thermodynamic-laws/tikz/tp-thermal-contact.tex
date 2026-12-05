@@ -1,0 +1,31 @@
+\begin{tikzpicture}[thermo, x=1cm, y=1cm]
+			\newcommand{\levels}[3]{
+				\foreach \r/\yy in {1/1.2, 2/0.8, 4/0, 5/-0.4} {\draw[level] (#1-0.3,#2+\yy) -- (#1+0.3,#2+\yy);}
+				\node[inner sep=0pt] at (#1,#2+0.43) {$\vdots$};
+				\foreach \r in {#3} {
+					\pgfmathsetmacro{\yy}{\r==1 ? 1.2 : (\r==2 ? 0.8 : (\r==4 ? 0 : -0.4))}
+					\node[occupied] at (#1,#2+\yy) {};}
+			}
+			\newcommand{\systemone}[2]{\levels{#1}{#2}{2,5}\levels{#1+1}{#2}{2,4}\levels{#1+2}{#2}{2,4}}
+			\newcommand{\systemtwo}[2]{\levels{#1}{#2}{2,4}\levels{#1+1}{#2}{1,4}\levels{#1+2}{#2}{2,4}}
+			\fill[gray!55] (-0.95,-0.95) rectangle (3.95,2.0);
+			\fill[white] (-0.55,-0.7) rectangle (2.55,1.65);
+			\systemone{0}{0}
+			\node at (1.5,-1.35) {$(E_1^0, N_1)$};
+			\fill[gray!55] (4.25,-0.95) rectangle (9.15,2.0);
+			\fill[white] (4.65,-0.7) rectangle (7.75,1.65);
+			\systemtwo{5.2}{0}
+			\node at (6.7,-1.35) {$(E_2^0, N_2)$};
+			\node at (4.1,-1.9) {\Large $\Downarrow$};
+			\begin{scope}[yshift=-4.3cm]
+				\fill[gray!55] (-0.95,-0.95) rectangle (9.15,2.0);
+				\fill[white] (0.45,-0.7) rectangle (7.75,1.65);
+				\node[anchor=north west, text=red, inner sep=2pt] at (-0.95,2.0) {Thermal Contact};
+				\systemone{1}{0}
+				\systemtwo{5.2}{0}
+				\draw[gaswall, dashed] (4.1,-0.7) -- (4.1,1.65);
+				\node[text=red, inner sep=0pt] at (4.1,0.43) {$\rightleftarrows$};
+				\node at (2,-1.35) {$(E_1, N_1)$};
+				\node at (6.2,-1.35) {$(E_2, N_2)$};
+			\end{scope}
+		\end{tikzpicture}

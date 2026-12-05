@@ -25,7 +25,7 @@ if [ $# -gt 0 ]; then
   sources=("$@")
 else
   while IFS= read -r f; do sources+=("$f"); done \
-    < <(find "$root/posts" -path '*/tikz/*.tex' -type f | sort)
+    < <(find "$root/posts" -path '*/tikz/*.tex' ! -name '_preamble.tex' -type f | sort)
 fi
 
 if [ ${#sources[@]} -eq 0 ]; then
@@ -45,15 +45,21 @@ for src in "${sources[@]}"; do
     continue
   fi
 
-  job="$build/$name"
+  # A post may add its own preamble in tikz/_preamble.tex (looked up via TEXINPUTS=tools/).
+  local_pre="$(dirname "$src")/_preamble.tex"
+  extra=""
+  if [ -f "$local_pre" ]; then extra="\\input{$local_pre}"; fi
+
+  job="$build/$(basename "$(dirname "$(dirname "$src")")")-$name"
   cat > "$job.tex" <<TEX
 \\documentclass[dvisvgm,tikz,border=3pt]{standalone}
 \\input{$preamble}
+$extra
 \\begin{document}
 \\input{$src}
 \\end{document}
 TEX
-  if latex -interaction=nonstopmode -halt-on-error -output-directory="$build" "$job.tex" > "$job.stdout" 2>&1 \
+  if TEXINPUTS="$root/tools:${TEXINPUTS:-}" latex -interaction=nonstopmode -halt-on-error -output-directory="$build" "$job.tex" > "$job.stdout" 2>&1 \
      && dvisvgm --no-fonts --exact-bbox --zoom=1.3 -o "$out" "$job.dvi" > "$job.dvisvgm.log" 2>&1; then
     echo "  ok  ${out#$root/}"
   else

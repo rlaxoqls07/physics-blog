@@ -1,0 +1,39 @@
+\begin{tikzpicture}[scale=0.9]
+			
+			\node[font=\bfseries, right] at (0, 4) {Before};
+			
+			\draw[thick] (0,0) grid (4,3);
+			\foreach \x in {0.5, 1.5, 2.5, 3.5} {
+				\foreach \y in {0.5, 1.5, 2.5} {
+					\node at (\x, \y) {$\circ$};
+				}
+			}
+			\node[right] at (4.2, 1.5) {$\circ : A$};
+			\node[right] at (5.8, 1.5) {$n_A = \frac{V_A}{v_0}$};
+			
+			\begin{scope}[xshift=10cm]
+				\draw[thick] (0,0) grid (4,3);
+				\node at (0.5, 2.5) {$\times$}; 
+				\node at (1.5, 2.5) {$\times$}; 
+				\node at (2.5, 2.5) {$\times$};
+				\node at (0.5, 1.5) {$\times$}; 
+				\node at (1.5, 1.5) {$\times$};
+				\node at (2.5, 0.5) {$\ddots$};
+				
+				\node[right] at (4.2, 1.5) {$\times : B$};
+				\node[right] at (5.8, 1.5) {$n_B = \frac{V_B}{v_0}$};
+			\end{scope}
+			
+			\node[font=\bfseries, right] at (0, -2) {After};
+			
+			\begin{scope}[yshift=-6.5cm, xshift=5cm]
+				\draw[thick] (0,0) grid (5,4);
+				
+				\node at (0.5, 3.5) {$\circ$}; \node at (1.5, 3.5) {$\circ$}; \node at (2.5, 3.5) {$\times$}; \node at (3.5, 3.5) {$\circ$}; \node at (4.5, 3.5) {$\times$};
+				\node at (0.5, 2.5) {$\times$}; \node at (1.5, 2.5) {$\circ$}; \node at (2.5, 2.5) {$\circ$}; \node at (3.5, 2.5) {$\times$}; \node at (4.5, 2.5) {$\circ$};
+				\node at (0.5, 1.5) {$\circ$}; \node at (1.5, 1.5) {$\times$}; \node at (2.5, 1.5) {$\times$}; \node at (3.5, 1.5) {$\circ$}; \node at (4.5, 1.5) {$\times$};
+				\node at (2.5, 0.5) {$\vdots$};
+				
+				\node[right] at (6.0, 2.0) {$\displaystyle \frac{V_A + V_B}{v_0} := n$};
+			\end{scope}
+		\end{tikzpicture}

@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=1.5, font=\large]
+			\draw[->, thick] (0,0) -- (6.5,0) node[below right] {$V$};
+			\draw[->, thick] (0,0) -- (0,4.5) node[left] {$p$};
+			
+			\coordinate (V1P1) at (1.5, 1.0); 
+			\coordinate (V2P2) at (3.5, 2.5); 
+			
+			\draw[thick] 
+			(0.6, 4.2) 
+			.. controls (0.7, 1.5) and (1.0, 1.0) .. (V1P1) 
+			.. controls (2.2, 1.0) and (2.8, 2.5) .. (V2P2) 
+			.. controls (4.5, 2.5) and (5.2, 0.8) .. (6.0, 0.6) 
+			node[above] {$T$};
+			
+			\draw[dashed] (0, 1.0) node[left] {$p_1$} -- (V1P1) -- (1.5, 0) node[below] {$V_1$};
+			\draw[dashed] (0, 2.5) node[left] {$p_2$} -- (V2P2) -- (3.5, 0) node[below] {$V_2$};
+		\end{tikzpicture}

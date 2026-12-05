@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=1.5, >=stealth]
+			\draw[thick, domain=0.2:5.8, samples=200] plot (\x, {0.15*((\x-3)^2 - 3.5)^2});
+			
+			\draw[thick] (1.13, -0.15) -- (1.13, 0.15);
+			\draw[thick] (1.82, 0.95) -- (2.02, 0.67);
+			\draw[thick] (3.98, 0.67) -- (4.18, 0.95);
+			\draw[thick] (4.87, -0.15) -- (4.87, 0.15);
+			
+			\node at (0.3, 0.5) {stable};
+			
+			\node (meta) at (2.2, 0.2) {metastable};
+			\node (fluct) at (2.2, -0.5) {only stable for small fluctuation};
+			\draw[->, thick] (fluct) to (meta);
+			
+			\node (unst) at (3.0, 2.2) {unstable};
+			\draw[->, thick] (unst) -- (3.0, 1.88);
+		\end{tikzpicture}

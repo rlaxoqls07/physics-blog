@@ -1,0 +1,20 @@
+\begin{tikzpicture}
+			\begin{axis}[
+				no markers, domain=1:7, samples=100, 
+				axis lines*=left, xlabel=$E_1$, ylabel=$\Omega$,
+				every axis y label/.style={at=(current axis.above origin),anchor=south},
+				every axis x label/.style={at=(current axis.right of origin),anchor=west},
+				height=5cm, width=10cm, 
+				xtick={4}, xticklabels={$E_1^*$}, 
+				ytick=\empty,
+				enlargelimits=false, clip=false, axis on top,
+				grid = major
+				]
+				
+				\addplot [very thick,cyan!50!black] {gauss(4,1)};
+				
+				\node[above] at (axis cs:4, 0.4) {$\Omega_{\text{tot}}(E_1)$};
+				
+			\end{axis}
+			
+		\end{tikzpicture}

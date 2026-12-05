@@ -1,0 +1,27 @@
+\begin{tikzpicture}[scale=1.5]
+			\draw[ultra thick] (0,0) rectangle (4,4);
+			
+			\node at (-0.5, 4.5) {\Large $V$};
+			\node at (4.5, 4.5) {\Large $T$};
+			\node at (4.5, -0.5) {\Large $p$};
+			\node at (-0.5, -0.5) {\Large $S$};
+			
+			\node at (2, 4.5) {\Large $F$};
+			\node at (4.5, 2) {\Large $G$};
+			\node at (2, -0.5) {\Large $H$};
+			\node at (-0.5, 2) {\Large $E$};
+			
+			\draw[very thick, ->, >=stealth] (0.4, 0.4) -- (3.6, 3.6); 
+			\draw[very thick, ->, >=stealth] (3.6, 0.4) -- (0.4, 3.6); 
+			
+			\draw[red, very thick, ->, >=stealth] (-0.8, 2.2) 
+			to[out=270, in=180] (-0.2, -0.8) 
+			to[out=0, in=225] (0.4, 0.6) 
+			-- (3.2, 3.4);
+			
+			\draw[blue, very thick, ->, >=stealth] (4.8, 1.2) 
+			to[out=90, in=0] (4.2, 4.8) 
+			to[out=180, in=45] (3.6, 3.4) 
+			-- (0.8, 0.6);
+			
+		\end{tikzpicture}
