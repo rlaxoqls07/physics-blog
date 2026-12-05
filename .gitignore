@@ -1,0 +1,9 @@
+/.quarto/
+/_site/
+.DS_Store
+*.aux
+*.log
+*.dvi
+/tools/.tikz-build/
+
+**/*.quarto_ipynb

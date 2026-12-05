@@ -1,0 +1,29 @@
+\begin{tikzpicture}[
+    x=1.15cm,
+    y=1.0cm,
+    >=Latex,
+    rod/.style={draw=gray!70, line width=0.7pt},
+    clock/.style={circle, draw=black, fill=white, minimum size=7mm, inner sep=0pt}
+]
+    \foreach \y in {0,0.8,1.6,2.4} {
+        \draw[rod] (-0.2,\y) -- (6.2,\y);
+    }
+    \foreach \x in {0,1,2,3,4,5,6} {
+        \draw[rod] (\x,-0.2) -- (\x,2.6);
+    }
+
+    \node[clock] (x1) at (2,0.8) {};
+    \node[clock] (x2) at (4,0.8) {};
+    \draw (x1.center) -- ++(90:0.22);
+    \draw (x1.center) -- ++(25:0.18);
+    \draw (x2.center) -- ++(90:0.22);
+    \draw (x2.center) -- ++(155:0.18);
+
+    \draw[->, very thick, blue!70!black, bend left=18]
+        (x1.north east) to node[above, inner sep=1pt] {\(t_1\to t_2\)} (x2.north west);
+    \draw[->, very thick, red!70!black, bend left=18]
+        (x2.south west) to node[below, inner sep=1pt] {\(t_2\to t'_1\)} (x1.south east);
+
+    \node[below=10pt] at (x1) {\(\vb{x}_1\)};
+    \node[below=10pt] at (x2) {\(\vb{x}_2\)};
+\end{tikzpicture}

@@ -1,0 +1,37 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Taebin's Physics Notes"
+  description: "Lecture notes and reviews in theoretical physics and mathematics."
+  site-url: https://rlaxoqls07.github.io/physics-blog/
+  repo-url: https://github.com/rlaxoqls07/physics-blog
+  open-graph: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Posts
+      - href: about.qmd
+        text: About
+    right:
+      - icon: github
+        href: https://github.com/rlaxoqls07/physics-blog
+      - icon: rss
+        href: index.xml
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    html-math-method: mathjax
+    include-in-header: _includes/mathjax-config.html
+    code-copy: true
+    smooth-scroll: true
+    link-external-newwindow: true
+
+crossref:
+  eq-prefix: Eq.

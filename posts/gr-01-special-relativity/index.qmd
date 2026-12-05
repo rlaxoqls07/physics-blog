@@ -1,0 +1,160 @@
+---
+title: "GR Lecture 1: Special Relativity and Flat Spacetime"
+subtitle: "PH.49903 General Relativity, KAIST, Fall 2026"
+description: "Inertial frames, the Minkowski interval and causal structure, proper time, and the Lorentz and Poincaré groups."
+date: 2026-09-01
+categories: [General Relativity, Lecture Notes]
+---
+
+## Introduction
+
+This is a graduate course in general relativity. We will study the foundations of Einstein's theory of gravitation and some of its most important applications, including black holes. The principal prerequisites are special relativity and classical mechanics.
+
+Our main textbook is Sean Carroll's *Spacetime and Geometry: An Introduction to General Relativity*. Other useful references include Misner, Thorne, and Wheeler's *Gravitation*, which is a comprehensive classic; Eric Poisson's *A Relativist's Toolkit*, which is especially useful for advanced calculations and applications; and Robert Wald's *General Relativity*, which gives a more mathematically oriented treatment.
+
+The lectures are given by Professor Sunok Suh, and these notes are taken by Taebin Kim.
+
+## Basic Concepts
+
+We begin by reviewing the spacetime structure of special relativity. Special relativity describes physics in the absence of gravity, where spacetime is flat. General relativity, by contrast, describes gravity geometrically through curved spacetime.
+
+## Special Relativity and Flat Spacetime
+
+### Inertial Coordinates and Clock Synchronization
+
+An *inertial frame* is a coordinate system in which every freely moving particle travels with constant velocity. In three spatial dimensions, an inertial coordinate system assigns coordinates
+$$
+x^\mu=(t,x,y,z),
+\qquad \mu=0,1,2,3,
+$$
+to each spacetime event. We use units in which the speed of light is $c=1$, unless $c$ is displayed explicitly.
+
+Operationally, one may imagine constructing the spatial coordinates with a freely floating lattice of identical rigid rods. A clock is placed at every lattice point, and the clocks are synchronized by exchanging light signals. Suppose that a light signal is emitted from the clock at spatial position $\vb{x}_1$ at time $t_1$, reflected at $\vb{x}_2$, and received back at $\vb{x}_1$ at time $t'_1$. Einstein synchronization defines the reading $t_2$ of the clock at $\vb{x}_2$ at the reflection event by
+$$
+t_2=\frac{t_1+t'_1}{2}.
+$$ {#eq-einstein-synchronization}
+This prescription assumes that light takes the same amount of time to travel from $\vb{x}_1$ to $\vb{x}_2$ as it takes to return.
+
+![A freely floating spatial lattice equipped with clocks. The two-way light signal implements the synchronization rule in @eq-einstein-synchronization.](figures/einstein-synchronization.svg){#fig-einstein-synchronization width="70%"}
+
+Any two inertial coordinate systems are related by a Poincaré transformation. Its homogeneous part is a Lorentz transformation, which generalizes spatial rotations to spacetime while preserving the Minkowski interval.
+
+### The Minkowski Interval and Causal Structure
+
+For two events with coordinate differences $\Delta x^\mu=(\Delta t,\Delta x,\Delta y,\Delta z)$, the squared spacetime interval is
+$$
+\Delta s^2
+=-(c\Delta t)^2+(\Delta x)^2+(\Delta y)^2+(\Delta z)^2.
+$$ {#eq-finite-minkowski-interval}
+The value of $\Delta s^2$ is invariant under a change of inertial coordinates. After setting $c=1$, the causal character of the separation is classified as follows:
+
+- The separation is *timelike* if $\Delta s^2<0$. A massive observer can travel from one event to the other.
+- The separation is *null*, or *lightlike*, if $\Delta s^2=0$. The events can be connected by a light ray.
+- The separation is *spacelike* if $\Delta s^2>0$. No causal signal can connect the events.
+
+![The light cone of an event in a $1+1$-dimensional slice of Minkowski spacetime. The cone is the null region, its interior is timelike, and its exterior is spacelike.](figures/minkowski-light-cone.svg){#fig-minkowski-light-cone width="65%"}
+
+For timelike-separated events, their invariant proper-time separation is defined by
+$$
+(\Delta\tau)^2=-\Delta s^2.
+$$ {#eq-proper-time-separation}
+This quantity agrees with the elapsed time measured by an inertial clock that moves along the straight worldline connecting the two events.
+
+### Proper Time Along a Worldline
+
+Although the interval between two fixed events is invariant, the elapsed proper time recorded by an observer traveling between those events depends on the observer's worldline. Consider observers $A$ and $B$, both of whom depart from event $O$ and reunite at event $P$. Observer $A$ remains at $x=0$, while observer $B$ moves at constant speed on each half of the trip and reverses direction at the midpoint.
+
+![Worldlines for the twin effect. Observer $A$ follows the inertial path, whereas observer $B$ follows two inertial segments joined by a turnaround.](figures/twin-worldlines.svg){#fig-twin-worldlines width="55%"}
+
+In the rest frame of $A$, the elapsed coordinate time between departure and reunion is $\Delta t$. Therefore,
+$$
+\Delta\tau_A=\Delta t.
+$$
+If the turnaround occurs after time $\Delta t/2$ at position $\Delta x$, then the speed on each leg is
+$$
+v=\frac{\Delta x}{\Delta t/2}=\frac{2\Delta x}{\Delta t}.
+$$
+The total proper time recorded by $B$ is consequently
+$$
+\begin{aligned}
+\Delta\tau_B
+&=2\sqrt{\left(\frac{\Delta t}{2}\right)^2-(\Delta x)^2} \\
+&=\Delta t\sqrt{1-v^2}
+  <\Delta t
+  =\Delta\tau_A,
+\end{aligned}
+$$ {#eq-twin-proper-times}
+provided $0<|v|<1$. Thus the observer $B$ records less proper time. This difference is sometimes called the *twin paradox*; the apparent paradox disappears because $B$ changes inertial frames at the turnaround, whereas $A$ follows a single inertial worldline throughout.
+
+::: {#rem-inertial-worldline-maximizes-proper-time}
+Among all future-directed timelike curves joining two fixed timelike-separated events in Minkowski spacetime, the straight inertial worldline locally maximizes, rather than minimizes, the elapsed proper time.
+:::
+
+The calculation in @eq-twin-proper-times is a concrete instance of @rem-inertial-worldline-maximizes-proper-time.
+
+### The Minkowski Metric
+
+For infinitesimally separated events, the line element is
+$$
+\dd{s}^2=-\dd{t}^2+\dd{x}^2+\dd{y}^2+\dd{z}^2.
+$$ {#eq-minkowski-line-element-components}
+Using $x^\mu=(t,x,y,z)$ and the *Einstein summation convention*, according to which every index repeated once up and once down is summed over $0,1,2,3$, we may write
+$$
+\dd{s}^2=\eta_{\mu\nu}\,\dd{x}^\mu\dd{x}^\nu,
+\qquad
+\eta_{\mu\nu}=\operatorname{diag}(-1,1,1,1).
+$$ {#eq-minkowski-metric}
+The matrix $\eta_{\mu\nu}$ is the Minkowski metric in inertial Cartesian coordinates. With the sign convention in @eq-minkowski-metric, it has one negative and three positive eigenvalues, so it is a *Lorentzian metric*. A positive-definite metric, by contrast, is Riemannian; the standard metric on Euclidean space is the basic example.
+
+Let a parametrized curve be $\gamma\colon\lambda\mapsto x^\mu(\lambda)$. If $\gamma$ is timelike, the proper time measured along it is
+$$
+\Delta\tau[\gamma]
+=\int_{\lambda_1}^{\lambda_2}
+\sqrt{-\eta_{\mu\nu}
+\frac{\dd{x}^\mu}{\dd{\lambda}}
+\frac{\dd{x}^\nu}{\dd{\lambda}}}\,\dd{\lambda}.
+$$ {#eq-proper-time-functional}
+If $\gamma$ is spacelike, its proper length is instead
+$$
+L[\gamma]
+=\int_{\lambda_1}^{\lambda_2}
+\sqrt{\eta_{\mu\nu}
+\frac{\dd{x}^\mu}{\dd{\lambda}}
+\frac{\dd{x}^\nu}{\dd{\lambda}}}\,\dd{\lambda}.
+$$ {#eq-proper-length-functional}
+For a null curve, the corresponding line element vanishes identically.
+
+### Lorentz and Poincaré Transformations
+
+Consider a linear change of inertial coordinates
+$$
+x^\alpha=\Lambda^\alpha{}_{\mu}x^\mu,
+\qquad
+\dd{x}^\alpha=\Lambda^\alpha{}_{\mu}\dd{x}^\mu,
+$$ {#eq-linear-lorentz-transformation}
+where $\Lambda^\alpha{}_{\mu}$ is constant. Preservation of the Minkowski interval requires
+$$
+\eta_{\mu\nu}\,\dd{x}^\mu\dd{x}^\nu
+=\eta_{\alpha\beta}\,\dd{x}^\alpha\dd{x}^\beta.
+$$
+Substitution of @eq-linear-lorentz-transformation gives the Lorentz condition
+$$
+\eta_{\mu\nu}
+=\eta_{\alpha\beta}
+  \Lambda^\alpha{}_{\mu}
+  \Lambda^\beta{}_{\nu},
+\qquad\text{or equivalently}\qquad
+\Lambda^{\mathsf T}\eta\Lambda=\eta.
+$$ {#eq-lorentz-condition}
+Matrices satisfying @eq-lorentz-condition are called *Lorentz transformations*. The continuous proper orthochronous Lorentz group has six independent generators: three spatial rotations and three boosts. A boost relates inertial frames moving at a constant relative velocity; a spatial translation is not a Lorentz transformation.
+
+Including spacetime translations gives the affine transformations
+$$
+x'^\mu=\Lambda^\mu{}_{\nu}x^\nu+a^\mu,
+$$ {#eq-poincare-transformation}
+which form the *Poincaré group*
+$$
+\operatorname{ISO}(1,3)
+=\mathbb{R}^{1,3}\rtimes O(1,3).
+$$
+The Poincaré group is the full group of affine isometries of Minkowski spacetime. Its transformations are precisely the changes between standard inertial coordinates, up to choices of spatial orientation and time orientation.
