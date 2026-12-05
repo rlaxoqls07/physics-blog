@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Ideal Fermi Gas, Degenerate Fermi Gas, Degenerate Bose Gas, White Dwarf Stars, and Blackbody Radiation.">
+
+<title>Ideal Quantum Gas – Taebin’s Physics Notes</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-571acde573a3a9828925b70c56ca5ce3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<!--
+  MathJax 3 configuration, loaded before Quarto's own MathJax script.
+  - `physics` gives \dd, \vb, \qty, \pdv, \dv, \ev, \bra, \ket, ... as in the LaTeX `physics` package.
+  - Site-wide macros go in `tex.macros` below (keep them in sync with tools/tikz-preamble.tex).
+-->
+<script>
+window.MathJax = {
+  loader: { load: ['[tex]/physics', '[tex]/mathtools', '[tex]/cancel'] },
+  tex: {
+    packages: { '[+]': ['physics', 'mathtools', 'cancel'] },
+    tags: 'none',
+    macros: {
+      Ham: '\\mathcal{H}',
+      Lag: '\\mathcal{L}',
+      Mid: '\\,\\middle|\\,',
+      R: '\\mathbb{R}',
+      C: '\\mathbb{C}',
+      Z: '\\mathbb{Z}',
+      ISO: '\\operatorname{ISO}',
+      tr: '\\operatorname{tr}',
+      sgn: '\\operatorname{sgn}',
+      // Thermal and Statistical Physics notes
+      // inexact differential, drawn with MathJax's own fonts like \\mathchar'26\\mkern-12mu d
+      dbar: '{\\,\\rlap{\\raise{0.55ex}{\\mkern3.5mu\\scriptstyle -}}d}',
+      mbf: ['\\mathbf{#1}', 1],
+      bm: ['\\boldsymbol{#1}', 1],
+      Tr: '\\operatorname{Tr}'
+    }
+  }
+};
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../../styles.css">
+<meta property="og:title" content="Ideal Quantum Gas – Taebin’s Physics Notes">
+<meta property="og:description" content="Ideal Fermi Gas, Degenerate Fermi Gas, Degenerate Bose Gas, White Dwarf Stars, and Blackbody Radiation.">
+<meta property="og:image" content="https://rlaxoqls07.github.io/physics-blog/posts/thermal-statistical/sp-6-ideal-quantum-gas/figures/quantum-heat-capacity.svg">
+<meta property="og:site_name" content="Taebin’s Physics Notes">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Taebin’s Physics Notes</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../posts/thermal-statistical/index.html"> 
+<span class="menu-text">Thermal &amp; Statistical Physics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/rlaxoqls07/physics-blog"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../../index.xml"> <i class="bi bi-rss" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#sec-ideal-fermi-gas" id="toc-sec-ideal-fermi-gas" class="nav-link active" data-scroll-target="#sec-ideal-fermi-gas">I. Ideal Fermi Gas</a></li>
+  <li><a href="#sec-degenerate-fermi-gas" id="toc-sec-degenerate-fermi-gas" class="nav-link" data-scroll-target="#sec-degenerate-fermi-gas">II. Degenerate Fermi Gas</a></li>
+  <li><a href="#sec-degenerate-bose-gas" id="toc-sec-degenerate-bose-gas" class="nav-link" data-scroll-target="#sec-degenerate-bose-gas">III. Degenerate Bose Gas</a></li>
+  <li><a href="#sec-white-dwarf-stars" id="toc-sec-white-dwarf-stars" class="nav-link" data-scroll-target="#sec-white-dwarf-stars">IV. White Dwarf Stars</a></li>
+  <li><a href="#sec-blackbody-radiation" id="toc-sec-blackbody-radiation" class="nav-link" data-scroll-target="#sec-blackbody-radiation">V. Blackbody Radiation</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Ideal Quantum Gas</h1>
+<p class="subtitle lead">Thermal and Statistical Physics · Part II, Chapter 6</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">Thermal and Statistical Physics</div>
+    <div class="quarto-category">Lecture Notes</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Ideal Fermi Gas, Degenerate Fermi Gas, Degenerate Bose Gas, White Dwarf Stars, and Blackbody Radiation.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- Generated by tools/convert_thermal_statistical.py from the LaTeX notes; edit the source and re-run. -->
+<div class="keywords">
+<p><em>Keywords:</em> Ideal Fermi gas</p>
+</div>
+<section id="sec-ideal-fermi-gas" class="level2">
+<h2 class="anchored" data-anchor-id="sec-ideal-fermi-gas">I. Ideal Fermi Gas</h2>
+<section id="introduction" class="level4">
+<h4 class="anchored" data-anchor-id="introduction">Introduction</h4>
+<ul>
+<li>In the previous section, we have derived our thermodynamic variables in terms of the fugacity <span class="math inline">\(z\)</span>. However, fugacity is hard to handle, and not very intrinsic.</li>
+<li>Instead, we would like to express our variables in terms of density, which is intrinsic, and easy to handle in our experimental lab.</li>
+</ul>
+</section>
+<section id="density" class="level4">
+<h4 class="anchored" data-anchor-id="density">Density</h4>
+<ul>
+<li>The density is given by the following. <span class="math display">\[
+n = \frac{N}{V} = \frac{1}{V} \sum_\mbf{k} \left &lt; n_\mbf{k} \right &gt; = \frac{g}{V} \cdot V \int \frac{d^3 \mbf{k}}{(2\pi)^3} \frac{1}{z^{-1} e^{\beta \varepsilon_\mbf{k}} - \eta}
+\]</span> Here, <span class="math inline">\(g\)</span> is the <span class="c-red">spin degeneracy factor</span> <span class="math inline">\(g = 2s+1\)</span>.</li>
+<li>For convenience, let <span class="math display">\[
+\beta \varepsilon_{\mbf{k}} = \beta \frac{\hbar^2 \mbf{k}^2}{2m} = x \quad \Rightarrow \quad k = \sqrt{\frac{2mk_B T (2\pi)^2}{h^2}x} = \frac{2\sqrt{\pi}}{\lambda} x^{1/2}.
+\]</span> Then, the density becomes <span class="math display">\[
+\begin{aligned}
+  n &amp;= \frac{g}{(2\pi)^3} \int 4\pi k^2 dk \, \frac{1}{z^{-1} e^{\beta \varepsilon_\mbf{k}} - \eta}\\
+  &amp;= \frac{g}{2\pi^2} \frac{4\pi^{3/2}}{\lambda^3} \int dx \, \frac{x^{1/2}}{z^{-1} e^x - \eta}\\
+  &amp;= \frac{g}{\lambda^3} \frac{2}{\sqrt{\pi}} \int dx \, \frac{x^{1/2}}{z^{-1} e^x - \eta}.
+\end{aligned}
+\]</span></li>
+<li>Introduce <span class="math display">\[
+f_m ^\eta (z) = \frac{1}{(m-1)!} \int _0 ^\infty dx\, \frac{x^{m-1}}{z^{-1} e^x - \eta}.
+\]</span> Here, <span class="math inline">\(f^-\)</span> is called the <span class="c-red">Fermi-Dirac function</span>, and <span class="math inline">\(f^+\)</span> is called the <span class="c-red">Bose-Einstein function</span>. Then, <span class="math display">\[
+n = \frac{g}{\lambda^3} f_{3/2}^\eta (z).
+\]</span></li>
+</ul>
+</section>
+<section id="pressure" class="level4">
+<h4 class="anchored" data-anchor-id="pressure">Pressure</h4>
+<ul>
+<li>We can also express the pressure in terms of <span class="math inline">\(f_m ^\eta (z)\)</span>. <span class="math display">\[
+\begin{aligned}
+  \beta p &amp;= \frac{1}{V} \ln Q\\
+  &amp;= \frac{g}{V} (-\eta) V \int \frac{d^3 k}{(2\pi)^3} \ln (1 - \eta z e^{-\beta \varepsilon_{\mbf{k}}})\\
+  &amp;= - \eta \frac{2}{\sqrt{\pi}} \frac{g}{\lambda^3} \int dx \, x^{1/2} \ln (1 - \eta z e^{-x})
+\end{aligned}
+\]</span></li>
+<li>Using integration by parts, <span class="math display">\[
+\begin{aligned}
+  \int = \cancelto{0}{\left . \frac{1}{(3/2)} x^{3/2} \ln (1 - \eta z e^{-x}) \right \vert_0 ^\infty} - \frac{1}{(3/2)} \int dx \, \frac{x^{3/2} (\eta z e^{-x})}{1 - \eta z e^{-x}}.
+\end{aligned}
+\]</span> So, <span class="math display">\[
+\begin{aligned}
+  \beta p &amp;= \frac{2}{\sqrt{\pi}} \frac{g}{\lambda^3} \frac{1}{(3/2)} \int dx \, \frac{x^{3/2} z e^{-x}}{1 - \eta z e^{-x}}\\
+  &amp;= \frac{g}{\lambda^3} \frac{1}{(3/2)!} \int dx\, \frac{x^{3/2} z e^{-x}}{1 - \eta z e^{-x}}\\
+  &amp;= \frac{g}{\lambda^3} f_{5/2}^\eta (z).
+\end{aligned}
+\]</span></li>
+</ul>
+</section>
+<section id="energy" class="level4">
+<h4 class="anchored" data-anchor-id="energy">Energy</h4>
+<ul>
+<li>We can similarly calculate the energy. <span class="math display">\[
+\begin{aligned}
+  \left &lt;E \right &gt;&amp;= \sum_\mbf{k} \varepsilon_{\mbf{k}} \left &lt; n_\mbf{k} \right &gt; = \sum_\mbf{k} \frac{\varepsilon_{\mbf{k}}}{z^{-1} e^{\beta \varepsilon_{\mbf{k}}} - \eta} = \frac{gV}{\beta} \int \frac{d^3 k}{(2\pi)^3} \frac{x}{z^{-1} e^x - \eta}\\
+  &amp;= \frac{V}{\beta} \frac{g}{\lambda^3} \frac{2}{\sqrt{\pi}} \int dx \, \frac{x^{3/2}}{z^{-1} e^x - \eta} \frac{3/2}{3/2}\\
+  &amp;= \frac{3}{2} k_B T V \frac{g}{\lambda^3} f_{5/2}^\eta (z)\\
+  &amp; \overset{!}{=} \frac{3}{2} Vp
+\end{aligned}
+\]</span></li>
+<li>Then, we get <span class="math inline">\(p = \frac{2}{3} \frac{E}{V}\)</span>. Even though <span class="math inline">\(p\)</span> and <span class="math inline">\(E\)</span> have completely different expressions from the classical system, we have the same ratio.</li>
+</ul>
+</section>
+<section id="nondegenerate-case" class="level4">
+<h4 class="anchored" data-anchor-id="nondegenerate-case">Nondegenerate case</h4>
+<ul>
+<li><p>We consider the nondegenerate case where temperature is high and density is low.</p></li>
+<li><p>Let <span class="math display">\[
+d = \frac{n \lambda^3}{g},
+\]</span> which measures the number of particles in wave of thermal de Broglie wavelength. We assume that <span class="math inline">\(d \ll 1\)</span>.</p></li>
+<li><p>To express quantities in terms of <span class="math inline">\(d\)</span>, we first modify the expression for <span class="math inline">\(f_m ^\eta (z)\)</span>. <span class="math display">\[
+\begin{aligned}
+  f_m ^\eta (z) &amp;= \frac{1}{(m-1)!} \int_0 ^\infty dx \, \frac{x^{m-1}}{z^{-1} e^x - \eta}\\
+  &amp;= \frac{1}{(m-1)!} \int _0 ^\infty dx \, \eta x^{m-1} \frac{\eta z e^{-x}}{1 - \eta z e^{-x}}\\
+  &amp;= \frac{1}{(m-1)!} \int_0 ^\infty dx \, \eta x^{m-1} (\eta z e^{-x}) \sum_{l=0}^\infty (\eta z e^{-x})^l\\
+  &amp;= \frac{1}{(m-1)!} \sum_{l=1}^\infty \eta (\eta z )^l \int_0 ^\infty dx \, x^{m-1} e^{-xl}\\
+  &amp;= \frac{1}{(m-1)!} \sum_{l=1}^\infty \eta (\eta z)^l \frac{(m-1)!}{l^m}\\
+  &amp;= \sum_{l=1}^\infty \eta^{l+1} \frac{z^l}{l^m}
+\end{aligned}
+\]</span></p></li>
+<li><p>But we know that <span class="math display">\[
+f_{3/2}^\eta (z) = \frac{\lambda^3 n}{g} = d \ll 1.
+\]</span> So we can expand <span class="math inline">\(d\)</span> in terms of <span class="math inline">\(z\)</span>, and then perform iteration. <span class="math display">\[
+\begin{aligned}
+  z &amp;= d - \eta \frac{z^2}{2^{3/2}} - \frac{z^3}{3^{3/2}} - \eta \frac{z^4}{4^{3/2}} - \cdots\\
+  &amp;= d - \frac{\eta}{2^{3/2}} \left ( d - \eta \frac{d^2}{2^{3/2}} \right )^2 - \frac{d^3}{3^{3/2}} + \mathcal{O}(d^4)\\
+  &amp;= d - \eta \frac{d^2}{2^{3/2}} + \left ( \frac{1}{4} - \frac{1}{3^{3/2}} \right ) d^3 + \mathcal{O}(d^4)
+\end{aligned}
+\]</span></p>
+<p><span class="math display">\[
+\begin{aligned}
+  \beta p &amp;= \frac{g}{\lambda^3} f^\eta_{5/2} (z) = \frac{g}{\lambda^3} \left [ z + \eta \frac{z^2}{2^{5/2}} + \frac{z^3}{3^{5/2}} + \cdots \right ]\\
+  &amp;= \frac{g}{\lambda^3} \left [ d - \eta \frac{d^2}{2^{5/2}} + \left ( \frac{1}{8} - \frac{2}{3^{5/2}} \right ) d^3 + \mathcal{O}(d^4) \right ]
+\end{aligned}
+\]</span></p>
+<p><span class="math display">\[
+\frac{\beta p}{n} = 1 - \eta \frac{n \lambda^3}{2^{5/2} g} + \left ( \frac{1}{8} - \frac{2}{3^{5/2}} \right ) \left ( \frac{n \lambda^3}{g} \right )^2 + \cdots
+\]</span></p></li>
+</ul>
+</section>
+<section id="energy-1" class="level4">
+<h4 class="anchored" data-anchor-id="energy-1">Energy</h4>
+<ul>
+<li><p>We know that <span class="math inline">\(E = \frac{3}{2} pV\)</span> also for the quantum ideal gas. Using this expansion, we get <span class="math display">\[
+\begin{aligned}
+  E &amp;= \frac{3}{2} k_B T V \frac{g}{\lambda^3} \left [ d - \eta \frac{d^2}{2^{5/2}} + \left ( \frac{1}{8} - \frac{2}{3^{5/2}} \right ) d^3 + \mathcal{O}(d^4) \right ]\\
+  &amp; \approx \frac{3}{2} N k_B T \left ( 1 - \frac{\eta}{2^{5/2}} d \right ).
+\end{aligned}
+\]</span></p></li>
+<li><p>Here, note that <span class="math inline">\(d= d(T)\)</span> is a function of temperature since <span class="math inline">\(\lambda = \lambda(T)\)</span>. Then, we get <span class="math inline">\(C_v\)</span>. <span class="math display">\[
+\begin{aligned}
+  C_v &amp;= \left ( \frac{\partial E}{\partial T} \right )_V\\
+  &amp;= \frac{3}{2} N k_B \left ( 1 - \frac{\eta}{2^{5/2}} d \right ) - \frac{3}{2} N k_B T \frac{\eta}{2^{5/2}} \left ( - \frac32 \right ) \frac{d}{T}\\
+  &amp;= \frac32 N k_B \left ( 1 + \frac{\eta}{2^{7/2}} d \right )
+\end{aligned}
+\]</span></p>
+<div id="fig-quantum-heat-capacity" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-quantum-heat-capacity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/quantum-heat-capacity.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-quantum-heat-capacity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Heat capacity of the quantum ideal gas at fixed density. In the high-temperature regime (solid lines), <span class="math inline">\(C_v = \frac{3}{2} N k_B \left ( 1 + \eta \, d / 2^{7/2} \right )\)</span> with <span class="math inline">\(d = n \lambda^3 / g \propto T^{-3/2}\)</span>, so <span class="math inline">\(C_v\)</span> approaches the classical value from above for bosons and from below for fermions. The low-temperature behavior is drawn with dashed lines.
+</figcaption>
+</figure>
+</div></li>
+<li><p>From this regime, we only know the information for high temperature. For low temperature, <span class="math inline">\(\lambda\)</span> diverges by definition, and we can no longer use the perturbative approach above. So, we need another scheme to replace the fugacity <span class="math inline">\(z\)</span>.</p></li>
+</ul>
+<div class="keywords">
+<p><em>Keywords:</em> Degenerate Fermi gas, Sommerfeld expansion</p>
+</div>
+</section>
+</section>
+<section id="sec-degenerate-fermi-gas" class="level2">
+<h2 class="anchored" data-anchor-id="sec-degenerate-fermi-gas">II. Degenerate Fermi Gas</h2>
+<section id="fermi-energy" class="level4">
+<h4 class="anchored" data-anchor-id="fermi-energy">Fermi energy</h4>
+<ul>
+<li><p>We consider the degenerate case where temperature is low and density is high.</p></li>
+<li><p>We first look for <span class="math inline">\(T=0\)</span>. We had <span class="math inline">\(\left &lt; n_\mbf{k} \right &gt; = 1/(z^{-1} e^{\beta \varepsilon_\mbf{k}} - \eta)\)</span>. Then, for rigorously zero temperature Fermi gas, we have a step-function like distribution.</p></li>
+<li><p>Also, this will be smoothened for finite non-zero temperature.</p>
+<div id="fig-fermi-step" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fermi-step-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/fermi-step.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fermi-step-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Fermi–Dirac distribution <span class="math inline">\(\left &lt; n_{\mbf{k}} \right &gt; = 1 / \left ( e^{\beta (\varepsilon_{\mbf{k}} - \mu)} + 1 \right )\)</span>. At <span class="math inline">\(T = 0\)</span> it is a step function, so every state below <span class="math inline">\(\mu (T=0) = \varepsilon_F\)</span> is occupied and every state above it is empty. At finite temperature the step is smoothed over a region of width <span class="math inline">\(\sim k_B T\)</span> around the chemical potential.
+</figcaption>
+</figure>
+</div></li>
+<li><p>We define the <span class="c-red">Fermi energy</span> as <span class="math display">\[
+\varepsilon_F = \lim_{T\to 0} \mu = \frac{\hbar^2 k_F ^2}{2m},
+\]</span> where <span class="math inline">\(k_F\)</span> is the <span class="c-red">Fermi wavenumber</span>.</p></li>
+<li><p>Then, the total number of particles can be counted by filling up every energy state up to the Fermi energy. <span class="math display">\[
+N =  g \sum_{|\mbf{k}| &lt; |\mbf{k}_F|} 1 = g V \int_{|\mbf{k}| &lt; |\mbf{k}_F|} \frac{d^3 \mbf{k}}{(2\pi)^3} = gV \frac{1}{8\pi^3} \frac{4}{3} \pi k_F^3 = \frac{gV k_F ^3}{6\pi^2}
+\]</span> So, the Fermi wavenumber is <span class="math display">\[
+k_F = \left ( \frac{6\pi^2 n}{g} \right )^{1/3}.
+\]</span></p></li>
+</ul>
+</section>
+<section id="sommerfeld-expansion" class="level4">
+<h4 class="anchored" data-anchor-id="sommerfeld-expansion">Sommerfeld expansion</h4>
+<ul>
+<li><p>We focus on fermions so that <span class="math inline">\(\eta = -1\)</span>.</p></li>
+<li><p>Re-expressing <span class="math inline">\(f_m ^-\)</span>, we have the following. <span class="math display">\[
+\begin{aligned}
+  f_m ^- (z) &amp;= \frac{1}{(m-1)!} \int_0 ^\infty dx  \, \frac{x^{m-1}}{z^{-1} e^x + 1}\\
+  &amp;= \cancelto{0}{\left . \frac{1}{m!} \frac{x^m}{z^{-1} e^x + 1} \right \vert_0 ^\infty} - \frac{1}{m!} \int_0 ^\infty dx \, x^m \frac{d}{dx} \left ( \frac{1}{z^{-1} e^x + 1} \right )
+\end{aligned}
+\]</span></p></li>
+<li><p>From physical intuition, we know that the derivative will give only a finite contribution around Fermi energy. So, we can expand the integration range from <span class="math inline">\(-\infty\)</span> to <span class="math inline">\(\infty\)</span>. <span class="math display">\[
+f_m ^- (z) \approx \frac{1}{m!} \int_{-\infty}^\infty dx \, x^m \frac{d}{dx} \left ( \frac{-1}{z^{-1} e^x + 1} \right )
+\]</span> Introduce <span class="math inline">\(x - \ln z = t\)</span> so that <span class="math inline">\(z^{-1} e^x = e^t\)</span>. Then, <span class="math display">\[
+f_m ^- (z) = \frac{1}{m!} \int_{-\infty}^\infty dt \, (\ln z + t)^m \frac{d}{dt} \left ( \frac{-1}{e^t + 1} \right ).
+\]</span></p></li>
+<li><p>Using binomial expansion, <span class="math display">\[
+(\ln z + t)^m = \sum_{n=0}^\infty \binom{m}{n} (\ln z)^{m-n} t^n,
+\]</span> which leads to <span class="math display">\[
+f_m ^- = \frac{1}{m!} (\ln z)^m \sum_{n=0}^\infty \binom{m}{n} (\ln z)^{-n} \underbrace{\int_{-\infty}^\infty dt \, t^n \frac{d}{dt} \left ( \frac{-1}{e^t + 1} \right )}_{:= I_n}
+\]</span></p></li>
+<li><p>Then, <span class="math display">\[
+I_n = \int_{-\infty}^\infty dt \, t^n \frac{e^t}{(e^t + 1)^2},
+\]</span> so <span class="math display">\[
+I_n = 0 \qquad \text{for all odd $n$.}
+\]</span> Now we only have to consider even <span class="math inline">\(n\)</span>. <span class="math display">\[
+I_0 = 2 \int_0 ^\infty dt \, \frac{d}{dt} \left ( \frac{-1}{e^t + 1} \right ) = 1
+\]</span> For even <span class="math inline">\(n &gt; 0\)</span>, <span class="math display">\[
+\begin{aligned}
+  I_n &amp;= 2 \int_0 ^\infty dt \, t^n \frac{d}{dt} \left ( \frac{-1}{e^t + 1} \right )\\
+  &amp;= \cancelto{0}{\left . -2t^n \frac{1}{e^t + 1} \right \vert_0 ^\infty} + 2 \int_0 ^\infty dt \, \frac{nt^{n-1}}{e^t + 1}\\
+  &amp;= 2n \int_0 ^\infty dt \, t^{n-1} e^{-t} \sum_{k=0}^\infty (-e^{-t})^k\\
+  &amp;= 2n \sum_{k=1}^\infty (-1)^{k-1} \int_0 ^\infty dt \, t^{n-1} e^{-tk}\\
+  &amp;= 2n \sum_{k=1}^\infty \frac{(-1)^{k-1}}{k^n} \int_0 ^\infty du \, u^{n-1} e^{-u}\\
+  &amp;= 2n \sum_{k=1}^\infty (-1)^{k-1} (n-1)! \frac{1}{k^n}\\
+  &amp;= 2n (n-1)! \sum_{k=1}^\infty (-1)^{k-1} \frac{1}{k^n}.
+\end{aligned}
+\]</span> Here, <span class="math display">\[
+\begin{aligned}
+  \sum_{k=1}^\infty (-1)^{k-1} \frac{1}{k^n} &amp;= 1 - \frac{1}{2^n} + \frac{1}{3^n} - \frac{1}{4^n} + \cdots \\
+  &amp;= 1 + \frac{1}{2^n} + \frac{1}{3^n} + \frac{1}{4^n} + \cdots - 2 \left ( \frac{1}{2^n} + \frac{1}{4^n} + \frac{1}{6^n} + \cdots \right )\\
+  &amp;= \sum_{k=1}^\infty \frac{1}{k^n} -2 \sum_{k=1}^\infty \left ( \frac{1}{2k} \right )^n\\
+  &amp;= \left ( 1 - \frac{1}{2^{n-1}} \right ) \sum_{k=1}^\infty \frac{1}{k^n}\\
+  &amp;= \left ( 1 - \frac{1}{2^{n-1}} \right ) \zeta (n).
+\end{aligned}
+\]</span></p></li>
+<li><p>So, <span class="math display">\[
+\begin{aligned}
+  f_m ^- (z) &amp;= \frac{1}{m!} (\ln z)^m \sum_{n=0}^\infty \binom{m}{n} (\ln z)^{-n} 2n(n-1)! (1 - 2^{1-n}) \zeta (n)\\
+  &amp;= \frac{(\ln z)^m}{m!} \left [ 1 + \frac{m(m-1)}{2!} \cdot 4 \cdot \frac{1}{2} \zeta(2) \frac{1}{(\ln z)^2} + \cdots \right ]\\
+  &amp;= \frac{(\ln z)^m}{m!} \left [ 1 + \frac{\pi^2}{6}  \frac{m(m-1)}{(\ln z)^2} + \frac{7\pi^4}{360} \frac{m(m-1)(m-2)(m-3)}{(\ln z)^4} + \cdots \right ]
+\end{aligned}
+\]</span></p>
+<div id="fig-fermi-function" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fermi-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/fermi-function.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fermi-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Behavior of <span class="math inline">\(f^-_m (z)\)</span>, drawn for <span class="math inline">\(m = 3/2\)</span>. For <span class="math inline">\(z \ll 1\)</span> (high temperature), <span class="math inline">\(f^-_m (z) \simeq z - z^2 / 2^m\)</span>, while for <span class="math inline">\(z \gg 1\)</span> (low temperature), the Sommerfeld expansion gives <span class="math inline">\(f^-_m (z) \simeq (\ln z)^m / m!\)</span>.
+</figcaption>
+</figure>
+</div></li>
+</ul>
+</section>
+<section id="fugacity-pressure-energy" class="level4">
+<h4 class="anchored" data-anchor-id="fugacity-pressure-energy">Fugacity, pressure, energy</h4>
+<ul>
+<li><p>Using this, we can find <span class="math inline">\(z\)</span> when given dimensionless density <span class="math inline">\(d = f_{3/2}^- (z)\)</span>. <span class="math display">\[
+\frac{n \lambda^3}{g} = \frac{(\ln z)^{3/2}}{(3/2)!} \left [ 1 + \frac{\pi^2}{6} \frac{\frac{3}{2} \cdot \frac{1}{2}}{(\ln z)^2} + \cdots \right ]
+\]</span></p>
+<p><span class="math display">\[
+\ln z = \left [ \left (\frac{3}{2} \right )! \frac{n \lambda^3}{g} \right ]^{2/3} \left ( 1 + \frac{\pi^2}{8} (\ln z)^{-2} \right )^{-2/3}.
+\]</span></p></li>
+<li><p>We can easily check that <span class="math display">\[
+\left [ \left ( \frac{3}{2} \right )! \frac{n\lambda^3}{g} \right ]^{2/3} = \beta \varepsilon_F.
+\]</span> Then, <span class="math display">\[
+\begin{aligned}
+  \beta \mu &amp;= \ln z = \beta \varepsilon_F \left ( 1 + \frac{\pi^2}{8} (\ln z)^{-2} \right )^{-2/3}\\
+  &amp;\approx \beta \varepsilon_F \left ( 1 - \frac{\pi^2}{12} \frac{1}{(\beta \varepsilon_F)^2} \right )\\
+  &amp;= \frac{\varepsilon_F}{k_B T} \left ( 1 - \frac{\pi^2}{12} \left ( \frac{k_B T}{\varepsilon_F} \right )^2 \right )
+\end{aligned}
+\]</span></p>
+<div id="fig-fermi-chemical-potential" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fermi-chemical-potential-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/fermi-chemical-potential.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fermi-chemical-potential-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Chemical potential of the ideal Fermi gas. At low temperature, <span class="math inline">\(\mu\)</span> decreases quadratically from <span class="math inline">\(\varepsilon_F\)</span>, while at high temperature it approaches the classical value <span class="math inline">\(k_B T \ln (n \lambda^3 / g)\)</span>, which is negative since <span class="math inline">\(n \lambda^3 / g \ll 1\)</span>.
+</figcaption>
+</figure>
+</div></li>
+<li><p>We can also derive the energy. The energy is given by <span class="math display">\[
+\begin{aligned}
+  E &amp;= \frac{3}{2} pV = \frac{3}{2} V k_B T \left ( \frac{g}{\lambda^3} \right ) f^-_{5/2} (z)\\
+  &amp;= \frac{3}{2} V k_B T \left ( \frac{N}{V} \right ) \frac{f^-_{5/2} (z)}{f^-_{3/2} (z)} = \frac{3}{2} N k_B T \, \frac{f^-_{5/2} (z)}{f^-_{3/2} (z)}.
+\end{aligned}
+\]</span></p></li>
+<li><p>Using the Sommerfeld expansion, <span class="math display">\[
+\frac{f^-_{5/2} (z)}{f^-_{3/2} (z)} \simeq \frac{2}{5} (\ln z) \left [ 1 + \frac{\pi^2}{2} \frac{1}{(\ln z)^2} + \cdots \right ],
+\]</span> and the chemical potential <span class="math display">\[
+\ln z = \beta \mu \simeq \frac{\varepsilon_F}{k_B T} \left [ 1 - \frac{\pi^2}{12} \left ( \frac{k_B T}{\varepsilon_F} \right )^2 \right ],
+\]</span> we get <span class="math display">\[
+\begin{aligned}
+  E &amp;\simeq \frac{3}{2} N k_B T \cdot \frac{2}{5} (\ln z) \left [ 1 + \frac{\pi^2}{2} \frac{1}{(\ln z)^2} + \cdots \right ]\\
+  &amp;= \frac{3}{5} N k_B T \left ( \frac{\varepsilon_F}{k_B T} \right ) \left [ 1 - \frac{\pi^2}{12} \left ( \frac{k_B T}{\varepsilon_F} \right )^2 \right ] \left [ 1 + \frac{\pi^2}{2} \left ( \frac{k_B T}{\varepsilon_F} \right )^2 \right ]\\
+  &amp;\simeq \frac{3}{5} N k_B T \, \frac{\varepsilon_F}{k_B T} \left [ 1 + \frac{5 \pi^2}{12} \left ( \frac{k_B T}{\varepsilon_F} \right )^2 \right ]\\
+  &amp;= \frac{3}{5} N k_B T_F \left [ 1 + \frac{5 \pi^2}{12} \left ( \frac{T}{T_F} \right )^2 + \cdots \right ].
+\end{aligned}
+\]</span> Here, <span class="math inline">\(T_F\)</span> is the <span class="c-red">Fermi temperature</span> defined by <span class="math inline">\(\varepsilon_F = k_B T_F\)</span>.</p></li>
+<li><p>Taking derivative, <span class="math display">\[
+C_v = \left ( \frac{\partial E}{\partial T} \right )_V = \frac{3}{5} N k_B T_F \cdot \frac{5 \pi^2}{12} \cdot \frac{2T}{T_F^2} = \frac{\pi^2}{2} N k_B \frac{T}{T_F} \propto T.
+\]</span></p>
+<div id="fig-fermi-heat-capacity" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fermi-heat-capacity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/fermi-heat-capacity.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fermi-heat-capacity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Heat capacity of the ideal Fermi gas, compared with the ideal Bose gas at the same density. Near <span class="math inline">\(T = 0\)</span>, the Fermi gas has <span class="math inline">\(C_v = \frac{\pi^2}{2} N k_B \, T / T_F \propto T\)</span>, and at high temperature it approaches the classical value <span class="math inline">\(\frac{3}{2} N k_B\)</span> from below.
+</figcaption>
+</figure>
+</div></li>
+<li><p>Then the pressure is given by <span class="math display">\[
+p \overset{!}{=} \frac{2}{3} \frac{E}{V} = \frac{2}{5} n \varepsilon_F \left [ 1 + \frac{5\pi^2}{12} \left ( \frac{k_B T}{\varepsilon_F} \right )^2 + \cdots \right ].
+\]</span> This is a striking result because there is a finite pressure at zero temperature. <span class="math display">\[
+p(T=0) = \frac{2}{5} n \varepsilon_F
+\]</span> This is manifested by the degeneracy of Fermi gas.</p></li>
+</ul>
+<div class="keywords">
+<p><em>Keywords:</em> Degenerate Bose gas</p>
+</div>
+</section>
+</section>
+<section id="sec-degenerate-bose-gas" class="level2">
+<h2 class="anchored" data-anchor-id="sec-degenerate-bose-gas">III. Degenerate Bose Gas</h2>
+<section id="setup" class="level4">
+<h4 class="anchored" data-anchor-id="setup">Setup</h4>
+<ul>
+<li><p>In the nondegenerate regime, the Bose gas is described by the same expansion as the Fermi gas with <span class="math inline">\(\eta = +1\)</span>. We now consider the degenerate regime, where this expansion breaks down.</p></li>
+<li><p>Consider the ideal Bose gas with energy <span class="math inline">\(\varepsilon_{\mbf{k}} = \frac{\hbar^2 k^2}{2m}\)</span>. The mean occupation number is <span class="math display">\[
+\left &lt; n_\mbf{k} \right &gt; = \frac{1}{z^{-1} e^{\beta \varepsilon_{\mbf{k}}} - 1},
+\]</span> and replacing the sum by an integral, the total number is <span class="math display">\[
+\begin{aligned}
+  N &amp;= g \sum_\mbf{k} \left &lt; n_\mbf{k} \right &gt; \approx g V \int \frac{d^3 \mbf{k}}{(2\pi)^3} \frac{1}{z^{-1} e^{\beta \varepsilon_{\mbf{k}}} - 1}\\
+  &amp;= V \frac{g}{\lambda^3} g_{3/2} (z),
+\end{aligned}
+\]</span> where <span class="math display">\[
+g_m (z) = f_m ^+ (z) = \frac{1}{(m-1)!} \int_0 ^\infty dx \, \frac{x^{m-1}}{z^{-1} e^x - 1}.
+\]</span></p></li>
+<li><p>Since <span class="math inline">\(\left &lt; n_\mbf{k} \right &gt; \ge 0\)</span> for every <span class="math inline">\(\mbf{k}\)</span>, we require the following. <span class="math display">\[
+\left &lt; n_\mbf{k} \right &gt; \ge 0 \quad  \leadsto \quad e^{\beta (\varepsilon_\mbf{k} - \mu)} &gt; 1 \quad \leadsto \quad \mu &lt; \min (\varepsilon_\mbf{k}) = 0 \quad \leadsto \quad 0 &lt; z &lt; 1.
+\]</span></p></li>
+<li><p>Then, looking at the <span class="math inline">\(z \to 1\)</span> limit of <span class="math inline">\(g_m (z)\)</span>, <span class="math display">\[
+\lim_{z \to 1} g_m (z) = \frac{1}{(m-1)!} \int_0 ^\infty dx \, \frac{x^{m-1}}{e^x - 1} = \zeta_m,
+\]</span> where <span class="math inline">\(\zeta_m\)</span> is the Riemann zeta function. Since <span class="math inline">\(x^{m-1} / (e^{x} - 1) \sim x^{m-2}\)</span> around <span class="math inline">\(x=0\)</span>, this limit converges only for <span class="math inline">\(m &gt; 1\)</span>.</p>
+<div id="fig-bose-functions" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bose-functions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/bose-functions.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bose-functions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: The functions <span class="math inline">\(g_m (z)\)</span> for <span class="math inline">\(0 \le z \le 1\)</span>. Since the integrand of <span class="math inline">\(g_m (1)\)</span> behaves as <span class="math inline">\(x^{m-2}\)</span> near <span class="math inline">\(x = 0\)</span>, <span class="math inline">\(g_m (1) = \zeta_m\)</span> is finite only for <span class="math inline">\(m &gt; 1\)</span>, while <span class="math inline">\(g_1 (z) = - \ln (1 - z)\)</span> diverges as <span class="math inline">\(z \to 1\)</span>.
+</figcaption>
+</figure>
+</div></li>
+<li><p>Hence, for given <span class="math inline">\(n\)</span> and <span class="math inline">\(T\)</span>, the fugacity <span class="math inline">\(z\)</span> is determined by <span class="math display">\[
+\frac{n \lambda^3}{g} = g_{3/2}(z).
+\]</span></p></li>
+</ul>
+</section>
+<section id="high-density-region" class="level4">
+<h4 class="anchored" data-anchor-id="high-density-region">High density region</h4>
+<ul>
+<li>Since <span class="math inline">\(g_{3/2}(z)\)</span> increases monotonically for <span class="math inline">\(0 &lt; z &lt; 1\)</span>, it is bounded by its value at <span class="math inline">\(z = 1\)</span>. <span class="math display">\[
+\frac{n \lambda^3}{g} = g_{3/2}(z) \le g_{3/2}(1) = \zeta_{3/2}
+\]</span> So for <span class="math inline">\(n \lambda^3 / g &gt; \zeta_{3/2}\)</span>, that is, for high density or low temperature, there is no <span class="math inline">\(z\)</span> satisfying this equation.</li>
+<li>The problem comes from the continuum approximation. Replacing the sum by an integral, and using <span class="math inline">\(k = \sqrt{2m \varepsilon} / \hbar\)</span>, <span class="math display">\[
+\sum_\mbf{k} \longrightarrow V \int \frac{d^3 \mbf{k}}{(2\pi)^3} = \frac{V}{4\pi^2} \left ( \frac{2m}{\hbar^2} \right )^{3/2} \int_0^\infty d\varepsilon \, \sqrt{\varepsilon} \quad \leadsto \quad \mathcal{D} (\varepsilon) \propto \sqrt{\varepsilon},
+\]</span> where <span class="math inline">\(\mathcal{D} (\varepsilon)\)</span> is the density of states. Since <span class="math inline">\(\mathcal{D} (\varepsilon) \to 0\)</span> as <span class="math inline">\(\varepsilon \to 0\)</span>, the integral gives zero weight to the ground state <span class="math inline">\(\mbf{k} = 0\)</span>.</li>
+<li>However, the occupation number of the ground state is <span class="math display">\[
+\left &lt; n_{\mbf{0}} \right &gt; = \frac{1}{z^{-1} - 1} = \frac{z}{1 - z} \longrightarrow \infty \quad \text{as} \quad z \to 1,
+\]</span> so it is not negligible, and it can contain a macroscopic number of particles.</li>
+<li>Therefore, we separate the <span class="math inline">\(\mbf{k} = 0\)</span> term from the sum. The total number is <span class="math display">\[
+\begin{aligned}
+  N &amp;= g \sum_{\mbf{k} \ne 0} \left &lt; n_\mbf{k} \right &gt; + g \frac{z}{1-z}\\
+  &amp;= V \frac{g}{\lambda^3} g_{3/2} (z) + g \frac{z}{1-z} = N_{\mbf{k} \ne 0} + N_{\mbf{k} = 0}.
+\end{aligned}
+\]</span> The remaining sum can still be replaced by the integral, since omitting a single point does not change its value.</li>
+<li>Dividing by <span class="math inline">\(V g / \lambda^3\)</span>, <span class="math display">\[
+\frac{n\lambda^3}{g} = g_{3/2} (z) + \frac{\lambda^3}{g} n_0 , \quad n_0 = \frac{N_{\mbf{k} = 0}}{V} = \frac{g}{V} \frac{z}{1-z}.
+\]</span></li>
+<li>Now we take the thermodynamic limit <span class="math inline">\(N, V \to \infty\)</span> with <span class="math inline">\(n = N/V\)</span> fixed. If <span class="math inline">\(n \lambda^3 / g &lt; \zeta_{3/2}\)</span>, the equation is solved by some fixed <span class="math inline">\(z &lt; 1\)</span>, and then <span class="math inline">\(n_0 = \frac{g}{V} \frac{z}{1-z} \to 0\)</span>.</li>
+<li>If <span class="math inline">\(n \lambda^3 / g &gt; \zeta_{3/2}\)</span>, then <span class="math inline">\(g_{3/2}(z) \le \zeta_{3/2}\)</span> cannot supply the whole density, so <span class="math inline">\(n_0\)</span> must remain finite. This requires <span class="math inline">\(\frac{z}{1-z} \sim \mathcal{O}(V)\)</span>, that is, <span class="math inline">\(z = 1 - \mathcal{O}(1/V) \to 1\)</span>, and <span class="math inline">\(g_{3/2}(z) \to \zeta_{3/2}\)</span>. Then, <span class="math display">\[
+\frac{n\lambda^3}{g} = \zeta_{3/2} + \frac{\lambda^3}{g} n_0 \quad \leadsto \quad n_0 = n - \frac{g}{\lambda^3} \zeta_{3/2} &gt; 0.
+\]</span> A single state <span class="math inline">\(\mbf{k} = 0\)</span> thus holds a finite density even in the continuum limit. This macroscopic occupation of the ground state is called the <span class="c-red">Bose–Einstein condensation</span>.</li>
+</ul>
+</section>
+<section id="boseeinstein-condensation" class="level4">
+<h4 class="anchored" data-anchor-id="boseeinstein-condensation">Bose–Einstein condensation</h4>
+<ul>
+<li><p>To summarize, the density of the ground state is <span class="math display">\[
+n_0 = \frac{N_{\mbf{k} = 0}}{V} = \begin{cases}
+  0 &amp; n \lambda^3 / g \le \zeta_{3/2}\\[4pt]
+  \displaystyle n - \frac{g}{\lambda^3} \zeta_{3/2} &amp; n \lambda^3 / g &gt; \zeta_{3/2}.
+\end{cases}
+\]</span></p></li>
+<li><p>Using <span class="math inline">\(\lambda = h / \sqrt{2\pi m k_B T}\)</span>, the condition for condensation <span class="math inline">\(n \lambda^3 / g &gt; \zeta_{3/2}\)</span> becomes <span class="math display">\[
+\frac{n h^3}{g (2\pi m k_B T)^{3/2}} &gt; \zeta_{3/2},
+\]</span> or <span class="math display">\[
+T &lt; T_c = \frac{h^2}{2\pi m k_B} \left ( \frac{n}{g \zeta_{3/2}} \right )^{2/3},
+\]</span> where <span class="math inline">\(T_c\)</span> is the <span class="c-red">critical temperature</span>.</p></li>
+<li><p>At <span class="math inline">\(T = T_c\)</span>, we have <span class="math inline">\(n \lambda_c^3 / g = \zeta_{3/2}\)</span> with <span class="math inline">\(\lambda_c = \lambda (T_c)\)</span>. Since <span class="math inline">\(\lambda^3 \propto T^{-3/2}\)</span>, the fraction of particles in the ground state is <span class="math display">\[
+\frac{N_{\mbf{k} = 0}}{N} = \frac{n_0}{n} = 1 - \frac{g \zeta_{3/2}}{n \lambda^3} = 1 - \left ( \frac{\lambda_c}{\lambda} \right )^3 = 1 - \left ( \frac{T}{T_c} \right )^{3/2}
+\]</span> for <span class="math inline">\(T &lt; T_c\)</span>. That is, <span class="math display">\[
+\frac{N_{\mbf{k} = 0}}{N} = \begin{cases}
+  0 &amp; T \ge T_c\\
+  1 - \left ( \frac{T}{T_c} \right )^{3/2} &amp; T&lt;T_c.
+\end{cases}
+\]</span></p>
+<div id="fig-bec-fraction" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bec-fraction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/bec-fraction.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bec-fraction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: Condensate fraction of the ideal Bose gas. Below <span class="math inline">\(T_c\)</span>, a macroscopic fraction <span class="math inline">\(N_{\mbf{k}=0}/N = 1 - (T/T_c)^{3/2}\)</span> of the particles occupies the ground state, which vanishes continuously at <span class="math inline">\(T = T_c\)</span> and remains zero above it.
+</figcaption>
+</figure>
+</div></li>
+</ul>
+</section>
+<section id="pressure-1" class="level4">
+<h4 class="anchored" data-anchor-id="pressure-1">Pressure</h4>
+<ul>
+<li>Separating the <span class="math inline">\(\mbf{k} = 0\)</span> term again, the pressure is obtained from <span class="math display">\[
+\begin{aligned}
+  \beta pV &amp;= \ln Q\\
+  &amp;= - g \sum_{\mbf{k} \ne 0} \ln \left (1 - z e^{-\beta \varepsilon_{\mbf{k}}} \right ) - g \ln (1-z)\\
+  &amp;= V \frac{g}{\lambda^3} g_{5/2} (z) - g \ln (1-z),
+\end{aligned}
+\]</span> so <span class="math display">\[
+\frac{p}{k_B T} = \frac{g}{\lambda^3} g_{5/2} (z) - \frac{g}{V} \ln (1-z).
+\]</span></li>
+<li>The second term vanishes in the thermodynamic limit. For <span class="math inline">\(T &gt; T_c\)</span>, <span class="math inline">\(z &lt; 1\)</span> is fixed, so it is <span class="math inline">\(\mathcal{O}(1/V)\)</span>. For <span class="math inline">\(T &lt; T_c\)</span>, <span class="math inline">\(n_0 = \frac{g}{V} \frac{z}{1-z}\)</span> gives <span class="math inline">\(1 - z \approx \frac{g}{V n_0}\)</span>, so it is <span class="math inline">\(\frac{g}{V} \ln \frac{V n_0}{g} = \mathcal{O} \left ( \frac{\ln V}{V} \right )\)</span>. Therefore, <span class="math display">\[
+\frac{p}{k_B T} = \begin{cases}
+  \displaystyle \frac{g}{\lambda^3} g_{5/2} (z) &amp; T \ge T_c\\[12pt]
+  \displaystyle \frac{g}{\lambda^3} \zeta_{5/2} &amp; T&lt;T_c,
+\end{cases}
+\]</span> where <span class="math inline">\(z\)</span> is determined by <span class="math inline">\(n \lambda^3 / g = g_{3/2}(z)\)</span> for <span class="math inline">\(T \ge T_c\)</span>.</li>
+<li>For <span class="math inline">\(T &lt; T_c\)</span>, the pressure <span class="math inline">\(p = k_B T \, \frac{g}{\lambda^3} \zeta_{5/2} \propto T^{5/2}\)</span> is independent of the density. Adding particles at fixed <span class="math inline">\(T\)</span> only increases the condensate, and the condensed particles have zero momentum, so they do not contribute to the pressure.</li>
+</ul>
+</section>
+<section id="internal-energy" class="level4">
+<h4 class="anchored" data-anchor-id="internal-energy">Internal Energy</h4>
+<ul>
+<li><p>The internal energy of the system is given by <span class="math display">\[
+E = - \left . \frac{\partial}{\partial \beta} \ln Q \right \vert_{z,V} = \frac{3}{2} V k_B T \frac{g}{\lambda^3} g_{5/2} (z) = \frac{3}{2} pV.
+\]</span> So, we recovered the classical <span class="math inline">\(E = \frac{3}{2} pV\)</span> relation.</p></li>
+<li><p>Then the specific heat is given by <span class="math display">\[
+C_v = \left ( \frac{\partial E}{\partial T} \right )_V = \frac {3}{2} V k_B g g_{5/2} (z) \frac{\partial}{\partial T} \left ( \frac{T}{\lambda^3} \right ).
+\]</span> By direct calculation, <span class="math display">\[
+\frac{C_v}{Nk_B} = \frac{15}{4} \frac{\zeta_{5/2}}{\zeta_{3/2}} \left ( \frac{T}{T_c}\right )^{3/2}.
+\]</span> This is valid only for <span class="math inline">\(T&lt;T_c\)</span>.</p></li>
+<li><p>For <span class="math inline">\(T&gt;T_c\)</span>, <span class="math inline">\(z\)</span> also changes with <span class="math inline">\(T\)</span> through <span class="math inline">\(n\lambda^3 / g = g_{3/2} (z)\)</span>, so differentiating it adds the term <span class="math display">\[
+\frac{C_v}{Nk_B} = \frac{15}{4} \frac{g_{5/2}(z)}{g_{3/2}(z)} - \frac{9}{4} \frac{g_{3/2}(z)}{g_{1/2}(z)}.
+\]</span></p>
+<div id="fig-bose-heat-capacity" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bose-heat-capacity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/bose-heat-capacity.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bose-heat-capacity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: Heat capacity of the ideal Bose gas. Below <span class="math inline">\(T_c\)</span>, <span class="math inline">\(C_v / N k_B = \frac{15}{4} \frac{\zeta_{5/2}}{\zeta_{3/2}} (T/T_c)^{3/2}\)</span>, which reaches <span class="math inline">\(\frac{15}{4} \frac{\zeta_{5/2}}{\zeta_{3/2}} \approx 1.93\)</span> at <span class="math inline">\(T = T_c\)</span>. Above <span class="math inline">\(T_c\)</span>, <span class="math inline">\(C_v\)</span> decreases toward the classical value <span class="math inline">\(\frac{3}{2}\)</span>. <span class="math inline">\(C_v\)</span> is continuous at <span class="math inline">\(T_c\)</span>, but its derivative is not.
+</figcaption>
+</figure>
+</div></li>
+<li><p>The order of the transition depends on the variables we control. At fixed density, the condensate fraction grows continuously from zero below <span class="math inline">\(T_c\)</span>, and <span class="math inline">\(C_v\)</span> is continuous at <span class="math inline">\(T_c\)</span>, so the transition is <span class="c-green">continuous</span> (often called second order). Strictly in the Ehrenfest classification, since only <span class="math inline">\(\partial_T C_v \propto \partial^3 F / \partial T^3\)</span> is discontinuous, it is a third order transition.</p></li>
+<li><p>On the other hand, in the <span class="math inline">\(p\)</span>–<span class="math inline">\(v\)</span> plane, the pressure for <span class="math inline">\(v &lt; v_c = \lambda^3 / (g \zeta_{3/2})\)</span> is <span class="math inline">\(p = k_B T \, g \zeta_{5/2} / \lambda^3\)</span>, independent of <span class="math inline">\(v\)</span>. The isotherms are flat, and the isothermal compressibility <span class="math inline">\(\kappa_T = - \frac{1}{v} \left ( \frac{\partial v}{\partial p} \right )_T\)</span> diverges. Along the transition line <span class="math inline">\(p_c (T) \propto T^{5/2}\)</span>, the Clausius–Clapeyron equation with <span class="math inline">\(\Delta v = v_c\)</span> gives the latent heat per particle <span class="math display">\[
+L = T v_c \frac{d p_c}{dT} = \frac{5}{2} \frac{\zeta_{5/2}}{\zeta_{3/2}} k_B T,
+\]</span> so in this sense it is a <span class="c-green">first order transition</span>, where the condensate plays the role of a phase with zero specific volume.</p></li>
+<li><p>For <span class="math inline">\(T &lt; T_c\)</span>, we have <span class="math inline">\(\mu = 0\)</span>, and only the modes with <span class="math inline">\(\varepsilon_{\mbf{k}} \lesssim k_B T\)</span> are thermally excited, each carrying energy of order <span class="math inline">\(k_B T\)</span>. By defining <span class="math inline">\(k_m\)</span> as <span class="math inline">\(\frac{\hbar^2 k_m^2}{2m} \sim k_B T\)</span>, the number of such modes is of order <span class="math inline">\(V k_m^d\)</span>, so <span class="math display">\[
+\Delta E \sim k_B T \cdot V k_m^d \propto V T^{\frac{d}{2} + 1}
+\]</span> for a <span class="math inline">\(d\)</span>-dimensional system, which gives <span class="math inline">\(C_V \propto T^{d/2}\)</span>. For <span class="math inline">\(d = 3\)</span>, this reproduces <span class="math inline">\(C_V \propto T^{3/2}\)</span>. Note that this argument requires the condensed phase, which exists at finite temperature only for <span class="math inline">\(d &gt; 2\)</span>, since <span class="math inline">\(g_{d/2} (1) = \zeta_{d/2}\)</span> diverges for <span class="math inline">\(d \le 2\)</span>.</p></li>
+</ul>
+<div class="keywords">
+<p><em>Keywords:</em> White Dwarf Stars</p>
+</div>
+</section>
+</section>
+<section id="sec-white-dwarf-stars" class="level2">
+<h2 class="anchored" data-anchor-id="sec-white-dwarf-stars">IV. White Dwarf Stars</h2>
+<section id="introduction-1" class="level4">
+<h4 class="anchored" data-anchor-id="introduction-1">Introduction</h4>
+<ul>
+<li><p>We know a simple relation between brightness and color of stars, which is known as <span class="c-red">main sequence</span>. But there are two exceptions <span class="c-red">red giants</span> and <span class="c-red">white dwarfs</span>.</p>
+<div id="fig-hr-diagram" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hr-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/hr-diagram.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hr-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: Schematic Hertzsprung–Russell diagram. Most stars lie on the main sequence, where brightness decreases from white to red. Red giants are bright although red, and white dwarfs are dim although white, so both lie off the main sequence.
+</figcaption>
+</figure>
+</div></li>
+<li><p>The behaviour of white dwarf can be explained with quantum ideal gas formulation.</p></li>
+<li><p>In dwarf stars, almost all <span class="math inline">\(\mathrm{H}\)</span> atoms convert into <span class="math inline">\(\mathrm{He}\)</span> atoms. But the central temperature is quite high so that it gets ionized into <span class="math inline">\(\mathrm{He}\)</span> nuclei and two electrons. So, we can treat this as ideal Fermi gas.</p></li>
+<li><p>Before we proceed, we give some quantities for white dwarfs. <span class="math display">\[
+M \sim 10^{33} \, \mathrm{g} \sim M_\odot,\quad \rho \sim 10^7 \, \mathrm{g/cm^3} \simeq 10^7 \rho_\odot , \quad T \sim 10^7 \mathrm{K} \simeq T_\odot
+\]</span> The thermal energy is approximately <span class="math display">\[
+\varepsilon_\mathrm{th} = k_B T \sim 10^3 \, \mathrm{eV}.
+\]</span></p></li>
+<li><p>Let <span class="math inline">\(N\)</span> be number of electrons in a star. Then the total mass is <span class="math display">\[
+M = N(m_e + 2m_p) \approx 2N m_p.
+\]</span> The number density is <span class="math display">\[
+n = \frac{N}{V} = \frac{M/2m_p}{M/\rho} = \frac{\rho}{2m_p} \sim 3 \times 10^{30} \, \mathrm{electrons / cm^3}.
+\]</span> We define the <span class="c-red">Fermi momentum</span> as <span class="math display">\[
+p_F = \left ( \frac{3n}{4\pi g} \right )^{1/3} h.
+\]</span> Then, <span class="math inline">\(\varepsilon_F \sim \text{MeV} \sim \mathcal{O}(mc^2)\)</span>, so this is a relativistic problem.</p></li>
+<li><p>The Fermi temperature is <span class="math display">\[
+T_F \sim 10^{10} \, \mathrm{K} \quad \Rightarrow \quad \frac{T}{T_F} \sim 10^{-3} \ll 1,
+\]</span> which means this is highly degenerated.</p></li>
+<li><p>So we deal with ‘relativistic’ ‘highly degenerated’ ‘Fermi gas’.</p></li>
+</ul>
+</section>
+<section id="ideal-fermi-gas-in-ground-state" class="level4">
+<h4 class="anchored" data-anchor-id="ideal-fermi-gas-in-ground-state">Ideal Fermi Gas in Ground State</h4>
+<ul>
+<li>We first calculate the grand partition function. <span class="math display">\[
+\begin{aligned}
+  \ln Q &amp;= \sum_\mbf{k} \ln (1+ ze^{-\beta \varepsilon_\mbf{k}})\\
+  &amp;\approx gV \int \frac{d^3 \mbf{k}}{(2\pi)^3} \, \ln (1+ ze^{-\beta \varepsilon_\mbf{k}})\\
+  &amp;= V g \frac{4\pi}{h^3} \int dp \, p^2 \ln (1+ze^{-\beta \varepsilon})\\
+  &amp;= Vg \frac{4\pi}{h^3} \frac{\beta}{3} \int dp \, p^3 \left ( \frac{d\varepsilon}{dp} \right ) \underbrace{\frac{ze^{-\beta \varepsilon}}{1+ze^{-\beta \varepsilon}}}_{ = \left &lt; n_\mbf{k} \right &gt;}\\
+  &amp;= Vg \frac{4\pi}{h^3} \frac{\beta}{3} \int_0 ^{p_F} dp \, p^3 \left ( \frac{d\varepsilon}{dp} \right )
+\end{aligned}
+\]</span> Here, <span class="math display">\[
+\varepsilon = mc^2 \left ( \sqrt{1 + \left ( \frac{p}{mc} \right )^2}  - 1 \right ) , \quad \frac{d\varepsilon}{dp} = c \frac{\left ( \frac{p}{mc} \right )}{\sqrt{1 + \left ( \frac{p}{mc} \right )^2}}.
+\]</span> So, <span class="math display">\[
+\ln Q = Vg \frac{4\pi}{h^3} \frac{\beta}{3} \int_0 ^{p_F} dp \, p^3 c \frac{\left ( \frac{p}{mc} \right )}{\sqrt{1 + \left ( \frac{p}{mc} \right )^2}}.
+\]</span></li>
+<li>To proceed, we need to evaluate <span class="math inline">\(p_F\)</span>. <span class="math display">\[
+N = \sum_{k&lt;k_F} \left &lt; n_\mbf{k} \right &gt; = Vg \, \frac{4\pi}{h^3} \int_0 ^{p_F} dp \, p^2 = gV \, \frac{4\pi}{3h^3} \, p_F^3,\quad p_F = \left ( \frac{3n}{4\pi g} \right )^{1/3} h
+\]</span> Taking <span class="math inline">\(p/mc = x\)</span>, <span class="math display">\[
+\ln Q = Vg \, \frac{4\pi}{h^3} \, \frac{\beta}{3} \, c (mc)^4 \int_0 ^{x_F} dx \, \frac{x^4}{\sqrt{1+x^2}}.
+\]</span></li>
+<li>Then, <span class="math display">\[
+\begin{aligned}
+  p &amp;= \frac{k_B T}{V} \ln Q \\
+  &amp;= \frac{4\pi g m^4 c^5}{3h^3} \int_0 ^{x_F} dx \, \frac{x^4}{\sqrt{1+x^2}}.
+\end{aligned}
+\]</span> The integral is elementary, <span class="math display">\[
+\int_0 ^{x_F} dx \, \frac{x^4}{\sqrt{1+x^2}} = \frac{1}{8} A(x_F), \qquad A(x) = x (2x^2 - 3) \sqrt{1+x^2} + 3 \sinh^{-1} x,
+\]</span> and its asymptotic forms give <span class="math display">\[
+p = \frac{\pi g m^4 c^5}{6h^3} A(x_F) = \frac{\pi g m^4 c^5}{6h^3} \times \begin{cases}
+  \displaystyle \frac{8}{5} x_F^5 - \frac{4}{7} x_F ^7 + \cdots , \quad x_F \ll 1,\\[12pt]
+  2x_F ^4 - 2x_F ^2 + \cdots , \quad x_F \gg 1.
+\end{cases}
+\]</span> This is the pressure exerted by electrons in white dwarf.</li>
+</ul>
+</section>
+<section id="equilibrium" class="level4">
+<h4 class="anchored" data-anchor-id="equilibrium">Equilibrium</h4>
+<ul>
+<li><p>In the star, we have gravitational inward attraction, and outward exerting pressure, and these counter-balance each other in equilibrium. Taking <span class="math inline">\(R\)</span> as radius of star, <span class="math display">\[
+\begin{aligned}
+  dE_p &amp;= -p \cdot dA = - p(R) 4\pi R^2 dR\\
+  dE_g &amp;= \alpha \frac{GM^2}{R^2} dR\\
+  \implies \quad p(R) &amp;= \frac{\alpha GM^2}{4\pi R^4}.
+\end{aligned}
+\]</span></p></li>
+<li><p>We defined the <span class="c-red">Fermi momentum</span> as <span class="math display">\[
+p_F = \left ( \frac{3}{4\pi g} \cdot \frac{N}{V} \right )^{1/3} h.
+\]</span> Since <span class="math inline">\(N \propto M\)</span> and <span class="math inline">\(V \propto R^3\)</span>, <span class="math inline">\(p_F \propto \frac{M^{1/3}}{R}\)</span>, so <span class="math display">\[
+x_F = \frac{p_F}{mc} \propto \frac{M^{1/3}}{R}.
+\]</span></p></li>
+<li><p>The equilibrium is determined by balancing the Fermi pressure <span class="math inline">\(p(x_F)\)</span> against the gravitational pressure <span class="math inline">\(\sim M^2 / R^4\)</span>. For <span class="math inline">\(x_F \ll 1\)</span>, <span class="math inline">\(P \propto x_F^5\)</span>, so <span class="math display">\[
+\left ( \frac{M^{1/3}}{R} \right )^5 \sim \frac{M^2}{R^4} \quad \implies \quad R \sim M^{-1/3}.
+\]</span> For <span class="math inline">\(x_F \gg 1\)</span>, <span class="math inline">\(\propto x_F^4 - x_F^2 + \cdots\)</span>, so with some positive constants <span class="math inline">\(a, b, c\)</span>, <span class="math display">\[
+a \left ( \frac{M^{1/3}}{R} \right )^4 - b \left ( \frac{M^{1/3}}{R} \right )^2 = c \, \frac{M^2}{R^4} \quad \implies \quad R \propto M^{1/3} \sqrt{1 - \left ( \frac{M}{M_0} \right )^{2/3}},
+\]</span> where <span class="math inline">\(M_0 = (a/c)^{3/2}\)</span> is the <span class="c-red">Chandrasekhar limit</span>.</p>
+<div id="fig-chandrasekhar" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-chandrasekhar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/chandrasekhar.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-chandrasekhar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10: Mass–radius relation of a white dwarf. For small mass, the electrons are nonrelativistic and <span class="math inline">\(R \sim M^{-1/3}\)</span>. As <span class="math inline">\(M\)</span> approaches the Chandrasekhar limit <span class="math inline">\(M_0\)</span>, the electrons become ultrarelativistic and <span class="math inline">\(R \to 0\)</span>.
+</figcaption>
+</figure>
+</div></li>
+</ul>
+</section>
+<section id="chandrasekhar-limit-and-beyond" class="level4">
+<h4 class="anchored" data-anchor-id="chandrasekhar-limit-and-beyond">Chandrasekhar limit and beyond</h4>
+<ul>
+<li>The mass <span class="math inline">\(M_0 \approx 1.4 \, M_\odot\)</span> is the <span class="c-red">Chandrasekhar limit</span>, the maximum mass that the electron degeneracy pressure can support. In the ultrarelativistic limit <span class="math inline">\(x_F \gg 1\)</span>, the Fermi pressure scales as <span class="math inline">\((M^{1/3}/R)^4 \propto R^{-4}\)</span>, which is the same <span class="math inline">\(R\)</span>-dependence as the gravitational pressure <span class="math inline">\(M^2/R^4\)</span>. So shrinking the star no longer increases the Fermi pressure faster than gravity, and for <span class="math inline">\(M &gt; M_0\)</span> there is no equilibrium radius. The star collapses.</li>
+<li>When the core of a massive star exceeds <span class="math inline">\(M_0\)</span>, it collapses until it reaches nuclear density, where the matter becomes extremely stiff and the collapse suddenly stops. The infalling outer part bounces off this stiff core, which generates an outward <span class="c-red">shock wave</span>. The shock blows off the outer layers of the star, which is observed as a <span class="c-red">supernova</span>.</li>
+<li>In the inner part, electrons are captured by protons through the inverse beta decay <span class="math display">\[
+p + e^- \longrightarrow n + \nu_e,
+\]</span> so the core turns into neutrons. Since neutrons are also fermions, the core can be supported by the neutron degeneracy pressure, which gives a <span class="c-red">neutron star</span>. However, the neutron degeneracy pressure also has a maximum mass, about <span class="math inline">\(2\)</span>–<span class="math inline">\(3 \, M_\odot\)</span>. If the core is heavier than this, nothing can stop the collapse, and the core becomes a <span class="c-red">black hole</span>.</li>
+</ul>
+<div class="keywords">
+<p><em>Keywords:</em> Blackbody radiation</p>
+</div>
+</section>
+</section>
+<section id="sec-blackbody-radiation" class="level2">
+<h2 class="anchored" data-anchor-id="sec-blackbody-radiation">V. Blackbody Radiation</h2>
+<section id="introduction-2" class="level4">
+<h4 class="anchored" data-anchor-id="introduction-2">Introduction</h4>
+<ul>
+<li><p>Consider a radiation cavity of temperature <span class="math inline">\(T\)</span> and volume <span class="math inline">\(V\)</span>.</p>
+<div id="fig-blackbody-cavity" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-blackbody-cavity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/blackbody-cavity.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-blackbody-cavity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11: An ideal blackbody, realized as a cavity at temperature <span class="math inline">\(T\)</span> with a small hole.
+</figcaption>
+</figure>
+</div></li>
+<li><p>We can treat this in two manners.</p>
+<ul>
+<li>Planck : Collection of distinguishable harmonic oscillators with discrete energy levels.</li>
+<li>Bose, Einstein : Ideal Bose gas with <span class="math inline">\(\varepsilon = \hbar \omega\)</span>.</li>
+</ul></li>
+<li><p>From Maxwell’s equations, <span class="math display">\[
+\frac{1}{c^2} \frac{\partial^2 \mbf{E}}{\partial t^2} = \nabla^2 \mbf{E} \quad \Rightarrow \quad \mbf{E} (\mbf{r} , t) \propto e^{i (\mbf{k} \cdot \mbf{r} - \omega t)}
+\]</span> with <span class="math display">\[
+|\mbf{k}| = \frac{\omega}{c} , \qquad |\mbf{p} | = \hbar |\mbf{k}|.
+\]</span> This leads <span class="math display">\[
+\varepsilon = \hbar \omega \overset{!}{=} \hbar ck = pc,
+\]</span> which is remarkable because we have linear <span class="math inline">\(k\)</span> dependence unlike <span class="math inline">\(\varepsilon_\mbf{k} = \frac{\hbar^2 k^2}{2m}\)</span>.</p></li>
+</ul>
+</section>
+<section id="planck-picture" class="level4">
+<h4 class="anchored" data-anchor-id="planck-picture">Planck picture</h4>
+<ul>
+<li>From a quantum harmonic oscillator, we know that the energy levels are given by <span class="math display">\[
+\varepsilon_n = \hbar \omega \left ( n + \frac{1}{2} \right ).
+\]</span> The one-particle partition function is <span class="math display">\[
+Z_1 = \sum_{n=0}^\infty e^{-\beta \varepsilon_n} = \frac{e^{- \frac{1}{2} \beta \hbar \omega}}{1 - e^{-\beta \hbar \omega}},
+\]</span> and the internal energy is given by <span class="math display">\[
+E_1 = - \frac{\partial}{\partial \beta} \ln Z_1 = \hbar \omega \left ( \frac{1}{2} + \frac{e^{- \beta \hbar \omega}}{1 - e^{-\beta \hbar \omega}} \right ).
+\]</span> We also have the heat capacity <span class="math display">\[
+C = \left ( \frac{\partial E}{\partial T} \right ) = k_B \left ( \frac{\hbar \omega}{k_B T} \right )^2 \frac{e^{\beta \hbar \omega}}{(e^{\beta \hbar \omega} - 1)^2}.
+\]</span></li>
+<li>The total energy is <span class="math display">\[
+\begin{aligned}
+  E &amp;= \sum_{\mbf{k} , \, \alpha} E_1\qquad \text{Here, $\alpha$ is polarization, and there are two polarization directions.}\\
+  &amp;= 2 V \int \frac{d^3 \mbf{k}}{(2\pi)^3} \, \hbar \omega \left ( \frac{1}{2} + \frac{1}{e^{\beta \hbar \omega} -1} \right )\\
+  &amp;= \frac{V}{\pi^2} \int dk \, k^2 \hbar ck \left ( \frac{1}{2} + \frac{1}{e^{\beta \hbar ck} - 1} \right )\\
+  &amp; \overset{!}{=} \frac{V \hbar c}{\pi^2} \int dk \, \frac{k^3}{e^{\beta \hbar ck} - 1}.
+\end{aligned}
+\]</span> Note that the <span class="math inline">\(1/2\)</span> term gives the zero-point energy <span class="math inline">\(E_0 = \frac{V \hbar c}{2\pi^2} \int dk \, k^3\)</span>, which diverges. Since <span class="math inline">\(E_0\)</span> is independent of <span class="math inline">\(T\)</span>, it does not contribute to any thermodynamic quantity such as <span class="math inline">\(C_V\)</span>, so we neglect it by shifting the zero of energy. This is not allowed in gravity, where the vacuum energy acts as a contribution to the cosmological constant <span class="math inline">\(\Lambda\)</span>. <span class="math display">\[
+\begin{aligned}
+  E &amp;= \frac{V\hbar c}{\pi^2} \left (\frac{1}{\beta \hbar c} \right )^4 \int dx \, \frac{x^3}{e^x - 1}\\
+  &amp;= \frac{Vk_B T}{\pi^2} \left ( \frac{k_B T}{\hbar c} \right )^3 \frac{\pi^4}{15}
+\end{aligned}
+\]</span></li>
+<li>The total partition function is <span class="math display">\[
+Z = \prod_{\mbf{k} , \, \alpha} Z_1,
+\]</span> and the Helmholtz free energy is <span class="math display">\[
+\begin{aligned}
+  F &amp;= - k_B T \ln Z = - k_B T \sum_{\mbf{k} , \, \alpha} \ln \left ( \frac{e^{-\frac{1}{2} \beta \hbar \omega}}{1 - e^{- \beta \hbar \omega}} \right )\\
+  &amp;= \underbrace{k_B T \sum_{\mbf{k} , \, \alpha} \frac{1}{2} \beta \hbar \omega}_{\text{divergence}} + 2 k_B T V \int \frac{d^3 \mbf{k}}{(2\pi)^3} \, \ln (1 - e^{-\beta \hbar ck} )\\
+  &amp; \overset{!}{=} k_B T V \frac{1}{\pi^2} \int dk \, k^2 \ln (1 - e^{-\beta \hbar ck} )\\
+  &amp; \overset{\text{IBP}}{=} - k_B T \frac{V}{3\pi^2} \int dk \, \frac{k^3 (\beta \hbar c) e^{-\beta \hbar ck}}{1- e^{-\beta \hbar ck}}\\
+  &amp;= - \frac{k_B T V}{3\pi^2} \beta \hbar c \int dk \, \frac{k^3}{e^{\beta \hbar ck} - 1} = - \frac{\pi^2}{45} \frac{(k_B T)^4}{(\hbar c)^3} V.
+\end{aligned}
+\]</span> Then the pressure is <span id="eq-p-e-3v"><span class="math display">\[
+\begin{aligned}
+  p &amp;= - \frac{\partial F}{\partial V} = \frac{1}{3} \frac{k_B T}{\pi^2} \int_0 ^\infty dk \, \frac{k^3 \beta \hbar c}{e^{\beta \hbar ck} - 1}\\
+  &amp;= \frac{1}{3} \frac{\hbar c}{\pi^2} \left ( \frac{1}{\beta \hbar c} \right )^4 \int dx \, \frac{x^3}{e^x - 1}\\
+  &amp;\overset{!!}{=} \frac{E}{3V}.
+\end{aligned}
+\tag{1}\]</span></span> Therefore, we have <span class="math inline">\(p = \frac{E}{3V}\)</span>. But, we had <span class="math inline">\(p = \frac{2E}{3V}\)</span> from quantum gas models. This difference comes from linear dependence of energy <span class="math inline">\(\varepsilon_\mbf{k} = \hbar ck\)</span>.</li>
+</ul>
+</section>
+<section id="divergence" class="level4 advanced">
+<h4 class="advanced anchored" data-anchor-id="divergence">Divergence</h4>
+<ul>
+<li>The term we drop is <span class="math display">\[
+E_0 = \frac{V\hbar c}{2\pi^2}\int_0^{k_{\max}} dk\, k^3 = \frac{V\hbar c\, k_{\max}^4}{8\pi^2},
+\]</span> which diverges as the cutoff <span class="math inline">\(k_{\max} \to \infty\)</span>. It is the zero-point energy of every mode of the field. It does not depend on <span class="math inline">\(T\)</span>, so it contributes nothing to <span class="math inline">\(C_V = \partial E / \partial T\)</span>, to the entropy, or to the spectrum of the emitted radiation. Every thermodynamic quantity we derive from it involves a derivative with respect to <span class="math inline">\(T\)</span>, or a difference of energies.</li>
+<li>Outside gravity, only energy differences are measurable, so we can redefine the zero of energy and drop <span class="math inline">\(E_0\)</span>. In field theory this redefinition is called <span class="c-red">normal ordering</span>.</li>
+<li>The term is proportional to <span class="math inline">\(V\)</span>, though, so it is not entirely harmless. It acts like a constant energy density, and that gives a pressure. For a cavity, this cancels because the vacuum fills the space both inside and outside the walls, and only the thermal part produces a net pressure. When boundaries change the allowed modes in a region, the difference in zero-point energy is measurable. That is the <span class="c-red">Casimir effect</span>, so the <span class="math inline">\(\frac{1}{2}\)</span> is physically real even though it drops out here.</li>
+<li>Gravity is exception to “only energy differences matter”. In general relativity, the source of curvature is the full stress-energy tensor, including any constant vacuum energy, so we can no longer shift the zero freely. A Lorentz-invariant vacuum energy density <span class="math inline">\(\rho_\text{vac}\)</span> must have the stress tensor <span class="math display">\[
+T_{\mu\nu}^\text{vac} = - \rho_\text{vac} g_{\mu\nu} , \qquad p_\text{vac} = - \rho_\text{vac},
+\]</span> which has exactly the same form as the cosmological constant term in Einstein’s equation <span class="math display">\[
+G_{\mu\nu} + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4} T_{\mu\nu} \quad \Rightarrow \quad \Lambda _\text{eff} = \Lambda + \frac{8\pi G}{c^4} \rho_\text{vac}.
+\]</span> The zero point energy we drop is therefore indistinguishable from a contribution to <span class="math inline">\(\Lambda\)</span>.</li>
+<li>This raises the cosmological constant problem. With the cutoff at Planck scale, <span class="math inline">\(\rho_\text{vac}\)</span> comes out roughly <span class="math inline">\(10^{120}\)</span> times larger than the dark-energy density, and the discrepancy is still unresolved.</li>
+<li>A hard momentum cutoff actually gives the vacuum photon modes <span class="math inline">\(p = \rho/3\)</span> instead of <span class="math inline">\(-\rho\)</span>, because the cutoff breaks Lorentz invariance. A Lorentz-invariant regularization is needed to get the <span class="math inline">\(w = -1\)</span> form.</li>
+</ul>
+</section>
+<section id="spectral-radiation-density" class="level4">
+<h4 class="anchored" data-anchor-id="spectral-radiation-density">Spectral radiation density</h4>
+<ul>
+<li><p><span class="c-red">Spectral radiation density</span> is the energy flux emitting from cavity per unit time, per unit area, per unit frequency interval. <span class="math display">\[
+u(\omega) d \omega = \left &lt; v_\perp \right &gt; \varepsilon_\mbf{k} \left &lt; n_\mbf{k} \right &gt; g(\omega) d \omega
+\]</span> Here, <span class="math display">\[
+\begin{aligned}
+  \left &lt; v_\perp \right &gt; &amp;= \frac{c}{4\pi} \int_0 ^1 d(\cos \theta) \, \cos \theta \cdot \int _0 ^{2\pi} d\phi = \frac{c}{4}, \quad \varepsilon_\mbf{k} = \hbar \omega ,\\
+  \left &lt; n_\mbf{k} \right &gt; &amp;= \frac{1}{e^{\beta \hbar \omega} - 1},  \quad g(\omega) d \omega = 2 \, \frac{d^3 \mbf{k}}{(2\pi)^3} = \frac{k^2 dk}{\pi^2} = \frac{\omega^2 d \omega}{\pi^2 c^3}.
+\end{aligned}
+\]</span> Then, <span class="math display">\[
+u(\omega)d \omega = \frac{\hbar }{4\pi^2 c^2} \frac{\omega^3 \, d \omega}{e^{\beta \hbar \omega} - 1}.
+\]</span> With <span class="math inline">\(x = \beta \hbar \omega\)</span>, <span class="math display">\[
+u(x) = \frac{\hbar}{4\pi^2 c^2} \frac{x^3}{e^x - 1} \left ( \frac{1}{\beta \hbar} \right )^3.
+\]</span></p>
+<div id="fig-planck" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-planck-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/planck.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-planck-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12: Planck distribution <span class="math inline">\(u(x) \propto x^3 / (e^x - 1)\)</span> with <span class="math inline">\(x = \hbar \omega / k_B T\)</span>. For <span class="math inline">\(x \ll 1\)</span> it reduces to the Rayleigh–Jeans law <span class="math inline">\(\sim x^2\)</span>, which diverges at high frequency, while for <span class="math inline">\(x \gg 1\)</span> it reduces to the Wien law <span class="math inline">\(\sim x^3 e^{-x}\)</span>. The maximum is at <span class="math inline">\(x \approx 2.82\)</span>.
+</figcaption>
+</figure>
+</div></li>
+</ul>
+</section>
+<section id="total-energy" class="level4">
+<h4 class="anchored" data-anchor-id="total-energy">Total energy</h4>
+<ul>
+<li>The total energy flux is <span class="math display">\[
+\begin{aligned}
+  \Phi &amp;= \int_0 ^\infty u(\omega) \, d \omega\\
+  &amp;= \int_0 ^\infty d\omega \, \frac{\hbar}{4\pi^2 c^2} \frac{\omega^3}{e^{\beta \hbar \omega} - 1}\\
+  &amp;= \frac{\hbar}{4\pi^2 c^2} \left ( \frac{1}{\beta \hbar} \right )^4 \int_0 ^\infty dx \, \frac{x^3}{e^x - 1}\\
+  &amp;= \frac{\hbar}{4\pi^2 c^2} \left ( \frac{1}{\beta \hbar} \right )^4 \frac{\pi^4}{15}\\
+  &amp;= \frac{\pi^2 k_B ^4}{60 c^2 \hbar^3} \cdot T^4 \\
+  &amp;\equiv \sigma T^4.
+\end{aligned}
+\]</span></li>
+<li>Here, <span class="math display">\[
+\sigma = \frac{\pi^2 k_B ^4}{60 c^2 \hbar^3},
+\]</span> and <span class="math inline">\(\Phi = \sigma T^4\)</span> is the <span class="c-red">Stefan–Boltzmann relation</span>.</li>
+</ul>
+</section>
+<section id="boseeinstein-picture" class="level4">
+<h4 class="anchored" data-anchor-id="boseeinstein-picture">Bose–Einstein picture</h4>
+<ul>
+<li>Since we are dealing with photons, <span class="math inline">\(m_0 = 0\)</span>, which leads <span class="math inline">\(E_0 = m_0 c^2 = 0\)</span>, <span class="math inline">\(\mu = 0\)</span>, <span class="math inline">\(z=1\)</span>. Then, <span class="math display">\[
+\left &lt; n_\mbf{k} \right &gt; = \frac{1}{z^{-1} e^{\beta \varepsilon_{\mbf{k}}} - 1} \to \frac{1}{e^{\beta \varepsilon_{\mbf{k}}} - 1} \quad (\varepsilon_\mbf{k} = \hbar ck).
+\]</span></li>
+<li>Then, <span class="math display">\[
+Q = \prod_\mbf{k} \left ( \frac{1}{1 - ze^{-\beta \varepsilon_\mbf{k}}} \right ) = \prod_\mbf{k} \frac{1}{1 - e^{-\beta \varepsilon_\mbf{k}}},
+\]</span> and <span class="math display">\[
+\ln Q = - \sum_\mbf{k} \ln (1 - e^{-\beta \varepsilon_\mbf{k}}).
+\]</span></li>
+<li>Internal energy of the system is <span class="math display">\[
+E = - \frac{\partial}{\partial \beta } \ln Q,
+\]</span> and <span class="math display">\[
+\beta pV = \ln Q = \beta \frac{E}{3}.
+\]</span> So, we again obtain <span class="math display">\[
+p = \frac{1}{3} \frac{E}{V}
+\]</span> as in <a href="#eq-p-e-3v" class="quarto-xref">Eq.&nbsp;1</a>.</li>
+</ul>
+<div class="series-nav">
+<p><a href="../../../posts/thermal-statistical/sp-5-quantum-statistical-mechanics/index.html">← Part II, Chapter 5. Quantum Statistical Mechanics</a></p>
+<p><a href="../../../posts/thermal-statistical/index.html">Contents</a></p>
+<p><a href="../../../posts/thermal-statistical/app-a-gaussian-integrals/index.html">Appendix A. Gaussian Integrals →</a></p>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/rlaxoqls07\.github\.io\/physics-blog\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

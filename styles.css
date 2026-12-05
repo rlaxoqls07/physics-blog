@@ -75,3 +75,4 @@ h4 { color: #1f3fbf; margin-top: 1.4em; }   /* \paragraph headings are blue in t
   padding-top: 1em;
 }
 .series-nav p { margin: 0; }
+.display-text { text-align: center; font-style: italic; margin: 1em 2em; }
