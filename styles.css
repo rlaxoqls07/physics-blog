@@ -1,0 +1,25 @@
+/* Theorem-like environments: a thin rule on the left, as in a printed text. */
+.theorem, .proof {
+  margin: 1.2em 0;
+}
+div.theorem {
+  border-left: 3px solid #2c3e50;
+  padding: 0.4em 0 0.4em 1em;
+  background: #f8f9fb;
+}
+div.theorem.remark, div.theorem.exercise {
+  border-left-color: #8a8f98;
+  background: transparent;
+}
+
+/* Display math: allow horizontal scrolling on narrow screens instead of overflowing. */
+mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* TikZ figures are pre-rendered SVG with transparent background. */
+.quarto-figure img[src$=".svg"] {
+  max-width: 100%;
+  height: auto;
+}

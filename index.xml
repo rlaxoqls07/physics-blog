@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss  xmlns:atom="http://www.w3.org/2005/Atom" 
+      xmlns:media="http://search.yahoo.com/mrss/" 
+      xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+      xmlns:dc="http://purl.org/dc/elements/1.1/" 
+      version="2.0">
+<channel>
+<title>Taebin&#39;s Physics Notes</title>
+<link>https://rlaxoqls07.github.io/physics-blog/</link>
+<atom:link href="https://rlaxoqls07.github.io/physics-blog/index.xml" rel="self" type="application/rss+xml"/>
+<description>Lecture notes and reviews in theoretical physics and mathematics.</description>
+<generator>quarto-1.11.9</generator>
+<lastBuildDate>Tue, 01 Sep 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>GR Lecture 1: Special Relativity and Flat Spacetime</title>
+  <link>https://rlaxoqls07.github.io/physics-blog/posts/gr-01-special-relativity/</link>
+  <description><![CDATA[ 
+
+
+
+
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>This is a graduate course in general relativity. We will study the foundations of Einstein’s theory of gravitation and some of its most important applications, including black holes. The principal prerequisites are special relativity and classical mechanics.</p>
+<p>Our main textbook is Sean Carroll’s <em>Spacetime and Geometry: An Introduction to General Relativity</em>. Other useful references include Misner, Thorne, and Wheeler’s <em>Gravitation</em>, which is a comprehensive classic; Eric Poisson’s <em>A Relativist’s Toolkit</em>, which is especially useful for advanced calculations and applications; and Robert Wald’s <em>General Relativity</em>, which gives a more mathematically oriented treatment.</p>
+<p>The lectures are given by Professor Sunok Suh, and these notes are taken by Taebin Kim.</p>
+</section>
+<section id="basic-concepts" class="level2">
+<h2 class="anchored" data-anchor-id="basic-concepts">Basic Concepts</h2>
+<p>We begin by reviewing the spacetime structure of special relativity. Special relativity describes physics in the absence of gravity, where spacetime is flat. General relativity, by contrast, describes gravity geometrically through curved spacetime.</p>
+</section>
+<section id="special-relativity-and-flat-spacetime" class="level2">
+<h2 class="anchored" data-anchor-id="special-relativity-and-flat-spacetime">Special Relativity and Flat Spacetime</h2>
+<section id="inertial-coordinates-and-clock-synchronization" class="level3">
+<h3 class="anchored" data-anchor-id="inertial-coordinates-and-clock-synchronization">Inertial Coordinates and Clock Synchronization</h3>
+<p>An <em>inertial frame</em> is a coordinate system in which every freely moving particle travels with constant velocity. In three spatial dimensions, an inertial coordinate system assigns coordinates <img src="https://latex.codecogs.com/png.latex?%0Ax%5E%5Cmu=(t,x,y,z),%0A%5Cqquad%20%5Cmu=0,1,2,3,%0A"> to each spacetime event. We use units in which the speed of light is <img src="https://latex.codecogs.com/png.latex?c=1">, unless <img src="https://latex.codecogs.com/png.latex?c"> is displayed explicitly.</p>
+<p>Operationally, one may imagine constructing the spatial coordinates with a freely floating lattice of identical rigid rods. A clock is placed at every lattice point, and the clocks are synchronized by exchanging light signals. Suppose that a light signal is emitted from the clock at spatial position <img src="https://latex.codecogs.com/png.latex?%5Cvb%7Bx%7D_1"> at time <img src="https://latex.codecogs.com/png.latex?t_1">, reflected at <img src="https://latex.codecogs.com/png.latex?%5Cvb%7Bx%7D_2">, and received back at <img src="https://latex.codecogs.com/png.latex?%5Cvb%7Bx%7D_1"> at time <img src="https://latex.codecogs.com/png.latex?t'_1">. Einstein synchronization defines the reading <img src="https://latex.codecogs.com/png.latex?t_2"> of the clock at <img src="https://latex.codecogs.com/png.latex?%5Cvb%7Bx%7D_2"> at the reflection event by <span id="eq-einstein-synchronization"><img src="https://latex.codecogs.com/png.latex?%0At_2=%5Cfrac%7Bt_1+t'_1%7D%7B2%7D.%0A%5Ctag%7B1%7D"></span> This prescription assumes that light takes the same amount of time to travel from <img src="https://latex.codecogs.com/png.latex?%5Cvb%7Bx%7D_1"> to <img src="https://latex.codecogs.com/png.latex?%5Cvb%7Bx%7D_2"> as it takes to return.</p>
+<div id="fig-einstein-synchronization" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-einstein-synchronization-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://rlaxoqls07.github.io/physics-blog/posts/gr-01-special-relativity/figures/einstein-synchronization.svg" class="img-fluid figure-img" style="width:70.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-einstein-synchronization-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: A freely floating spatial lattice equipped with clocks. The two-way light signal implements the synchronization rule in Eq.&nbsp;1.
+</figcaption>
+</figure>
+</div>
+<p>Any two inertial coordinate systems are related by a Poincaré transformation. Its homogeneous part is a Lorentz transformation, which generalizes spatial rotations to spacetime while preserving the Minkowski interval.</p>
+</section>
+<section id="the-minkowski-interval-and-causal-structure" class="level3">
+<h3 class="anchored" data-anchor-id="the-minkowski-interval-and-causal-structure">The Minkowski Interval and Causal Structure</h3>
+<p>For two events with coordinate differences <img src="https://latex.codecogs.com/png.latex?%5CDelta%20x%5E%5Cmu=(%5CDelta%20t,%5CDelta%20x,%5CDelta%20y,%5CDelta%20z)">, the squared spacetime interval is <span id="eq-finite-minkowski-interval"><img src="https://latex.codecogs.com/png.latex?%0A%5CDelta%20s%5E2%0A=-(c%5CDelta%20t)%5E2+(%5CDelta%20x)%5E2+(%5CDelta%20y)%5E2+(%5CDelta%20z)%5E2.%0A%5Ctag%7B2%7D"></span> The value of <img src="https://latex.codecogs.com/png.latex?%5CDelta%20s%5E2"> is invariant under a change of inertial coordinates. After setting <img src="https://latex.codecogs.com/png.latex?c=1">, the causal character of the separation is classified as follows:</p>
+<ul>
+<li>The separation is <em>timelike</em> if <img src="https://latex.codecogs.com/png.latex?%5CDelta%20s%5E2%3C0">. A massive observer can travel from one event to the other.</li>
+<li>The separation is <em>null</em>, or <em>lightlike</em>, if <img src="https://latex.codecogs.com/png.latex?%5CDelta%20s%5E2=0">. The events can be connected by a light ray.</li>
+<li>The separation is <em>spacelike</em> if <img src="https://latex.codecogs.com/png.latex?%5CDelta%20s%5E2%3E0">. No causal signal can connect the events.</li>
+</ul>
+<div id="fig-minkowski-light-cone" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-minkowski-light-cone-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://rlaxoqls07.github.io/physics-blog/posts/gr-01-special-relativity/figures/minkowski-light-cone.svg" class="img-fluid figure-img" style="width:65.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-minkowski-light-cone-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The light cone of an event in a <img src="https://latex.codecogs.com/png.latex?1+1">-dimensional slice of Minkowski spacetime. The cone is the null region, its interior is timelike, and its exterior is spacelike.
+</figcaption>
+</figure>
+</div>
+<p>For timelike-separated events, their invariant proper-time separation is defined by <span id="eq-proper-time-separation"><img src="https://latex.codecogs.com/png.latex?%0A(%5CDelta%5Ctau)%5E2=-%5CDelta%20s%5E2.%0A%5Ctag%7B3%7D"></span> This quantity agrees with the elapsed time measured by an inertial clock that moves along the straight worldline connecting the two events.</p>
+</section>
+<section id="proper-time-along-a-worldline" class="level3">
+<h3 class="anchored" data-anchor-id="proper-time-along-a-worldline">Proper Time Along a Worldline</h3>
+<p>Although the interval between two fixed events is invariant, the elapsed proper time recorded by an observer traveling between those events depends on the observer’s worldline. Consider observers <img src="https://latex.codecogs.com/png.latex?A"> and <img src="https://latex.codecogs.com/png.latex?B">, both of whom depart from event <img src="https://latex.codecogs.com/png.latex?O"> and reunite at event <img src="https://latex.codecogs.com/png.latex?P">. Observer <img src="https://latex.codecogs.com/png.latex?A"> remains at <img src="https://latex.codecogs.com/png.latex?x=0">, while observer <img src="https://latex.codecogs.com/png.latex?B"> moves at constant speed on each half of the trip and reverses direction at the midpoint.</p>
+<div id="fig-twin-worldlines" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-twin-worldlines-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://rlaxoqls07.github.io/physics-blog/posts/gr-01-special-relativity/figures/twin-worldlines.svg" class="img-fluid figure-img" style="width:55.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-twin-worldlines-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Worldlines for the twin effect. Observer <img src="https://latex.codecogs.com/png.latex?A"> follows the inertial path, whereas observer <img src="https://latex.codecogs.com/png.latex?B"> follows two inertial segments joined by a turnaround.
+</figcaption>
+</figure>
+</div>
+<p>In the rest frame of <img src="https://latex.codecogs.com/png.latex?A">, the elapsed coordinate time between departure and reunion is <img src="https://latex.codecogs.com/png.latex?%5CDelta%20t">. Therefore, <img src="https://latex.codecogs.com/png.latex?%0A%5CDelta%5Ctau_A=%5CDelta%20t.%0A"> If the turnaround occurs after time <img src="https://latex.codecogs.com/png.latex?%5CDelta%20t/2"> at position <img src="https://latex.codecogs.com/png.latex?%5CDelta%20x">, then the speed on each leg is <img src="https://latex.codecogs.com/png.latex?%0Av=%5Cfrac%7B%5CDelta%20x%7D%7B%5CDelta%20t/2%7D=%5Cfrac%7B2%5CDelta%20x%7D%7B%5CDelta%20t%7D.%0A"> The total proper time recorded by <img src="https://latex.codecogs.com/png.latex?B"> is consequently <span id="eq-twin-proper-times"><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Baligned%7D%0A%5CDelta%5Ctau_B%0A&amp;=2%5Csqrt%7B%5Cleft(%5Cfrac%7B%5CDelta%20t%7D%7B2%7D%5Cright)%5E2-(%5CDelta%20x)%5E2%7D%20%5C%5C%0A&amp;=%5CDelta%20t%5Csqrt%7B1-v%5E2%7D%0A%20%20%3C%5CDelta%20t%0A%20%20=%5CDelta%5Ctau_A,%0A%5Cend%7Baligned%7D%0A%5Ctag%7B4%7D"></span> provided <img src="https://latex.codecogs.com/png.latex?0%3C%7Cv%7C%3C1">. Thus the observer <img src="https://latex.codecogs.com/png.latex?B"> records less proper time. This difference is sometimes called the <em>twin paradox</em>; the apparent paradox disappears because <img src="https://latex.codecogs.com/png.latex?B"> changes inertial frames at the turnaround, whereas <img src="https://latex.codecogs.com/png.latex?A"> follows a single inertial worldline throughout.</p>
+<div id="rem-inertial-worldline-maximizes-proper-time" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em>. </span>Among all future-directed timelike curves joining two fixed timelike-separated events in Minkowski spacetime, the straight inertial worldline locally maximizes, rather than minimizes, the elapsed proper time.</p>
+</div>
+<p>The calculation in Eq.&nbsp;4 is a concrete instance of Remark&nbsp;1.</p>
+</section>
+<section id="the-minkowski-metric" class="level3">
+<h3 class="anchored" data-anchor-id="the-minkowski-metric">The Minkowski Metric</h3>
+<p>For infinitesimally separated events, the line element is <span id="eq-minkowski-line-element-components"><img src="https://latex.codecogs.com/png.latex?%0A%5Cdd%7Bs%7D%5E2=-%5Cdd%7Bt%7D%5E2+%5Cdd%7Bx%7D%5E2+%5Cdd%7By%7D%5E2+%5Cdd%7Bz%7D%5E2.%0A%5Ctag%7B5%7D"></span> Using <img src="https://latex.codecogs.com/png.latex?x%5E%5Cmu=(t,x,y,z)"> and the <em>Einstein summation convention</em>, according to which every index repeated once up and once down is summed over <img src="https://latex.codecogs.com/png.latex?0,1,2,3">, we may write <span id="eq-minkowski-metric"><img src="https://latex.codecogs.com/png.latex?%0A%5Cdd%7Bs%7D%5E2=%5Ceta_%7B%5Cmu%5Cnu%7D%5C,%5Cdd%7Bx%7D%5E%5Cmu%5Cdd%7Bx%7D%5E%5Cnu,%0A%5Cqquad%0A%5Ceta_%7B%5Cmu%5Cnu%7D=%5Coperatorname%7Bdiag%7D(-1,1,1,1).%0A%5Ctag%7B6%7D"></span> The matrix <img src="https://latex.codecogs.com/png.latex?%5Ceta_%7B%5Cmu%5Cnu%7D"> is the Minkowski metric in inertial Cartesian coordinates. With the sign convention in Eq.&nbsp;6, it has one negative and three positive eigenvalues, so it is a <em>Lorentzian metric</em>. A positive-definite metric, by contrast, is Riemannian; the standard metric on Euclidean space is the basic example.</p>
+<p>Let a parametrized curve be <img src="https://latex.codecogs.com/png.latex?%5Cgamma%5Ccolon%5Clambda%5Cmapsto%20x%5E%5Cmu(%5Clambda)">. If <img src="https://latex.codecogs.com/png.latex?%5Cgamma"> is timelike, the proper time measured along it is <span id="eq-proper-time-functional"><img src="https://latex.codecogs.com/png.latex?%0A%5CDelta%5Ctau%5B%5Cgamma%5D%0A=%5Cint_%7B%5Clambda_1%7D%5E%7B%5Clambda_2%7D%0A%5Csqrt%7B-%5Ceta_%7B%5Cmu%5Cnu%7D%0A%5Cfrac%7B%5Cdd%7Bx%7D%5E%5Cmu%7D%7B%5Cdd%7B%5Clambda%7D%7D%0A%5Cfrac%7B%5Cdd%7Bx%7D%5E%5Cnu%7D%7B%5Cdd%7B%5Clambda%7D%7D%7D%5C,%5Cdd%7B%5Clambda%7D.%0A%5Ctag%7B7%7D"></span> If <img src="https://latex.codecogs.com/png.latex?%5Cgamma"> is spacelike, its proper length is instead <span id="eq-proper-length-functional"><img src="https://latex.codecogs.com/png.latex?%0AL%5B%5Cgamma%5D%0A=%5Cint_%7B%5Clambda_1%7D%5E%7B%5Clambda_2%7D%0A%5Csqrt%7B%5Ceta_%7B%5Cmu%5Cnu%7D%0A%5Cfrac%7B%5Cdd%7Bx%7D%5E%5Cmu%7D%7B%5Cdd%7B%5Clambda%7D%7D%0A%5Cfrac%7B%5Cdd%7Bx%7D%5E%5Cnu%7D%7B%5Cdd%7B%5Clambda%7D%7D%7D%5C,%5Cdd%7B%5Clambda%7D.%0A%5Ctag%7B8%7D"></span> For a null curve, the corresponding line element vanishes identically.</p>
+</section>
+<section id="lorentz-and-poincaré-transformations" class="level3">
+<h3 class="anchored" data-anchor-id="lorentz-and-poincaré-transformations">Lorentz and Poincaré Transformations</h3>
+<p>Consider a linear change of inertial coordinates <span id="eq-linear-lorentz-transformation"><img src="https://latex.codecogs.com/png.latex?%0Ax%5E%5Calpha=%5CLambda%5E%5Calpha%7B%7D_%7B%5Cmu%7Dx%5E%5Cmu,%0A%5Cqquad%0A%5Cdd%7Bx%7D%5E%5Calpha=%5CLambda%5E%5Calpha%7B%7D_%7B%5Cmu%7D%5Cdd%7Bx%7D%5E%5Cmu,%0A%5Ctag%7B9%7D"></span> where <img src="https://latex.codecogs.com/png.latex?%5CLambda%5E%5Calpha%7B%7D_%7B%5Cmu%7D"> is constant. Preservation of the Minkowski interval requires <img src="https://latex.codecogs.com/png.latex?%0A%5Ceta_%7B%5Cmu%5Cnu%7D%5C,%5Cdd%7Bx%7D%5E%5Cmu%5Cdd%7Bx%7D%5E%5Cnu%0A=%5Ceta_%7B%5Calpha%5Cbeta%7D%5C,%5Cdd%7Bx%7D%5E%5Calpha%5Cdd%7Bx%7D%5E%5Cbeta.%0A"> Substitution of Eq.&nbsp;9 gives the Lorentz condition <span id="eq-lorentz-condition"><img src="https://latex.codecogs.com/png.latex?%0A%5Ceta_%7B%5Cmu%5Cnu%7D%0A=%5Ceta_%7B%5Calpha%5Cbeta%7D%0A%20%20%5CLambda%5E%5Calpha%7B%7D_%7B%5Cmu%7D%0A%20%20%5CLambda%5E%5Cbeta%7B%7D_%7B%5Cnu%7D,%0A%5Cqquad%5Ctext%7Bor%20equivalently%7D%5Cqquad%0A%5CLambda%5E%7B%5Cmathsf%20T%7D%5Ceta%5CLambda=%5Ceta.%0A%5Ctag%7B10%7D"></span> Matrices satisfying Eq.&nbsp;10 are called <em>Lorentz transformations</em>. The continuous proper orthochronous Lorentz group has six independent generators: three spatial rotations and three boosts. A boost relates inertial frames moving at a constant relative velocity; a spatial translation is not a Lorentz transformation.</p>
+<p>Including spacetime translations gives the affine transformations <span id="eq-poincare-transformation"><img src="https://latex.codecogs.com/png.latex?%0Ax'%5E%5Cmu=%5CLambda%5E%5Cmu%7B%7D_%7B%5Cnu%7Dx%5E%5Cnu+a%5E%5Cmu,%0A%5Ctag%7B11%7D"></span> which form the <em>Poincaré group</em> <img src="https://latex.codecogs.com/png.latex?%0A%5Coperatorname%7BISO%7D(1,3)%0A=%5Cmathbb%7BR%7D%5E%7B1,3%7D%5Crtimes%20O(1,3).%0A"> The Poincaré group is the full group of affine isometries of Minkowski spacetime. Its transformations are precisely the changes between standard inertial coordinates, up to choices of spatial orientation and time orientation.</p>
+
+
+</section>
+</section>
+
+ ]]></description>
+  <category>General Relativity</category>
+  <category>Lecture Notes</category>
+  <guid>https://rlaxoqls07.github.io/physics-blog/posts/gr-01-special-relativity/</guid>
+  <pubDate>Tue, 01 Sep 2026 00:00:00 GMT</pubDate>
+</item>
+</channel>
+</rss>

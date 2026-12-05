@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-09-01">
+<meta name="description" content="Inertial frames, the Minkowski interval and causal structure, proper time, and the Lorentz and Poincaré groups.">
+
+<title>GR Lecture 1: Special Relativity and Flat Spacetime – Taebin’s Physics Notes</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-571acde573a3a9828925b70c56ca5ce3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<!--
+  MathJax 3 configuration, loaded before Quarto's own MathJax script.
+  - `physics` gives \dd, \vb, \qty, \pdv, \dv, \ev, \bra, \ket, ... as in the LaTeX `physics` package.
+  - Site-wide macros go in `tex.macros` below (keep them in sync with tools/tikz-preamble.tex).
+-->
+<script>
+window.MathJax = {
+  loader: { load: ['[tex]/physics', '[tex]/mathtools', '[tex]/cancel'] },
+  tex: {
+    packages: { '[+]': ['physics', 'mathtools', 'cancel'] },
+    tags: 'none',
+    macros: {
+      Ham: '\\mathcal{H}',
+      Lag: '\\mathcal{L}',
+      Mid: '\\,\\middle|\\,',
+      R: '\\mathbb{R}',
+      C: '\\mathbb{C}',
+      Z: '\\mathbb{Z}',
+      ISO: '\\operatorname{ISO}',
+      tr: '\\operatorname{tr}',
+      sgn: '\\operatorname{sgn}'
+    }
+  }
+};
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="GR Lecture 1: Special Relativity and Flat Spacetime – Taebin’s Physics Notes">
+<meta property="og:description" content="Inertial frames, the Minkowski interval and causal structure, proper time, and the Lorentz and Poincaré groups.">
+<meta property="og:image" content="https://rlaxoqls07.github.io/physics-blog/posts/gr-01-special-relativity/figures/einstein-synchronization.svg">
+<meta property="og:site_name" content="Taebin’s Physics Notes">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Taebin’s Physics Notes</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/rlaxoqls07/physics-blog"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../index.xml"> <i class="bi bi-rss" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#basic-concepts" id="toc-basic-concepts" class="nav-link" data-scroll-target="#basic-concepts">Basic Concepts</a></li>
+  <li><a href="#special-relativity-and-flat-spacetime" id="toc-special-relativity-and-flat-spacetime" class="nav-link" data-scroll-target="#special-relativity-and-flat-spacetime">Special Relativity and Flat Spacetime</a>
+  <ul class="collapse">
+  <li><a href="#inertial-coordinates-and-clock-synchronization" id="toc-inertial-coordinates-and-clock-synchronization" class="nav-link" data-scroll-target="#inertial-coordinates-and-clock-synchronization">Inertial Coordinates and Clock Synchronization</a></li>
+  <li><a href="#the-minkowski-interval-and-causal-structure" id="toc-the-minkowski-interval-and-causal-structure" class="nav-link" data-scroll-target="#the-minkowski-interval-and-causal-structure">The Minkowski Interval and Causal Structure</a></li>
+  <li><a href="#proper-time-along-a-worldline" id="toc-proper-time-along-a-worldline" class="nav-link" data-scroll-target="#proper-time-along-a-worldline">Proper Time Along a Worldline</a></li>
+  <li><a href="#the-minkowski-metric" id="toc-the-minkowski-metric" class="nav-link" data-scroll-target="#the-minkowski-metric">The Minkowski Metric</a></li>
+  <li><a href="#lorentz-and-poincaré-transformations" id="toc-lorentz-and-poincaré-transformations" class="nav-link" data-scroll-target="#lorentz-and-poincaré-transformations">Lorentz and Poincaré Transformations</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">GR Lecture 1: Special Relativity and Flat Spacetime</h1>
+<p class="subtitle lead">PH.49903 General Relativity, KAIST, Fall 2026</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">General Relativity</div>
+    <div class="quarto-category">Lecture Notes</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Inertial frames, the Minkowski interval and causal structure, proper time, and the Lorentz and Poincaré groups.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">September 1, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>This is a graduate course in general relativity. We will study the foundations of Einstein’s theory of gravitation and some of its most important applications, including black holes. The principal prerequisites are special relativity and classical mechanics.</p>
+<p>Our main textbook is Sean Carroll’s <em>Spacetime and Geometry: An Introduction to General Relativity</em>. Other useful references include Misner, Thorne, and Wheeler’s <em>Gravitation</em>, which is a comprehensive classic; Eric Poisson’s <em>A Relativist’s Toolkit</em>, which is especially useful for advanced calculations and applications; and Robert Wald’s <em>General Relativity</em>, which gives a more mathematically oriented treatment.</p>
+<p>The lectures are given by Professor Sunok Suh, and these notes are taken by Taebin Kim.</p>
+</section>
+<section id="basic-concepts" class="level2">
+<h2 class="anchored" data-anchor-id="basic-concepts">Basic Concepts</h2>
+<p>We begin by reviewing the spacetime structure of special relativity. Special relativity describes physics in the absence of gravity, where spacetime is flat. General relativity, by contrast, describes gravity geometrically through curved spacetime.</p>
+</section>
+<section id="special-relativity-and-flat-spacetime" class="level2">
+<h2 class="anchored" data-anchor-id="special-relativity-and-flat-spacetime">Special Relativity and Flat Spacetime</h2>
+<section id="inertial-coordinates-and-clock-synchronization" class="level3">
+<h3 class="anchored" data-anchor-id="inertial-coordinates-and-clock-synchronization">Inertial Coordinates and Clock Synchronization</h3>
+<p>An <em>inertial frame</em> is a coordinate system in which every freely moving particle travels with constant velocity. In three spatial dimensions, an inertial coordinate system assigns coordinates <span class="math display">\[
+x^\mu=(t,x,y,z),
+\qquad \mu=0,1,2,3,
+\]</span> to each spacetime event. We use units in which the speed of light is <span class="math inline">\(c=1\)</span>, unless <span class="math inline">\(c\)</span> is displayed explicitly.</p>
+<p>Operationally, one may imagine constructing the spatial coordinates with a freely floating lattice of identical rigid rods. A clock is placed at every lattice point, and the clocks are synchronized by exchanging light signals. Suppose that a light signal is emitted from the clock at spatial position <span class="math inline">\(\vb{x}_1\)</span> at time <span class="math inline">\(t_1\)</span>, reflected at <span class="math inline">\(\vb{x}_2\)</span>, and received back at <span class="math inline">\(\vb{x}_1\)</span> at time <span class="math inline">\(t'_1\)</span>. Einstein synchronization defines the reading <span class="math inline">\(t_2\)</span> of the clock at <span class="math inline">\(\vb{x}_2\)</span> at the reflection event by <span id="eq-einstein-synchronization"><span class="math display">\[
+t_2=\frac{t_1+t'_1}{2}.
+\tag{1}\]</span></span> This prescription assumes that light takes the same amount of time to travel from <span class="math inline">\(\vb{x}_1\)</span> to <span class="math inline">\(\vb{x}_2\)</span> as it takes to return.</p>
+<div id="fig-einstein-synchronization" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-einstein-synchronization-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/einstein-synchronization.svg" class="img-fluid figure-img" style="width:70.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-einstein-synchronization-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: A freely floating spatial lattice equipped with clocks. The two-way light signal implements the synchronization rule in <a href="#eq-einstein-synchronization" class="quarto-xref">Eq.&nbsp;1</a>.
+</figcaption>
+</figure>
+</div>
+<p>Any two inertial coordinate systems are related by a Poincaré transformation. Its homogeneous part is a Lorentz transformation, which generalizes spatial rotations to spacetime while preserving the Minkowski interval.</p>
+</section>
+<section id="the-minkowski-interval-and-causal-structure" class="level3">
+<h3 class="anchored" data-anchor-id="the-minkowski-interval-and-causal-structure">The Minkowski Interval and Causal Structure</h3>
+<p>For two events with coordinate differences <span class="math inline">\(\Delta x^\mu=(\Delta t,\Delta x,\Delta y,\Delta z)\)</span>, the squared spacetime interval is <span id="eq-finite-minkowski-interval"><span class="math display">\[
+\Delta s^2
+=-(c\Delta t)^2+(\Delta x)^2+(\Delta y)^2+(\Delta z)^2.
+\tag{2}\]</span></span> The value of <span class="math inline">\(\Delta s^2\)</span> is invariant under a change of inertial coordinates. After setting <span class="math inline">\(c=1\)</span>, the causal character of the separation is classified as follows:</p>
+<ul>
+<li>The separation is <em>timelike</em> if <span class="math inline">\(\Delta s^2&lt;0\)</span>. A massive observer can travel from one event to the other.</li>
+<li>The separation is <em>null</em>, or <em>lightlike</em>, if <span class="math inline">\(\Delta s^2=0\)</span>. The events can be connected by a light ray.</li>
+<li>The separation is <em>spacelike</em> if <span class="math inline">\(\Delta s^2&gt;0\)</span>. No causal signal can connect the events.</li>
+</ul>
+<div id="fig-minkowski-light-cone" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-minkowski-light-cone-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/minkowski-light-cone.svg" class="img-fluid figure-img" style="width:65.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-minkowski-light-cone-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The light cone of an event in a <span class="math inline">\(1+1\)</span>-dimensional slice of Minkowski spacetime. The cone is the null region, its interior is timelike, and its exterior is spacelike.
+</figcaption>
+</figure>
+</div>
+<p>For timelike-separated events, their invariant proper-time separation is defined by <span id="eq-proper-time-separation"><span class="math display">\[
+(\Delta\tau)^2=-\Delta s^2.
+\tag{3}\]</span></span> This quantity agrees with the elapsed time measured by an inertial clock that moves along the straight worldline connecting the two events.</p>
+</section>
+<section id="proper-time-along-a-worldline" class="level3">
+<h3 class="anchored" data-anchor-id="proper-time-along-a-worldline">Proper Time Along a Worldline</h3>
+<p>Although the interval between two fixed events is invariant, the elapsed proper time recorded by an observer traveling between those events depends on the observer’s worldline. Consider observers <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, both of whom depart from event <span class="math inline">\(O\)</span> and reunite at event <span class="math inline">\(P\)</span>. Observer <span class="math inline">\(A\)</span> remains at <span class="math inline">\(x=0\)</span>, while observer <span class="math inline">\(B\)</span> moves at constant speed on each half of the trip and reverses direction at the midpoint.</p>
+<div id="fig-twin-worldlines" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-twin-worldlines-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/twin-worldlines.svg" class="img-fluid figure-img" style="width:55.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-twin-worldlines-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Worldlines for the twin effect. Observer <span class="math inline">\(A\)</span> follows the inertial path, whereas observer <span class="math inline">\(B\)</span> follows two inertial segments joined by a turnaround.
+</figcaption>
+</figure>
+</div>
+<p>In the rest frame of <span class="math inline">\(A\)</span>, the elapsed coordinate time between departure and reunion is <span class="math inline">\(\Delta t\)</span>. Therefore, <span class="math display">\[
+\Delta\tau_A=\Delta t.
+\]</span> If the turnaround occurs after time <span class="math inline">\(\Delta t/2\)</span> at position <span class="math inline">\(\Delta x\)</span>, then the speed on each leg is <span class="math display">\[
+v=\frac{\Delta x}{\Delta t/2}=\frac{2\Delta x}{\Delta t}.
+\]</span> The total proper time recorded by <span class="math inline">\(B\)</span> is consequently <span id="eq-twin-proper-times"><span class="math display">\[
+\begin{aligned}
+\Delta\tau_B
+&amp;=2\sqrt{\left(\frac{\Delta t}{2}\right)^2-(\Delta x)^2} \\
+&amp;=\Delta t\sqrt{1-v^2}
+  &lt;\Delta t
+  =\Delta\tau_A,
+\end{aligned}
+\tag{4}\]</span></span> provided <span class="math inline">\(0&lt;|v|&lt;1\)</span>. Thus the observer <span class="math inline">\(B\)</span> records less proper time. This difference is sometimes called the <em>twin paradox</em>; the apparent paradox disappears because <span class="math inline">\(B\)</span> changes inertial frames at the turnaround, whereas <span class="math inline">\(A\)</span> follows a single inertial worldline throughout.</p>
+<div id="rem-inertial-worldline-maximizes-proper-time" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em>. </span>Among all future-directed timelike curves joining two fixed timelike-separated events in Minkowski spacetime, the straight inertial worldline locally maximizes, rather than minimizes, the elapsed proper time.</p>
+</div>
+<p>The calculation in <a href="#eq-twin-proper-times" class="quarto-xref">Eq.&nbsp;4</a> is a concrete instance of <a href="#rem-inertial-worldline-maximizes-proper-time" class="quarto-xref">Remark&nbsp;1</a>.</p>
+</section>
+<section id="the-minkowski-metric" class="level3">
+<h3 class="anchored" data-anchor-id="the-minkowski-metric">The Minkowski Metric</h3>
+<p>For infinitesimally separated events, the line element is <span id="eq-minkowski-line-element-components"><span class="math display">\[
+\dd{s}^2=-\dd{t}^2+\dd{x}^2+\dd{y}^2+\dd{z}^2.
+\tag{5}\]</span></span> Using <span class="math inline">\(x^\mu=(t,x,y,z)\)</span> and the <em>Einstein summation convention</em>, according to which every index repeated once up and once down is summed over <span class="math inline">\(0,1,2,3\)</span>, we may write <span id="eq-minkowski-metric"><span class="math display">\[
+\dd{s}^2=\eta_{\mu\nu}\,\dd{x}^\mu\dd{x}^\nu,
+\qquad
+\eta_{\mu\nu}=\operatorname{diag}(-1,1,1,1).
+\tag{6}\]</span></span> The matrix <span class="math inline">\(\eta_{\mu\nu}\)</span> is the Minkowski metric in inertial Cartesian coordinates. With the sign convention in <a href="#eq-minkowski-metric" class="quarto-xref">Eq.&nbsp;6</a>, it has one negative and three positive eigenvalues, so it is a <em>Lorentzian metric</em>. A positive-definite metric, by contrast, is Riemannian; the standard metric on Euclidean space is the basic example.</p>
+<p>Let a parametrized curve be <span class="math inline">\(\gamma\colon\lambda\mapsto x^\mu(\lambda)\)</span>. If <span class="math inline">\(\gamma\)</span> is timelike, the proper time measured along it is <span id="eq-proper-time-functional"><span class="math display">\[
+\Delta\tau[\gamma]
+=\int_{\lambda_1}^{\lambda_2}
+\sqrt{-\eta_{\mu\nu}
+\frac{\dd{x}^\mu}{\dd{\lambda}}
+\frac{\dd{x}^\nu}{\dd{\lambda}}}\,\dd{\lambda}.
+\tag{7}\]</span></span> If <span class="math inline">\(\gamma\)</span> is spacelike, its proper length is instead <span id="eq-proper-length-functional"><span class="math display">\[
+L[\gamma]
+=\int_{\lambda_1}^{\lambda_2}
+\sqrt{\eta_{\mu\nu}
+\frac{\dd{x}^\mu}{\dd{\lambda}}
+\frac{\dd{x}^\nu}{\dd{\lambda}}}\,\dd{\lambda}.
+\tag{8}\]</span></span> For a null curve, the corresponding line element vanishes identically.</p>
+</section>
+<section id="lorentz-and-poincaré-transformations" class="level3">
+<h3 class="anchored" data-anchor-id="lorentz-and-poincaré-transformations">Lorentz and Poincaré Transformations</h3>
+<p>Consider a linear change of inertial coordinates <span id="eq-linear-lorentz-transformation"><span class="math display">\[
+x^\alpha=\Lambda^\alpha{}_{\mu}x^\mu,
+\qquad
+\dd{x}^\alpha=\Lambda^\alpha{}_{\mu}\dd{x}^\mu,
+\tag{9}\]</span></span> where <span class="math inline">\(\Lambda^\alpha{}_{\mu}\)</span> is constant. Preservation of the Minkowski interval requires <span class="math display">\[
+\eta_{\mu\nu}\,\dd{x}^\mu\dd{x}^\nu
+=\eta_{\alpha\beta}\,\dd{x}^\alpha\dd{x}^\beta.
+\]</span> Substitution of <a href="#eq-linear-lorentz-transformation" class="quarto-xref">Eq.&nbsp;9</a> gives the Lorentz condition <span id="eq-lorentz-condition"><span class="math display">\[
+\eta_{\mu\nu}
+=\eta_{\alpha\beta}
+  \Lambda^\alpha{}_{\mu}
+  \Lambda^\beta{}_{\nu},
+\qquad\text{or equivalently}\qquad
+\Lambda^{\mathsf T}\eta\Lambda=\eta.
+\tag{10}\]</span></span> Matrices satisfying <a href="#eq-lorentz-condition" class="quarto-xref">Eq.&nbsp;10</a> are called <em>Lorentz transformations</em>. The continuous proper orthochronous Lorentz group has six independent generators: three spatial rotations and three boosts. A boost relates inertial frames moving at a constant relative velocity; a spatial translation is not a Lorentz transformation.</p>
+<p>Including spacetime translations gives the affine transformations <span id="eq-poincare-transformation"><span class="math display">\[
+x'^\mu=\Lambda^\mu{}_{\nu}x^\nu+a^\mu,
+\tag{11}\]</span></span> which form the <em>Poincaré group</em> <span class="math display">\[
+\operatorname{ISO}(1,3)
+=\mathbb{R}^{1,3}\rtimes O(1,3).
+\]</span> The Poincaré group is the full group of affine isometries of Minkowski spacetime. Its transformations are precisely the changes between standard inertial coordinates, up to choices of spatial orientation and time orientation.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/rlaxoqls07\.github\.io\/physics-blog\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
