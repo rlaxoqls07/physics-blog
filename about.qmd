@@ -1,0 +1,8 @@
+---
+title: "About"
+---
+
+Notes on theoretical physics and the mathematics behind it, written up from lectures and self-study:
+quantum field theory, topological quantum field theory, general relativity, and statistical physics.
+
+Undergraduate physics student at KAIST.

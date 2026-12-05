@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1.1cm, y=0.8cm, >=Latex]
+    \coordinate (O) at (0,0);
+    \coordinate (P) at (0,5);
+    \coordinate (Q) at (2.2,2.5);
+
+    \draw[->] (-0.4,0) -- (3.4,0) node[right] {\(x\)};
+    \draw[->] (0,-0.3) -- (0,5.8) node[above] {\(t\)};
+    \draw[densely dashed] (Q) -- (2.2,0) node[below] {\(\Delta x\)};
+    \draw[densely dashed] (P) -- (-0.35,5);
+
+    \draw[very thick, blue!70!black, ->] (O) -- (P);
+    \draw[very thick, red!70!black, ->] (O) -- (Q);
+    \draw[very thick, red!70!black, ->] (Q) -- (P);
+
+    \fill (O) circle (1.7pt) node[below left] {\(O\)};
+    \fill (Q) circle (1.7pt) node[right] {turn around};
+    \fill (P) circle (1.7pt) node[above right] {\(P\)};
+
+    \draw[decorate, decoration={brace, amplitude=5pt}, xshift=-6pt]
+        (0,0) -- (0,5) node[midway, left=8pt] {\(\Delta t\)};
+    \node[blue!70!black, left=4pt] at (0,3.45) {observer \(A\)};
+    \node[red!70!black, right=3pt] at (1.35,1.45) {observer \(B\)};
+\end{tikzpicture}

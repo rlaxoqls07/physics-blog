@@ -1,0 +1,14 @@
+% Shared preamble for every TikZ figure on the blog.
+% Each figure source (posts/<post>/tikz/<name>.tex) contains ONLY the
+% tikzpicture environment; tools/tikz2svg.sh wraps it with this preamble.
+% Keep math macros in sync with _includes/mathjax-config.html.
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{slashed}
+\usetikzlibrary{arrows.meta, backgrounds, calc, decorations.pathmorphing,
+  decorations.pathreplacing, decorations.markings, fit, positioning,
+  shapes, shapes.geometric}
+
+\newcommand{\Ham}{\mathcal{H}}
+\newcommand{\Lag}{\mathcal{L}}
