@@ -2,6 +2,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/thermal-statistical/index.html",
       "/posts/gr-01-special-relativity/index.html"
     ]
   }

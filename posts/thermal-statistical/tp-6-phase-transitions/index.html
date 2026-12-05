@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Coexistence of Different Phases, The van der Waals Gas Model, Nucleation, The Gibbs Phase Rule, Phase Separations, and Phase Diagram.">
+
+<title>Phase Transitions – Taebin’s Physics Notes</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-571acde573a3a9828925b70c56ca5ce3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<!--
+  MathJax 3 configuration, loaded before Quarto's own MathJax script.
+  - `physics` gives \dd, \vb, \qty, \pdv, \dv, \ev, \bra, \ket, ... as in the LaTeX `physics` package.
+  - Site-wide macros go in `tex.macros` below (keep them in sync with tools/tikz-preamble.tex).
+-->
+<script>
+window.MathJax = {
+  loader: { load: ['[tex]/physics', '[tex]/mathtools', '[tex]/cancel'] },
+  tex: {
+    packages: { '[+]': ['physics', 'mathtools', 'cancel'] },
+    tags: 'none',
+    macros: {
+      Ham: '\\mathcal{H}',
+      Lag: '\\mathcal{L}',
+      Mid: '\\,\\middle|\\,',
+      R: '\\mathbb{R}',
+      C: '\\mathbb{C}',
+      Z: '\\mathbb{Z}',
+      ISO: '\\operatorname{ISO}',
+      tr: '\\operatorname{tr}',
+      sgn: '\\operatorname{sgn}',
+      // Thermal and Statistical Physics notes
+      // inexact differential, drawn with MathJax's own fonts like \\mathchar'26\\mkern-12mu d
+      dbar: '{\\,\\rlap{\\raise{0.55ex}{\\mkern3.5mu\\scriptstyle -}}d}',
+      mbf: ['\\mathbf{#1}', 1],
+      bm: ['\\boldsymbol{#1}', 1],
+      Tr: '\\operatorname{Tr}'
+    }
+  }
+};
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../../styles.css">
+<meta property="og:title" content="Phase Transitions – Taebin’s Physics Notes">
+<meta property="og:description" content="Coexistence of Different Phases, The van der Waals Gas Model, Nucleation, The Gibbs Phase Rule, Phase Separations, and Phase Diagram.">
+<meta property="og:image" content="https://rlaxoqls07.github.io/physics-blog/posts/thermal-statistical/tp-6-phase-transitions/figures/phase-equilibrium-line.svg">
+<meta property="og:site_name" content="Taebin’s Physics Notes">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Taebin’s Physics Notes</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../posts/thermal-statistical/index.html"> 
+<span class="menu-text">Thermal &amp; Statistical Physics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/rlaxoqls07/physics-blog"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../../index.xml"> <i class="bi bi-rss" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#sec-coexistence-of-different-phases" id="toc-sec-coexistence-of-different-phases" class="nav-link active" data-scroll-target="#sec-coexistence-of-different-phases">I. Coexistence of Different Phases</a></li>
+  <li><a href="#sec-the-van-der-waals-gas-model" id="toc-sec-the-van-der-waals-gas-model" class="nav-link" data-scroll-target="#sec-the-van-der-waals-gas-model">II. The van der Waals Gas Model</a></li>
+  <li><a href="#sec-nucleation" id="toc-sec-nucleation" class="nav-link" data-scroll-target="#sec-nucleation">III. Nucleation</a></li>
+  <li><a href="#sec-the-gibbs-phase-rule" id="toc-sec-the-gibbs-phase-rule" class="nav-link" data-scroll-target="#sec-the-gibbs-phase-rule">IV. The Gibbs Phase Rule</a></li>
+  <li><a href="#sec-phase-separations" id="toc-sec-phase-separations" class="nav-link" data-scroll-target="#sec-phase-separations">V. Phase Separations</a></li>
+  <li><a href="#sec-phase-diagram" id="toc-sec-phase-diagram" class="nav-link" data-scroll-target="#sec-phase-diagram">VI. Phase Diagram</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Phase Transitions</h1>
+<p class="subtitle lead">Thermal and Statistical Physics · Part I, Chapter 6</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">Thermal and Statistical Physics</div>
+    <div class="quarto-category">Lecture Notes</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Coexistence of Different Phases, The van der Waals Gas Model, Nucleation, The Gibbs Phase Rule, Phase Separations, and Phase Diagram.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- Generated by tools/convert_thermal_statistical.py from the LaTeX notes; edit the source and re-run. -->
+<section id="sec-coexistence-of-different-phases" class="level2">
+<h2 class="anchored" data-anchor-id="sec-coexistence-of-different-phases">I. Coexistence of Different Phases</h2>
+<section id="coexistence-of-different-phases" class="level4">
+<h4 class="anchored" data-anchor-id="coexistence-of-different-phases">Coexistence of different phases</h4>
+<ul>
+<li><p>Consider a single component system of two phases (<span class="math inline">\(i=1,2\)</span>) at fixed <span class="math inline">\(T\)</span> and <span class="math inline">\(p\)</span>. We use the Gibbs free energy <span class="math inline">\(G\)</span>. Here, <span class="math inline">\(G = E-TS + pV = (TS-pV+\mu N) - TS+pV = \mu N\)</span> is minimum at equilibrium.</p></li>
+<li><p>The total Gibbs free energy can be expressed as the sum of the contributions from each phase, i.e., <span class="math inline">\(G=g_1 N_1 + g_2 N_2\)</span> where <span class="math inline">\(N_i\)</span> is the number of particles in <span class="math inline">\(i\)</span> phase. Here, <span class="math inline">\(g_i\)</span> is the Gibbs free energy per particle (which is exactly the chemical potential <span class="math inline">\(\mu_i\)</span>). We have the phase equilibrium line (or the phase boundary) <span class="math inline">\(g_1 = g_2\)</span> as the following.</p>
+<div id="fig-phase-equilibrium-line" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-phase-equilibrium-line-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/phase-equilibrium-line.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-phase-equilibrium-line-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Phase equilibrium line
+</figcaption>
+</figure>
+</div></li>
+<li><p>If <span class="math inline">\(g_1 &gt; g_2\)</span>, we can lower <span class="math inline">\(G =g_1 N_1 + g_2 N_2\)</span> by lowering <span class="math inline">\(N_1\)</span> and increasing <span class="math inline">\(N_2\)</span>. Then, we can consider that we have the lowest state when particles are only at phase 2. Similarly, if <span class="math inline">\(g_1 &lt; g_2\)</span>, we can lower <span class="math inline">\(G\)</span> by converting particles from phase 2 into phase 1.</p></li>
+<li><p>Therefore, coexistance of two different phases occurs exactly on the phase boundary line, where the free energies per particle are equal, <span class="math inline">\(g_1 (T,p) = g_2 (T,p)\)</span>.</p></li>
+</ul>
+</section>
+<section id="moving-along-the-phase-boundary" class="level4">
+<h4 class="anchored" data-anchor-id="moving-along-the-phase-boundary">Moving along the phase boundary</h4>
+<ul>
+<li>To find the slope of this phase boundary, we look at what happens when we move a infinitesimal distance along the curve from an initial state <span class="math inline">\((T,p)\)</span> to a new state <span class="math inline">\((T+dT, p+dp)\)</span>. <span class="math display">\[
+g_1 (T+dT,p+dp) = g_2 (T+dT , p+dp)
+\]</span> Then, we get <span class="math display">\[
+\bcancel{g_1 (T,p)} + \left ( \frac{\partial g_1}{\partial T} \right )dT + \left ( \frac{\partial g_1}{\partial p} \right )dp = \bcancel{g_2 (T,p)} + \left ( \frac{\partial g_2}{\partial T} \right )dT + \left ( \frac{\partial g_2}{\partial p} \right )dp,
+\]</span> which is simply <span class="math inline">\(dg_1 = dg_2\)</span>.</li>
+</ul>
+</section>
+<section id="intensive-thermodynamic-variables" class="level4">
+<h4 class="anchored" data-anchor-id="intensive-thermodynamic-variables">Intensive thermodynamic variables</h4>
+<ul>
+<li>Now, we need to express <span class="math inline">\(dg\)</span> in terms of measurable thermodynamic quantities. <span class="math display">\[
+G = E-TS+pV \implies dG = Vdp - SdT
+\]</span> To make this an intensive equation, divide the entire equation by the total number of particles <span class="math inline">\(N\)</span>. <span class="math display">\[
+d \left ( \frac{G}{N} \right ) = \left ( \frac{V}{N} \right )dp - \left ( \frac{S}{N} \right )dT
+\]</span> By defining the volume per particle and the entropy per particle as <span class="math inline">\(v = V/N\)</span> and <span class="math inline">\(s=S/N\)</span> respectively, this simplifies to <span class="math display">\[
+dg=vdp - sdT.
+\]</span></li>
+</ul>
+</section>
+<section id="clausius-clapeyron-equation" class="level4">
+<h4 class="anchored" data-anchor-id="clausius-clapeyron-equation">Clausius-Clapeyron equation</h4>
+<ul>
+<li><p>Substituting this back into the coexistance condition <span class="math inline">\(dg_1 = dg_2\)</span>, <span class="math display">\[
+-s_1 dT + v_1 dp = -s_2 dT + v_2 dp.
+\]</span></p>
+<p><span class="math display">\[
+(s_2 - s_1)dT = (v_2 - v_1)dp
+\]</span></p>
+<p><span class="math display">\[
+\frac{dp}{dT} = \frac{s_2 - s_1}{v_2 - v_1} = \frac{\Delta s}{\Delta v}.
+\]</span> This is the <span class="c-red">Clausius-Clapeyron equation</span>.</p></li>
+<li><p>This equation connects the macroscopic slope of the phase boundary to the microscopic changes in entropy(<span class="math inline">\(\Delta s)\)</span> and volume(<span class="math inline">\(\Delta v\)</span>) that occur when a particle transforms from one phase to another.</p></li>
+</ul>
+</section>
+<section id="latent-heat" class="level4">
+<h4 class="anchored" data-anchor-id="latent-heat">Latent heat</h4>
+<ul>
+<li><p>When a substance undergoes a phase transition, e.g., water boiling into vapor at <span class="math inline">\(100^\circ\mathrm{C}\)</span>, it requires an input of energy even though the temperature does not change. This added heat is called the <span class="c-red">latent heat</span> <span class="math inline">\(L\)</span>. <span class="math display">\[
+L = \Delta Q_{\text{rev}} = T(S_2 - S_1) = T \Delta S
+\]</span></p>
+<div id="fig-discontinuous-jump-in-entropy-at-transition-temper" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-discontinuous-jump-in-entropy-at-transition-temper-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/discontinuous-jump-in-entropy-at-transition-temper.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-discontinuous-jump-in-entropy-at-transition-temper-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Discontinuous jump in entropy at transition temperature
+</figcaption>
+</figure>
+</div></li>
+<li><p>We can define the latent heat per particles as <span class="math inline">\(l= T \Delta s\)</span>. Substituting the Clausius-Clapeyron equation, we get <span class="math display">\[
+\frac{dp}{dT} = \frac{l}{T\Delta v}.
+\]</span> This tells that the slope of a phase boundary on a <span class="math inline">\(p-T\)</span> diagram is entirely determined by the latent heat of the transition and change in volume.</p></li>
+</ul>
+</section>
+<section id="phase-diagram-and-critical-point" class="level4">
+<h4 class="anchored" data-anchor-id="phase-diagram-and-critical-point">Phase diagram and critical point</h4>
+<ul>
+<li><p>Then, we can also draw the <span class="math inline">\(p-T\)</span> diagram of phase transition.</p>
+<div id="fig-phase-diagram-and-critical-point" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-phase-diagram-and-critical-point-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/phase-diagram-and-critical-point.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-phase-diagram-and-critical-point-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: General phase diagram and critical point
+</figcaption>
+</figure>
+</div></li>
+<li><p>In a standard phase diagram, we have three regions: solid, liquid, and gas. We also have two specific points.</p>
+<ul>
+<li><span class="c-red">Triple point</span> is the specific temperature and pressure where all three phases coexist in equilibrium.</li>
+<li><span class="c-red">Critical point</span> is the endpoint of the liquid-gas phase boundary. Beyond this point, the physical distinction between liquid and gas disappears, resulting in a single <span class="c-red">supercritical fluid</span> phase.</li>
+</ul></li>
+<li><p>For most substances, the volume increases when a solid melts into a liquid. Since latent heat is generally positive, the slope of the solid liquid phase boundary is positive. However, in the case of water, the solid-liquid phase boundary has a negative slope. This happens because ice has a relatively open, hexagonal crystalline structure due to hydrogen bonding, making solid ice less dense than liquid water. Therefore, when ice melts into water, its volume actually decreases (<span class="math inline">\(\Delta v&lt;0\)</span>). Then, we get <span class="math inline">\(dp/dT &lt; 0\)</span>, which yields a negative slope.</p></li>
+<li><p>Because the slope leans to the left, if we start in the solid phase and increase the pressure at a constant temperature, we cross the boundary into the liquid phase. This means that we can melt ice simply by squeezing it.</p>
+<div id="fig-phase-diagram-of-water" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-phase-diagram-of-water-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/phase-diagram-of-water.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-phase-diagram-of-water-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Phase diagram of water
+</figcaption>
+</figure>
+</div></li>
+</ul>
+<div class="keywords">
+<p><em>Keywords:</em> van der Waals gas model, Critical point, Nucleation, Gibbs phase law</p>
+</div>
+</section>
+</section>
+<section id="sec-the-van-der-waals-gas-model" class="level2">
+<h2 class="anchored" data-anchor-id="sec-the-van-der-waals-gas-model">II. The van der Waals Gas Model</h2>
+<ul>
+<li><p>In the real gas model, we have to consider</p>
+<ol type="1">
+<li>intermolecular interactions,</li>
+<li>finite volumes.</li>
+</ol></li>
+<li><p>A simple suggestion might be <span class="math display">\[
+\left ( p+ \frac{a}{V^2} \right )(V-b) = Nk_B T \implies p = \frac{Nk_B T}{V-b} - \frac{a}{V^2}.
+\]</span></p>
+<ul>
+<li>Intermolecular interaction is described by <span class="math inline">\(+a/V^2\)</span>.</li>
+<li>Finite volume of gas molecules is described by <span class="math inline">\(-b\)</span></li>
+</ul>
+<p>Plotting the pressure <span class="math inline">\(p\)</span> against the volume <span class="math inline">\(V\)</span> at a constant temperature <span class="math inline">\((T&lt;T_c)\)</span>, we get the following graph.</p>
+<div id="fig-pv-diagram-for-van-der-waals-model" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pv-diagram-for-van-der-waals-model-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/pv-diagram-for-van-der-waals-model.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pv-diagram-for-van-der-waals-model-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: <span class="math inline">\(p-V\)</span> diagram for the van der Waals model
+</figcaption>
+</figure>
+</div></li>
+<li><p>We divide the graph into three distinct regions.</p>
+<ul>
+<li>At <span class="math inline">\(p&lt;p_1\)</span>, the system exists purely as a gas. The slope is negative, meaning if we compress it, its pressure increases. This is a thermodynamically stable state because we have a positive <span class="math inline">\(\kappa_T\)</span>.</li>
+<li>At <span class="math inline">\(p&gt;p_2\)</span>, the system exists purely as a liquid. The slope is negative and steep, meaning that liquids are highly incompressible. This is also a stable state.</li>
+<li>At <span class="math inline">\(p_1 &lt; p &lt; p_2\)</span>, there are three solutions. If <span class="math inline">\(V_1 &lt; V &lt; V_2\)</span>, the slope becomes positive, meaning that if we squeeze the system, the pressure decreases. This is a thermodynamically unstable state because <span class="math inline">\(\kappa_T&lt; 0\)</span>. States along this positive slope curve are physically impossible to maintain in equilibrium.</li>
+</ul></li>
+<li><p>We need to determine what state is more stable among the left two solutions at <span class="math inline">\(p_1 &lt; p &lt; p_2\)</span>. We use the Gibbs free energy <span class="math inline">\(G\)</span>. <span class="math display">\[
+\int dG = \int \cancelto{0}{-SdT} + Vdp = \int Vdp
+\]</span></p>
+<p><span class="math display">\[
+G(T,p) = G(T,p_0) + \int_{p_0}^{p} V(p')dp'
+\]</span></p>
+<div id="fig-gibbs-free-energy-for-van-der-waals-model" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-gibbs-free-energy-for-van-der-waals-model-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/gibbs-free-energy-for-van-der-waals-model.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gibbs-free-energy-for-van-der-waals-model-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Gibbs free energy for a van der Waals model
+</figcaption>
+</figure>
+</div></li>
+<li><p>Then, we get the <span class="math inline">\(G-p\)</span> diagram <a href="#fig-gp-diagram" class="quarto-xref">Figure&nbsp;7</a>.</p>
+<div id="fig-gp-diagram" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-gp-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/gp-diagram.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gp-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: <span class="math inline">\(G-p\)</span> diagram
+</figcaption>
+</figure>
+</div>
+<ul>
+<li>If <span class="math inline">\(p_1 &lt; p &lt; p_\mathrm{B}\)</span>, gas phase is stable.</li>
+<li>If <span class="math inline">\(p_{\mathrm{B}} &lt; p &lt; p_2\)</span>, liquid phase is stable.</li>
+<li>We can find <span class="math inline">\(p_\mathrm{B}\)</span> by calculating <span class="math inline">\(\int_{\mathrm{B}_1}^{\mathrm{B}_2} V dp = 0\)</span>. Graphically, we must draw a horizontal line through the <span class="math inline">\(p-V\)</span> graph such that the area bounded by the curve above is exactly equal to the area boundeed by the curve below the line. This horizontal line represents the actual path the physical system takes; condensing from gas to liquid at constant pressure, bypassing the unstable upward slope.</li>
+</ul></li>
+</ul>
+<section id="critical-point" class="level4">
+<h4 class="anchored" data-anchor-id="critical-point">Critical point</h4>
+<ul>
+<li><p>As we increase the temperature of the system, the kinetic energy of particles begins to overwhelm the intermolecular attractions (<span class="math inline">\(a/V^2\)</span>). Eventually, at exactly the critical temperature, the local minimum and maximum merge into a single inflection point where <span class="math inline">\(\left ( \partial _V p \right )_T = 0\)</span> and <span class="math inline">\(\left (\partial_V ^2 p \right )_T = 0\)</span>.</p></li>
+<li><p>Above <span class="math inline">\(T_c\)</span>, the isotherm is a smooth monotonically decreasing curve, much like an ideal gas. There is no longer distinct phase transitions; the substance exists as a supercritical fluid, where the distinction between liquid and gas vanishes.</p>
+<div id="fig-critical-point-and-coexistance-region" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-critical-point-and-coexistance-region-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/critical-point-and-coexistance-region.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-critical-point-and-coexistance-region-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: Critical point and coexistance region
+</figcaption>
+</figure>
+</div></li>
+</ul>
+</section>
+</section>
+<section id="sec-nucleation" class="level2">
+<h2 class="anchored" data-anchor-id="sec-nucleation">III. Nucleation</h2>
+<section id="chemical-potential-and-phase-stability" class="level4">
+<h4 class="anchored" data-anchor-id="chemical-potential-and-phase-stability">Chemical potential and phase stability</h4>
+<ul>
+<li>Using the fundamental equation, <span class="math display">\[
+dG = - SdT + Vdp + \sum_i \mu_i dN_i.
+\]</span> If particles move from phase 1 to phase 2, the change in free energy is <span class="math inline">\(dG = (\mu_1 - \mu_2 ) dN_1\)</span>. So, the phase with lower chemical potential is the thermodynamically stable state. So, we can find the equilibrium state only by comparing <span class="math inline">\(\mu\)</span>. We look at partial derivatives of <span class="math inline">\(\mu\)</span>.
+<ul>
+<li><p>First, we look at pressure dependence. <span class="math display">\[
+\left ( \frac{\partial \mu}{\partial p} \right )_T = v
+\]</span> Since <span class="math inline">\(v_g &gt; v_l\)</span>, we get <a href="#fig-mu-p-diagram" class="quarto-xref">Figure&nbsp;9</a>.</p>
+<div id="fig-mu-p-diagram" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mu-p-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/mu-p-diagram.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mu-p-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: <span class="math inline">\(\mu-p\)</span> diagram
+</figcaption>
+</figure>
+</div></li>
+<li><p>Now we look for temperature dependence. <span class="math display">\[
+\left ( \frac{\partial \mu}{\partial T} \right )_p = -s
+\]</span> Since <span class="math inline">\(s_g &gt; s_l\)</span>, we have <a href="#fig-mut-diagram" class="quarto-xref">Figure&nbsp;10</a>.</p>
+<div id="fig-mut-diagram" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mut-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/mut-diagram.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mut-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10: <span class="math inline">\(\mu-T\)</span> diagram
+</figcaption>
+</figure>
+</div></li>
+</ul></li>
+<li>Sometimes it’s possible to have liquid phase even though the temperature is above <span class="math inline">\(T_c\)</span>. This is called the <span class="c-red">superheated</span> liquid. This is because we heat the system to fast. Also, it’s possible to have gas phase at temperature below <span class="math inline">\(T_c\)</span>, known as <span class="c-red">supercooled gas</span>.</li>
+</ul>
+</section>
+<section id="nucleation" class="level4">
+<h4 class="anchored" data-anchor-id="nucleation">Nucleation</h4>
+<ul>
+<li><p>If we are in a state where the liquid is stable, why doesn’t the gas condense immediately? This is explained by the droplet model.</p></li>
+<li><p>When a small liquid droplet of radius <span class="math inline">\(r\)</span> forms in the gas, there are two competing energy terms.</p>
+<ul>
+<li>Surface tension creating a boundary between liquid and gas costs energy. This is <span class="math inline">\(\sigma \cdot A = 4\pi r^2 \sigma\)</span>.</li>
+<li>Since the liquid state is more stable, every particle that condenses lowers the energy. This is <span class="math inline">\(-\Delta \mu \cdot N = - \Delta \mu \cdot \frac{V\rho_l}{m}\)</span>.</li>
+</ul>
+<p>Putting them together, <span class="math display">\[
+\Delta G(r) = 4\pi r^2 \sigma - \Delta \mu \frac{\rho_l}{m} \frac{4}{3} \pi r^3.
+\]</span></p></li>
+<li><p>At very small radii <span class="math inline">\(r\)</span>, the <span class="math inline">\(r^2\)</span> surface term dominates, meaning <span class="math inline">\(\Delta G\)</span> increases. The droplet wants to evaporate to minimize energy.</p></li>
+<li><p>However, once the droplet reaches a critical radius <span class="math inline">\(r_0\)</span> (via thermal fluctuations), the <span class="math inline">\(r^3\)</span> volume term takes over. Therefore, the <span class="math inline">\(\Delta G\)</span> barrier in <a href="#fig-free-energy-barrier-for-a-droplet" class="quarto-xref">Figure&nbsp;11</a> is crossed, and the droplet rapidly grows to macroscopic size because to minimize <span class="math inline">\(G\)</span>, <span class="math inline">\(r\)</span> will be infinite.</p>
+<div id="fig-free-energy-barrier-for-a-droplet" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-free-energy-barrier-for-a-droplet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/free-energy-barrier-for-a-droplet.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-free-energy-barrier-for-a-droplet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11: Free energy barrier for a droplet
+</figcaption>
+</figure>
+</div></li>
+</ul>
+</section>
+</section>
+<section id="sec-the-gibbs-phase-rule" class="level2">
+<h2 class="anchored" data-anchor-id="sec-the-gibbs-phase-rule">IV. The Gibbs Phase Rule</h2>
+<section id="generalized-system" class="level4">
+<h4 class="anchored" data-anchor-id="generalized-system">Generalized system</h4>
+<ul>
+<li>Now we consider <span class="math inline">\(J\)</span> different component system in <span class="math inline">\(K\)</span> different phases. Let <span class="math inline">\(N_j ^k\)</span> be number of particles of <span class="math inline">\(j\)</span>th component in <span class="math inline">\(k\)</span>th phase. To make this an intensive quantity, define <span class="math display">\[
+\frac{N_1 ^k}{N_j ^k} = c_1 ^k , \; \frac{N_2 ^k}{N_j  ^k} = c_2 ^k , \cdots
+\]</span> for a reference <span class="math inline">\(N_j ^k\)</span>.</li>
+<li>Then, the chemical potential depends as <span class="math display">\[
+\mu_j ^k \left (T,p,c_1 ^k , \cdots , c_{j-1}^{k} \right ).
+\]</span> So, we have <span class="math inline">\(2+(J-1)K\)</span> variables.</li>
+<li>To have chemical equilibrium, <span class="math display">\[
+\mu_j^{k=1} = \mu_j ^{k=2} = \cdots =  \mu_j ^{k=K}.
+\]</span> So, we have <span class="math inline">\(J(K-1)\)</span> constraints.</li>
+<li>Thus, we have <span class="math inline">\(2 + (J-1)K - J(K-1) = 2+J-K\)</span> degree of freedom. This is known as the <span class="c-red">Gibbs phase law</span>.</li>
+</ul>
+</section>
+<section id="example-of-gibbs-phase-law" class="level4">
+<h4 class="anchored" data-anchor-id="example-of-gibbs-phase-law">Example of Gibbs phase law</h4>
+<ul>
+<li>Take <span class="math inline">\(J=1\)</span>, <span class="math inline">\(K=1\)</span>. Then, by the Gibbs phase law, we have <span class="math inline">\(2\)</span> degree of freedom. To fully specify the system, we need two variables, e.g., <span class="math inline">\(T\)</span> and <span class="math inline">\(p\)</span>.</li>
+<li>Take <span class="math inline">\(J=1\)</span>, <span class="math inline">\(K=2\)</span>. Then, we have <span class="math inline">\(1\)</span> degree of freedom. This is indicated by a line, known as the phase boundary.</li>
+<li>Take <span class="math inline">\(J=1\)</span>, <span class="math inline">\(K=3\)</span>. Then, we have <span class="math inline">\(0\)</span> degree of freedom. Since there is no degree of freedom, it is only a point in the phase diagram, known as the triple point.</li>
+</ul>
+<div class="keywords">
+<p><em>Keywords:</em> Phase separation, Local and global stability of mixture</p>
+</div>
+</section>
+</section>
+<section id="sec-phase-separations" class="level2">
+<h2 class="anchored" data-anchor-id="sec-phase-separations">V. Phase Separations</h2>
+<section id="entropy-of-mixing" class="level4">
+<h4 class="anchored" data-anchor-id="entropy-of-mixing">Entropy of mixing</h4>
+<ul>
+<li><p>Now we handle mixture of several materials, and their phase seperation.</p></li>
+<li><p>A mixture is a system consisting of two or more different species (chemical components). Homogeneous mixture have uniform concentration, while heterogeneous mixture have different concentration.</p></li>
+<li><p>We use a lattice picture to describe the entropy of mixing. Here, we only consider binary mixture of A &amp; B.</p>
+<div id="fig-lattice-diagram-for-entropy-of-mixing" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lattice-diagram-for-entropy-of-mixing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/lattice-diagram-for-entropy-of-mixing.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lattice-diagram-for-entropy-of-mixing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12: Lattice diagram for entropy of mixing
+</figcaption>
+</figure>
+</div></li>
+<li><p>We need Helmholtz free energy <span class="math inline">\(F=E-TS\)</span>, so we look for <span class="math inline">\(\Delta S_\text{mix}\)</span>, <span class="math inline">\(\Delta E_\text{mix}\)</span>. Here, we should use the Boltzmann definition of entropy, <span class="math inline">\(s = k_B \ln \Omega\)</span>. Considering only the translation degree of freedom, <span class="math inline">\(\Omega_\text{AB} = n\)</span>, <span class="math inline">\(\Omega_{\text{A}} = n_\text{A}\)</span>, <span class="math inline">\(\Omega_\text{B} = n_\text{B}\)</span>.</p></li>
+<li><p>Define the volume fraction <span class="math inline">\(\phi\)</span> as <span class="math display">\[
+\phi_\text{A} = \frac{V_\text{A}}{V_\text{A} + V_\text{B}} , \quad \phi_B = \frac{V_\text{B}}{V_\text{A} + V_\text{B}}.
+\]</span> Then, we get <span class="math inline">\(n_\text{A} = n\phi_\text{A}\)</span> and <span class="math inline">\(n_\text{B} = n \phi_\text{B}\)</span>.</p></li>
+<li><p>Entropy change of mixing per component <span class="math inline">\(\text{A}\)</span> is <span class="math display">\[
+\begin{aligned}
+  \Delta s_\text{A} &amp;= k_B \ln \Omega_\text{AB} - k_B \ln \Omega_\text{A}\\
+  &amp;= k_B \ln \left (\frac{n}{n_\text{A}} \right ) = - k_B \ln \phi_\text{A}.
+\end{aligned}
+\]</span> So, <span class="math inline">\(\Delta S_\text{A} = n_\text{A} \Delta s_\text{A}= -n_\text{A} k_B \ln \phi_{\text{A}}\)</span>. Similarly, <span class="math inline">\(\Delta S_\text{B} = - n_\text{B} k_B \ln \phi_\text{B}\)</span>.</p></li>
+<li><p>To make this quantity intensively, divide with <span class="math inline">\(n\)</span>. Then, the entropy of mixing per molecule (or lattice) is <span class="math display">\[
+\Delta s_\text{mix} = \frac{\Delta S_\text{A} + \Delta S_\text{B}}{n} = - k_B \left ( \phi_\text{A}\ln \phi_\text{A} +\phi_\text{B} \ln \phi_\text{B} \right ).
+\]</span> Introducing <span class="math inline">\(\phi = \phi_\text{A} = 1 - \phi_\text{B}\)</span> for convenience, <span class="math display">\[
+\Delta s_{\text{mix}} = -k_B \left [ \phi \ln \phi + (1-\phi) \ln (1- \phi) \right ].
+\]</span></p></li>
+</ul>
+</section>
+<section id="energy-of-mixing" class="level4">
+<h4 class="anchored" data-anchor-id="energy-of-mixing">Energy of mixing</h4>
+<ul>
+<li>Now we also consider interaction energy. We have three types of interaction, <span class="math inline">\(\varepsilon_\text{AA}\)</span>, <span class="math inline">\(\varepsilon_\text{BB}\)</span>, and <span class="math inline">\(\varepsilon_\text{AB}\)</span>. Interaction energy of a component A molecule is given by <span class="math display">\[
+U_\text{A} = \varepsilon_\text{AA} \times P(\text{A}) + \varepsilon_{\text{AB}} \times P(\text{B}),
+\]</span> where <span class="math inline">\(P(\text{A})\)</span> is the probability of neighbor being A. Using <span class="math inline">\(\phi\)</span> defined above, <span class="math display">\[
+\begin{aligned}
+  U_\text{A} &amp;= \varepsilon_\text{AA} \phi_\text{A} + \varepsilon_\text{AB} \phi_\text{B}\\
+  U_\text{B} &amp;= \varepsilon_\text{AB} \phi_\text{A} + \varepsilon_\text{BB} \phi_\text{B}.
+\end{aligned}
+\]</span> Then, <span class="math display">\[
+\begin{aligned}
+  U &amp;= n_\text{A} \frac{z}{2} U_\text{A} + n_\text{A} \frac{z}{2} U_\text{B} \\
+  &amp;= \frac{z}{2} n\phi_\text{A} \left ( \varepsilon_\text{AA} \phi_\text{A} + \varepsilon_\text{AB} \phi_\text{B} \right ) + \frac{z}{2} n \phi_\text{B} \left (\varepsilon_\text{AB} \phi_\text{A} + \varepsilon_\text{BB} \phi_\text{B} \right )\\
+  &amp;= \frac{z}{2} n \left [ \varepsilon_\text{AA} \phi_\text{A}^2 + 2 \varepsilon_\text{AB}\phi_\text{A}\phi_\text{B} + \varepsilon_\text{BB}\phi_\text{B}^2 \right ]\\
+  &amp;= \frac{z}{2} n \left [ \varepsilon_\text{AA} \phi^2 + 2 \varepsilon_\text{AB} \phi (1-\phi) + \varepsilon_\text{BB}(1-\phi)^2 \right ].
+\end{aligned}
+\]</span> Here, <span class="math inline">\(z\)</span> is the <span class="c-red">coordination number</span>, which is the number of nearest neighbor surrounding a particle.</li>
+<li>Before mixing, we had <span class="math display">\[
+U_0 = \frac{z}{2} n_\text{A} \varepsilon_\text{AA} + \frac{z}{2} n_\text{B} \varepsilon_\text{BB}.
+\]</span></li>
+<li>Therefore, we get the difference of energy. <span class="math display">\[
+\begin{aligned}
+  \Delta U &amp;= U-U_0\\
+  &amp;= \frac{zn}{2} \left [ \varepsilon_\text{AA} \phi^2 + 2 \varepsilon_\text{AB} \phi(1-\phi) + \varepsilon_\text{BB}(1-\phi)^2 - \varepsilon_\text{AA} \phi - \varepsilon_\text{BB} (1-\phi) \right ]\\
+  &amp;= \frac{zn}{2} \left [ \varepsilon_\text{AA}\phi(\phi - 1) + 2 \varepsilon_\text{AB}\phi(1-\phi) + \varepsilon_\text{BB} (1-\phi)(-\phi) \right ]\\
+  &amp;= n \underbrace{\frac{z}{2} \left [ 2 \varepsilon_\text{AB} - \varepsilon_\text{AA} - \varepsilon_\text{BB} \right ]}_{:= k_B T \chi} \phi(1-\phi)\\
+  &amp;= nk_B T \chi \phi (1-\phi)
+\end{aligned}
+\]</span> Here, <span class="math inline">\(\chi\)</span> is a dimensionless quantity called the <span class="c-red">Flory-Huggins interaction parameter</span>.</li>
+</ul>
+</section>
+<section id="helmholtz-free-energy-of-mixing" class="level4">
+<h4 class="anchored" data-anchor-id="helmholtz-free-energy-of-mixing">Helmholtz free energy of mixing</h4>
+<ul>
+<li><p>Then, we get the Helmholtz free energy of mixing per site (molecule). <span class="math display">\[
+\begin{aligned}
+  \Delta F_\text{mix} &amp;= \Delta u_\text{mix} -  T \Delta s_\text{mix}\\
+  &amp;= k_B T \left [ \phi \ln \phi + (1-\phi) \ln (1-\phi) + \chi \phi (1-\phi) \right ]
+\end{aligned}
+\]</span></p></li>
+<li><p>For an ideal mixture with <span class="math inline">\(\chi = 0\)</span>, we have the following diagram.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/figure-1.svg" class="img-fluid figure-img"></p>
+<figcaption>Helmholtz free energy of mixing of an ideal mixture (<span class="math inline">\(\chi = 0\)</span>)</figcaption>
+</figure>
+</div>
+<p>So, the mixed state is always favored then the purely seperated state.</p></li>
+<li><p>On the other hand, neglecting <span class="math inline">\(\Delta S_\text{mix}\)</span>, <span class="math inline">\(\Delta F_\text{mix}\)</span> is determined by the sign of <span class="math inline">\(\chi\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/figure-2.svg" class="img-fluid figure-img"></p>
+<figcaption>Free energy of mixing without the entropy of mixing, for <span class="math inline">\(\chi &gt; 0\)</span> and <span class="math inline">\(\chi &lt; 0\)</span></figcaption>
+</figure>
+</div>
+<ul>
+<li>If <span class="math inline">\(\chi &gt; 0\)</span>, <span class="math inline">\(\varepsilon_{\text{AB}} &gt; \frac{\varepsilon_\text{AA} + \varepsilon_\text{BB}}{2}\)</span>. So, the seperated state is always favored.</li>
+<li>If <span class="math inline">\(\chi &lt; 0\)</span>, <span class="math inline">\(\varepsilon_\text{AB} &lt; \frac{\varepsilon_\text{AA} + \varepsilon_\text{BB}}{2}\)</span>. So, the mixed state is always favored.</li>
+</ul></li>
+</ul>
+</section>
+</section>
+<section id="sec-phase-diagram" class="level2">
+<h2 class="anchored" data-anchor-id="sec-phase-diagram">VI. Phase Diagram</h2>
+<section id="mixed-state" class="level4">
+<h4 class="anchored" data-anchor-id="mixed-state">Mixed state</h4>
+<ul>
+<li>Again, consider a binary mixture with two different possible phases. Let the overall initial homogeneous mixture have a concentration denoted as <span class="math inline">\(\phi_0\)</span>. The free energy of this completely mixed single phase state is <span class="math inline">\(F_\text{mix}(\phi_0)\)</span>.</li>
+<li>If the system phase-seperates, it splits into an <span class="math inline">\(\alpha\)</span>-phase and a <span class="math inline">\(\beta\)</span>-phase. Denote <span class="math inline">\(\phi_\alpha\)</span>, <span class="math inline">\(\phi_\beta\)</span> as the volume fraction of species A in the <span class="math inline">\(\alpha\)</span> phase and <span class="math inline">\(\beta\)</span> phase respectively.</li>
+<li>Next, we define the physical size of phases themselves relative to the whole system. Denote <span class="math inline">\(f_\alpha\)</span>, <span class="math inline">\(f_\beta\)</span> as the volume fraction of the system that is in the <span class="math inline">\(\alpha\)</span> phase and <span class="math inline">\(\beta\)</span> phase respectively. Because the system is split entirely into these two phases, <span class="math inline">\(f_\alpha + f_\beta = 1\)</span>.</li>
+<li>The total concentration of A in the whole system must equal the amount of A in the <span class="math inline">\(\alpha\)</span>-phase plus the amount of A in the <span class="math inline">\(\beta\)</span>-phase. <span class="math display">\[
+\begin{aligned}
+  \phi_0 &amp;= f_\alpha \phi_\alpha + f_\beta \phi_\beta\\
+  &amp;= f_\alpha \phi_\alpha + (1-f_\alpha)\phi_\beta\\
+  &amp;= f_\alpha (\phi_\alpha - \phi_\beta) + \phi_\beta
+\end{aligned}
+\]</span> So, we get <span class="math display">\[
+f_\alpha = \frac{\phi_0 - \phi_\beta}{\phi_\alpha -  \phi_\beta},
+\]</span> and also <span class="math display">\[
+f_\beta = 1 - f_\alpha = \frac{\phi_0 - \phi_\alpha}{\phi_\beta - \phi_\alpha}.
+\]</span></li>
+</ul>
+</section>
+<section id="free-energy-of-de-mixed-state" class="level4">
+<h4 class="anchored" data-anchor-id="free-energy-of-de-mixed-state">Free energy of de-mixed state</h4>
+<ul>
+<li><p>Now that we know how much of each phase we have, we can calculate the total free energy of this phase-seperated (de-mixed) state, denoted as <span class="math inline">\(F_{\alpha \beta} (\phi_0)\)</span>. The total free energy is simply the weighted average of free energies of individual phases <span class="math display">\[
+F_{\alpha \beta} (\phi_0) = f_\alpha F_\alpha + f_\beta F_\beta
+\]</span> where <span class="math inline">\(F_i = F(\phi_i)\)</span> is the free energy of a homogeneous mixture at concentration <span class="math inline">\(\phi_i\)</span>.</p></li>
+<li><p>Substituting the fractions, <span class="math display">\[
+F_{\alpha \beta} (\phi_0) = \frac{(\phi_\beta - \phi_0)F_\alpha + (\phi_0 - \phi_\alpha) F_\beta}{\phi_\beta - \phi_\alpha}.
+\]</span> This represents a straight line drawn between <span class="math inline">\((\phi_\alpha , F_\alpha)\)</span> and <span class="math inline">\((\phi_\beta , F_\beta)\)</span> on a <span class="math inline">\(F-\phi\)</span> diagram.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/figure-3.svg" class="img-fluid figure-img"></p>
+<figcaption>Phase-separated (de-mixed) state compared with the homogeneous mixture</figcaption>
+</figure>
+</div></li>
+<li><p>So, we can compare stability of de-mixed state and mixed state.</p></li>
+<li><p>But, this only tells about the ‘local’ stability. If <span class="math display">\[
+\frac{\partial^2 F_\text{mix}}{\partial \phi^2} &lt; 0,
+\]</span> the mixed state is locally unstable. If <span class="math display">\[
+\frac{\partial^2 F_\text{mix}}{\partial \phi^2} &gt; 0,
+\]</span> the mixed state is locally stable.</p></li>
+</ul>
+</section>
+<section id="stability-of-real-mixture" class="level4">
+<h4 class="anchored" data-anchor-id="stability-of-real-mixture">Stability of real mixture</h4>
+<ul>
+<li><p>Consider a real mixture with <span class="math inline">\(\chi &gt; 0\)</span>. If <span class="math inline">\(\chi &lt; 0\)</span>, the components prefer to mix, and no macroscopic phase seperation occurs.</p></li>
+<li><p>At sufficiently low temperature, the free energy of mixing curve <span class="math inline">\(\Delta F_\text{mix} - \phi\)</span> makes a double well.</p>
+<div id="fig-double-well-free-energy" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-double-well-free-energy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/double-well-free-energy.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-double-well-free-energy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13: Double well free energy
+</figcaption>
+</figure>
+</div></li>
+<li><p>Defining <span class="math inline">\(\phi'\)</span> and <span class="math inline">\(\phi''\)</span> at local minimums, we get the <span class="c-red">miscibility gap</span> <span class="math inline">\(\phi' &lt; \phi &lt; \phi''\)</span>. If <span class="math inline">\(\phi_\alpha\)</span> and <span class="math inline">\(\phi_\beta\)</span> falls inside this gap, the de-mixed state always have a lower free energy than the mixed state. Because thermodynamic systems naturally minimized their free energy, the mixture will spontaneously evolve into a de-mixed state composed of two distinct phases with concentrations <span class="math inline">\(\phi'\)</span> and <span class="math inline">\(\phi''\)</span>.</p></li>
+</ul>
+</section>
+<section id="sec-par-local-and-global-stability" class="level4">
+<h4 class="anchored" data-anchor-id="sec-par-local-and-global-stability">Local and global stability</h4>
+<ul>
+<li><p>While the common tangent line in <a href="#fig-double-well-free-energy" class="quarto-xref">Figure&nbsp;13</a> dictates the global equilibrium (the absolute lowest energy state), the path to get there depends on the local stability of the mixture, which is determined by the curvature of the free energy graph.</p></li>
+<li><p>We can consider two inflection points <span class="math inline">\(\phi_\text{sp} '\)</span> and <span class="math inline">\(\phi_\text{sp} ''\)</span> so that <span class="math display">\[
+\left . \left ( \frac{\partial^2 \Delta F_\text{mix}}{\partial \phi^2 } \right ) \right \vert_{\phi = \phi_\text{sp}',\phi_\text{sp}''} = 0.
+\]</span></p></li>
+<li><p>Outside the miscibility gap, the curve is convex, which means that the homogeneous mixture is the globally stable state.</p></li>
+<li><p>Between the tangent point and the inflection point, e.g., <span class="math inline">\(\phi' &lt; \phi &lt; \phi_\text{sp}'\)</span>, the curve is still convex. Here, the homogeneous state is locally stable. If a small fluctuation occurs, the free energy initially increases, pushing the system back into the mixed state. Phase seperation here requires a large fluctuation to overcome the barrier and reach the minimum on the common tangent line. This region is called the <span class="c-red">metastable region</span>.</p></li>
+<li><p>Between the two inflection points (<span class="math inline">\(\phi_\text{sp}' &lt; \phi &lt; \phi_\text{sp}''\)</span>), the curve is concave. The mixture is entirely unstable to any infinitesimal fluctuation. This is a process called <span class="c-red">spinodal decomposition</span>. Then the system will spontaneously seperate without any energy barrier.</p>
+<div id="fig-local-stability-and-concavity" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-local-stability-and-concavity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/local-stability-and-concavity.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-local-stability-and-concavity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14: Local stability and concavity
+</figcaption>
+</figure>
+</div></li>
+</ul>
+</section>
+<section id="phase-diagram" class="level4">
+<h4 class="anchored" data-anchor-id="phase-diagram">Phase diagram</h4>
+<ul>
+<li><p>We can map these boundaries onto a phase diagram plotting the interaction parameter <span class="math inline">\(\chi\)</span> agains the volume fraction <span class="math inline">\(\phi\)</span>.</p></li>
+<li><p>The <span class="c-red">binodal line</span> represents the coexistance curve. For a perfectly symmetric mixture, the common tangent line is completely horizontal, meaning the frist derivative of the free energy is zero. Outside the binodal line, the system is made of homogeneous mixed state, while the system is seperated into two coexisting phases inside the binodal line. <span class="math display">\[
+\frac{\partial \Delta F_\text{mix}}{\partial \phi} = \ln \phi - \ln(1-\phi) + \chi(1-2\phi) = 0
+\]</span></p>
+<p><span class="math display">\[
+\chi_b = \frac{1}{2\phi - 1} \ln \left ( \frac{\phi}{1-\phi} \right )
+\]</span></p></li>
+<li><p>The <span class="c-red">spinodal line</span> marks the inflection points where the second derivative is zero. Inside the spinodal line, the system is thermodynamically extremely unstable. Thus, there is a spontaneous phase seperation. <span class="math display">\[
+\frac{\partial^2 F}{\partial \phi^2} = \frac{1}{\phi} + \frac{1}{1-\phi} - 2\chi = 0
+\]</span></p>
+<p><span class="math display">\[
+\chi_s = \frac{1}{2} \left ( \frac{1}{\phi}+ \frac{1}{1-\phi} \right )
+\]</span></p></li>
+<li><p>The <span class="c-red">critical point</span> is the exact peak of the phase boundary where the binodal and spinodal lines merge. This can be found by finding the minimum of the spinodal curve. <span class="math display">\[
+\frac{\partial \chi_s}{\partial \phi} = 0\implies \phi_c = \frac{1}{2} \implies \chi_c = 2
+\]</span></p></li>
+<li><p>For <span class="math inline">\(\chi \le 2\)</span>, the components are completely miscible at all concentration.</p>
+<div id="fig-phase-diagram-chi-phi" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-phase-diagram-chi-phi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/phase-diagram-chi-phi.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-phase-diagram-chi-phi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15: Phase diagram <span class="math inline">\(\chi-\phi\)</span>
+</figcaption>
+</figure>
+</div></li>
+</ul>
+<div class="series-nav">
+<p><a href="../../../posts/thermal-statistical/tp-5-thermodynamic-potentials/index.html">← Part I, Chapter 5. Thermodynamic Potentials</a></p>
+<p><a href="../../../posts/thermal-statistical/index.html">Contents</a></p>
+<p><a href="../../../posts/thermal-statistical/tp-7-kinetic-theory/index.html">Part I, Chapter 7. Kinetic Theory →</a></p>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/rlaxoqls07\.github\.io\/physics-blog\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

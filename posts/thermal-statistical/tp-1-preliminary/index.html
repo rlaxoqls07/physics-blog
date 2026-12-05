@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Probability Theory, Binomial Distribution, Moments and Cumulants, Several Random Variables, and Central Limit Theorem.">
+
+<title>Preliminary – Taebin’s Physics Notes</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-571acde573a3a9828925b70c56ca5ce3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<!--
+  MathJax 3 configuration, loaded before Quarto's own MathJax script.
+  - `physics` gives \dd, \vb, \qty, \pdv, \dv, \ev, \bra, \ket, ... as in the LaTeX `physics` package.
+  - Site-wide macros go in `tex.macros` below (keep them in sync with tools/tikz-preamble.tex).
+-->
+<script>
+window.MathJax = {
+  loader: { load: ['[tex]/physics', '[tex]/mathtools', '[tex]/cancel'] },
+  tex: {
+    packages: { '[+]': ['physics', 'mathtools', 'cancel'] },
+    tags: 'none',
+    macros: {
+      Ham: '\\mathcal{H}',
+      Lag: '\\mathcal{L}',
+      Mid: '\\,\\middle|\\,',
+      R: '\\mathbb{R}',
+      C: '\\mathbb{C}',
+      Z: '\\mathbb{Z}',
+      ISO: '\\operatorname{ISO}',
+      tr: '\\operatorname{tr}',
+      sgn: '\\operatorname{sgn}',
+      // Thermal and Statistical Physics notes
+      // inexact differential, drawn with MathJax's own fonts like \\mathchar'26\\mkern-12mu d
+      dbar: '{\\,\\rlap{\\raise{0.55ex}{\\mkern3.5mu\\scriptstyle -}}d}',
+      mbf: ['\\mathbf{#1}', 1],
+      bm: ['\\boldsymbol{#1}', 1],
+      Tr: '\\operatorname{Tr}'
+    }
+  }
+};
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../../styles.css">
+<meta property="og:title" content="Preliminary – Taebin’s Physics Notes">
+<meta property="og:description" content="Probability Theory, Binomial Distribution, Moments and Cumulants, Several Random Variables, and Central Limit Theorem.">
+<meta property="og:site_name" content="Taebin’s Physics Notes">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Taebin’s Physics Notes</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../posts/thermal-statistical/index.html"> 
+<span class="menu-text">Thermal &amp; Statistical Physics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/rlaxoqls07/physics-blog"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../../index.xml"> <i class="bi bi-rss" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#sec-probability-theory" id="toc-sec-probability-theory" class="nav-link active" data-scroll-target="#sec-probability-theory">I. Probability Theory</a></li>
+  <li><a href="#sec-tp-binomial" id="toc-sec-tp-binomial" class="nav-link" data-scroll-target="#sec-tp-binomial">II. Binomial Distribution</a></li>
+  <li><a href="#sec-tp-moments-cumulants" id="toc-sec-tp-moments-cumulants" class="nav-link" data-scroll-target="#sec-tp-moments-cumulants">III. Moments and Cumulants</a></li>
+  <li><a href="#sec-several-random-variables" id="toc-sec-several-random-variables" class="nav-link" data-scroll-target="#sec-several-random-variables">IV. Several Random Variables</a></li>
+  <li><a href="#sec-tp-clt" id="toc-sec-tp-clt" class="nav-link" data-scroll-target="#sec-tp-clt">V. Central Limit Theorem</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Preliminary</h1>
+<p class="subtitle lead">Thermal and Statistical Physics · Part I, Chapter 1</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">Thermal and Statistical Physics</div>
+    <div class="quarto-category">Lecture Notes</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Probability Theory, Binomial Distribution, Moments and Cumulants, Several Random Variables, and Central Limit Theorem.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- Generated by tools/convert_thermal_statistical.py from the LaTeX notes; edit the source and re-run. -->
+<div class="keywords">
+<p><em>Keywords:</em> Thermodynamics</p>
+</div>
+<section id="why-thermodynamics" class="level4">
+<h4 class="anchored" data-anchor-id="why-thermodynamics">Why thermodynamics?</h4>
+<p>For <span class="math inline">\(N\)</span> particles, we need <span class="math inline">\(3N + 3N\)</span> information to get the motion of particles. When we are dealing with Avogadro numbers of particles, solving the canonical equation with <span class="math inline">\(6N\)</span> variables is unavailable, and more importantly unnecessary. Instead, we use <span class="math inline">\(p\)</span>, <span class="math inline">\(V\)</span>, <span class="math inline">\(T\)</span> to describe the macroscopic system.</p>
+<p>We first look for some historical development.</p>
+<ul>
+<li>Classical Mechanics
+<ul>
+<li>Classical mechancis was developed by Newton, Hamiltonian, Lagrangian, etc..</li>
+<li>We need <span class="math inline">\(6N\)</span> degree of freedom for <span class="math inline">\(N\)</span> particles.</li>
+<li>We solve canonical equation of motions <span class="math display">\[
+\dot{q_i} = \frac{\partial \Ham}{\partial p_i} , \quad \dot{p_i} = - \frac{\partial \Ham}{\partial q_i}
+\]</span> to know the trajectory of particles.</li>
+</ul></li>
+<li>Thermodynamics
+<ul>
+<li>Thermodynamics was developed by Clausius, Kelvin, Maxwell, Boltzmann, etc..</li>
+<li>We only use few variables <span class="math inline">\(p\)</span>, <span class="math inline">\(V\)</span>, <span class="math inline">\(T\)</span>, <span class="math inline">\(E\)</span>, <span class="math inline">\(W\)</span>, <span class="math inline">\(Q\)</span>, <span class="math inline">\(S\)</span>, etc..</li>
+<li>Thermodynamics follow the following laws: <span class="math display">\[
+dE = \dbar Q + \dbar W , \quad \Delta S \ge 0.
+\]</span></li>
+<li>How can we understand thermodynamic phenomena with classical mechanics? We need kinetic theory.</li>
+</ul></li>
+<li>Statistical Mechanics
+<ul>
+<li>Statistical mechanics was developed by Boltzmann, Gibbs, etc..</li>
+<li>We use probabilistic approach to analyze the motion of particles.</li>
+</ul></li>
+</ul>
+<div class="keywords">
+<p><em>Keywords:</em> Probability, Distribution, Binomial distribution, Stirling approximation</p>
+</div>
+</section>
+<section id="sec-probability-theory" class="level2">
+<h2 class="anchored" data-anchor-id="sec-probability-theory">I. Probability Theory</h2>
+<section id="different-types-of-probability" class="level4">
+<h4 class="anchored" data-anchor-id="different-types-of-probability">Different types of probability</h4>
+<ul>
+<li><span class="c-red">Experimental probability</span> is a relative frequency of an outcome out of <span class="math inline">\(N\)</span> trials so that <span class="math display">\[
+P_A = \lim_{N \to \infty} \frac{N_A}{N}.
+\]</span></li>
+<li><span class="c-red">Theoretical probability</span> is a theoretical estimate of probability based on uncertainty.</li>
+</ul>
+</section>
+<section id="theoretical-probability" class="level4">
+<h4 class="anchored" data-anchor-id="theoretical-probability">Theoretical Probability</h4>
+<ul>
+<li><span class="c-red">Discrete probability distribution</span>
+<ul>
+<li><span class="c-red">Normalization</span>: <span class="math display">\[
+\sum_i p_i = 1
+\]</span></li>
+<li><span class="c-red">Mean value</span> (expectation value, average): <span class="math display">\[
+\left &lt; x \right &gt; = \sum_i x_i p_i.
+\]</span></li>
+<li><span class="c-red">Squared mean</span>: <span class="math display">\[
+\left &lt; x^2 \right &gt; = \sum_i x_i ^2 p_i
+\]</span></li>
+<li>Any observable: <span class="math display">\[
+\left &lt; f \right &gt; = \sum_i f(x_i) p_i
+\]</span></li>
+</ul></li>
+<li><span class="c-red">Continuous probability distribution</span>
+<ul>
+<li>We denote the probability at continuous distribution as <span class="math display">\[
+p(x) dx = \text{prob} \left [ E \in [x , \, x+dx] \right ].
+\]</span></li>
+<li>Normalization: <span class="math display">\[
+\int p(x) dx = 1
+\]</span></li>
+<li>Mean value: <span class="math display">\[
+\left &lt; x \right &gt; = \int x p(x) dx
+\]</span></li>
+<li>Squared mean: <span class="math display">\[
+\left &lt; x^2 \right &gt; = \int x^2 p(x)dx
+\]</span></li>
+<li>Any observable: <span class="math display">\[
+\left &lt;f \right &gt; = \int f(x) p(x)dx
+\]</span></li>
+</ul></li>
+<li><span class="c-red">Variance, Standard deviation</span>
+<ul>
+<li>We can easily get that <span class="math inline">\(\left &lt; x - \left &lt;x \right &gt; \right &gt; = 0\)</span>. So, we need another way to determine how much the data is scattered.</li>
+<li>We define the variance as <span class="math inline">\(\sigma_x ^2 := \left &lt; \left ( x - \left &lt;x \right &gt; \right )^2 \right &gt; = \left &lt; x^2 \right &gt; - \left &lt; x \right &gt;^2\)</span>.</li>
+<li>We define the standard deviation as the square root of variance, i.e., <span class="math inline">\(\sigma_x\)</span>.</li>
+<li>Large variance (or standard deviation) means that the data is scattered a lot.</li>
+</ul></li>
+<li><span class="math inline">\(n\)</span>th moment: <span class="math display">\[
+\mu_n = \left &lt; x^n \right &gt; = \int x^n p(x) dx
+\]</span></li>
+<li>Linear transformation
+<ul>
+<li>Let’s define a new variable <span class="math inline">\(y := ax+b\)</span> where <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> are constant.</li>
+<li><span class="math inline">\(\left &lt; y \right &gt; = a \left &lt;x \right &gt; + b\)</span></li>
+<li><span class="math inline">\(\sigma_y ^2 = \left &lt; y^2 \right &gt; - \left &lt;y \right &gt;^2 = a^2 \sigma_x ^2\)</span></li>
+<li><span class="math inline">\(\sigma_y = |a| \sigma_x\)</span>.</li>
+</ul></li>
+</ul>
+</section>
+</section>
+<section id="sec-tp-binomial" class="level2">
+<h2 class="anchored" data-anchor-id="sec-tp-binomial">II. Binomial Distribution</h2>
+<section id="basics-of-binomial-distribution" class="level4">
+<h4 class="anchored" data-anchor-id="basics-of-binomial-distribution">Basics of binomial distribution</h4>
+<ul>
+<li>Suppose that we have <span class="math inline">\(N\)</span> Bernoulli trials<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, and end up with <span class="math inline">\(k\)</span> heads, <span class="math inline">\((N-k)\)</span> tails. <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> are the probability of having head and tail, respectively. The probability of having <span class="math inline">\(k\)</span> heads out of <span class="math inline">\(N\)</span> trials is given by <span id="eq-binomial-distribution"><span class="math display">\[
+P_N (k) = \binom{N}{k} p^k q^{N-k}.
+\tag{1}\]</span></span> This is called the <span class="c-red">binomial distribution</span>.</li>
+<li>Sum of <span class="math inline">\(P_N (k)\)</span> over all <span class="math inline">\(k\)</span> should be <span class="math inline">\(1\)</span>. <span class="math display">\[
+\sum_{k=0}^{N} P_N (k) = \sum_{k=0}^{N} \binom{N}{k} p^k q^{N-k} \underset{\begin{smallmatrix}
+    \text{Binomial}\\
+    \text{theorem}
+\end{smallmatrix}}{=} 1^N = 1
+\]</span></li>
+</ul>
+</section>
+<section id="mean-variance-of-binomial-distribution" class="level4">
+<h4 class="anchored" data-anchor-id="mean-variance-of-binomial-distribution">Mean, variance of binomial distribution</h4>
+<ul>
+<li>Mean
+<ul>
+<li>By definition, we get <span class="math display">\[
+\left &lt;k \right &gt; = \sum_{k=0}^{N} k \cdot P_N (k) = \sum_{k=0}^{N} k \cdot \binom{N}{k} p^k q^{N-k}.
+\]</span></li>
+<li>We can replace <span class="math inline">\(k p^k\)</span> with <span class="math inline">\(\left ( p \partial_p \right ) p^k\)</span>.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></li>
+<li>By direct calculation, we get <span class="math display">\[
+\left &lt; k \right &gt; = \left ( p \frac{\partial}{\partial p} \right ) \underbrace{\sum_{k=0}^{N} \binom{N}{k} p^k q^{N-k}}_{(p+q)^N} = Np (p+q)^{N-1} = Np
+\]</span></li>
+</ul></li>
+<li>Variance
+<ul>
+<li>By definition, we get <span class="math display">\[
+\left &lt; k^2 \right &gt; = \sum_{k=0}^{N} k^2 P_N (k).
+\]</span></li>
+<li>We can replace <span class="math inline">\(k^2 p^k\)</span> with <span class="math inline">\(\left ( p \partial_p \right )\left ( p \partial_p \right ) p^k\)</span>.</li>
+<li>By similar calculation, <span class="math display">\[
+\begin{aligned}
+  \left &lt; k^2 \right &gt; &amp;= \left ( p \frac{\partial}{\partial p} \right )\left ( p \frac{\partial}{\partial p} \right ) (p+q)^N\\
+  &amp;= \left ( p \frac{\partial}{\partial p} \right ) Np (p+q)^{N-1}\\
+  &amp;= Np + (Np)^2 - Np^2\\
+  &amp;= (Np)^2 + Nqp.
+\end{aligned}
+\]</span></li>
+<li>So, the variance of a binomial distribution is <span class="math inline">\(\sigma_k ^2 = \left &lt; k^2 \right &gt; - \left &lt;k \right &gt;^2 = Npq\)</span>.</li>
+</ul></li>
+<li>The ratio between <span class="math inline">\(\left &lt; k \right &gt;\)</span> and <span class="math inline">\(\sigma_k\)</span> becomes zero as <span class="math inline">\(N \to \infty\)</span>. <span class="math display">\[
+\frac{\sigma_k}{\left &lt;k \right &gt;} = \frac{\sqrt{Npq}}{Np} \sim \frac{1}{N^{1/2}} \underset{N \to \infty}{\longrightarrow} 0
+\]</span> This means that as <span class="math inline">\(N\)</span> increases, the probability distribution becomes extremely sharp around the mean value.</li>
+</ul>
+</section>
+<section id="approximation-to-continuous-distribution-for-n-to-infty" class="level4">
+<h4 class="anchored" data-anchor-id="approximation-to-continuous-distribution-for-n-to-infty">Approximation to continuous distribution for <span class="math inline">\(N \to \infty\)</span></h4>
+<ul>
+<li>As <span class="math inline">\(N \to \infty\)</span>, the distribution becomes extremely sharp, which makes it difficult to approximate it to a continuous distribution. Thus, we take logarithm to the binomial distribution, and make it much smoother and more slowly varying function.</li>
+<li>Using Taylor expansion around <span class="math inline">\(k = \bar{k}\)</span>, which is the peak of the distribution, <span id="eq-taylor-expansion-of-ln-p-n-k"><span class="math display">\[
+\ln P_N (k) = \ln P_N (\bar{k}) + \left . \frac{d}{dk} \ln P_N (k) \right \vert _{k = \bar{k}} (k - \bar{k}) + \left . \frac{1}{2} \frac{d^2}{dk^2} \ln P_N (k) \right \vert_{k = \bar{k}} (k - \bar{k})^2 + \cdots.
+\tag{2}\]</span></span></li>
+<li>Taking natural logarithm to <a href="#eq-binomial-distribution" class="quarto-xref">Eq.&nbsp;1</a>, <span class="math display">\[
+\ln P_N (k) = \ln N! - \ln k! - \ln (N-k)! +k\ln p + (N-k) \ln q.
+\]</span> Here is where we need <span class="c-red">Stirling approximation</span> to take derivative of <span class="math inline">\(\ln k!\)</span>.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></li>
+<li>Stirling approximation
+<ul>
+<li>Using gamma function, <span id="eq-n-factorial"><span class="math display">\[
+n! = \int_0 ^\infty dx \, x^n e^{-x} = \int _0 ^\infty dx \, e^{n \ln x - x}.
+\tag{3}\]</span></span></li>
+<li>Substitute <span class="math inline">\(y = x-n\)</span>. Then, <span class="math display">\[
+\begin{aligned}
+  n \ln x - x &amp;= n \ln (n+y) - (n+y)\\
+  &amp;= n \ln n \left ( 1 + \frac{y}{n} \right ) - (n+y)\\
+  &amp;= n \ln n + n \ln \left (1 + \frac{y}{n} \right ) - (n+y)\\
+  &amp;\approx n \ln n + n \left ( \frac{y}{n} - \frac{1}{2} \left ( \frac{y}{n} \right )^2 \right ) - (n+y)\\
+  &amp;= n \ln n -n - \frac{1}{2} \frac{y^2}{n}.
+\end{aligned}
+\]</span></li>
+<li>Substituting back to <a href="#eq-n-factorial" class="quarto-xref">Eq.&nbsp;3</a>, <span class="math display">\[
+n! = \int _0 ^\infty dx \, e^{n \ln x - x} = e^{n \ln n - n} \int_{-\infty}^{\infty} dy \, e^{- \frac{1}{2} \frac{y^2}{n}}.
+\]</span> Here, the original lower limit of the integral is <span class="math inline">\(x=0\)</span>, which means the correct lower limit for <span class="math inline">\(y\)</span> should be <span class="math inline">\(-n\)</span>. However, as <span class="math inline">\(n\)</span> becomes large, we can extend it to <span class="math inline">\(-\infty\)</span> base on the peakedness of the integrand.</li>
+<li>Using the Gaussian integral <span class="math display">\[
+\int_{-\infty}^\infty dy \, e^{- \frac{1}{2} \frac{y^2}{n}} = \sqrt{2\pi n},
+\]</span> we get that <span class="math inline">\(n! = \sqrt{2\pi n} \, e^{n \ln n - n}\)</span>.</li>
+<li>Taking natural logarithm, the Stirling approximation says that <span class="math display">\[
+\ln n! \approx n \ln n - n + \frac{1}{2} \ln (2\pi n) \quad \text{for $n \gg 1$.}
+\]</span></li>
+<li>We also get that <span class="math display">\[
+\frac{\partial}{\partial n} \ln n! \approx \ln n.
+\]</span></li>
+</ul></li>
+<li>Getting back to <span class="math inline">\(\ln P_N (k)\)</span>, <span id="eq-derivative-of-ln-p-n-k"><span class="math display">\[
+\frac{d}{dk} \ln P_N (k) = \left . \left ( - \ln k + \ln (N-k) + \ln p - \ln q \right ) \right \vert _{k = \bar{k}} = 0,
+\tag{4}\]</span></span> since <span class="math inline">\(\bar{k}\)</span> is the peak of the distribution.</li>
+<li>Then, we easily get <span id="eq-bar-k-k"><span class="math display">\[
+\bar{k} = Np = \left &lt; k \right &gt;.
+\tag{5}\]</span></span></li>
+<li>By taking derivative of <a href="#eq-derivative-of-ln-p-n-k" class="quarto-xref">Eq.&nbsp;4</a>, <span id="eq-double-derivative-of-ln-p-n-k"><span class="math display">\[
+\begin{aligned}
+  \frac{d^2}{dk^2} \ln P_N (k) = \left . \left ( - \frac{1}{k} - \frac{1}{N-k} \right ) \right \vert _{k = \bar{k}} &amp;= - \frac{N}{\bar{k} (N - \bar{k})}\\
+  &amp;= - \frac{N}{Np \cdot N(1-p)} =  - \frac{1}{Npq} = - \frac{1}{\sigma^2}.
+\end{aligned}
+\tag{6}\]</span></span> Here, we used the result of <a href="#eq-bar-k-k" class="quarto-xref">Eq.&nbsp;5</a>.</li>
+<li>Inserting <a href="#eq-derivative-of-ln-p-n-k" class="quarto-xref">Eq.&nbsp;4</a> and <a href="#eq-double-derivative-of-ln-p-n-k" class="quarto-xref">Eq.&nbsp;6</a> to <a href="#eq-taylor-expansion-of-ln-p-n-k" class="quarto-xref">Eq.&nbsp;2</a>, we get the Taylor expansion of <span class="math inline">\(\ln P_N (k)\)</span> as <span class="math display">\[
+\ln P_N (k) \approx \ln P_N (\bar{k}) + 0 - \frac{1}{2 \sigma^2} (k - \bar{k})^2 + \cdots.
+\]</span> Thus, we get <span class="math display">\[
+P_N (k) = C \cdot e^{- \frac{(k - \bar{k})^2}{2 \sigma^2}}.
+\]</span> <span class="math inline">\(C\)</span> can be determined by normalization. <span class="math display">\[
+\int_{-\infty}^\infty P_N (k) dk = C \sqrt{2\pi \sigma^2} = 1
+\]</span></li>
+<li><span class="c-red">The approximation of binomial distribution at <span class="math inline">\(n \to \infty\)</span> is the Gaussian distribution</span> <span class="math display">\[
+P_N (k) = \frac{1}{\sqrt{2\pi \sigma^2}} e^{- \frac{(k - \bar{k})^2}{2\sigma^2}}.
+\]</span></li>
+</ul>
+<div class="keywords">
+<p><em>Keywords:</em> Moment, Cumulant</p>
+</div>
+</section>
+</section>
+<section id="sec-tp-moments-cumulants" class="level2">
+<h2 class="anchored" data-anchor-id="sec-tp-moments-cumulants">III. Moments and Cumulants</h2>
+<section id="moment" class="level4">
+<h4 class="anchored" data-anchor-id="moment">Moment</h4>
+<ul>
+<li><p>Moment is the expectation value of powers of random variable: <span class="math display">\[
+\mu_n = \left &lt; x^n \right &gt; = \int dx \, x^n p(x).
+\]</span></p></li>
+<li><p>The <span class="c-red">moment generating function</span> is defined as the following. <span class="math display">\[
+\tilde{p}(k) = \left &lt; e^{-ikx} \right &gt; = \int dx \, e^{-ikx} p(x).
+\]</span></p></li>
+<li><p>It’s natural to think of the inverse calculation: <span class="math display">\[
+p(x) = \frac{1}{2\pi} \int dk \, e^{ikx} \tilde{p}(k).
+\]</span><a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p></li>
+<li><p>To find the moment, we expand <span class="math inline">\(\tilde{p}(k)\)</span> in <span class="math inline">\(k\)</span>th powers. <span class="math display">\[
+\tilde{p}(k) = \left &lt; \sum_{n=0}^{\infty} \frac{(-ik)^n}{n!} x^n \right &gt; = \sum_{n=0}^{\infty} \frac{(-ik)^n}{n!} \left &lt;x^n \right &gt;
+\]</span></p>
+<p><span class="math display">\[
+\left &lt;x^n \right &gt; = \left . \frac{\partial^n}{\partial (-ik)^n} \tilde{p}(k) \right \vert _{k=0}
+\]</span></p></li>
+</ul>
+</section>
+<section id="cumulant" class="level4">
+<h4 class="anchored" data-anchor-id="cumulant">Cumulant</h4>
+<ul>
+<li><span class="c-red">Cumulant</span> of a probability distribution is a quantity that provide an alternative to the moment of the distribution.</li>
+<li>Cumulant of a random variable is defined using the <span class="c-red">cumulant generating function</span>, which is the natural logarithm of the moment generating function: <span class="math display">\[
+\ln \tilde{p}(k) = \ln \left &lt; e^{-ikx} \right &gt; = \sum_{n=0}^{\infty} \frac{(-ik)^n}{n!} \left &lt;x^n \right &gt;_c.
+\]</span></li>
+<li>Similar to <span class="math inline">\(\left &lt; x^n \right &gt;\)</span>, we can get the <span class="math inline">\(n\)</span>th cumulant as <span class="math display">\[
+\left &lt;x^n \right &gt;_c = \left . \frac{\partial^n}{\partial (-ik)^n} \ln \tilde{p}(k) \right \vert _{k=0}
+\]</span></li>
+<li>First cumulant <span class="math display">\[
+\left &lt; x^1 \right &gt;_c = \left .  \frac{\partial}{\partial (-ik)} \ln \tilde{p}(k)  \right \vert _{k=0} = \frac{\tilde{p}' (0)}{\tilde{p}(0) = 1} = \left &lt; x^1 \right &gt;
+\]</span> is the mean of the distribution.</li>
+<li>Second cumulant <span class="math display">\[
+\left &lt; x^2 \right &gt;_c = \frac{\partial^2}{\partial (-ik)^2} \ln \tilde{p}(k) = \frac{\partial}{\partial (-ik)} \left ( \frac{\tilde{p}' (k)}{\tilde{p}(k)} \right ) = \left . \frac{\tilde{p}''}{\tilde{p}} - \frac{\tilde{p}'^2}{\tilde{p}^2} \right \vert _{k=0} = \left &lt; x^2 \right &gt; - \left &lt; x \right &gt;^2
+\]</span> is the variance of the distribution.</li>
+<li>Third cumulant <span class="math display">\[
+\begin{aligned}
+  \left &lt; x^3 \right &gt;_c &amp;= \left . \frac{\partial}{\partial (-ik)} \left ( \frac{\tilde{p}''}{\tilde{p}} - \frac{\tilde{p}'^2}{\tilde{p}^2} \right ) \right \vert _{k=0} = \left . \frac{\tilde{p}'''}{\tilde{p}} - \frac{3 \tilde{p}'' \tilde{p}'}{\tilde{p}^2} + \frac{2 \tilde{p}'^3}{\tilde{p}^3} \right \vert _{k=0}\\
+  &amp;= \left &lt; x^3 \right &gt; - 3 \left &lt; x^2 \right &gt; \left &lt; x \right &gt; + 2 \left &lt; x \right &gt;^3
+\end{aligned}
+\]</span> represents the skewness of the distribution.</li>
+</ul>
+</section>
+<section id="cumulant-of-gaussian-distribution" class="level4">
+<h4 class="anchored" data-anchor-id="cumulant-of-gaussian-distribution">Cumulant of Gaussian distribution</h4>
+<ul>
+<li>Consider the Gaussian distribution <span class="math display">\[
+p(x) = \frac{1}{\sqrt{2\pi \sigma^2}} \exp \left ( - \frac{\left (x - \mu \right )^2}{2 \sigma^2} \right ).
+\]</span> We can calculate the cumulant of this distribution.</li>
+<li>The moment generating function is <span class="math display">\[
+\begin{aligned}
+  \tilde{p}(k) &amp;= \int dx e^{-ikx} p(x)\\
+  &amp;= \frac{1}{\sqrt{2\pi \sigma^2}} \int dx \, e^{-ikx} e^{- \frac{(x - \mu)^2}{2\sigma^2}}\\
+  &amp;= \frac{1}{\sqrt{2\pi \sigma^2}} \int dy \, e^{-ik(y + \mu)} e^{- \frac{y^2}{2\sigma^2}}\\
+  &amp;= \frac{1}{\sqrt{2\pi \sigma^2}} e^{-ik \mu} \int dy \, \exp \left ( - \frac{1}{2\sigma^2} \left ( y^2 + 2 \sigma^2 iky + (\sigma^2 ik )^2 \right ) - \frac{\sigma^2 k^2}{2} \right )\\
+  &amp;= e^{-ik\mu} e^{- \frac{\sigma^2 k^2}{2}}.
+\end{aligned}
+\]</span></li>
+<li>Then, the cumulant generating function is <span class="math display">\[
+\ln \tilde{p}(k) = - ik\mu - \frac{\sigma^2 k^2}{2}.
+\]</span></li>
+<li>So, we get all the cumulants. <span class="math display">\[
+\left &lt;x^1 \right &gt;_c = \mu , \quad \left &lt; x^2 \right &gt;_c = \sigma^2 , \quad \left &lt; x^m \right &gt;_c = 0 \;\text{for all $m&gt;2$}.
+\]</span></li>
+</ul>
+</section>
+</section>
+<section id="sec-several-random-variables" class="level2">
+<h2 class="anchored" data-anchor-id="sec-several-random-variables">IV. Several Random Variables</h2>
+<section id="several-random-variables" class="level4">
+<h4 class="anchored" data-anchor-id="several-random-variables">Several random variables</h4>
+<ul>
+<li>Now we deal with several random variables: <span class="math display">\[
+\mbf{x} = (x_1 , \, \cdots , \, x_N).
+\]</span></li>
+<li>The probability density function is given by <span class="math display">\[
+p(\mbf{x}) = \text{prob} \left [ E \in [\mbf{x} , \, \mbf{x} + d \mbf{x} ] \right ].
+\]</span></li>
+</ul>
+</section>
+<section id="generating-functions" class="level4">
+<h4 class="anchored" data-anchor-id="generating-functions">Generating functions</h4>
+<ul>
+<li>We can define the moment generating function as <span class="math display">\[
+\tilde{p} (\mbf{k}) = \tilde{p}(k_1 , \, \cdots , \, k_N) = \int dx_1 \cdots dx_N e^{-i(k_1 x_1 + \cdots + k_N x_N)} p(x_1 , \, \cdots , \, x_N).
+\]</span> The arbitrary moment is <span class="math display">\[
+\begin{aligned}
+  \left &lt; x_1 ^{m_1} \cdots x_N ^{m_N} \right &gt; &amp;= \int dx_1 \cdots dx_N \left (x_1 ^{m_1} \cdots x_N ^{m_N} \right ) p(x_1 , \, \cdots , \, x_N)\\
+  &amp;= \left . \partial_{-ik_1}^{m_1} \cdots \partial_{-ik_N}^{m_N} \,  \tilde{p} (\mbf{k}) \right \vert _{\mbf{k} = 0} .
+\end{aligned}
+\]</span></li>
+<li>We can also define the cumulant generating function by taking natural logarithm. The arbitrary cumulant is <span class="math display">\[
+\left &lt; x_1 ^{m_1} \cdots x_N ^{m_N} \right &gt;_c = \left . \partial_{-ik_1}^{m_1} \cdots \partial_{-ik_N}^{m_N} \,  \ln \tilde{p} (\mbf{k}) \right \vert _{\mbf{k} = 0} .
+\]</span></li>
+<li>For example, we can calculate <span class="math inline">\(\left &lt; x_1 x_2 \right &gt;_c\)</span>. <span class="math display">\[
+\begin{aligned}
+  \left &lt; x_1 x_2 \right &gt;_c &amp;= \frac{\partial}{\partial (-ik_1)} \frac{\partial}{\partial(-ik_2)} \, \ln \tilde{p}(\mbf{k})\\
+  &amp;= \left . \frac{\left ( \partial_{-ik_1} \partial_{-ik_2} \, \tilde{p}(\mbf{k}) \right )}{\tilde{p}(\mbf{k})} - \frac{\left ( \partial_{-ik_1} \tilde{p}(\mbf{k}) \right ) \left ( \partial_{-ik_2} \tilde{p}(\mbf{k}) \right )}{\tilde{p}(\mbf{k})^2} \right \vert _{\mbf{k}=0}\\
+  &amp;= \left &lt; x_1 x_2 \right &gt; - \left &lt; x_1 \right &gt;\left &lt; x_2 \right &gt;
+\end{aligned}
+\]</span> This is the <span class="c-red">covariance</span>.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></li>
+</ul>
+</section>
+<section id="statistical-independence" class="level4">
+<h4 class="anchored" data-anchor-id="statistical-independence">Statistical independence</h4>
+<ul>
+<li>Suppose that we have <span class="math inline">\(N\)</span> random variables <span class="math inline">\((x_1 , \, \cdots , \, x_N)\)</span>. Suppose that we can divide these variables into two groups: <span class="math inline">\(A = (x_1 , \, \cdots , \, x_s)\)</span> and <span class="math inline">\(B = (x_{s+1} , \, \cdots , \, x_N)\)</span>. Considering <span class="c-red">statistical independency</span> of these two groups, we get the conditional probability as <span class="math display">\[
+p(x_1 , \, \cdots , \, x_s | x_{s+1} , \, \cdots , \, x_N) \underset{\begin{smallmatrix}
+    \text{Bayes'}\\
+    \text{theorem}
+\end{smallmatrix}}{=} \frac{p(x_1 , \, \cdots , \, x_N)}{p(x_{s+1} , \, \cdots , \, x_N)} \underset{\begin{smallmatrix}
+    \text{Statistical}\\
+    \text{independence}
+\end{smallmatrix}}{=} p(x_1 , \, \cdots , \, x_s).
+\]</span></li>
+<li>If all <span class="math inline">\(x_i\)</span>s are statistically independent, <span class="math display">\[
+p(x_1 , \, \cdots , \, x_N) = p_1 (x_1) p_2 (x_2) \cdots p_N (x_N) = \prod_{\alpha = 1}^{N} p_\alpha (x_\alpha).
+\]</span> There is no need for different variables to follow the same distribution, so we use <span class="math inline">\(p_i\)</span>s for each <span class="math inline">\(x_i\)</span>s.</li>
+<li>Consider the moment generating function with statistical independence of all variables. <span class="math display">\[
+\begin{aligned}
+  \tilde{p}(k_1 , \, \cdots , \, k_N) &amp;= \int \prod_{\alpha = 1}^{N} \left ( dx_\alpha e^{-ik_\alpha x_\alpha }\right ) p(x_1 , \, \cdots , \, x_N)\\
+  &amp; = \int \prod_{\alpha = 1}^N \left ( dx_\alpha e^{-ik_\alpha x_\alpha } p_\alpha (x_\alpha) \right ) = \prod_{\alpha=1}^N \tilde{p}_\alpha (k_\alpha)
+\end{aligned}
+\]</span> We can Fourier transform each variables individually.</li>
+<li>Then, the cumulant generating function is the following. <span class="math display">\[
+\ln \tilde{p} (k_1 , \, \cdots , \, k_N) = \sum_{\alpha=1}^N \ln \tilde{p}_\alpha (k_\alpha)
+\]</span></li>
+<li>Considering statistical independence, we can easily calculate moment and cumulant. For example, arbitrary moment can be calculated as the following. <span class="math display">\[
+\begin{aligned}
+  \left &lt;x_1 ^{m_1} \cdots x_N ^{m_N} \right &gt; &amp;= \partial_{-ik_1}^{m_1} \cdots \partial_{-ik_N}^{m_N} \prod_{\alpha=1}^N \tilde{p}_\alpha (k_\alpha)\\
+  &amp;= \partial_{-ik_1}^{m_1}\tilde{p}_1 (k_1) \cdots \partial_{-ik_N}^{m_N}\tilde{p}_N (k_N)\\
+  &amp;= \left &lt; x_1 ^{m_1} \right &gt; \cdots \left &lt; x_N ^{m_N} \right &gt;
+\end{aligned}
+\]</span> More interestingly, the cumulant containing more than one variable is calculated as the following. <span class="math display">\[
+\left &lt;x_1 ^{m_1} \cdots x_N ^{m_N} \right &gt;_c = \partial_{-ik_1}^{m_1} \cdots \partial_{-ik_N}^{m_N} \sum_{\alpha=1}^N \ln \tilde{p}_\alpha (k_\alpha) = 0
+\]</span> The cumulant is not zero only when there is only one variable, e.g., <span class="math inline">\(\left &lt; x_2 ^3 \right &gt;_c\)</span>. Any cross cumulant is zero.</li>
+</ul>
+</section>
+</section>
+<section id="sec-tp-clt" class="level2">
+<h2 class="anchored" data-anchor-id="sec-tp-clt">V. Central Limit Theorem</h2>
+<section id="introduction" class="level4">
+<h4 class="anchored" data-anchor-id="introduction">Introduction</h4>
+<ul>
+<li>Can we connect thermodynamics and statistical theorems?</li>
+<li>This is possible because we only consider a system with <span class="c-red">large number</span> of particles.</li>
+</ul>
+</section>
+<section id="arbitrary-distribution-to-gaussian-distribution" class="level4">
+<h4 class="anchored" data-anchor-id="arbitrary-distribution-to-gaussian-distribution">Arbitrary distribution to Gaussian distribution</h4>
+<ul>
+<li>Consider <span class="math inline">\(N\)</span> random variables, selected from unknown distribution <span class="math inline">\(p(x_1 , \, \cdots , \, x_N)\)</span>. Adding some considerations that these variables are all statistically independent, and they are identically distributed, we can say that <span class="math display">\[
+  p(x_1 , \, \cdots , \, x_N) \underset{\begin{smallmatrix}
+      \text{statistically}\\
+      \text{independent}
+  \end{smallmatrix}}{=} p_1 (x_1) \cdots p_N (x_N) \underset{\begin{smallmatrix}
+  \text{identically}\\
+  \text{distributed}
+\end{smallmatrix}}{=} p(x_1) \cdots p(x_N).
+\]</span> We call these two conditions as <span class="c-red">i.i.d</span>, meaning independent, identically distributed.</li>
+<li>Consider another random variable <span class="math inline">\(X = \sum_{i=1}^{N} x_i\)</span>. Can we find the probability distribution function of <span class="math inline">\(X\)</span>, i.e., <span class="math inline">\(p(X)\)</span>?</li>
+<li>By definition, the moment generating function is <span class="math display">\[
+\tilde{p}(k) = \left &lt; e^{-ikX} \right &gt; = \left &lt; e^{-ik \sum_{\alpha=1}^N x_\alpha} \right &gt; = \tilde{p} (k_1 = k , \, k_2 = k , \, \cdots , \, k_N = k).
+\]</span> The cumulant generating function is <span class="math display">\[
+\ln \tilde{p}(k) = \ln \left &lt; e^{-ikX} \right &gt; = \sum_{n=1}^{N} \frac{(-ik)^n}{n!} \left &lt; X^n \right &gt;_c.
+\]</span></li>
+<li>We can calculate first and second cumulant. <span class="math display">\[
+\begin{aligned}
+  \left &lt; X \right &gt;_c &amp;= \left &lt; \sum_{i=1}^{N} x_i \right &gt;_c = \sum_{i=1}^{N} \left &lt; x_i \right &gt;_c\\
+  \left &lt; X^2 \right &gt;_c &amp;= \left &lt; \left ( \sum_{i=1}^{N} x_i \right )^2 \right &gt;_c = \sum_{i,j =1}^{N} \left &lt; x_i x_j \right &gt;_c = \sum_{i=1}^{N} \left &lt; x_i ^2 \right &gt;_c
+\end{aligned}
+\]</span> We can also calculate the <span class="math inline">\(n\)</span>-th cumulant. <span class="math display">\[
+\begin{aligned}
+  \left &lt; X^m \right &gt;_c &amp;= \left &lt; \left ( \sum_{i=1}^{N} x_i \right )^m \right &gt;_c \underset{\begin{smallmatrix}
+      \text{statistically}\\
+      \text{independent}
+  \end{smallmatrix}}{=} \left &lt; x_1 ^m \right &gt;_c + \cdots + \left &lt; x_N ^m \right &gt;_c \underset{\begin{smallmatrix}
+  \text{identically}\\
+  \text{distributed}
+\end{smallmatrix}}{=} N \left &lt; x^m \right &gt;_c
+\end{aligned}
+\]</span></li>
+<li>Introduce new variable <span class="math inline">\(y = (X - N\left &lt; x \right &gt;) / \sqrt{N}\)</span>. Then, we can calculate first, second, and <span class="math inline">\(m\)</span>-th cumulant for <span class="math inline">\(m&gt;2\)</span>. <span class="math display">\[
+\begin{aligned}
+  \left &lt; y \right &gt;_c &amp;= \frac{\left &lt;X \right &gt; - N \left &lt;x \right &gt;}{N^{1/2}} = 0\\
+  \left &lt; y^2 \right &gt;_c &amp;= \frac{\left &lt;X^2 \right &gt;_c}{N} = \frac{N \left &lt; x^2 \right &gt;_c}{N} = \left &lt; x^2 \right &gt;_c\\
+  \left &lt; y^m \right &gt;_c &amp;= \frac{\left &lt;X^m \right &gt;_c }{N^{m/2}} =  \frac{N \left &lt; x^m \right &gt;_c}{N^{m/2}} \sim N^{1 - \frac{m}{2}}
+\end{aligned}
+\]</span> As <span class="math inline">\(N \to \infty\)</span>, we can find that <span class="math inline">\(\left &lt;y^m \right &gt;_c \to 0\)</span> for <span class="math inline">\(m&gt;2\)</span>.</li>
+<li>Thus, we have <span class="math inline">\(\left &lt; y \right &gt;_c = 0\)</span>, <span class="math inline">\(\left &lt; y^2 \right &gt;_c = \left &lt; x^2 \right &gt;_c\)</span>, and <span class="math inline">\(\left &lt; y^m \right &gt;_c = 0\)</span> for <span class="math inline">\(m&gt;2\)</span>. This is interestingly the characteristics of Gaussian distribution.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> Thus, we can say that <span class="math display">\[
+p(y) = \frac{1}{\sqrt{2\pi \sigma_y ^2}} e^{- \frac{y^2}{2\sigma_y ^2}}\quad \text{with $\sigma_y ^2 = \left &lt; x^2 \right &gt;_c$.}
+\]</span></li>
+<li>Even without prior knowledge of the underlying distribution <span class="math inline">\(p(x_1 , \, \cdots , \, x_N)\)</span>, the i.i.d condition ensures that the distribution becomes Gaussian in the large <span class="math inline">\(N\)</span> limit (<span class="math inline">\(N \gg 1\)</span>). This is called the <span class="c-red">central limit theorem</span>.</li>
+<li><span class="c-green">Weak independence</span> in variables is also allowed, i.e., covariance decay fast enough, but we do not learn about this in this course.</li>
+</ul>
+<div class="series-nav">
+<p><a href="../../../posts/thermal-statistical/index.html">Contents</a></p>
+<p><a href="../../../posts/thermal-statistical/tp-2-thermodynamic-laws/index.html">Part I, Chapter 2. Thermodynamic Laws →</a></p>
+</div>
+
+
+</section>
+</section>
+
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>A Bernoulli trial (or binomial trial) is a random experiment with exactly two possible outcomes, “success” and “failure”.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>We use the notation <span class="math inline">\(\partial_x\)</span> instead of <span class="math inline">\(\frac{\partial}{\partial x}\)</span> when there is a limitation in the space.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>The gamma function, Laplace’s method, and Stirling’s formula with its first correction are treated in appendix B.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>This is actually the Fourier transform.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>For two jointly distributed random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> with finite second moment, the covariance is defined as <span class="math display">\[
+\text{cov}(X , \, Y) := \left &lt; \left (X - \left &lt; X \right &gt; \right ) \left ( Y - \left &lt; Y \right &gt; \right ) \right &gt;.
+\]</span> It’s easy to show that <span class="math display">\[
+\text{cov}(X , \, Y) = \left &lt;XY \right &gt; - \left &lt;X \right &gt; \left &lt; Y \right &gt;
+\]</span> from the definition.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>This is not rigorous enough because there might be some other distribution whose cumulant over second order vanish. However, the Marcinkiewicz’s theorem or Pawula’s theorem guarantees that the Gaussian distribution is the unique distribution whose cumulant vanishes for degree strictly bigger than <span class="math inline">\(2\)</span>.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/rlaxoqls07\.github\.io\/physics-blog\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

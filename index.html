@@ -120,7 +120,13 @@ window.MathJax = {
       Z: '\\mathbb{Z}',
       ISO: '\\operatorname{ISO}',
       tr: '\\operatorname{tr}',
-      sgn: '\\operatorname{sgn}'
+      sgn: '\\operatorname{sgn}',
+      // Thermal and Statistical Physics notes
+      // inexact differential, drawn with MathJax's own fonts like \\mathchar'26\\mkern-12mu d
+      dbar: '{\\,\\rlap{\\raise{0.55ex}{\\mkern3.5mu\\scriptstyle -}}d}',
+      mbf: ['\\mathbf{#1}', 1],
+      bm: ['\\boldsymbol{#1}', 1],
+      Tr: '\\operatorname{Tr}'
     }
   }
 };
@@ -182,6 +188,10 @@ window.Quarto = {
 <span class="menu-text">Posts</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./posts/thermal-statistical/index.html"> 
+<span class="menu-text">Thermal &amp; Statistical Physics</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./about.html"> 
 <span class="menu-text">About</span></a>
   </li>  
@@ -211,7 +221,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(1)</span></div><div class="category" data-category="R2VuZXJhbCUyMFJlbGF0aXZpdHk=">General Relativity <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TGVjdHVyZSUyME5vdGVz">Lecture Notes <span class="quarto-category-count">(1)</span></div></div></div>
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(2)</span></div><div class="category" data-category="R2VuZXJhbCUyMFJlbGF0aXZpdHk=">General Relativity <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TGVjdHVyZSUyME5vdGVz">Lecture Notes <span class="quarto-category-count">(2)</span></div><div class="category" data-category="VGhlcm1hbCUyMGFuZCUyMFN0YXRpc3RpY2FsJTIwUGh5c2ljcw==">Thermal and Statistical Physics <span class="quarto-category-count">(1)</span></div></div></div>
 <!-- main -->
 <main class="content column-page-left" id="quarto-document-content" tabindex="-1">
 
@@ -246,7 +256,41 @@ window.Quarto = {
     </div>
 </div>
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="R2VuZXJhbCUyMFJlbGF0aXZpdHklMkNMZWN0dXJlJTIwTm90ZXM=" data-listing-date-sort="1788220800000" data-listing-file-modified-sort="1796496188729" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1789">
+<div class="quarto-post image-right" data-index="0" data-categories="VGhlcm1hbCUyMGFuZCUyMFN0YXRpc3RpY2FsJTIwUGh5c2ljcyUyQ0xlY3R1cmUlMjBOb3Rlcw==" data-listing-date-sort="1796428800000" data-listing-file-modified-sort="1796497931458" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="856">
+<div class="thumbnail"><a href="./posts/thermal-statistical/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
+
+<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/thermal-statistical/index.html" class="no-external-icon">Thermal and Statistical Physics</a>
+</h3>
+<div class="listing-subtitle">
+<a href="./posts/thermal-statistical/index.html" class="no-external-icon">Lecture notes for PH.30011 Thermal Physics and PH.30012 Statistical Physics, KAIST, 2026</a>
+</div>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('VGhlcm1hbCUyMGFuZCUyMFN0YXRpc3RpY2FsJTIwUGh5c2ljcw=='); return false;">Thermal and Statistical Physics</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('TGVjdHVyZSUyME5vdGVz'); return false;">Lecture Notes</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/thermal-statistical/index.html" class="no-external-icon">
+<p>Part I, Thermodynamics: probability, the laws of thermodynamics, thermodynamic potentials, phase transitions, and kinetic theory.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/thermal-statistical/index.html" class="no-external-icon">
+<div class="listing-date">
+Dec 5, 2026
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="1" data-categories="R2VuZXJhbCUyMFJlbGF0aXZpdHklMkNMZWN0dXJlJTIwTm90ZXM=" data-listing-date-sort="1788220800000" data-listing-file-modified-sort="1796497931458" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1789">
 <div class="thumbnail"><a href="./posts/gr-01-special-relativity/index.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/gr-01-special-relativity/figures/einstein-synchronization.svg"  class="thumbnail-image card-img"/></p>

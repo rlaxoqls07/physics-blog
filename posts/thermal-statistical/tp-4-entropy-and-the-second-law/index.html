@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Isothermal Expansion, Adiabatic Expansion, The Second Law, The Carnot Engine, Thermodynamic Temperature Scale, Clausius’ Theorem, Entropy, and Thermodynamic Processes.">
+
+<title>Entropy and the Second Law – Taebin’s Physics Notes</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-571acde573a3a9828925b70c56ca5ce3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<!--
+  MathJax 3 configuration, loaded before Quarto's own MathJax script.
+  - `physics` gives \dd, \vb, \qty, \pdv, \dv, \ev, \bra, \ket, ... as in the LaTeX `physics` package.
+  - Site-wide macros go in `tex.macros` below (keep them in sync with tools/tikz-preamble.tex).
+-->
+<script>
+window.MathJax = {
+  loader: { load: ['[tex]/physics', '[tex]/mathtools', '[tex]/cancel'] },
+  tex: {
+    packages: { '[+]': ['physics', 'mathtools', 'cancel'] },
+    tags: 'none',
+    macros: {
+      Ham: '\\mathcal{H}',
+      Lag: '\\mathcal{L}',
+      Mid: '\\,\\middle|\\,',
+      R: '\\mathbb{R}',
+      C: '\\mathbb{C}',
+      Z: '\\mathbb{Z}',
+      ISO: '\\operatorname{ISO}',
+      tr: '\\operatorname{tr}',
+      sgn: '\\operatorname{sgn}',
+      // Thermal and Statistical Physics notes
+      // inexact differential, drawn with MathJax's own fonts like \\mathchar'26\\mkern-12mu d
+      dbar: '{\\,\\rlap{\\raise{0.55ex}{\\mkern3.5mu\\scriptstyle -}}d}',
+      mbf: ['\\mathbf{#1}', 1],
+      bm: ['\\boldsymbol{#1}', 1],
+      Tr: '\\operatorname{Tr}'
+    }
+  }
+};
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../../styles.css">
+<meta property="og:title" content="Entropy and the Second Law – Taebin’s Physics Notes">
+<meta property="og:description" content="Isothermal Expansion, Adiabatic Expansion, The Second Law, The Carnot Engine, Thermodynamic Temperature Scale, Clausius’ Theorem, Entropy, and Thermodynamic Processes.">
+<meta property="og:image" content="https://rlaxoqls07.github.io/physics-blog/posts/thermal-statistical/tp-4-entropy-and-the-second-law/figures/heat-reservoir.svg">
+<meta property="og:site_name" content="Taebin’s Physics Notes">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Taebin’s Physics Notes</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../posts/thermal-statistical/index.html"> 
+<span class="menu-text">Thermal &amp; Statistical Physics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/rlaxoqls07/physics-blog"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../../index.xml"> <i class="bi bi-rss" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#sec-isothermal-expansion" id="toc-sec-isothermal-expansion" class="nav-link active" data-scroll-target="#sec-isothermal-expansion">I. Isothermal Expansion</a></li>
+  <li><a href="#sec-adiabatic-expansion" id="toc-sec-adiabatic-expansion" class="nav-link" data-scroll-target="#sec-adiabatic-expansion">II. Adiabatic Expansion</a></li>
+  <li><a href="#sec-tp-second-law" id="toc-sec-tp-second-law" class="nav-link" data-scroll-target="#sec-tp-second-law">III. The Second Law</a></li>
+  <li><a href="#sec-the-carnot-engine" id="toc-sec-the-carnot-engine" class="nav-link" data-scroll-target="#sec-the-carnot-engine">IV. The Carnot Engine</a></li>
+  <li><a href="#sec-thermodynamic-temperature-scale" id="toc-sec-thermodynamic-temperature-scale" class="nav-link" data-scroll-target="#sec-thermodynamic-temperature-scale">V. Thermodynamic Temperature Scale</a></li>
+  <li><a href="#sec-clausius-theorem" id="toc-sec-clausius-theorem" class="nav-link" data-scroll-target="#sec-clausius-theorem">VI. Clausius’ Theorem</a></li>
+  <li><a href="#sec-entropy" id="toc-sec-entropy" class="nav-link" data-scroll-target="#sec-entropy">VII. Entropy</a></li>
+  <li><a href="#sec-thermodynamic-processes" id="toc-sec-thermodynamic-processes" class="nav-link" data-scroll-target="#sec-thermodynamic-processes">VIII. Thermodynamic Processes</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Entropy and the Second Law</h1>
+<p class="subtitle lead">Thermal and Statistical Physics · Part I, Chapter 4</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">Thermal and Statistical Physics</div>
+    <div class="quarto-category">Lecture Notes</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Isothermal Expansion, Adiabatic Expansion, The Second Law, The Carnot Engine, Thermodynamic Temperature Scale, Clausius’ Theorem, Entropy, and Thermodynamic Processes.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- Generated by tools/convert_thermal_statistical.py from the LaTeX notes; edit the source and re-run. -->
+<section id="some-definitions" class="level4">
+<h4 class="anchored" data-anchor-id="some-definitions">Some definitions</h4>
+<ul>
+<li><span class="c-red">Thermodynamic process</span> is a change of thernodynamic states induced by changes of external condition or thermodynamic parameters.</li>
+<li><span class="c-red">Quasi-static process</span> is a process that transforms sufficiently slowly so that it maintains at equilibrium at every moment.</li>
+<li><span class="c-red">Reversible process</span> is an idealized process that can be reversed, restoring both the system and its surroundings to their exact initial states without any net change.
+<ul>
+<li>The backward process may not be always possible. For example, consider a cylinder with friction on the wall of it. Then, moving the piston will make some energy loss, which is not reversible.</li>
+</ul></li>
+</ul>
+</section>
+<section id="sec-isothermal-expansion" class="level2">
+<h2 class="anchored" data-anchor-id="sec-isothermal-expansion">I. Isothermal Expansion</h2>
+<section id="heat-reservoir" class="level4">
+<h4 class="anchored" data-anchor-id="heat-reservoir">Heat reservoir</h4>
+<ul>
+<li>A <span class="c-red">heat reservoir</span> is an idealized large scale system with infinite heat capacity that can absorb or release unlimited amount of heat without any temperature change. In other words, the heat capacity of a heat reservoir is infinite, so that its temperature does not change. Thus, we can always maintain <span class="math inline">\(T_{\text{res}} = T_{\text{sys}}\)</span>.</li>
+</ul>
+</section>
+<section id="free-expansion-case" class="level4">
+<h4 class="anchored" data-anchor-id="free-expansion-case">Free expansion case</h4>
+<ul>
+<li>The free expansion is an almost infinitely fast expansion, which is irreversible. Think of removing the vertical line in the middle at a short time.</li>
+<li>After time, the volume becomes <span class="math inline">\(V_1 \to V_2\)</span>. By the heat reservoir, we have the final temperature as <span class="math inline">\(T_{\text{res}}\)</span>. We cannot know the intermediate states, but we know about the initial and final states. <span class="math display">\[
+\Delta T = 0 \; \Rightarrow \; \Delta E = 0 , \; \Delta W = 0
+\]</span> Since the first law satisfies not only for reversible process, but also for the irreversible process, we have <span class="math inline">\(\Delta Q = \Delta E - \Delta W = 0\)</span>.</li>
+</ul>
+<div id="fig-heat-reservoir-and-isothermal-free-expansion" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-heat-reservoir-and-isothermal-free-expansion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-heat-reservoir-and-isothermal-free-expansion" style="flex-basis: 100.0%;justify-content: flex-start;">
+<div id="fig-heat-reservoir" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-heat-reservoir-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/heat-reservoir.svg" class="img-fluid figure-img" data-ref-parent="fig-heat-reservoir-and-isothermal-free-expansion">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-heat-reservoir-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) Heat reservoir
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-heat-reservoir-and-isothermal-free-expansion" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-isothermal-free-expansion" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-isothermal-free-expansion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/isothermal-free-expansion.svg" class="img-fluid figure-img" data-ref-parent="fig-heat-reservoir-and-isothermal-free-expansion">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-isothermal-free-expansion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) Isothermal free expansion
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-heat-reservoir-and-isothermal-free-expansion" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-after-free-expansion" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-after-free-expansion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/after-free-expansion.svg" class="img-fluid figure-img" data-ref-parent="fig-heat-reservoir-and-isothermal-free-expansion">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-after-free-expansion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(c) After the free expansion
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-heat-reservoir-and-isothermal-free-expansion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Heat reservoir and isothermal free expansion
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="quasi-static-isothermal-expansion-case" class="level4">
+<h4 class="anchored" data-anchor-id="quasi-static-isothermal-expansion-case">Quasi-static isothermal expansion case</h4>
+<ul>
+<li>The quasi-static isothermal expansion is a reversible process which expands sufficiently slowly. Think of moving the vertical line in the middle infinitesimally.</li>
+<li>We again get <span class="math inline">\(\Delta T = 0 \; \Rightarrow \; \Delta E = 0\)</span>. But, <span class="math display">\[
+\begin{aligned}
+  \Delta W = \int_1 ^2 \dbar W &amp;= - \int_{V_1}^{V_2} p dV\\
+  &amp;= - Nk_B T \int_{V_1}^{V_2} \frac{dV}{V}\\
+  &amp;= - Nk_B T \ln \frac{V_2}{V_1} &lt; 0.
+\end{aligned}
+\]</span> We have a negative work done ‘on the system’, which means that system performs positive work.</li>
+<li>We have <span class="math inline">\(\Delta Q = \cancelto{0}{\Delta E} - \Delta W = Nk_B T \ln \frac{V_2}{V_1} &gt; 0\)</span>. So, heat is absorbed from the reservoir to the system.</li>
+<li>Reversible process produces maximum work.</li>
+</ul>
+<div class="keywords">
+<p><em>Keywords:</em> Adiabatic expansion, Clausius&amp;Kelvin’s statement, Carnot engine, Carnot’s theorem</p>
+</div>
+</section>
+</section>
+<section id="sec-adiabatic-expansion" class="level2">
+<h2 class="anchored" data-anchor-id="sec-adiabatic-expansion">II. Adiabatic Expansion</h2>
+<section id="adiabatic-expansion" class="level4">
+<h4 class="anchored" data-anchor-id="adiabatic-expansion">Adiabatic expansion</h4>
+<ul>
+<li><p>An <span class="c-red">adiabatic expansion</span> is a thermodynamic process where a system expands in volume without exchanging heat with its surroundings. Using the first law of thermodynamics, <span class="math display">\[
+\Delta U = \cancelto{0}{\Delta Q} + \Delta W.
+\]</span> Infinitesimally, <span class="math display">\[
+\dbar Q  = dE - \dbar W , \quad \Leftrightarrow \quad 0 = C_V dT + p dV.
+\]</span></p></li>
+<li><p>From <span class="math inline">\(pV = Nk_B T\)</span>, we have <span class="math display">\[
+d (pV) = pdV + Vdp = Nk_B dT.
+\]</span> So, <span class="math display">\[
+\begin{aligned}
+   0&amp;= \frac{C_V}{Nk_B T} \left ( pdV + Vdp \right ) + pdV \\
+   &amp;= \left ( \frac{C_V}{Nk_B} + 1 \right ) p dV + \frac{C_V}{Nk_B} V dp.
+\end{aligned}
+\]</span></p></li>
+<li><p>Dividing both sides by <span class="math inline">\(\frac{C_V}{Nk_B} Vp\)</span>, <span class="math display">\[
+0 = \gamma \cdot \frac{dV}{V} + \frac{dp}{p}
+\]</span> since <span class="math inline">\(\gamma = \frac{C_p}{C_V} = \frac{C_V + N k_B}{C_V}\)</span>. Solving this differential equation, we get <span class="math display">\[
+pV^\gamma = \text{Const.}
+\]</span> Since we have <span class="math inline">\(pV \propto T\)</span>, we also have <span class="math display">\[
+TV^{\gamma - 1} = \text{Const.}
+\]</span> Note that the two constants are different. Also, we have <span class="math display">\[
+T^\gamma p^{1- \gamma} = \text{Const.},
+\]</span> but we do not use this frequently.</p></li>
+<li><p>Usually, we treat thermodynamic process in <span class="math inline">\(p-V\)</span> diagram because it is intuitive. Drawing adiabatic process between two different temperature, we get <a href="#fig-adiabatic-expansion" class="quarto-xref">Figure&nbsp;2</a>.</p>
+<div id="fig-adiabatic-expansion" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-adiabatic-expansion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/adiabatic-expansion.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-adiabatic-expansion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Red line describes the adiabatic expansion between two different temperatures.
+</figcaption>
+</figure>
+</div></li>
+</ul>
+</section>
+</section>
+<section id="sec-tp-second-law" class="level2">
+<h2 class="anchored" data-anchor-id="sec-tp-second-law">III. The Second Law</h2>
+<section id="heat-flow" class="level4">
+<h4 class="anchored" data-anchor-id="heat-flow">Heat flow</h4>
+<ul>
+<li>If we have a hot reservoir and a cold reservoir in contact, heat flows from the hot reservoir to the cold reservoir.</li>
+<li>But, the other direction does not happen naturally.</li>
+<li>The second law explains why this happens.</li>
+</ul>
+</section>
+<section id="kelvin-and-clausius-statement-of-the-second-law" class="level4">
+<h4 class="anchored" data-anchor-id="kelvin-and-clausius-statement-of-the-second-law">Kelvin and Clausius’ statement of the second law</h4>
+<ul>
+<li>Clausius’ statement
+<ul>
+<li>No process is possible whose sole result is the transfer of heat from a colder to a hotter body.</li>
+</ul></li>
+<li>Kelvin’s statement
+<ul>
+<li>No process is possible whose sole result is the complete conversion of heat into work.</li>
+</ul></li>
+</ul>
+</section>
+<section id="isothermal-expansion" class="level4">
+<h4 class="anchored" data-anchor-id="isothermal-expansion">Isothermal expansion</h4>
+<ul>
+<li>Think of an isothermal expansion. We have <span class="math inline">\(\Delta E = 0\)</span>, so <span class="math inline">\(\Delta Q = - \Delta W\)</span>, which means that heat is 100% converted to work.</li>
+<li>It might look like this process violates Kelvin’s statement because 100% of heat was converted into work. However this expansion is not a violation because converting heat to work wasn’t the sole result. The state of gas changed, i.e., its volume expanded from <span class="math inline">\(V_1\)</span> to <span class="math inline">\(V_2\)</span>.</li>
+<li>To handle work easily, we introduce a concept called engine.</li>
+</ul>
+</section>
+<section id="engine" class="level4">
+<h4 class="anchored" data-anchor-id="engine">Engine</h4>
+<ul>
+<li><p><span class="c-red">Engine</span> is a system operating a ‘cyclic’ process that converts heat into work. We use the following diagram to express an engine.</p>
+<div id="fig-heat-engine" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-heat-engine-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/heat-engine.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-heat-engine-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Heat engine. The subscripts <span class="math inline">\(h\)</span> and <span class="math inline">\(c\)</span> stands for hot and cold.
+</figcaption>
+</figure>
+</div></li>
+<li><p>We define the efficiency of an engine as <span class="math inline">\(\eta = \frac{W}{Q_h}\)</span>. <span class="math display">\[
+\eta = \frac{W}{Q_h} = \frac{Q_h - Q_c}{Q_h} = 1 - \frac{Q_c}{Q_h} \le 1
+\]</span> But, by the second law of thermodynamics, <span class="math inline">\(\eta = 1 - \frac{Q_c}{Q_h} &lt; 1\)</span>.</p></li>
+</ul>
+</section>
+<section id="refrigerator" class="level4">
+<h4 class="anchored" data-anchor-id="refrigerator">Refrigerator</h4>
+<ul>
+<li><p>Similar to the engine, we can make a refrigerator.</p>
+<div id="fig-refrigerator" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-refrigerator-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/refrigerator.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-refrigerator-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Refrigerator
+</figcaption>
+</figure>
+</div></li>
+<li><p>Similar to efficiency, we can define a figure of merit <span class="math inline">\(\eta\)</span>. <span class="math display">\[
+\eta = \frac{Q_c}{W} = \frac{Q_c}{Q_h - Q_c}
+\]</span></p></li>
+</ul>
+</section>
+<section id="equivalence-between-clausius-statement-and-kelvin-statement" class="level4">
+<h4 class="anchored" data-anchor-id="equivalence-between-clausius-statement-and-kelvin-statement">Equivalence between Clausius statement and Kelvin statement</h4>
+<ul>
+<li>Kelvin violator
+<ul>
+<li><p>Suppose that a system <span class="math inline">\(\bar{K}\)</span> violates Kelvin’s statement. By considering <span class="math inline">\(\bar{K}\)</span> and a refrigerator, we can think of a combined system of those two, as in <a href="#fig-kelvin-violator" class="quarto-xref">Figure&nbsp;5</a>.</p>
+<div id="fig-kelvin-violator" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kelvin-violator-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/kelvin-violator.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kelvin-violator-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: A Kelvin violator <span class="math inline">\(\bar{K}\)</span>.
+</figcaption>
+</figure>
+</div></li>
+<li><p>But, we know that <span class="math display">\[
+Q_h^\prime - Q_h = Q_h^\prime - W = (W+ Q_c ^\prime) - W = Q_c^\prime.
+\]</span> This is a heat pump without any work. This contradicts to the Clausius statement.</p></li>
+</ul></li>
+<li>Clausius violator
+<ul>
+<li><p>Now, suppose that a system <span class="math inline">\(\bar{C}\)</span> violates Clausius’ statement. By considering <span class="math inline">\(\bar{C}\)</span> and an engine, we can think of a combined system of those two as in <a href="#fig-clausius-violator" class="quarto-xref">Figure&nbsp;6</a>.</p>
+<div id="fig-clausius-violator" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-clausius-violator-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/clausius-violator.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-clausius-violator-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: A Clausius violator <span class="math inline">\(\bar{C}\)</span>.
+</figcaption>
+</figure>
+</div></li>
+<li><p>If we set <span class="math inline">\(Q_c^\prime = Q_c\)</span>, we don’t pump any amount of heat into the cold reservoir, which violates the Kelvin’s statement.</p></li>
+</ul></li>
+<li>Therefore, Clausius’ statement and Kelvin’s statement are equivalent.</li>
+</ul>
+</section>
+</section>
+<section id="sec-the-carnot-engine" class="level2">
+<h2 class="anchored" data-anchor-id="sec-the-carnot-engine">IV. The Carnot Engine</h2>
+<section id="carnot-engine" class="level4">
+<h4 class="anchored" data-anchor-id="carnot-engine">Carnot engine</h4>
+<ul>
+<li><span class="c-red">Carnot engine</span> is any engine that operates in a reversible way between two given temperatures <span class="math inline">\(T_h\)</span> and <span class="math inline">\(T_c\)</span>.</li>
+<li>If <span class="math inline">\(W&gt;0\)</span>, then <span class="math inline">\(Q_h &gt; 0\)</span> and <span class="math inline">\(Q_c &gt; 0\)</span>.
+<ul>
+<li><p>Suppose that <span class="math inline">\(Q_c &lt; 0\)</span>. Combining with a refrigerator, we can consider <a href="#fig-carnot-engine-with-refrigerator" class="quarto-xref">Figure&nbsp;7</a>.</p>
+<div id="fig-carnot-engine-with-refrigerator" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-carnot-engine-with-refrigerator-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/carnot-engine-with-refrigerator.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-carnot-engine-with-refrigerator-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: Carnot engine with <span class="math inline">\(Q_c &lt; 0\)</span> combined with a refrigerator.
+</figcaption>
+</figure>
+</div></li>
+<li><p>By energy conservation, we have <span class="math display">\[
+W = Q_h - Q_c, \quad Q_h^\prime = W + Q_c ^\prime.
+\]</span> So, <span class="math display">\[
+W = Q_h - Q_c = Q_h^\prime - Q_c ^\prime \; \implies \; Q_h^\prime - Q_h = Q_c^\prime - Q_c &gt; 0.
+\]</span></p></li>
+<li><p>Combining the two system in <a href="#fig-carnot-engine-with-refrigerator" class="quarto-xref">Figure&nbsp;7</a>, we have a Clausius violator with absorbed and emitted heat equal to <span class="math inline">\(Q_c^\prime - Q_c = Q_h^\prime - Q_h &gt; 0\)</span>.</p></li>
+<li><p>Because assuming <span class="math inline">\(Q_c &lt; 0\)</span> leads to a physical violation, <span class="math inline">\(Q_c\)</span> must be positive. Also, since both <span class="math inline">\(W\)</span> and <span class="math inline">\(Q_c\)</span> are positive, <span class="math inline">\(Q_h = W + Q_c\)</span> must also be positive.</p></li>
+</ul></li>
+</ul>
+</section>
+<section id="carnots-theorem" class="level4">
+<h4 class="anchored" data-anchor-id="carnots-theorem">Carnot’s theorem</h4>
+<ul>
+<li>There is no engine operating between the two given temperature which is more efficient than a Carnot engine.</li>
+<li>We can prove this by diagram.
+<ul>
+<li><p>Consider a non-Carnot engine combined with a Carnot engine as in <a href="#fig-carnot-theorem" class="quarto-xref">Figure&nbsp;8</a>.</p>
+<div id="fig-carnot-theorem" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-carnot-theorem-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/carnot-theorem.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-carnot-theorem-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: Proof of Carnot’s theorem
+</figcaption>
+</figure>
+</div></li>
+<li><p>We know that <span class="math inline">\(Q_h - Q_h^\prime \ge 0\)</span> by the Clausius’ statement. So, we get <span class="math inline">\(Q_h \ge Q_h ^\prime\)</span>.</p></li>
+<li><p>Then, we have <span class="math display">\[
+\eta_{\text{NC}} = \frac{W}{Q_h} \le \eta_C = \frac{W}{Q_h ^\prime }
+\]</span> as we wanted.</p></li>
+</ul></li>
+</ul>
+</section>
+<section id="corollary-of-carnots-theorem" class="level4">
+<h4 class="anchored" data-anchor-id="corollary-of-carnots-theorem">Corollary of Carnot’s theorem</h4>
+<ul>
+<li>All reversible engines operating between two given temperatures have the same efficiency as <span class="math inline">\(\eta_\text{C}\)</span>.</li>
+<li>We can also prove this with a diagram.
+<ul>
+<li><p>Consider a Carnot-engine combined with a reversible engine. Since it is a reversible engine, we can use it as a refrigerator.</p>
+<div id="fig-cor-of-carnot-theorem" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cor-of-carnot-theorem-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/cor-of-carnot-theorem.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cor-of-carnot-theorem-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: Corollary of Carnot’s theorem
+</figcaption>
+</figure>
+</div></li>
+<li><p>By energy conservation, we have <span class="math display">\[
+W = Q_h - Q_c ,\quad Q_h ^\prime = W + Q_c ^\prime = (Q_h - Q_c) + Q_c^\prime.
+\]</span></p></li>
+<li><p>So, <span class="math inline">\(Q_h - Q_h^\prime = Q_c - Q_c^\prime \ge 0\)</span> because they should satisfy the Clausius’ statement as in the bottom part of <a href="#fig-cor-of-carnot-theorem" class="quarto-xref">Figure&nbsp;9</a>.</p></li>
+<li><p>This gives <span class="math inline">\(Q_h^\prime \le Q_h\)</span>, giving <span class="math display">\[
+\eta_\text{R} = \frac{W}{Q_h^\prime} \ge \eta_\text{C} = \frac{W}{Q_h}.
+\]</span> But we know that <span class="math inline">\(\eta_\text{C} \ge \eta_\text{R}\)</span> by the Carnot’s theorem. Therefore, we have <span class="math inline">\(\eta_\text{R} = \eta_\text{C}\)</span>.</p></li>
+</ul></li>
+</ul>
+<div class="keywords">
+<p><em>Keywords:</em> Carnot cycle, Clausius’ theorem</p>
+</div>
+</section>
+<section id="carnot-cycle" class="level4">
+<h4 class="anchored" data-anchor-id="carnot-cycle">Carnot cycle</h4>
+<ul>
+<li><p><span class="c-red">Carnot cycle</span> is a reversible cycle with 2 isothermal and 2 adiabatic process with an ideal gas.</p>
+<div id="fig-carnot-cycle" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-carnot-cycle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/carnot-cycle.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-carnot-cycle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10: Carnot cycle
+</figcaption>
+</figure>
+</div></li>
+<li><p>Isothermal expansion (1 <span class="math inline">\(\rightarrow\)</span> 2)</p>
+<ul>
+<li>We have <span class="math inline">\(\Delta E_{1 \to 2} = 0\)</span> and <span class="math inline">\(\Delta W = - \int p dV = - Nk_B T_h \ln \frac{V_2}{V_1} &lt; 0\)</span>. So, the system performs work.</li>
+<li>By the first law, <span class="math inline">\(\Delta Q = Nk_B T_h \ln \frac{V_2}{V_1} &gt; 0\)</span>.</li>
+</ul></li>
+<li><p>Adiabatic expansion (2 <span class="math inline">\(\rightarrow\)</span> 3)</p>
+<ul>
+<li>We have <span class="math inline">\(\Delta Q_{b \to c} = 0\)</span> by definition.</li>
+<li>We also have <span class="math inline">\(T_2 V_2 ^{\gamma - 1} = T_3 V_3 ^{\gamma -1}\)</span>. Here, the subscript c is the label c, not for the c from cold. So, <span class="math display">\[
+\left ( \frac{V_2}{V_3} \right )^{\gamma -1} = \frac{T_3}{T_2} = \frac{T_c}{T_h}.
+\]</span></li>
+<li>So, <span class="math inline">\(\Delta W = \Delta E_{b \to c} = C_V \Delta T = C_V (T_c - T_h) &lt; 0\)</span>.</li>
+</ul></li>
+<li><p>Isothermal compression (3 <span class="math inline">\(\rightarrow\)</span> 4)</p>
+<ul>
+<li>We have <span class="math inline">\(\Delta E_{3 \to 4} = 0\)</span>. Also, <span class="math inline">\(\Delta W = - Nk_B T \ln \frac{V_3}{V_4} &gt; 0\)</span>.</li>
+<li>Then, <span class="math inline">\(\Delta Q = - \Delta W &lt; 0\)</span>, so work is done on the system.</li>
+</ul></li>
+<li><p>Adiabatic compression (4 <span class="math inline">\(\rightarrow\)</span> 1)</p>
+<ul>
+<li>We have <span class="math inline">\(\Delta Q = 0\)</span> by definition.</li>
+<li>We also have <span class="math inline">\(T_4 V_4 ^{\gamma - 1} = T_1 V_1 ^{\gamma -1 }\)</span>, which gives <span class="math display">\[
+\left ( \frac{V_1}{V_4} \right )^{\gamma -1 } = \frac{T_4}{T_1} = \frac{T_c}{T_h}.
+\]</span></li>
+<li>So, <span class="math inline">\(\Delta W = C_V (T_h - T_c ) &gt; 0\)</span>.</li>
+</ul></li>
+<li><p>So, <span class="math inline">\(\displaystyle \Delta E_{\text{tot}} = \sum_{i=1}^{4} \Delta E_i = 0\)</span>.</p></li>
+<li><p>To calculate <span class="math inline">\(\eta\)</span>, the ratio <span class="math inline">\(Q_c / Q_h\)</span> is important.</p>
+<ul>
+<li>We have <span class="math display">\[
+\frac{Q_c}{Q_h} = \frac{N k_B T_c \ln \left ( \frac{V_3}{V_4} \right )}{Nk_B T_h \ln \left ( \frac{V_2}{V_1} \right )} = \frac{T_c}{T_h}.
+\]</span></li>
+<li>So, for Carnot engine, <span class="math display">\[
+\eta_C = 1 - \frac{T_c}{T_h},
+\]</span> which is actually the efficiency of all other reversible process.</li>
+</ul></li>
+<li><p>Efficiency of reversible engine is only a function of temperature <span class="math display">\[
+\eta(T_1 , T_2) = 1 - \frac{T_1}{T_2}.
+\]</span></p></li>
+</ul>
+</section>
+</section>
+<section id="sec-thermodynamic-temperature-scale" class="level2">
+<h2 class="anchored" data-anchor-id="sec-thermodynamic-temperature-scale">V. Thermodynamic Temperature Scale</h2>
+<section id="more-on-efficiency-of-engine" class="level4">
+<h4 class="anchored" data-anchor-id="more-on-efficiency-of-engine">More on efficiency of engine</h4>
+<ul>
+<li><p>Consider two reversible engines <span class="math inline">\(E_a\)</span> and <span class="math inline">\(E_b\)</span>. This is fully equivalent to the following reversible engine <span class="math inline">\(E_c\)</span>.</p>
+<div id="fig-two-reversible-engine-in-a-row" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-two-reversible-engine-in-a-row-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/two-reversible-engine-in-a-row.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-two-reversible-engine-in-a-row-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11: Two reversible engine in a row
+</figcaption>
+</figure>
+</div></li>
+<li><p>We can define efficiency of each engine. <span class="math display">\[
+\eta_a = \eta_a (T_1 , T_2) = \frac{W_a}{Q_1} , \quad \eta_b = \eta_b (T_2 , T_3) = \frac{W_b}{Q_2} , \quad \eta_c = \eta_c (T_1 , T_3) = \frac{W_a + W_b}{Q_1}
+\]</span> Then, <span class="math display">\[
+\begin{aligned}
+  \eta_c = \frac{W_a}{Q_1} + \frac{W_b}{Q_1} = \eta_a + \frac{Q_2}{Q_1} \eta_b &amp;= \eta_a + \frac{Q_1 - W_a}{Q_1} \eta_b\\
+  &amp;= \eta_a + (1-\eta_a) \eta_b = \eta_a (1-\eta_b) + \eta_b.
+\end{aligned}
+\]</span></p></li>
+<li><p>Since <span class="math inline">\(0 \le \eta &lt; 1\)</span>, we get <span class="math inline">\(\eta_c \ge \eta_a\)</span> and <span class="math inline">\(\eta_c \ge \eta_b\)</span>. So, <span class="math inline">\(\eta\)</span> increases if there is a bigger temperature difference.</p></li>
+<li><p>Also, we get that <span class="math inline">\(1 - \eta_c = (1-\eta_a)(1-\eta_b)\)</span>. So, taking <span class="math inline">\(\ln\)</span> on both sides, it migh be convenient to introduce a new variable <span class="math inline">\(\chi\)</span> such that <span class="math inline">\(\chi = \ln (1 - \eta)\)</span>. Then, <span class="math display">\[
+\chi_c (T_1 , T_3) = \chi_a (T_1 , T_2) + \chi_b (T_2 , T_3).
+\]</span></p></li>
+<li><p>Taking <span class="math inline">\(\partial_{T_2}\)</span>, <span class="math display">\[
+\frac{\partial \chi_a (T_1 , T_2)}{\partial T_2} = - \frac{\partial \chi_b (T_2 , T_3)}{\partial T_2}.
+\]</span> Since they must be a function only of <span class="math inline">\(T_2\)</span> to be equal, we introduce <span class="math inline">\(g(T_2)\)</span> such that <span class="math display">\[
+\frac{\partial \chi_a (T_1 , T_2)}{\partial T_2} = - \frac{\partial \chi_b (T_2 , T_3)}{\partial T_2} = g(T_2).
+\]</span> Then, <span class="math inline">\(\chi_a (T_1 , T_2) = G(T_2) + F(T_1)\)</span>. Since we are given the boundary conditions <span class="math inline">\(\eta(T , T) = 0\)</span> and <span class="math inline">\(\chi (T , T ) = 0\)</span>, we have <span class="math inline">\(F(T) = - G(T)\)</span>.</p></li>
+<li><p>Thus, we get <span class="math display">\[
+\eta_a (T_1 , T_2) = 1 - \frac{e^{F(T_1)}}{e^{F(T_2)}}.
+\]</span> Substituting <span class="math inline">\(f = e^{-F}\)</span>, <span class="math display">\[
+\eta_a (T_1 , T_2) = 1-  \frac{f(T_2)}{f(T_1)}.
+\]</span> Here, <span class="math inline">\(f\)</span> should be monotonically increasing function, hence we just take <span class="math inline">\(f \propto T\)</span>. Therefore, we get <span class="math display">\[
+\eta_a (T_1,  T_2) = 1 - \frac{T_2}{T_1}.
+\]</span></p></li>
+<li><p>Taking <span class="math inline">\(f \propto T\)</span>, we recover the efficiency for the ideal gas case <span class="math inline">\(\eta_C\)</span>.</p></li>
+</ul>
+</section>
+</section>
+<section id="sec-clausius-theorem" class="level2">
+<h2 class="anchored" data-anchor-id="sec-clausius-theorem">VI. Clausius’ Theorem</h2>
+<section id="some-diagramatic-explanation-of-clausius-theorem" class="level4">
+<h4 class="anchored" data-anchor-id="some-diagramatic-explanation-of-clausius-theorem">Some diagramatic explanation of Clausius’ theorem</h4>
+<ul>
+<li><p>Consider a general cycle. Divide this into small pieces, where each pieces are isothermal with temperature <span class="math inline">\(T_i\)</span>.</p></li>
+<li><p>Consider that the system <span class="math inline">\(S\)</span> is in a successive contact with <span class="math inline">\(\{T_1 , \cdots , T_n\}\)</span>. Here, <span class="math inline">\(\dbar Q_i\)</span> is the amount of heat exchange with <span class="math inline">\(T_i\)</span>, so that <span class="math inline">\(W_S = \sum_{i=1}^{n} \dbar Q_i\)</span>. Then, we can consider the following diagram.</p>
+<div id="fig-general-cycle-divided-into-n-isothermal-process" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-general-cycle-divided-into-n-isothermal-process-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/general-cycle-divided-into-n-isothermal-process.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-general-cycle-divided-into-n-isothermal-process-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12: General cycle divided into <span class="math inline">\(n\)</span> isothermal process
+</figcaption>
+</figure>
+</div></li>
+<li><p>Now we add heat sources at <span class="math inline">\(T_0\)</span> with <span class="math inline">\(n\)</span> reversible Carnot engines.</p>
+<div id="fig-general-cycle-with-n-carnot-engines" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-general-cycle-with-n-carnot-engines-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/general-cycle-with-n-carnot-engines.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-general-cycle-with-n-carnot-engines-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13: General cycle added with a heat source at <span class="math inline">\(T_0\)</span> and <span class="math inline">\(n\)</span> Carnot engines
+</figcaption>
+</figure>
+</div></li>
+<li><p>Then, <span class="math inline">\(\frac{\dbar Q_i ^\circ}{\dbar Q_i} = \frac{T_0}{T_i}\)</span>, and hence <span class="math display">\[
+Q_0 = \sum_{i=1}^{n} \dbar Q_i ^\circ = T_0 \sum_{i=1}^{n} \frac{\dbar Q_i}{T_i}.
+\]</span></p></li>
+<li><p>Defining <span class="math inline">\(\dbar W_i\)</span> as the work done by the <span class="math inline">\(i\)</span>th Carnot engine <span class="math inline">\(C_i\)</span>, we have <span class="math display">\[
+\dbar W_i = \dbar Q_i ^\circ - \dbar Q_i = \left ( \frac{T_0}{T_i} - 1\right ) \dbar Q_i.
+\]</span></p></li>
+<li><p>Considering <a href="#fig-general-cycle-with-n-carnot-engines" class="quarto-xref">Figure&nbsp;13</a> as a simple engine that absorbs <span class="math inline">\(Q_0\)</span> and does <span class="math inline">\(W_{\text{tot}}\)</span> of work, <span class="math display">\[
+\begin{aligned}
+  W_{\text{tot}} &amp;= \underbrace{W_S}_{\begin{smallmatrix}
+    \text{Work by}\\
+    \text{the system}
+\end{smallmatrix}} + \underbrace{\sum_{i=1}^{n} \dbar W_i}_{\begin{smallmatrix}
+\text{Work done by}\\
+\text{$n$ Carnot engines}
+\end{smallmatrix}}\\
+&amp;= \cancel{\sum_{i=1}^{n} \dbar Q_i} + \sum_{i=1}^{n} \left ( \frac{T_0}{T_i} - \cancel{1} \right ) \dbar Q_i\\
+&amp;= T_0 \sum_{i=1}^{n} \frac{\dbar Q_i}{T_i} \le 0.
+\end{aligned}
+\]</span> Note that the inequality is by the Kelvin’s statement.</p></li>
+<li><p>Therefore, we have <span class="math display">\[
+\sum_{i=1}^{n} \frac{\dbar Q_i}{T_i} \le 0
+\]</span> where the equality holds only if the system works in a reversible way. The inequality above works for both reversible and irreversible process. But, for a reversible process, we have <span class="math display">\[
+\textcolor{red}{-} \sum_{i=1}^{n} \frac{\dbar Q_i}{T_i} \le 0.
+\]</span> To derive this, consider all the process in opposite direction. Therefore, for a reversible process, <span class="math display">\[
+\sum_{i=1}^{n} \frac{\dbar Q_i}{T_i} = 0.
+\]</span></p></li>
+</ul>
+</section>
+<section id="clausius-theorem" class="level4">
+<h4 class="anchored" data-anchor-id="clausius-theorem">Clausius’ theorem</h4>
+<ul>
+<li>For any cyclic process, <span class="math display">\[
+\oint \frac{\dbar Q}{T} \le 0,
+\]</span> where the equality holds only for reversible processes.</li>
+</ul>
+<div class="keywords">
+<p><em>Keywords:</em> Entropy</p>
+</div>
+</section>
+</section>
+<section id="sec-entropy" class="level2">
+<h2 class="anchored" data-anchor-id="sec-entropy">VII. Entropy</h2>
+<section id="corollary-of-clausius-theorem" class="level4">
+<h4 class="anchored" data-anchor-id="corollary-of-clausius-theorem">Corollary of Clausius’ theorem</h4>
+<ul>
+<li>The path integral <span class="math inline">\(\oint \frac{\dbar Q_{\text{rev}}}{T}\)</span> is path independent, and depends only on the initial and final states. Considering Path 1 and Path 2 from A to B, where two paths are both reversible, <span class="math display">\[
+\begin{aligned}
+  &amp;\left ( \int_{\text{A}}^{\text{B}} \frac{\dbar Q_{\text{rev}}}{T} \right )_{\text{Path 1}} + \left ( \int_{\text{B}}^{\text{A}} \frac{\dbar Q_{\text{rev}}}{T} \right )_{\text{Path 2}} = 0\\
+  \Rightarrow &amp; \left ( \int_{\text{A}}^{\text{B}} \frac{\dbar Q_{\text{rev}}}{T} \right )_{\text{Path 1}} = - \left ( \int_{\text{B}}^{\text{A}} \frac{\dbar Q_{\text{rev}}}{T} \right )_{\text{Path 2}} = \left ( \int_{\text{A}}^{\text{B}} \frac{\dbar Q_{\text{rev}}}{T} \right )_{\text{Path 2}}
+\end{aligned}
+\]</span></li>
+<li>So, we introduce a state function <span class="math inline">\(S\)</span> so that <span class="math display">\[
+\int_{\text{A}}^{\text{B}} \frac{\dbar Q_{\text{rev}}}{T} = S(\text{B}) - S(\text{A})
+\]</span> called as the <span class="c-red">Clausius entropy</span> or <span class="c-red">thermodynamic entropy</span>.</li>
+<li>Taking the path small enough so that <span class="math inline">\(\text{B}\)</span> is a neighborhood of <span class="math inline">\(\text{A}\)</span>, we can define the infinitesimal quantity of entropy. So, for infinitesimal process, <span class="math display">\[
+\frac{\dbar Q_{\text{rev}}}{T} = dS.
+\]</span> Note that LHS has inexact differential, where RHS has exact differential. Here, <span class="math inline">\(1/T\)</span> acts as an integrating factor.</li>
+</ul>
+</section>
+<section id="some-remark-on-entropy-of-irreversible-process" class="level4">
+<h4 class="anchored" data-anchor-id="some-remark-on-entropy-of-irreversible-process">Some remark on entropy of irreversible process</h4>
+<ul>
+<li><p>For an arbitrary irreversible process from A to B, we can also consider a reversible process from A to B. Then, <span class="math display">\[
+\oint \frac{\dbar Q}{T} = \int_{\text{A}}^\text{B} \frac{\dbar Q_\text{irr}}{T} + \int_\text{B}^\text{A} \frac{\dbar Q_\text{rev}}{T} \le 0.
+\]</span></p>
+<p><span class="math display">\[
+\int_\text{A}^\text{B} \frac{\dbar Q_\text{irr}}{T} \le - \int_\text{B}^\text{A} \frac{\dbar Q_\text{rev}}{T} = \int_\text{A}^\text{B} \frac{\dbar Q_\text{rev}}{T} = S(\text{B}) - S(\text{A}).
+\]</span> Taking the path infinitesimally small, <span class="math display">\[
+\frac{\dbar Q_\text{irr}}{T} \le \frac{\dbar Q_\text{rev}}{T} = dS.
+\]</span> So, we get <span class="math inline">\(T dS \ge \dbar Q\)</span>. Then, by isolating the system, <span class="math inline">\(\dbar Q = 0\)</span> and hence, for a thermally isolated system, we get <span class="math inline">\(dS \ge 0\)</span>.</p></li>
+<li><p>Since <span class="math inline">\(\int_{\text{A}}^\text{B} \frac{\dbar Q_\text{irr}}{T} \le S(\text{B}) - S(\text{A})\)</span> and <span class="math inline">\(\dbar Q_\text{irr} = - \dbar Q_\text{res}\)</span>, where the subscript res stands for reservoir, <span class="math display">\[
+-\int_\text{A}^\text{B} \frac{\dbar Q_\text{res}}{T} = - \left ( S_\text{res} (\text{B}) - S_\text{res} (\text{A}) \right ) \le S_\text{sys} (\text{B}) - S_\text{sys} (\text{A}).
+\]</span> Therefore, we get <span class="math display">\[
+S_\text{res}(\text{A}) + S_\text{sys}(\text{A}) \le S_\text{res}(\text{B}) + S_\text{sys} (\text{B}),
+\]</span> which means that after irreversible process, universal entropy increases: <span class="math display">\[
+\Delta S_\text{tot} \ge 0.
+\]</span></p></li>
+</ul>
+</section>
+<section id="for-quasi-static-transformation" class="level4">
+<h4 class="anchored" data-anchor-id="for-quasi-static-transformation">For quasi-static transformation</h4>
+<ul>
+<li>For a quasi-static process, we have <span class="math display">\[
+\dbar W = - p dV \quad \text{and} \quad dE = \dbar Q - p dV.
+\]</span> So, <span class="math inline">\(dE + pdV = \dbar Q\)</span>, where LHS is exact. Thus, RHS must be exact, so we write <span class="math display">\[
+dE = TdS - pdV
+\]</span> as we just used in <a href="../../../posts/thermal-statistical/tp-3-the-ideal-gas/index.html#eq-fundamental-thermodynamic-relation">Eq. (2) of chapter 3</a>. Again, this is known as the <span class="c-red">fundamental relation of thermodynamics</span>.</li>
+</ul>
+</section>
+<section id="for-arbitrary-process" class="level4">
+<h4 class="anchored" data-anchor-id="for-arbitrary-process">For arbitrary process</h4>
+<ul>
+<li>For arbitrary process, we have inequalities <span class="math display">\[
+\dbar Q_\text{irr} \le T dS = \dbar Q_\text{rev} \quad \text{and} \quad \dbar W_\text{irr} \ge - p dV = \dbar W_\text{rev}.
+\]</span></li>
+<li>But, they are balanced so that by summing up, <span class="math display">\[
+\begin{aligned}
+  dE &amp;= \dbar Q_\text{rev} + \dbar W_\text{rev} = \dbar Q_\text{irr} + \dbar W_\text{irr}\\
+  &amp;= TdS - pdV.
+\end{aligned}
+\]</span></li>
+</ul>
+<div class="keywords">
+<p><em>Keywords:</em> Examples of thermodynamic processes</p>
+</div>
+</section>
+</section>
+<section id="sec-thermodynamic-processes" class="level2">
+<h2 class="anchored" data-anchor-id="sec-thermodynamic-processes">VIII. Thermodynamic Processes</h2>
+<section id="isothermal-reversible-expansion" class="level4">
+<h4 class="anchored" data-anchor-id="isothermal-reversible-expansion">Isothermal reversible expansion</h4>
+<ul>
+<li><span class="math inline">\(\Delta W = - \int p dV = - \int_{V_1}^{V_2} \frac{N k_B T}{V} dV = - Nk_B T \ln \frac{V_2}{V_1} &lt; 0\)</span></li>
+<li><span class="math inline">\(\Delta E = 0\)</span></li>
+<li>Since <span class="math inline">\(\Delta E = \Delta Q + \Delta W\)</span>, <span class="math inline">\(\Delta Q = Nk_B T \ln \frac{V_2}{V_1} &gt; 0\)</span>.</li>
+<li><span class="math inline">\(\Delta S = \frac{\Delta Q}{T} = Nk_B \ln \frac{V_2}{V_1} &gt; 0\)</span>.</li>
+<li>Although this process is reversible, <span class="math inline">\(\Delta S &gt;0\)</span> because it is not thermally isolated. The change of entropy of reservoir is <span class="math inline">\(\frac{\Delta Q_{\text{res}}}{T} = - \frac{\Delta Q_{\text{sys}}}{T}\)</span>. So, <span class="math inline">\(\Delta S_{\text{tot}} = 0\)</span>.</li>
+</ul>
+</section>
+<section id="isothermal-free-expansion" class="level4">
+<h4 class="anchored" data-anchor-id="isothermal-free-expansion">Isothermal free expansion</h4>
+<ul>
+<li>Consider <a href="#fig-isothermal-free-expansion" class="quarto-xref">Figure&nbsp;1 (b)</a>.</li>
+<li>We have <span class="math inline">\(\Delta W = 0\)</span>, <span class="math inline">\(\Delta E = 0\)</span>.</li>
+<li>Then, <span class="math inline">\(\Delta Q = \Delta E - \Delta W = 0\)</span>. Does this mean that <span class="math inline">\(\Delta S = 0\)</span>? No.</li>
+<li><span class="math inline">\(\Delta S \ne \frac{\Delta Q}{T}\)</span> because <span class="math inline">\(dS\)</span> is defined as <span class="math inline">\(dS = \frac{\dbar Q_{\text{rev}}}{T}\)</span>. Instead, we get <span class="math inline">\(\Delta S\)</span> from initial and final states.</li>
+<li>Since <span class="math inline">\(S\)</span> is a state function, it only depends on <span class="math inline">\((E , \, V , \, T)\)</span>. So, we can treat <span class="math inline">\(\Delta S\)</span> of isothermal free expansion as <span class="math inline">\(\Delta S\)</span> of isothermal reversible expansion. So, <span class="math display">\[
+\Delta S = Nk_B \ln \frac{V_2}{V_1} &gt; 0.
+\]</span></li>
+<li>We also have <span class="math inline">\(\Delta S_{\text{res}} = 0\)</span>. So, <span class="math inline">\(\Delta S_{\text{tot}} &gt; 0\)</span>.</li>
+</ul>
+</section>
+<section id="adiabatic-reversible-expansion" class="level4">
+<h4 class="anchored" data-anchor-id="adiabatic-reversible-expansion">Adiabatic reversible expansion</h4>
+<ul>
+<li>By definition, <span class="math inline">\(\Delta Q = 0 = \Delta E - \Delta W\)</span>.</li>
+<li>So, <span class="math inline">\(\Delta E = \Delta W = C_V \Delta T\)</span>.</li>
+<li><span class="math inline">\(\Delta S = \frac{\Delta Q_{\text{rev}}}{T} = 0\)</span>.</li>
+<li><span class="math inline">\(\Delta S_{\text{tot}} = \Delta S_{\text{sys}} + \Delta S_{\text{res}} = 0\)</span>.</li>
+</ul>
+</section>
+<section id="adiabatic-free-expansion" class="level4">
+<h4 class="anchored" data-anchor-id="adiabatic-free-expansion">Adiabatic free expansion</h4>
+<ul>
+<li><span class="math inline">\(\Delta Q = 0 = \Delta E - \Delta W\)</span>.</li>
+<li>Since it is a free expansion, <span class="math inline">\(\Delta W = 0\)</span>, which leads <span class="math inline">\(\Delta E = 0\)</span>. So, <span class="math inline">\(\Delta T = 0\)</span>.</li>
+<li>Since it is a free expansion, we cannot use <span class="math inline">\(\Delta S = \frac{\Delta Q}{T}\)</span>. Actually, <span class="math inline">\(\Delta S\)</span> of an adiabatic free expansion is same as that of an isothermal free expansion. This because the both start and end in the identical thermodynamics states. So, <span class="math display">\[
+\Delta S = \int \frac{\dbar Q_{\text{rev}}}{T} = N k_B \ln \frac{V_2}{V_1} &gt; 0.
+\]</span> Since it is a free expansion, <span class="math inline">\(\Delta S_{\text{tot}} = \Delta S_{\text{sys}} + \cancelto{0}{\Delta S_{\text{res}}} &gt; 0\)</span>.</li>
+</ul>
+</section>
+<section id="thermal-equilibration" class="level4">
+<h4 class="anchored" data-anchor-id="thermal-equilibration">Thermal equilibration</h4>
+<ul>
+<li><p>Consider an initial state of system with temperature <span class="math inline">\(T_s\)</span> inside a reservoir of temperature <span class="math inline">\(T_r\)</span>. Then, we know that the final thermal equilibrium state has a system with temperature <span class="math inline">\(T_r\)</span> insider a reservoir of temperature <span class="math inline">\(T_r\)</span>.</p></li>
+<li><p>By definition of heat capacity, <span class="math inline">\(\Delta Q = C \Delta T = C (T_r - T_s)\)</span>. Here, we do not need to specify the constraint.</p></li>
+<li><p>Considering the direction of heat flow from the reservoir to the system, <span class="math display">\[
+\Delta S_{\text{res}} = \frac{- \Delta Q}{T_r} = C \left ( \frac{T_s}{T_r} - 1 \right ).
+\]</span></p>
+<p><span class="math display">\[
+\Delta S_\text{sys} = \int \frac{\dbar Q_{\text{rev}}}{T} = \int_{T_s}^{T_r} \frac{C dT}{T} = C \ln \frac{T_r}{T_s}.
+\]</span> Therefore, <span class="math display">\[
+\Delta S_{\text{tot}} = \Delta S_\text{sys} + \Delta S_\text{res} = C \left [ \ln \left ( \frac{T_r}{T_s} \right ) + \frac{T_s}{T_r} - 1 \right ].
+\]</span></p></li>
+<li><p>Substituting <span class="math inline">\(\frac{T_s}{T_r} = x\)</span>, <span class="math inline">\(\Delta S_\text{tot} = C \left [ - \ln x + x -1 \right ]\)</span>. Using <span class="math inline">\(- \ln x + x- 1 \ge 0\)</span>, <span class="math inline">\(\Delta S_\text{tot} \ge 0\)</span>.</p>
+<ul>
+<li><p>If <span class="math inline">\(x = T_s / T_r &lt; 1\)</span>, then <span class="math inline">\(\Delta S_\text{sys} &gt; 0\)</span> and <span class="math inline">\(\Delta S_\text{res} &lt; 0\)</span>. So, heat flows from the reservoir to the system. Note that <span class="math inline">\(\left \vert \Delta S_\text{sys} \right \vert &gt; \left \vert \Delta S_\text{res} \right \vert\)</span>.</p></li>
+<li><p>If <span class="math inline">\(x = T_s / T_r &gt; 1\)</span>, then <span class="math inline">\(\Delta S_\text{sys} &lt; 0\)</span> and <span class="math inline">\(\Delta S_\text{res} &gt; 0\)</span>. So, heat flows from the system to the reservoir. Note that <span class="math inline">\(\left \vert \Delta S_\text{sys} \right \vert &lt; \left \vert \Delta S_\text{res} \right \vert\)</span>.</p>
+<div id="fig-delta-s-tot-of-thermal-equilibration" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-delta-s-tot-of-thermal-equilibration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/delta-s-tot-of-thermal-equilibration.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-delta-s-tot-of-thermal-equilibration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14: <span class="math inline">\(\Delta S_\text{tot}\)</span> of thermal equilibration
+</figcaption>
+</figure>
+</div></li>
+</ul></li>
+</ul>
+<div class="series-nav">
+<p><a href="../../../posts/thermal-statistical/tp-3-the-ideal-gas/index.html">← Part I, Chapter 3. The Ideal Gas</a></p>
+<p><a href="../../../posts/thermal-statistical/index.html">Contents</a></p>
+<p><a href="../../../posts/thermal-statistical/tp-5-thermodynamic-potentials/index.html">Part I, Chapter 5. Thermodynamic Potentials →</a></p>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/rlaxoqls07\.github\.io\/physics-blog\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
