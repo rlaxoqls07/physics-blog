@@ -32,6 +32,10 @@ format:
     code-copy: true
     smooth-scroll: true
     link-external-newwindow: true
+    crossrefs-hover: true
+    filters:
+      - path: _filters/collapsible.lua
+        at: pre-ast
 
 crossref:
   eq-prefix: Eq.

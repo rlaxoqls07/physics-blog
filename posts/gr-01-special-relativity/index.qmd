@@ -90,6 +90,16 @@ provided $0<|v|<1$. Thus the observer $B$ records less proper time. This differe
 Among all future-directed timelike curves joining two fixed timelike-separated events in Minkowski spacetime, the straight inertial worldline locally maximizes, rather than minimizes, the elapsed proper time.
 :::
 
+::: {.proof}
+We prove the stronger, global statement. Let $\gamma\colon[\lambda_1,\lambda_2]\to\mathbb{R}^{1,3}$ be a future-directed timelike curve from $O$ to $P$. Since $O$ and $P$ are timelike separated, there is an inertial coordinate system, obtained by a Poincaré transformation @eq-poincare-transformation, in which $O=(0,\vb{0})$ and $P=(T,\vb{0})$ with $T=\Delta\tau_{OP}>0$; the straight worldline is then $\vb{x}\equiv\vb{0}$, and its proper time is $T$.
+
+The timelike condition $\eta_{\mu\nu}\dot x^\mu\dot x^\nu<0$, with $\dot x^\mu\equiv\dd{x}^\mu/\dd{\lambda}$, reads $(\dot t)^2>|\dot{\vb{x}}|^2\ge0$, so $\dot t$ never vanishes, and future-directedness gives $\dot t>0$. Hence $t$ is a strictly increasing function of $\lambda$, and since @eq-proper-time-functional is invariant under orientation-preserving reparametrization we may use $t\in[0,T]$ as the parameter. Writing $\vb{v}(t)=\dd{\vb{x}}/\dd{t}$, timelikeness becomes $|\vb{v}(t)|<1$, and
+$$
+\Delta\tau[\gamma]=\int_0^T\sqrt{1-|\vb{v}(t)|^2}\,\dd{t}\;\le\;\int_0^T\dd{t}=T .
+$$
+Equality holds if and only if $\vb{v}\equiv\vb{0}$ on $[0,T]$ (the integrand is continuous), that is, if and only if $\gamma$ is the straight worldline. In particular the straight worldline is also a local maximum.
+:::
+
 The calculation in @eq-twin-proper-times is a concrete instance of @rem-inertial-worldline-maximizes-proper-time.
 
 ### The Minkowski Metric
@@ -146,7 +156,85 @@ $$
 \qquad\text{or equivalently}\qquad
 \Lambda^{\mathsf T}\eta\Lambda=\eta.
 $$ {#eq-lorentz-condition}
+
+::: {.derivation title="Derivation of @eq-lorentz-condition"}
+Substituting @eq-linear-lorentz-transformation into the right-hand side of the invariance requirement gives
+$$
+\eta_{\mu\nu}\,\dd{x}^\mu\dd{x}^\nu
+=\eta_{\alpha\beta}\Lambda^\alpha{}_{\mu}\Lambda^\beta{}_{\nu}\,\dd{x}^\mu\dd{x}^\nu
+$$
+for every $\dd{x}^\mu$. Define $S_{\mu\nu}\equiv\eta_{\alpha\beta}\Lambda^\alpha{}_{\mu}\Lambda^\beta{}_{\nu}-\eta_{\mu\nu}$. Relabelling $\alpha\leftrightarrow\beta$ and using $\eta_{\alpha\beta}=\eta_{\beta\alpha}$ shows $S_{\mu\nu}=S_{\nu\mu}$, and the requirement says that the quadratic form $S(\xi,\xi)=S_{\mu\nu}\xi^\mu\xi^\nu$ vanishes for all $\xi\in\mathbb{R}^{4}$. By polarization,
+$$
+S_{\mu\nu}\xi^\mu\zeta^\nu
+=\tfrac12\bigl[S(\xi+\zeta,\xi+\zeta)-S(\xi,\xi)-S(\zeta,\zeta)\bigr]=0
+\qquad\forall\,\xi,\zeta,
+$$
+so $S_{\mu\nu}=0$, which is the index form of @eq-lorentz-condition. In matrix notation, with $\Lambda$ the matrix whose $(\alpha,\mu)$ entry is $\Lambda^\alpha{}_{\mu}$, one has $\eta_{\alpha\beta}\Lambda^\alpha{}_{\mu}\Lambda^\beta{}_{\nu}=(\Lambda^{\mathsf T})_{\mu}{}^{\alpha}\eta_{\alpha\beta}\Lambda^\beta{}_{\nu}=(\Lambda^{\mathsf T}\eta\Lambda)_{\mu\nu}$.
+:::
 Matrices satisfying @eq-lorentz-condition are called *Lorentz transformations*. The continuous proper orthochronous Lorentz group has six independent generators: three spatial rotations and three boosts. A boost relates inertial frames moving at a constant relative velocity; a spatial translation is not a Lorentz transformation.
+
+For example, a boost with velocity $v$ along the $x$-axis ($|v|<1$) acts on the $(t,x)$ plane as
+$$
+\begin{pmatrix} t' \\ x' \end{pmatrix}
+=\begin{pmatrix} \gamma & -\gamma v \\ -\gamma v & \gamma \end{pmatrix}
+\begin{pmatrix} t \\ x \end{pmatrix},
+\qquad
+\gamma=\frac{1}{\sqrt{1-v^2}}=\cosh\phi,
+\quad
+\gamma v=\sinh\phi,
+$$ {#eq-x-boost}
+leaving $y$ and $z$ unchanged, where $\phi=\operatorname{artanh}v$ is the rapidity. One checks directly that it satisfies @eq-lorentz-condition, since $\gamma^2-\gamma^2v^2=1$. The primed time axis $x'=0$ is the worldline $x=vt$, and the primed space axis $t'=0$ is the line $t=vx$; both tilt toward the light cone as $|v|\to1$. The unit events $t'=1$ and $x'=1$ sit at $(t,x)=(\gamma,\gamma v)$ and $(\gamma v,\gamma)$, on the invariant hyperbolae $\Delta s^2=\mp1$ of @eq-finite-minkowski-interval.
+
+```{ojs}
+//| echo: false
+viewof v = Inputs.range([-0.9, 0.9], {value: 0.5, step: 0.01, label: "Boost velocity v"})
+```
+
+```{ojs}
+//| echo: false
+gamma = 1 / Math.sqrt(1 - v * v)
+html`<p class="interactive-readout">γ = ${gamma.toFixed(3)} &nbsp;·&nbsp; rapidity φ = ${Math.atanh(v).toFixed(3)} &nbsp;·&nbsp; unit event t′ = 1 at (x, t) = (${(gamma * v).toFixed(3)}, ${gamma.toFixed(3)})</p>`
+```
+
+```{ojs}
+//| echo: false
+//| label: fig-boost-interactive
+//| fig-cap: 'A Minkowski diagram of the boost @eq-x-boost. Drag the slider to change $v$. Gray: the unprimed axes. Red: the primed axes $x''=0$ and $t''=0$ and the lines of constant $t''$ and $x''$ at integer values. Dashed: the light cone. Blue: the hyperbolae $-t^2+x^2=\mp1$, which pass through the unit events of every inertial frame.'
+{
+  const L = 2.6;
+  const s = d3.range(-L, L + 1e-9, 0.02);
+  const hyp = d3.range(-1.7, 1.7001, 0.02);
+  const ks = [-3, -2, -1, 1, 2, 3];
+  const primed = (k, which) =>
+    which === "t" ? s.map(x => [x, v * x + k / gamma])      // t' = k
+                  : s.map(t => [v * t + k / gamma, t]);     // x' = k
+  return Plot.plot({
+    width: 560, height: 560, aspectRatio: 1,
+    x: {domain: [-L, L], label: "x"},
+    y: {domain: [-L, L], label: "t"},
+    clip: true,
+    marks: [
+      ...ks.flatMap(k => [
+        Plot.line(primed(k, "t"), {stroke: "#c0392b", strokeOpacity: 0.18}),
+        Plot.line(primed(k, "x"), {stroke: "#c0392b", strokeOpacity: 0.18})
+      ]),
+      Plot.ruleX([0], {stroke: "#888"}),
+      Plot.ruleY([0], {stroke: "#888"}),
+      Plot.line([[-L, -L], [L, L]], {strokeDasharray: "5,4"}),
+      Plot.line([[-L, L], [L, -L]], {strokeDasharray: "5,4"}),
+      ...[[1, 1], [1, -1]].map(([a, b]) => Plot.line(hyp.map(u => [Math.sinh(u), b * Math.cosh(u)]), {stroke: "#2c6fbb", strokeOpacity: 0.7})),
+      ...[[1], [-1]].map(([b]) => Plot.line(hyp.map(u => [b * Math.cosh(u), Math.sinh(u)]), {stroke: "#2c6fbb", strokeOpacity: 0.7})),
+      Plot.line(s.map(t => [v * t, t]), {stroke: "#c0392b", strokeWidth: 2.5}),
+      Plot.line(s.map(x => [x, v * x]), {stroke: "#c0392b", strokeWidth: 2.5}),
+      Plot.dot([[gamma * v, gamma], [gamma, gamma * v]], {fill: "#c0392b", r: 4}),
+      Plot.text([[gamma * v, gamma, "t′ = 1"]],
+                {x: d => d[0], y: d => d[1], text: d => d[2], dx: -8, dy: -8, textAnchor: "end", fontSize: 13, stroke: "white", strokeWidth: 4, fill: "black"}),
+      Plot.text([[gamma, gamma * v, "x′ = 1"]],
+                {x: d => d[0], y: d => d[1], text: d => d[2], dx: -6, dy: 14, textAnchor: "end", fontSize: 13, stroke: "white", strokeWidth: 4, fill: "black"})
+    ]
+  });
+}
+```
 
 Including spacetime translations gives the affine transformations
 $$
