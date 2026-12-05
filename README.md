@@ -57,6 +57,41 @@ $$
 :::
 ```
 
+### Collapsible proofs and derivations
+
+`.proof` and `.derivation` blocks render as collapsed, click-to-expand panels
+(`_filters/collapsible.lua`). Add `title="…"` to change the heading (Markdown, math and
+`@`-references allowed) and `.open` to start expanded:
+
+```markdown
+::: {.derivation title="Derivation of @eq-lorentz-condition"}
+…
+:::
+```
+
+Hovering any cross-reference (`@eq-…`, `@thm-…`, `@fig-…`) shows a preview of its target.
+
+### Interactive figures
+
+Use [Observable JS](https://quarto.org/docs/interactive/ojs/) cells: they run in the reader's
+browser, so the build needs nothing extra. `Inputs` (sliders etc.), `Plot` and `d3` are
+available out of the box. See the Lorentz-boost diagram in
+`posts/gr-01-special-relativity/index.qmd`:
+
+````markdown
+```{ojs}
+//| echo: false
+viewof v = Inputs.range([-0.9, 0.9], {value: 0.5, step: 0.01, label: "v"})
+```
+
+```{ojs}
+//| echo: false
+//| label: fig-boost-interactive
+//| fig-cap: 'Caption with $math$ (single quotes, so backslashes are safe).'
+Plot.plot({ /* … uses v … */ })
+```
+````
+
 ### Math macros
 
 MathJax loads the `physics`, `mathtools` and `cancel` packages, so `\dd`, `\vb`, `\qty`, `\pdv`,
