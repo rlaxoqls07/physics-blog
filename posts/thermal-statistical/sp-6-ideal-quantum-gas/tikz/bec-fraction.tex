@@ -1,0 +1,13 @@
+\begin{tikzpicture}[line cap=round, line join=round, xscale=3, yscale=2.5]
+			\draw[->] (0,0) -- (2,0) node[right] {$T$};
+			\draw[->] (0,0) -- (0,1.3) node[above] {$N_{\mbf{k} = 0}/N$};
+			\node[below left] at (0,0) {$0$};
+			\node[left] at (0,1) {$1$};
+			\draw (0.02,1) -- (-0.02,1);
+			\draw (1,0.03) -- (1,-0.03) node[below] {$T_c$};
+			
+			\draw[thick, smooth, samples=100, domain=0:1] plot (\x, {1 - \x^1.5});
+			\draw[thick] (1,0) -- (1.85,0);
+			
+			\node[right] at (0.45,0.85) {$\displaystyle 1 - \left ( \frac{T}{T_c} \right )^{3/2}$};
+		\end{tikzpicture}

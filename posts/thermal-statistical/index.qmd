@@ -109,6 +109,9 @@ On this site, each chapter of the notes is one page, and the keywords box in a p
 - [Chapter 6. Ideal Quantum Gas](sp-6-ideal-quantum-gas/index.qmd)
     - [I. Ideal Fermi Gas](sp-6-ideal-quantum-gas/index.qmd#sec-ideal-fermi-gas)
     - [II. Degenerate Fermi Gas](sp-6-ideal-quantum-gas/index.qmd#sec-degenerate-fermi-gas)
+    - [III. Degenerate Bose Gas](sp-6-ideal-quantum-gas/index.qmd#sec-degenerate-bose-gas)
+    - [IV. White Dwarf Stars](sp-6-ideal-quantum-gas/index.qmd#sec-white-dwarf-stars)
+    - [V. Blackbody Radiation](sp-6-ideal-quantum-gas/index.qmd#sec-blackbody-radiation)
 
 ### Appendices
 

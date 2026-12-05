@@ -913,6 +913,16 @@ SOURCE_PATCHES = [
 ]
 
 
+# Lecture files that exist but are not (yet) \input by the master file, and the
+# file after which each group is placed. Remove an entry once the master
+# file includes it.
+EXTRA_INPUTS = {
+    # Degenerate Bose gas, white dwarfs, blackbody radiation: they continue
+    # chapter 6 (Ideal Quantum Gas) of Part II.
+    "SP_les_19": ["SP_les_20", "SP_les_21", "SP_les_22"],
+}
+
+
 def load_chapters(src):
     master = (src / "Thermal_Statistical_master.tex").read_text()
     master = strip_comments(master)
@@ -924,6 +934,9 @@ def load_chapters(src):
             part = {"Thermodynamics": "I", "Statistical Physics": "II", "Appendices": "A"}[m.group(1)]
         elif part:
             seq.append((part, m.group(2)))
+            for extra in EXTRA_INPUTS.get(m.group(2), []):
+                if extra not in doc:
+                    seq.append((part, extra))
     chapters = []
     counters = {"I": 0, "II": 0, "A": 0}
     for part, fn in seq:

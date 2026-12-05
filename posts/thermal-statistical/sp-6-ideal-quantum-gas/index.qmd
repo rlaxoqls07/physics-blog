@@ -1,7 +1,7 @@
 ---
 title: "Ideal Quantum Gas"
 subtitle: "Thermal and Statistical Physics · Part II, Chapter 6"
-description: "Ideal Fermi Gas, and Degenerate Fermi Gas."
+description: "Ideal Fermi Gas, Degenerate Fermi Gas, Degenerate Bose Gas, White Dwarf Stars, and Blackbody Radiation."
 categories: [Thermal and Statistical Physics, Lecture Notes]
 toc-depth: 2
 ---
@@ -311,6 +311,479 @@ toc-depth: 2
   p(T=0) = \frac{2}{5} n \varepsilon_F
   $$
    This is manifested by the degeneracy of Fermi gas.
+
+::: {.keywords}
+*Keywords:* Degenerate Bose gas
+:::
+
+## III. Degenerate Bose Gas {#sec-degenerate-bose-gas}
+
+#### Setup
+
+- In the nondegenerate regime, the Bose gas is described by the same expansion as the Fermi gas with $\eta = +1$. We now consider the degenerate regime, where this expansion breaks down.
+- Consider the ideal Bose gas with energy $\varepsilon_{\mbf{k}} = \frac{\hbar^2 k^2}{2m}$. The mean occupation number is
+  $$
+  \left < n_\mbf{k} \right > = \frac{1}{z^{-1} e^{\beta \varepsilon_{\mbf{k}}} - 1},
+  $$
+   and replacing the sum by an integral, the total number is
+  $$
+  \begin{aligned}
+    N &= g \sum_\mbf{k} \left < n_\mbf{k} \right > \approx g V \int \frac{d^3 \mbf{k}}{(2\pi)^3} \frac{1}{z^{-1} e^{\beta \varepsilon_{\mbf{k}}} - 1}\\
+    &= V \frac{g}{\lambda^3} g_{3/2} (z),
+  \end{aligned}
+  $$
+   where
+  $$
+  g_m (z) = f_m ^+ (z) = \frac{1}{(m-1)!} \int_0 ^\infty dx \, \frac{x^{m-1}}{z^{-1} e^x - 1}.
+  $$
+- Since $\left < n_\mbf{k} \right > \ge 0$ for every $\mbf{k}$, we require the following.
+  $$
+  \left < n_\mbf{k} \right > \ge 0 \quad  \leadsto \quad e^{\beta (\varepsilon_\mbf{k} - \mu)} > 1 \quad \leadsto \quad \mu < \min (\varepsilon_\mbf{k}) = 0 \quad \leadsto \quad 0 < z < 1.
+  $$
+- Then, looking at the $z \to 1$ limit of $g_m (z)$,
+  $$
+  \lim_{z \to 1} g_m (z) = \frac{1}{(m-1)!} \int_0 ^\infty dx \, \frac{x^{m-1}}{e^x - 1} = \zeta_m,
+  $$
+   where $\zeta_m$ is the Riemann zeta function. Since $x^{m-1} / (e^{x} - 1) \sim x^{m-2}$ around $x=0$, this limit converges only for $m > 1$.
+
+  ![The functions $g_m (z)$ for $0 \le z \le 1$. Since the integrand of $g_m (1)$ behaves as $x^{m-2}$ near $x = 0$, $g_m (1) = \zeta_m$ is finite only for $m > 1$, while $g_1 (z) = - \ln (1 - z)$ diverges as $z \to 1$.](figures/bose-functions.svg){#fig-bose-functions}
+- Hence, for given $n$ and $T$, the fugacity $z$ is determined by
+  $$
+  \frac{n \lambda^3}{g} = g_{3/2}(z).
+  $$
+
+#### High density region
+
+- Since $g_{3/2}(z)$ increases monotonically for $0 < z < 1$, it is bounded by its value at $z = 1$.
+  $$
+  \frac{n \lambda^3}{g} = g_{3/2}(z) \le g_{3/2}(1) = \zeta_{3/2}
+  $$
+   So for $n \lambda^3 / g > \zeta_{3/2}$, that is, for high density or low temperature, there is no $z$ satisfying this equation.
+- The problem comes from the continuum approximation. Replacing the sum by an integral, and using $k = \sqrt{2m \varepsilon} / \hbar$,
+  $$
+  \sum_\mbf{k} \longrightarrow V \int \frac{d^3 \mbf{k}}{(2\pi)^3} = \frac{V}{4\pi^2} \left ( \frac{2m}{\hbar^2} \right )^{3/2} \int_0^\infty d\varepsilon \, \sqrt{\varepsilon} \quad \leadsto \quad \mathcal{D} (\varepsilon) \propto \sqrt{\varepsilon},
+  $$
+   where $\mathcal{D} (\varepsilon)$ is the density of states. Since $\mathcal{D} (\varepsilon) \to 0$ as $\varepsilon \to 0$, the integral gives zero weight to the ground state $\mbf{k} = 0$.
+- However, the occupation number of the ground state is
+  $$
+  \left < n_{\mbf{0}} \right > = \frac{1}{z^{-1} - 1} = \frac{z}{1 - z} \longrightarrow \infty \quad \text{as} \quad z \to 1,
+  $$
+   so it is not negligible, and it can contain a macroscopic number of particles.
+- Therefore, we separate the $\mbf{k} = 0$ term from the sum. The total number is
+  $$
+  \begin{aligned}
+    N &= g \sum_{\mbf{k} \ne 0} \left < n_\mbf{k} \right > + g \frac{z}{1-z}\\
+    &= V \frac{g}{\lambda^3} g_{3/2} (z) + g \frac{z}{1-z} = N_{\mbf{k} \ne 0} + N_{\mbf{k} = 0}.
+  \end{aligned}
+  $$
+   The remaining sum can still be replaced by the integral, since omitting a single point does not change its value.
+- Dividing by $V g / \lambda^3$,
+  $$
+  \frac{n\lambda^3}{g} = g_{3/2} (z) + \frac{\lambda^3}{g} n_0 , \quad n_0 = \frac{N_{\mbf{k} = 0}}{V} = \frac{g}{V} \frac{z}{1-z}.
+  $$
+- Now we take the thermodynamic limit $N, V \to \infty$ with $n = N/V$ fixed. If $n \lambda^3 / g < \zeta_{3/2}$, the equation is solved by some fixed $z < 1$, and then $n_0 = \frac{g}{V} \frac{z}{1-z} \to 0$.
+- If $n \lambda^3 / g > \zeta_{3/2}$, then $g_{3/2}(z) \le \zeta_{3/2}$ cannot supply the whole density, so $n_0$ must remain finite. This requires $\frac{z}{1-z} \sim \mathcal{O}(V)$, that is, $z = 1 - \mathcal{O}(1/V) \to 1$, and $g_{3/2}(z) \to \zeta_{3/2}$. Then,
+  $$
+  \frac{n\lambda^3}{g} = \zeta_{3/2} + \frac{\lambda^3}{g} n_0 \quad \leadsto \quad n_0 = n - \frac{g}{\lambda^3} \zeta_{3/2} > 0.
+  $$
+   A single state $\mbf{k} = 0$ thus holds a finite density even in the continuum limit. This macroscopic occupation of the ground state is called the [Bose--Einstein condensation]{.c-red}.
+
+#### Bose--Einstein condensation
+
+- To summarize, the density of the ground state is
+  $$
+  n_0 = \frac{N_{\mbf{k} = 0}}{V} = \begin{cases}
+    0 & n \lambda^3 / g \le \zeta_{3/2}\\[4pt]
+    \displaystyle n - \frac{g}{\lambda^3} \zeta_{3/2} & n \lambda^3 / g > \zeta_{3/2}.
+  \end{cases}
+  $$
+- Using $\lambda = h / \sqrt{2\pi m k_B T}$, the condition for condensation $n \lambda^3 / g > \zeta_{3/2}$ becomes
+  $$
+  \frac{n h^3}{g (2\pi m k_B T)^{3/2}} > \zeta_{3/2},
+  $$
+   or
+  $$
+  T < T_c = \frac{h^2}{2\pi m k_B} \left ( \frac{n}{g \zeta_{3/2}} \right )^{2/3},
+  $$
+   where $T_c$ is the [critical temperature]{.c-red}.
+- At $T = T_c$, we have $n \lambda_c^3 / g = \zeta_{3/2}$ with $\lambda_c = \lambda (T_c)$. Since $\lambda^3 \propto T^{-3/2}$, the fraction of particles in the ground state is
+  $$
+  \frac{N_{\mbf{k} = 0}}{N} = \frac{n_0}{n} = 1 - \frac{g \zeta_{3/2}}{n \lambda^3} = 1 - \left ( \frac{\lambda_c}{\lambda} \right )^3 = 1 - \left ( \frac{T}{T_c} \right )^{3/2}
+  $$
+   for $T < T_c$. That is,
+  $$
+  \frac{N_{\mbf{k} = 0}}{N} = \begin{cases}
+    0 & T \ge T_c\\
+    1 - \left ( \frac{T}{T_c} \right )^{3/2} & T<T_c.
+  \end{cases}
+  $$
+
+  ![Condensate fraction of the ideal Bose gas. Below $T_c$, a macroscopic fraction $N_{\mbf{k}=0}/N = 1 - (T/T_c)^{3/2}$ of the particles occupies the ground state, which vanishes continuously at $T = T_c$ and remains zero above it.](figures/bec-fraction.svg){#fig-bec-fraction}
+
+#### Pressure
+
+- Separating the $\mbf{k} = 0$ term again, the pressure is obtained from
+  $$
+  \begin{aligned}
+    \beta pV &= \ln Q\\
+    &= - g \sum_{\mbf{k} \ne 0} \ln \left (1 - z e^{-\beta \varepsilon_{\mbf{k}}} \right ) - g \ln (1-z)\\
+    &= V \frac{g}{\lambda^3} g_{5/2} (z) - g \ln (1-z),
+  \end{aligned}
+  $$
+   so
+  $$
+  \frac{p}{k_B T} = \frac{g}{\lambda^3} g_{5/2} (z) - \frac{g}{V} \ln (1-z).
+  $$
+- The second term vanishes in the thermodynamic limit. For $T > T_c$, $z < 1$ is fixed, so it is $\mathcal{O}(1/V)$. For $T < T_c$, $n_0 = \frac{g}{V} \frac{z}{1-z}$ gives $1 - z \approx \frac{g}{V n_0}$, so it is $\frac{g}{V} \ln \frac{V n_0}{g} = \mathcal{O} \left ( \frac{\ln V}{V} \right )$. Therefore,
+  $$
+  \frac{p}{k_B T} = \begin{cases}
+    \displaystyle \frac{g}{\lambda^3} g_{5/2} (z) & T \ge T_c\\[12pt]
+    \displaystyle \frac{g}{\lambda^3} \zeta_{5/2} & T<T_c,
+  \end{cases}
+  $$
+   where $z$ is determined by $n \lambda^3 / g = g_{3/2}(z)$ for $T \ge T_c$.
+- For $T < T_c$, the pressure $p = k_B T \, \frac{g}{\lambda^3} \zeta_{5/2} \propto T^{5/2}$ is independent of the density. Adding particles at fixed $T$ only increases the condensate, and the condensed particles have zero momentum, so they do not contribute to the pressure.
+
+#### Internal Energy
+
+- The internal energy of the system is given by
+  $$
+  E = - \left . \frac{\partial}{\partial \beta} \ln Q \right \vert_{z,V} = \frac{3}{2} V k_B T \frac{g}{\lambda^3} g_{5/2} (z) = \frac{3}{2} pV.
+  $$
+   So, we recovered the classical $E = \frac{3}{2} pV$ relation.
+- Then the specific heat is given by
+  $$
+  C_v = \left ( \frac{\partial E}{\partial T} \right )_V = \frac {3}{2} V k_B g g_{5/2} (z) \frac{\partial}{\partial T} \left ( \frac{T}{\lambda^3} \right ).
+  $$
+   By direct calculation,
+  $$
+  \frac{C_v}{Nk_B} = \frac{15}{4} \frac{\zeta_{5/2}}{\zeta_{3/2}} \left ( \frac{T}{T_c}\right )^{3/2}.
+  $$
+   This is valid only for $T<T_c$.
+- For $T>T_c$, $z$ also changes with $T$ through $n\lambda^3 / g = g_{3/2} (z)$, so differentiating it adds the term
+  $$
+  \frac{C_v}{Nk_B} = \frac{15}{4} \frac{g_{5/2}(z)}{g_{3/2}(z)} - \frac{9}{4} \frac{g_{3/2}(z)}{g_{1/2}(z)}.
+  $$
+
+  ![Heat capacity of the ideal Bose gas. Below $T_c$, $C_v / N k_B = \frac{15}{4} \frac{\zeta_{5/2}}{\zeta_{3/2}} (T/T_c)^{3/2}$, which reaches $\frac{15}{4} \frac{\zeta_{5/2}}{\zeta_{3/2}} \approx 1.93$ at $T = T_c$. Above $T_c$, $C_v$ decreases toward the classical value $\frac{3}{2}$. $C_v$ is continuous at $T_c$, but its derivative is not.](figures/bose-heat-capacity.svg){#fig-bose-heat-capacity}
+- The order of the transition depends on the variables we control. At fixed density, the condensate fraction grows continuously from zero below $T_c$, and $C_v$ is continuous at $T_c$, so the transition is [continuous]{.c-green} (often called second order). Strictly in the Ehrenfest classification, since only $\partial_T C_v \propto \partial^3 F / \partial T^3$ is discontinuous, it is a third order transition.
+- On the other hand, in the $p$--$v$ plane, the pressure for $v < v_c = \lambda^3 / (g \zeta_{3/2})$ is $p = k_B T \, g \zeta_{5/2} / \lambda^3$, independent of $v$. The isotherms are flat, and the isothermal compressibility $\kappa_T = - \frac{1}{v} \left ( \frac{\partial v}{\partial p} \right )_T$ diverges. Along the transition line $p_c (T) \propto T^{5/2}$, the Clausius--Clapeyron equation with $\Delta v = v_c$ gives the latent heat per particle
+  $$
+  L = T v_c \frac{d p_c}{dT} = \frac{5}{2} \frac{\zeta_{5/2}}{\zeta_{3/2}} k_B T,
+  $$
+   so in this sense it is a [first order transition]{.c-green}, where the condensate plays the role of a phase with zero specific volume.
+- For $T < T_c$, we have $\mu = 0$, and only the modes with $\varepsilon_{\mbf{k}} \lesssim k_B T$ are thermally excited, each carrying energy of order $k_B T$. By defining $k_m$ as $\frac{\hbar^2 k_m^2}{2m} \sim k_B T$, the number of such modes is of order $V k_m^d$, so
+  $$
+  \Delta E \sim k_B T \cdot V k_m^d \propto V T^{\frac{d}{2} + 1}
+  $$
+   for a $d$-dimensional system, which gives $C_V \propto T^{d/2}$. For $d = 3$, this reproduces $C_V \propto T^{3/2}$. Note that this argument requires the condensed phase, which exists at finite temperature only for $d > 2$, since $g_{d/2} (1) = \zeta_{d/2}$ diverges for $d \le 2$.
+
+::: {.keywords}
+*Keywords:* White Dwarf Stars
+:::
+
+## IV. White Dwarf Stars {#sec-white-dwarf-stars}
+
+#### Introduction
+
+- We know a simple relation between brightness and color of stars, which is known as [main sequence]{.c-red}. But there are two exceptions [red giants]{.c-red} and [white dwarfs]{.c-red}.
+
+  ![Schematic Hertzsprung--Russell diagram. Most stars lie on the main sequence, where brightness decreases from white to red. Red giants are bright although red, and white dwarfs are dim although white, so both lie off the main sequence.](figures/hr-diagram.svg){#fig-hr-diagram}
+- The behaviour of white dwarf can be explained with quantum ideal gas formulation.
+- In dwarf stars, almost all $\mathrm{H}$ atoms convert into $\mathrm{He}$ atoms. But the central temperature is quite high so that it gets ionized into $\mathrm{He}$ nuclei and two electrons. So, we can treat this as ideal Fermi gas.
+- Before we proceed, we give some quantities for white dwarfs.
+  $$
+  M \sim 10^{33} \, \mathrm{g} \sim M_\odot,\quad \rho \sim 10^7 \, \mathrm{g/cm^3} \simeq 10^7 \rho_\odot , \quad T \sim 10^7 \mathrm{K} \simeq T_\odot
+  $$
+   The thermal energy is approximately
+  $$
+  \varepsilon_\mathrm{th} = k_B T \sim 10^3 \, \mathrm{eV}.
+  $$
+- Let $N$ be number of electrons in a star. Then the total mass is
+  $$
+  M = N(m_e + 2m_p) \approx 2N m_p.
+  $$
+   The number density is
+  $$
+  n = \frac{N}{V} = \frac{M/2m_p}{M/\rho} = \frac{\rho}{2m_p} \sim 3 \times 10^{30} \, \mathrm{electrons / cm^3}.
+  $$
+   We define the [Fermi momentum]{.c-red} as
+  $$
+  p_F = \left ( \frac{3n}{4\pi g} \right )^{1/3} h.
+  $$
+   Then, $\varepsilon_F \sim \text{MeV} \sim \mathcal{O}(mc^2)$, so this is a relativistic problem.
+- The Fermi temperature is
+  $$
+  T_F \sim 10^{10} \, \mathrm{K} \quad \Rightarrow \quad \frac{T}{T_F} \sim 10^{-3} \ll 1,
+  $$
+   which means this is highly degenerated.
+- So we deal with ‘relativistic' ‘highly degenerated' ‘Fermi gas'.
+
+#### Ideal Fermi Gas in Ground State
+
+- We first calculate the grand partition function.
+  $$
+  \begin{aligned}
+    \ln Q &= \sum_\mbf{k} \ln (1+ ze^{-\beta \varepsilon_\mbf{k}})\\
+    &\approx gV \int \frac{d^3 \mbf{k}}{(2\pi)^3} \, \ln (1+ ze^{-\beta \varepsilon_\mbf{k}})\\
+    &= V g \frac{4\pi}{h^3} \int dp \, p^2 \ln (1+ze^{-\beta \varepsilon})\\
+    &= Vg \frac{4\pi}{h^3} \frac{\beta}{3} \int dp \, p^3 \left ( \frac{d\varepsilon}{dp} \right ) \underbrace{\frac{ze^{-\beta \varepsilon}}{1+ze^{-\beta \varepsilon}}}_{ = \left < n_\mbf{k} \right >}\\
+    &= Vg \frac{4\pi}{h^3} \frac{\beta}{3} \int_0 ^{p_F} dp \, p^3 \left ( \frac{d\varepsilon}{dp} \right )
+  \end{aligned}
+  $$
+   Here,
+  $$
+  \varepsilon = mc^2 \left ( \sqrt{1 + \left ( \frac{p}{mc} \right )^2}  - 1 \right ) , \quad \frac{d\varepsilon}{dp} = c \frac{\left ( \frac{p}{mc} \right )}{\sqrt{1 + \left ( \frac{p}{mc} \right )^2}}.
+  $$
+   So,
+  $$
+  \ln Q = Vg \frac{4\pi}{h^3} \frac{\beta}{3} \int_0 ^{p_F} dp \, p^3 c \frac{\left ( \frac{p}{mc} \right )}{\sqrt{1 + \left ( \frac{p}{mc} \right )^2}}.
+  $$
+- To proceed, we need to evaluate $p_F$.
+  $$
+  N = \sum_{k<k_F} \left < n_\mbf{k} \right > = Vg \, \frac{4\pi}{h^3} \int_0 ^{p_F} dp \, p^2 = gV \, \frac{4\pi}{3h^3} \, p_F^3,\quad p_F = \left ( \frac{3n}{4\pi g} \right )^{1/3} h
+  $$
+   Taking $p/mc = x$,
+  $$
+  \ln Q = Vg \, \frac{4\pi}{h^3} \, \frac{\beta}{3} \, c (mc)^4 \int_0 ^{x_F} dx \, \frac{x^4}{\sqrt{1+x^2}}.
+  $$
+- Then,
+  $$
+  \begin{aligned}
+    p &= \frac{k_B T}{V} \ln Q \\
+    &= \frac{4\pi g m^4 c^5}{3h^3} \int_0 ^{x_F} dx \, \frac{x^4}{\sqrt{1+x^2}}.
+  \end{aligned}
+  $$
+   The integral is elementary,
+  $$
+  \int_0 ^{x_F} dx \, \frac{x^4}{\sqrt{1+x^2}} = \frac{1}{8} A(x_F), \qquad A(x) = x (2x^2 - 3) \sqrt{1+x^2} + 3 \sinh^{-1} x,
+  $$
+   and its asymptotic forms give
+  $$
+  p = \frac{\pi g m^4 c^5}{6h^3} A(x_F) = \frac{\pi g m^4 c^5}{6h^3} \times \begin{cases}
+    \displaystyle \frac{8}{5} x_F^5 - \frac{4}{7} x_F ^7 + \cdots , \quad x_F \ll 1,\\[12pt]
+    2x_F ^4 - 2x_F ^2 + \cdots , \quad x_F \gg 1.
+  \end{cases}
+  $$
+   This is the pressure exerted by electrons in white dwarf.
+
+#### Equilibrium
+
+- In the star, we have gravitational inward attraction, and outward exerting pressure, and these counter-balance each other in equilibrium. Taking $R$ as radius of star,
+  $$
+  \begin{aligned}
+    dE_p &= -p \cdot dA = - p(R) 4\pi R^2 dR\\
+    dE_g &= \alpha \frac{GM^2}{R^2} dR\\
+    \implies \quad p(R) &= \frac{\alpha GM^2}{4\pi R^4}.
+  \end{aligned}
+  $$
+- We defined the [Fermi momentum]{.c-red} as
+  $$
+  p_F = \left ( \frac{3}{4\pi g} \cdot \frac{N}{V} \right )^{1/3} h.
+  $$
+   Since $N \propto M$ and $V \propto R^3$, $p_F \propto \frac{M^{1/3}}{R}$, so
+  $$
+  x_F = \frac{p_F}{mc} \propto \frac{M^{1/3}}{R}.
+  $$
+- The equilibrium is determined by balancing the Fermi pressure $p(x_F)$ against the gravitational pressure $\sim M^2 / R^4$. For $x_F \ll 1$, $P \propto x_F^5$, so
+  $$
+  \left ( \frac{M^{1/3}}{R} \right )^5 \sim \frac{M^2}{R^4} \quad \implies \quad R \sim M^{-1/3}.
+  $$
+   For $x_F \gg 1$, $\propto x_F^4 - x_F^2 + \cdots$, so with some positive constants $a, b, c$,
+  $$
+  a \left ( \frac{M^{1/3}}{R} \right )^4 - b \left ( \frac{M^{1/3}}{R} \right )^2 = c \, \frac{M^2}{R^4} \quad \implies \quad R \propto M^{1/3} \sqrt{1 - \left ( \frac{M}{M_0} \right )^{2/3}},
+  $$
+   where $M_0 = (a/c)^{3/2}$ is the [Chandrasekhar limit]{.c-red}.
+
+  ![Mass--radius relation of a white dwarf. For small mass, the electrons are nonrelativistic and $R \sim M^{-1/3}$. As $M$ approaches the Chandrasekhar limit $M_0$, the electrons become ultrarelativistic and $R \to 0$.](figures/chandrasekhar.svg){#fig-chandrasekhar}
+
+#### Chandrasekhar limit and beyond
+
+- The mass $M_0 \approx 1.4 \, M_\odot$ is the [Chandrasekhar limit]{.c-red}, the maximum mass that the electron degeneracy pressure can support. In the ultrarelativistic limit $x_F \gg 1$, the Fermi pressure scales as $(M^{1/3}/R)^4 \propto R^{-4}$, which is the same $R$-dependence as the gravitational pressure $M^2/R^4$. So shrinking the star no longer increases the Fermi pressure faster than gravity, and for $M > M_0$ there is no equilibrium radius. The star collapses.
+- When the core of a massive star exceeds $M_0$, it collapses until it reaches nuclear density, where the matter becomes extremely stiff and the collapse suddenly stops. The infalling outer part bounces off this stiff core, which generates an outward [shock wave]{.c-red}. The shock blows off the outer layers of the star, which is observed as a [supernova]{.c-red}.
+- In the inner part, electrons are captured by protons through the inverse beta decay
+  $$
+  p + e^- \longrightarrow n + \nu_e,
+  $$
+   so the core turns into neutrons. Since neutrons are also fermions, the core can be supported by the neutron degeneracy pressure, which gives a [neutron star]{.c-red}. However, the neutron degeneracy pressure also has a maximum mass, about $2$--$3 \, M_\odot$. If the core is heavier than this, nothing can stop the collapse, and the core becomes a [black hole]{.c-red}.
+
+::: {.keywords}
+*Keywords:* Blackbody radiation
+:::
+
+## V. Blackbody Radiation {#sec-blackbody-radiation}
+
+#### Introduction
+
+- Consider a radiation cavity of temperature $T$ and volume $V$.
+
+  ![An ideal blackbody, realized as a cavity at temperature $T$ with a small hole.](figures/blackbody-cavity.svg){#fig-blackbody-cavity}
+- We can treat this in two manners.
+  - Planck : Collection of distinguishable harmonic oscillators with discrete energy levels.
+  - Bose, Einstein : Ideal Bose gas with $\varepsilon = \hbar \omega$.
+- From Maxwell's equations,
+  $$
+  \frac{1}{c^2} \frac{\partial^2 \mbf{E}}{\partial t^2} = \nabla^2 \mbf{E} \quad \Rightarrow \quad \mbf{E} (\mbf{r} , t) \propto e^{i (\mbf{k} \cdot \mbf{r} - \omega t)}
+  $$
+   with
+  $$
+  |\mbf{k}| = \frac{\omega}{c} , \qquad |\mbf{p} | = \hbar |\mbf{k}|.
+  $$
+   This leads
+  $$
+  \varepsilon = \hbar \omega \overset{!}{=} \hbar ck = pc,
+  $$
+   which is remarkable because we have linear $k$ dependence unlike $\varepsilon_\mbf{k} = \frac{\hbar^2 k^2}{2m}$.
+
+#### Planck picture
+
+- From a quantum harmonic oscillator, we know that the energy levels are given by
+  $$
+  \varepsilon_n = \hbar \omega \left ( n + \frac{1}{2} \right ).
+  $$
+   The one-particle partition function is
+  $$
+  Z_1 = \sum_{n=0}^\infty e^{-\beta \varepsilon_n} = \frac{e^{- \frac{1}{2} \beta \hbar \omega}}{1 - e^{-\beta \hbar \omega}},
+  $$
+   and the internal energy is given by
+  $$
+  E_1 = - \frac{\partial}{\partial \beta} \ln Z_1 = \hbar \omega \left ( \frac{1}{2} + \frac{e^{- \beta \hbar \omega}}{1 - e^{-\beta \hbar \omega}} \right ).
+  $$
+   We also have the heat capacity
+  $$
+  C = \left ( \frac{\partial E}{\partial T} \right ) = k_B \left ( \frac{\hbar \omega}{k_B T} \right )^2 \frac{e^{\beta \hbar \omega}}{(e^{\beta \hbar \omega} - 1)^2}.
+  $$
+- The total energy is
+  $$
+  \begin{aligned}
+    E &= \sum_{\mbf{k} , \, \alpha} E_1\qquad \text{Here, $\alpha$ is polarization, and there are two polarization directions.}\\
+    &= 2 V \int \frac{d^3 \mbf{k}}{(2\pi)^3} \, \hbar \omega \left ( \frac{1}{2} + \frac{1}{e^{\beta \hbar \omega} -1} \right )\\
+    &= \frac{V}{\pi^2} \int dk \, k^2 \hbar ck \left ( \frac{1}{2} + \frac{1}{e^{\beta \hbar ck} - 1} \right )\\
+    & \overset{!}{=} \frac{V \hbar c}{\pi^2} \int dk \, \frac{k^3}{e^{\beta \hbar ck} - 1}.
+  \end{aligned}
+  $$
+   Note that the $1/2$ term gives the zero-point energy $E_0 = \frac{V \hbar c}{2\pi^2} \int dk \, k^3$, which diverges. Since $E_0$ is independent of $T$, it does not contribute to any thermodynamic quantity such as $C_V$, so we neglect it by shifting the zero of energy. This is not allowed in gravity, where the vacuum energy acts as a contribution to the cosmological constant $\Lambda$.
+  $$
+  \begin{aligned}
+    E &= \frac{V\hbar c}{\pi^2} \left (\frac{1}{\beta \hbar c} \right )^4 \int dx \, \frac{x^3}{e^x - 1}\\
+    &= \frac{Vk_B T}{\pi^2} \left ( \frac{k_B T}{\hbar c} \right )^3 \frac{\pi^4}{15}
+  \end{aligned}
+  $$
+- The total partition function is
+  $$
+  Z = \prod_{\mbf{k} , \, \alpha} Z_1,
+  $$
+   and the Helmholtz free energy is
+  $$
+  \begin{aligned}
+    F &= - k_B T \ln Z = - k_B T \sum_{\mbf{k} , \, \alpha} \ln \left ( \frac{e^{-\frac{1}{2} \beta \hbar \omega}}{1 - e^{- \beta \hbar \omega}} \right )\\
+    &= \underbrace{k_B T \sum_{\mbf{k} , \, \alpha} \frac{1}{2} \beta \hbar \omega}_{\text{divergence}} + 2 k_B T V \int \frac{d^3 \mbf{k}}{(2\pi)^3} \, \ln (1 - e^{-\beta \hbar ck} )\\
+    & \overset{!}{=} k_B T V \frac{1}{\pi^2} \int dk \, k^2 \ln (1 - e^{-\beta \hbar ck} )\\
+    & \overset{\text{IBP}}{=} - k_B T \frac{V}{3\pi^2} \int dk \, \frac{k^3 (\beta \hbar c) e^{-\beta \hbar ck}}{1- e^{-\beta \hbar ck}}\\
+    &= - \frac{k_B T V}{3\pi^2} \beta \hbar c \int dk \, \frac{k^3}{e^{\beta \hbar ck} - 1} = - \frac{\pi^2}{45} \frac{(k_B T)^4}{(\hbar c)^3} V.
+  \end{aligned}
+  $$
+   Then the pressure is
+  $$
+  \begin{aligned}
+    p &= - \frac{\partial F}{\partial V} = \frac{1}{3} \frac{k_B T}{\pi^2} \int_0 ^\infty dk \, \frac{k^3 \beta \hbar c}{e^{\beta \hbar ck} - 1}\\
+    &= \frac{1}{3} \frac{\hbar c}{\pi^2} \left ( \frac{1}{\beta \hbar c} \right )^4 \int dx \, \frac{x^3}{e^x - 1}\\
+    &\overset{!!}{=} \frac{E}{3V}.
+  \end{aligned}
+  $$ {#eq-p-e-3v}
+   Therefore, we have $p = \frac{E}{3V}$. But, we had $p = \frac{2E}{3V}$ from quantum gas models. This difference comes from linear dependence of energy $\varepsilon_\mbf{k} = \hbar ck$.
+
+#### Divergence { .advanced}
+
+- The term we drop is
+  $$
+  E_0 = \frac{V\hbar c}{2\pi^2}\int_0^{k_{\max}} dk\, k^3 = \frac{V\hbar c\, k_{\max}^4}{8\pi^2},
+  $$
+   which diverges as the cutoff $k_{\max} \to \infty$. It is the zero-point energy of every mode of the field. It does not depend on $T$, so it contributes nothing to $C_V = \partial E / \partial T$, to the entropy, or to the spectrum of the emitted radiation. Every thermodynamic quantity we derive from it involves a derivative with respect to $T$, or a difference of energies.
+- Outside gravity, only energy differences are measurable, so we can redefine the zero of energy and drop $E_0$. In field theory this redefinition is called [normal ordering]{.c-red}.
+- The term is proportional to $V$, though, so it is not entirely harmless. It acts like a constant energy density, and that gives a pressure. For a cavity, this cancels because the vacuum fills the space both inside and outside the walls, and only the thermal part produces a net pressure. When boundaries change the allowed modes in a region, the difference in zero-point energy is measurable. That is the [Casimir effect]{.c-red}, so the $\frac{1}{2}$ is physically real even though it drops out here.
+- Gravity is exception to “only energy differences matter”. In general relativity, the source of curvature is the full stress-energy tensor, including any constant vacuum energy, so we can no longer shift the zero freely. A Lorentz-invariant vacuum energy density $\rho_\text{vac}$ must have the stress tensor
+  $$
+  T_{\mu\nu}^\text{vac} = - \rho_\text{vac} g_{\mu\nu} , \qquad p_\text{vac} = - \rho_\text{vac},
+  $$
+   which has exactly the same form as the cosmological constant term in Einstein's equation
+  $$
+  G_{\mu\nu} + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4} T_{\mu\nu} \quad \Rightarrow \quad \Lambda _\text{eff} = \Lambda + \frac{8\pi G}{c^4} \rho_\text{vac}.
+  $$
+   The zero point energy we drop is therefore indistinguishable from a contribution to $\Lambda$.
+- This raises the cosmological constant problem. With the cutoff at Planck scale, $\rho_\text{vac}$ comes out roughly $10^{120}$ times larger than the dark-energy density, and the discrepancy is still unresolved.
+- A hard momentum cutoff actually gives the vacuum photon modes $p = \rho/3$ instead of $-\rho$, because the cutoff breaks Lorentz invariance. A Lorentz-invariant regularization is needed to get the $w = -1$ form.
+
+#### Spectral radiation density
+
+- [Spectral radiation density]{.c-red} is the energy flux emitting from cavity per unit time, per unit area, per unit frequency interval.
+  $$
+  u(\omega) d \omega = \left < v_\perp \right > \varepsilon_\mbf{k} \left < n_\mbf{k} \right > g(\omega) d \omega
+  $$
+   Here,
+  $$
+  \begin{aligned}
+    \left < v_\perp \right > &= \frac{c}{4\pi} \int_0 ^1 d(\cos \theta) \, \cos \theta \cdot \int _0 ^{2\pi} d\phi = \frac{c}{4}, \quad \varepsilon_\mbf{k} = \hbar \omega ,\\
+    \left < n_\mbf{k} \right > &= \frac{1}{e^{\beta \hbar \omega} - 1},  \quad g(\omega) d \omega = 2 \, \frac{d^3 \mbf{k}}{(2\pi)^3} = \frac{k^2 dk}{\pi^2} = \frac{\omega^2 d \omega}{\pi^2 c^3}.
+  \end{aligned}
+  $$
+   Then,
+  $$
+  u(\omega)d \omega = \frac{\hbar }{4\pi^2 c^2} \frac{\omega^3 \, d \omega}{e^{\beta \hbar \omega} - 1}.
+  $$
+   With $x = \beta \hbar \omega$,
+  $$
+  u(x) = \frac{\hbar}{4\pi^2 c^2} \frac{x^3}{e^x - 1} \left ( \frac{1}{\beta \hbar} \right )^3.
+  $$
+
+  ![Planck distribution $u(x) \propto x^3 / (e^x - 1)$ with $x = \hbar \omega / k_B T$. For $x \ll 1$ it reduces to the Rayleigh--Jeans law $\sim x^2$, which diverges at high frequency, while for $x \gg 1$ it reduces to the Wien law $\sim x^3 e^{-x}$. The maximum is at $x \approx 2.82$.](figures/planck.svg){#fig-planck}
+
+#### Total energy
+
+- The total energy flux is
+  $$
+  \begin{aligned}
+    \Phi &= \int_0 ^\infty u(\omega) \, d \omega\\
+    &= \int_0 ^\infty d\omega \, \frac{\hbar}{4\pi^2 c^2} \frac{\omega^3}{e^{\beta \hbar \omega} - 1}\\
+    &= \frac{\hbar}{4\pi^2 c^2} \left ( \frac{1}{\beta \hbar} \right )^4 \int_0 ^\infty dx \, \frac{x^3}{e^x - 1}\\
+    &= \frac{\hbar}{4\pi^2 c^2} \left ( \frac{1}{\beta \hbar} \right )^4 \frac{\pi^4}{15}\\
+    &= \frac{\pi^2 k_B ^4}{60 c^2 \hbar^3} \cdot T^4 \\
+    &\equiv \sigma T^4.
+  \end{aligned}
+  $$
+- Here,
+  $$
+  \sigma = \frac{\pi^2 k_B ^4}{60 c^2 \hbar^3},
+  $$
+   and $\Phi = \sigma T^4$ is the [Stefan--Boltzmann relation]{.c-red}.
+
+#### Bose--Einstein picture
+
+- Since we are dealing with photons, $m_0 = 0$, which leads $E_0 = m_0 c^2 = 0$, $\mu = 0$, $z=1$. Then,
+  $$
+  \left < n_\mbf{k} \right > = \frac{1}{z^{-1} e^{\beta \varepsilon_{\mbf{k}}} - 1} \to \frac{1}{e^{\beta \varepsilon_{\mbf{k}}} - 1} \quad (\varepsilon_\mbf{k} = \hbar ck).
+  $$
+- Then,
+  $$
+  Q = \prod_\mbf{k} \left ( \frac{1}{1 - ze^{-\beta \varepsilon_\mbf{k}}} \right ) = \prod_\mbf{k} \frac{1}{1 - e^{-\beta \varepsilon_\mbf{k}}},
+  $$
+   and
+  $$
+  \ln Q = - \sum_\mbf{k} \ln (1 - e^{-\beta \varepsilon_\mbf{k}}).
+  $$
+- Internal energy of the system is
+  $$
+  E = - \frac{\partial}{\partial \beta } \ln Q,
+  $$
+   and
+  $$
+  \beta pV = \ln Q = \beta \frac{E}{3}.
+  $$
+   So, we again obtain
+  $$
+  p = \frac{1}{3} \frac{E}{V}
+  $$
+   as in @eq-p-e-3v.
 
 
 ::: {.series-nav}

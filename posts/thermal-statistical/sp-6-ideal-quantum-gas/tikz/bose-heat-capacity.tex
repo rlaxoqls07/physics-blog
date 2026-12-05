@@ -1,0 +1,19 @@
+\begin{tikzpicture}[line cap=round, line join=round, xscale=1.4, yscale=2.4]
+			\draw[->] (0,0) -- (6,0) node[right] {$T$};
+			\draw[->] (0,0) -- (0,2.3) node[above] {$\displaystyle \frac{C_V}{N k_B}$};
+			\node[below left] at (0,0) {$0$};
+			\node[below] at (1,0) {$T_c$};
+			
+			\draw[dashed, gray] (0,1.5) -- (5.6,1.5) node[right, black] {$\frac{3}{2}$};
+			\draw (0.03,1.5) -- (-0.03,1.5);
+			
+			\draw[dashed] (1,0) -- (1,1.9257);
+			
+			\draw[thick, smooth, samples=60, domain=0:1] plot (\x, {1.92567*\x^1.5});
+			
+			\draw[thick] plot[smooth] coordinates {(1,1.9257) (1.0469,1.8917) (1.0974,1.8600) (1.2104,1.8030) (1.3660,1.7462) (1.6810,1.6741) (2.1821,1.6142) (2.6,1.5866) (3,1.5692) (3.3377,1.5587) (4.8679,1.5328) (5.5,1.5273)};
+			
+			\draw[->] (1.75,0.85) to[out=180, in=-30] (0.8,1.32);
+			\node[right] at (1.75,0.85) {$\displaystyle \frac{15}{4} \frac{\zeta_{5/2}}{\zeta_{3/2}} \left ( \frac{T}{T_c} \right )^{3/2}$};
+			\node[above] at (4,1.56) {high $T$ region};
+		\end{tikzpicture}
