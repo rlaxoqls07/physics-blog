@@ -28,6 +28,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -102,6 +137,8 @@ window.MathJax = {
   }
 };
 </script>
+<script type="module" src="../../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="../../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -331,6 +368,14 @@ v=\frac{\Delta x}{\Delta t/2}=\frac{2\Delta x}{\Delta t}.
 <div id="rem-inertial-worldline-maximizes-proper-time" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em>. </span>Among all future-directed timelike curves joining two fixed timelike-separated events in Minkowski spacetime, the straight inertial worldline locally maximizes, rather than minimizes, the elapsed proper time.</p>
 </div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>We prove the stronger, global statement. Let <span class="math inline">\(\gamma\colon[\lambda_1,\lambda_2]\to\mathbb{R}^{1,3}\)</span> be a future-directed timelike curve from <span class="math inline">\(O\)</span> to <span class="math inline">\(P\)</span>. Since <span class="math inline">\(O\)</span> and <span class="math inline">\(P\)</span> are timelike separated, there is an inertial coordinate system, obtained by a Poincaré transformation <a href="#eq-poincare-transformation" class="quarto-xref">Eq.&nbsp;12</a>, in which <span class="math inline">\(O=(0,\vb{0})\)</span> and <span class="math inline">\(P=(T,\vb{0})\)</span> with <span class="math inline">\(T=\Delta\tau_{OP}&gt;0\)</span>; the straight worldline is then <span class="math inline">\(\vb{x}\equiv\vb{0}\)</span>, and its proper time is <span class="math inline">\(T\)</span>.</p>
+<p>The timelike condition <span class="math inline">\(\eta_{\mu\nu}\dot x^\mu\dot x^\nu&lt;0\)</span>, with <span class="math inline">\(\dot x^\mu\equiv\dd{x}^\mu/\dd{\lambda}\)</span>, reads <span class="math inline">\((\dot t)^2&gt;|\dot{\vb{x}}|^2\ge0\)</span>, so <span class="math inline">\(\dot t\)</span> never vanishes, and future-directedness gives <span class="math inline">\(\dot t&gt;0\)</span>. Hence <span class="math inline">\(t\)</span> is a strictly increasing function of <span class="math inline">\(\lambda\)</span>, and since <a href="#eq-proper-time-functional" class="quarto-xref">Eq.&nbsp;7</a> is invariant under orientation-preserving reparametrization we may use <span class="math inline">\(t\in[0,T]\)</span> as the parameter. Writing <span class="math inline">\(\vb{v}(t)=\dd{\vb{x}}/\dd{t}\)</span>, timelikeness becomes <span class="math inline">\(|\vb{v}(t)|&lt;1\)</span>, and <span class="math display">\[
+\Delta\tau[\gamma]=\int_0^T\sqrt{1-|\vb{v}(t)|^2}\,\dd{t}\;\le\;\int_0^T\dd{t}=T .
+\]</span> Equality holds if and only if <span class="math inline">\(\vb{v}\equiv\vb{0}\)</span> on <span class="math inline">\([0,T]\)</span> (the integrand is continuous), that is, if and only if <span class="math inline">\(\gamma\)</span> is the straight worldline. In particular the straight worldline is also a local maximum.</p>
+</div></details>
 <p>The calculation in <a href="#eq-twin-proper-times" class="quarto-xref">Eq.&nbsp;4</a> is a concrete instance of <a href="#rem-inertial-worldline-maximizes-proper-time" class="quarto-xref">Remark&nbsp;1</a>.</p>
 </section>
 <section id="the-minkowski-metric" class="level3">
@@ -372,10 +417,106 @@ x^\alpha=\Lambda^\alpha{}_{\mu}x^\mu,
   \Lambda^\beta{}_{\nu},
 \qquad\text{or equivalently}\qquad
 \Lambda^{\mathsf T}\eta\Lambda=\eta.
-\tag{10}\]</span></span> Matrices satisfying <a href="#eq-lorentz-condition" class="quarto-xref">Eq.&nbsp;10</a> are called <em>Lorentz transformations</em>. The continuous proper orthochronous Lorentz group has six independent generators: three spatial rotations and three boosts. A boost relates inertial frames moving at a constant relative velocity; a spatial translation is not a Lorentz transformation.</p>
+\tag{10}\]</span></span></p>
+<details class="collapsible derivation"><summary><span class="collapsible-title">
+Derivation of <a href="#eq-lorentz-condition" class="quarto-xref">Eq.&nbsp;10</a>
+</span></summary><div class="collapsible-body">
+<p>Substituting <a href="#eq-linear-lorentz-transformation" class="quarto-xref">Eq.&nbsp;9</a> into the right-hand side of the invariance requirement gives <span class="math display">\[
+\eta_{\mu\nu}\,\dd{x}^\mu\dd{x}^\nu
+=\eta_{\alpha\beta}\Lambda^\alpha{}_{\mu}\Lambda^\beta{}_{\nu}\,\dd{x}^\mu\dd{x}^\nu
+\]</span> for every <span class="math inline">\(\dd{x}^\mu\)</span>. Define <span class="math inline">\(S_{\mu\nu}\equiv\eta_{\alpha\beta}\Lambda^\alpha{}_{\mu}\Lambda^\beta{}_{\nu}-\eta_{\mu\nu}\)</span>. Relabelling <span class="math inline">\(\alpha\leftrightarrow\beta\)</span> and using <span class="math inline">\(\eta_{\alpha\beta}=\eta_{\beta\alpha}\)</span> shows <span class="math inline">\(S_{\mu\nu}=S_{\nu\mu}\)</span>, and the requirement says that the quadratic form <span class="math inline">\(S(\xi,\xi)=S_{\mu\nu}\xi^\mu\xi^\nu\)</span> vanishes for all <span class="math inline">\(\xi\in\mathbb{R}^{4}\)</span>. By polarization, <span class="math display">\[
+S_{\mu\nu}\xi^\mu\zeta^\nu
+=\tfrac12\bigl[S(\xi+\zeta,\xi+\zeta)-S(\xi,\xi)-S(\zeta,\zeta)\bigr]=0
+\qquad\forall\,\xi,\zeta,
+\]</span> so <span class="math inline">\(S_{\mu\nu}=0\)</span>, which is the index form of <a href="#eq-lorentz-condition" class="quarto-xref">Eq.&nbsp;10</a>. In matrix notation, with <span class="math inline">\(\Lambda\)</span> the matrix whose <span class="math inline">\((\alpha,\mu)\)</span> entry is <span class="math inline">\(\Lambda^\alpha{}_{\mu}\)</span>, one has <span class="math inline">\(\eta_{\alpha\beta}\Lambda^\alpha{}_{\mu}\Lambda^\beta{}_{\nu}=(\Lambda^{\mathsf T})_{\mu}{}^{\alpha}\eta_{\alpha\beta}\Lambda^\beta{}_{\nu}=(\Lambda^{\mathsf T}\eta\Lambda)_{\mu\nu}\)</span>.</p>
+</div></details>
+<p>Matrices satisfying <a href="#eq-lorentz-condition" class="quarto-xref">Eq.&nbsp;10</a> are called <em>Lorentz transformations</em>. The continuous proper orthochronous Lorentz group has six independent generators: three spatial rotations and three boosts. A boost relates inertial frames moving at a constant relative velocity; a spatial translation is not a Lorentz transformation.</p>
+<p>For example, a boost with velocity <span class="math inline">\(v\)</span> along the <span class="math inline">\(x\)</span>-axis (<span class="math inline">\(|v|&lt;1\)</span>) acts on the <span class="math inline">\((t,x)\)</span> plane as <span id="eq-x-boost"><span class="math display">\[
+\begin{pmatrix} t' \\ x' \end{pmatrix}
+=\begin{pmatrix} \gamma &amp; -\gamma v \\ -\gamma v &amp; \gamma \end{pmatrix}
+\begin{pmatrix} t \\ x \end{pmatrix},
+\qquad
+\gamma=\frac{1}{\sqrt{1-v^2}}=\cosh\phi,
+\quad
+\gamma v=\sinh\phi,
+\tag{11}\]</span></span> leaving <span class="math inline">\(y\)</span> and <span class="math inline">\(z\)</span> unchanged, where <span class="math inline">\(\phi=\operatorname{artanh}v\)</span> is the rapidity. One checks directly that it satisfies <a href="#eq-lorentz-condition" class="quarto-xref">Eq.&nbsp;10</a>, since <span class="math inline">\(\gamma^2-\gamma^2v^2=1\)</span>. The primed time axis <span class="math inline">\(x'=0\)</span> is the worldline <span class="math inline">\(x=vt\)</span>, and the primed space axis <span class="math inline">\(t'=0\)</span> is the line <span class="math inline">\(t=vx\)</span>; both tilt toward the light cone as <span class="math inline">\(|v|\to1\)</span>. The unit events <span class="math inline">\(t'=1\)</span> and <span class="math inline">\(x'=1\)</span> sit at <span class="math inline">\((t,x)=(\gamma,\gamma v)\)</span> and <span class="math inline">\((\gamma v,\gamma)\)</span>, on the invariant hyperbolae <span class="math inline">\(\Delta s^2=\mp1\)</span> of <a href="#eq-finite-minkowski-interval" class="quarto-xref">Eq.&nbsp;2</a>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="189" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 188;"><span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a>viewof v <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="op">-</span><span class="fl">0.9</span><span class="op">,</span> <span class="fl">0.9</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="fl">0.5</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.01</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Boost velocity v"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="195" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 194;"><span id="cb2-195"><a href="#cb2-195" aria-hidden="true" tabindex="-1"></a>gamma <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">sqrt</span>(<span class="dv">1</span> <span class="op">-</span> v <span class="op">*</span> v)</span>
+<span id="cb2-196"><a href="#cb2-196" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p class="interactive-readout"&gt;γ = </span><span class="sc">${</span>gamma<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">3</span>)<span class="sc">}</span><span class="vs"> &amp;nbsp;·&amp;nbsp; rapidity φ = </span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">atanh</span>(v)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">3</span>)<span class="sc">}</span><span class="vs"> &amp;nbsp;·&amp;nbsp; unit event t′ = 1 at (x, t) = (</span><span class="sc">${</span>(gamma <span class="op">*</span> v)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">3</span>)<span class="sc">}</span><span class="vs">, </span><span class="sc">${</span>gamma<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">3</span>)<span class="sc">}</span><span class="vs">)&lt;/p&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-2" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="202" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 201;"><span id="cb3-202"><a href="#cb3-202" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb3-203"><a href="#cb3-203" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> L <span class="op">=</span> <span class="fl">2.6</span><span class="op">;</span></span>
+<span id="cb3-204"><a href="#cb3-204" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> s <span class="op">=</span> d3<span class="op">.</span><span class="fu">range</span>(<span class="op">-</span>L<span class="op">,</span> L <span class="op">+</span> <span class="fl">1e-9</span><span class="op">,</span> <span class="fl">0.02</span>)<span class="op">;</span></span>
+<span id="cb3-205"><a href="#cb3-205" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> hyp <span class="op">=</span> d3<span class="op">.</span><span class="fu">range</span>(<span class="op">-</span><span class="fl">1.7</span><span class="op">,</span> <span class="fl">1.7001</span><span class="op">,</span> <span class="fl">0.02</span>)<span class="op">;</span></span>
+<span id="cb3-206"><a href="#cb3-206" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> ks <span class="op">=</span> [<span class="op">-</span><span class="dv">3</span><span class="op">,</span> <span class="op">-</span><span class="dv">2</span><span class="op">,</span> <span class="op">-</span><span class="dv">1</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span>]<span class="op">;</span></span>
+<span id="cb3-207"><a href="#cb3-207" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> primed <span class="op">=</span> (k<span class="op">,</span> which) <span class="kw">=&gt;</span></span>
+<span id="cb3-208"><a href="#cb3-208" aria-hidden="true" tabindex="-1"></a>    which <span class="op">===</span> <span class="st">"t"</span> <span class="op">?</span> s<span class="op">.</span><span class="fu">map</span>(x <span class="kw">=&gt;</span> [x<span class="op">,</span> v <span class="op">*</span> x <span class="op">+</span> k <span class="op">/</span> gamma])      <span class="co">// t' = k</span></span>
+<span id="cb3-209"><a href="#cb3-209" aria-hidden="true" tabindex="-1"></a>                  <span class="op">:</span> s<span class="op">.</span><span class="fu">map</span>(t <span class="kw">=&gt;</span> [v <span class="op">*</span> t <span class="op">+</span> k <span class="op">/</span> gamma<span class="op">,</span> t])<span class="op">;</span>     <span class="co">// x' = k</span></span>
+<span id="cb3-210"><a href="#cb3-210" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb3-211"><a href="#cb3-211" aria-hidden="true" tabindex="-1"></a>    <span class="dt">width</span><span class="op">:</span> <span class="dv">560</span><span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">560</span><span class="op">,</span> <span class="dt">aspectRatio</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span></span>
+<span id="cb3-212"><a href="#cb3-212" aria-hidden="true" tabindex="-1"></a>    <span class="dt">x</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="op">-</span>L<span class="op">,</span> L]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"x"</span>}<span class="op">,</span></span>
+<span id="cb3-213"><a href="#cb3-213" aria-hidden="true" tabindex="-1"></a>    <span class="dt">y</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="op">-</span>L<span class="op">,</span> L]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"t"</span>}<span class="op">,</span></span>
+<span id="cb3-214"><a href="#cb3-214" aria-hidden="true" tabindex="-1"></a>    <span class="dt">clip</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span></span>
+<span id="cb3-215"><a href="#cb3-215" aria-hidden="true" tabindex="-1"></a>    <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb3-216"><a href="#cb3-216" aria-hidden="true" tabindex="-1"></a>      <span class="op">...</span>ks<span class="op">.</span><span class="fu">flatMap</span>(k <span class="kw">=&gt;</span> [</span>
+<span id="cb3-217"><a href="#cb3-217" aria-hidden="true" tabindex="-1"></a>        Plot<span class="op">.</span><span class="fu">line</span>(<span class="fu">primed</span>(k<span class="op">,</span> <span class="st">"t"</span>)<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> <span class="st">"#c0392b"</span><span class="op">,</span> <span class="dt">strokeOpacity</span><span class="op">:</span> <span class="fl">0.18</span>})<span class="op">,</span></span>
+<span id="cb3-218"><a href="#cb3-218" aria-hidden="true" tabindex="-1"></a>        Plot<span class="op">.</span><span class="fu">line</span>(<span class="fu">primed</span>(k<span class="op">,</span> <span class="st">"x"</span>)<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> <span class="st">"#c0392b"</span><span class="op">,</span> <span class="dt">strokeOpacity</span><span class="op">:</span> <span class="fl">0.18</span>})</span>
+<span id="cb3-219"><a href="#cb3-219" aria-hidden="true" tabindex="-1"></a>      ])<span class="op">,</span></span>
+<span id="cb3-220"><a href="#cb3-220" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">ruleX</span>([<span class="dv">0</span>]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> <span class="st">"#888"</span>})<span class="op">,</span></span>
+<span id="cb3-221"><a href="#cb3-221" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">ruleY</span>([<span class="dv">0</span>]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> <span class="st">"#888"</span>})<span class="op">,</span></span>
+<span id="cb3-222"><a href="#cb3-222" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">line</span>([[<span class="op">-</span>L<span class="op">,</span> <span class="op">-</span>L]<span class="op">,</span> [L<span class="op">,</span> L]]<span class="op">,</span> {<span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"5,4"</span>})<span class="op">,</span></span>
+<span id="cb3-223"><a href="#cb3-223" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">line</span>([[<span class="op">-</span>L<span class="op">,</span> L]<span class="op">,</span> [L<span class="op">,</span> <span class="op">-</span>L]]<span class="op">,</span> {<span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"5,4"</span>})<span class="op">,</span></span>
+<span id="cb3-224"><a href="#cb3-224" aria-hidden="true" tabindex="-1"></a>      <span class="op">...</span>[[<span class="dv">1</span><span class="op">,</span> <span class="dv">1</span>]<span class="op">,</span> [<span class="dv">1</span><span class="op">,</span> <span class="op">-</span><span class="dv">1</span>]]<span class="op">.</span><span class="fu">map</span>(([a<span class="op">,</span> b]) <span class="kw">=&gt;</span> Plot<span class="op">.</span><span class="fu">line</span>(hyp<span class="op">.</span><span class="fu">map</span>(u <span class="kw">=&gt;</span> [<span class="bu">Math</span><span class="op">.</span><span class="fu">sinh</span>(u)<span class="op">,</span> b <span class="op">*</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">cosh</span>(u)])<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> <span class="st">"#2c6fbb"</span><span class="op">,</span> <span class="dt">strokeOpacity</span><span class="op">:</span> <span class="fl">0.7</span>}))<span class="op">,</span></span>
+<span id="cb3-225"><a href="#cb3-225" aria-hidden="true" tabindex="-1"></a>      <span class="op">...</span>[[<span class="dv">1</span>]<span class="op">,</span> [<span class="op">-</span><span class="dv">1</span>]]<span class="op">.</span><span class="fu">map</span>(([b]) <span class="kw">=&gt;</span> Plot<span class="op">.</span><span class="fu">line</span>(hyp<span class="op">.</span><span class="fu">map</span>(u <span class="kw">=&gt;</span> [b <span class="op">*</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">cosh</span>(u)<span class="op">,</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">sinh</span>(u)])<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> <span class="st">"#2c6fbb"</span><span class="op">,</span> <span class="dt">strokeOpacity</span><span class="op">:</span> <span class="fl">0.7</span>}))<span class="op">,</span></span>
+<span id="cb3-226"><a href="#cb3-226" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">line</span>(s<span class="op">.</span><span class="fu">map</span>(t <span class="kw">=&gt;</span> [v <span class="op">*</span> t<span class="op">,</span> t])<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> <span class="st">"#c0392b"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">2.5</span>})<span class="op">,</span></span>
+<span id="cb3-227"><a href="#cb3-227" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">line</span>(s<span class="op">.</span><span class="fu">map</span>(x <span class="kw">=&gt;</span> [x<span class="op">,</span> v <span class="op">*</span> x])<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> <span class="st">"#c0392b"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">2.5</span>})<span class="op">,</span></span>
+<span id="cb3-228"><a href="#cb3-228" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">dot</span>([[gamma <span class="op">*</span> v<span class="op">,</span> gamma]<span class="op">,</span> [gamma<span class="op">,</span> gamma <span class="op">*</span> v]]<span class="op">,</span> {<span class="dt">fill</span><span class="op">:</span> <span class="st">"#c0392b"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">4</span>})<span class="op">,</span></span>
+<span id="cb3-229"><a href="#cb3-229" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">text</span>([[gamma <span class="op">*</span> v<span class="op">,</span> gamma<span class="op">,</span> <span class="st">"t′ = 1"</span>]]<span class="op">,</span></span>
+<span id="cb3-230"><a href="#cb3-230" aria-hidden="true" tabindex="-1"></a>                {<span class="dt">x</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">0</span>]<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">1</span>]<span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">2</span>]<span class="op">,</span> <span class="dt">dx</span><span class="op">:</span> <span class="op">-</span><span class="dv">8</span><span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="op">-</span><span class="dv">8</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"end"</span><span class="op">,</span> <span class="dt">fontSize</span><span class="op">:</span> <span class="dv">13</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"white"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">4</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"black"</span>})<span class="op">,</span></span>
+<span id="cb3-231"><a href="#cb3-231" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">text</span>([[gamma<span class="op">,</span> gamma <span class="op">*</span> v<span class="op">,</span> <span class="st">"x′ = 1"</span>]]<span class="op">,</span></span>
+<span id="cb3-232"><a href="#cb3-232" aria-hidden="true" tabindex="-1"></a>                {<span class="dt">x</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">0</span>]<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">1</span>]<span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">2</span>]<span class="op">,</span> <span class="dt">dx</span><span class="op">:</span> <span class="op">-</span><span class="dv">6</span><span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="dv">14</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"end"</span><span class="op">,</span> <span class="dt">fontSize</span><span class="op">:</span> <span class="dv">13</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"white"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">4</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"black"</span>})</span>
+<span id="cb3-233"><a href="#cb3-233" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb3-234"><a href="#cb3-234" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb3-235"><a href="#cb3-235" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="fig-boost-interactive" class="cell-output cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-boost-interactive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="ojs-cell-3" data-nodetype="expression">
+
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-boost-interactive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: A Minkowski diagram of the boost <a href="#eq-x-boost" class="quarto-xref">Eq.&nbsp;11</a>. Drag the slider to change <span class="math inline">\(v\)</span>. Gray: the unprimed axes. Red: the primed axes <span class="math inline">\(x'=0\)</span> and <span class="math inline">\(t'=0\)</span> and the lines of constant <span class="math inline">\(t'\)</span> and <span class="math inline">\(x'\)</span> at integer values. Dashed: the light cone. Blue: the hyperbolae <span class="math inline">\(-t^2+x^2=\mp1\)</span>, which pass through the unit events of every inertial frame.
+</figcaption>
+</figure>
+</div>
+</div>
 <p>Including spacetime translations gives the affine transformations <span id="eq-poincare-transformation"><span class="math display">\[
 x'^\mu=\Lambda^\mu{}_{\nu}x^\nu+a^\mu,
-\tag{11}\]</span></span> which form the <em>Poincaré group</em> <span class="math display">\[
+\tag{12}\]</span></span> which form the <em>Poincaré group</em> <span class="math display">\[
 \operatorname{ISO}(1,3)
 =\mathbb{R}^{1,3}\rtimes O(1,3).
 \]</span> The Poincaré group is the full group of affine isometries of Minkowski spacetime. Its transformations are precisely the changes between standard inertial coordinates, up to choices of spatial orientation and time orientation.</p>
@@ -385,6 +526,17 @@ x'^\mu=\Lambda^\mu{}_{\nu}x^\nu+a^\mu,
 </section>
 
 </main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiB2ID0gSW5wdXRzLnJhbmdlKFstMC45LCAwLjldLCB7dmFsdWU6IDAuNSwgc3RlcDogMC4wMSwgbGFiZWw6IFwiQm9vc3QgdmVsb2NpdHkgdlwifSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImdhbW1hID0gMSAvIE1hdGguc3FydCgxIC0gdiAqIHYpXG5odG1sYDxwIGNsYXNzPVwiaW50ZXJhY3RpdmUtcmVhZG91dFwiPs6zID0gJHtnYW1tYS50b0ZpeGVkKDMpfSAmbmJzcDvCtyZuYnNwOyByYXBpZGl0eSDPhiA9ICR7TWF0aC5hdGFuaCh2KS50b0ZpeGVkKDMpfSAmbmJzcDvCtyZuYnNwOyB1bml0IGV2ZW50IHTigLIgPSAxIGF0ICh4LCB0KSA9ICgkeyhnYW1tYSAqIHYpLnRvRml4ZWQoMyl9LCAke2dhbW1hLnRvRml4ZWQoMyl9KTwvcD5gXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ7XG4gIGNvbnN0IEwgPSAyLjY7XG4gIGNvbnN0IHMgPSBkMy5yYW5nZSgtTCwgTCArIDFlLTksIDAuMDIpO1xuICBjb25zdCBoeXAgPSBkMy5yYW5nZSgtMS43LCAxLjcwMDEsIDAuMDIpO1xuICBjb25zdCBrcyA9IFstMywgLTIsIC0xLCAxLCAyLCAzXTtcbiAgY29uc3QgcHJpbWVkID0gKGssIHdoaWNoKSA9PlxuICAgIHdoaWNoID09PSBcInRcIiA/IHMubWFwKHggPT4gW3gsIHYgKiB4ICsgayAvIGdhbW1hXSkgICAgICAvLyB0JyA9IGtcbiAgICAgICAgICAgICAgICAgIDogcy5tYXAodCA9PiBbdiAqIHQgKyBrIC8gZ2FtbWEsIHRdKTsgICAgIC8vIHgnID0ga1xuICByZXR1cm4gUGxvdC5wbG90KHtcbiAgICB3aWR0aDogNTYwLCBoZWlnaHQ6IDU2MCwgYXNwZWN0UmF0aW86IDEsXG4gICAgeDoge2RvbWFpbjogWy1MLCBMXSwgbGFiZWw6IFwieFwifSxcbiAgICB5OiB7ZG9tYWluOiBbLUwsIExdLCBsYWJlbDogXCJ0XCJ9LFxuICAgIGNsaXA6IHRydWUsXG4gICAgbWFya3M6IFtcbiAgICAgIC4uLmtzLmZsYXRNYXAoayA9PiBbXG4gICAgICAgIFBsb3QubGluZShwcmltZWQoaywgXCJ0XCIpLCB7c3Ryb2tlOiBcIiNjMDM5MmJcIiwgc3Ryb2tlT3BhY2l0eTogMC4xOH0pLFxuICAgICAgICBQbG90LmxpbmUocHJpbWVkKGssIFwieFwiKSwge3N0cm9rZTogXCIjYzAzOTJiXCIsIHN0cm9rZU9wYWNpdHk6IDAuMTh9KVxuICAgICAgXSksXG4gICAgICBQbG90LnJ1bGVYKFswXSwge3N0cm9rZTogXCIjODg4XCJ9KSxcbiAgICAgIFBsb3QucnVsZVkoWzBdLCB7c3Ryb2tlOiBcIiM4ODhcIn0pLFxuICAgICAgUGxvdC5saW5lKFtbLUwsIC1MXSwgW0wsIExdXSwge3N0cm9rZURhc2hhcnJheTogXCI1LDRcIn0pLFxuICAgICAgUGxvdC5saW5lKFtbLUwsIExdLCBbTCwgLUxdXSwge3N0cm9rZURhc2hhcnJheTogXCI1LDRcIn0pLFxuICAgICAgLi4uW1sxLCAxXSwgWzEsIC0xXV0ubWFwKChbYSwgYl0pID0+IFBsb3QubGluZShoeXAubWFwKHUgPT4gW01hdGguc2luaCh1KSwgYiAqIE1hdGguY29zaCh1KV0pLCB7c3Ryb2tlOiBcIiMyYzZmYmJcIiwgc3Ryb2tlT3BhY2l0eTogMC43fSkpLFxuICAgICAgLi4uW1sxXSwgWy0xXV0ubWFwKChbYl0pID0+IFBsb3QubGluZShoeXAubWFwKHUgPT4gW2IgKiBNYXRoLmNvc2godSksIE1hdGguc2luaCh1KV0pLCB7c3Ryb2tlOiBcIiMyYzZmYmJcIiwgc3Ryb2tlT3BhY2l0eTogMC43fSkpLFxuICAgICAgUGxvdC5saW5lKHMubWFwKHQgPT4gW3YgKiB0LCB0XSksIHtzdHJva2U6IFwiI2MwMzkyYlwiLCBzdHJva2VXaWR0aDogMi41fSksXG4gICAgICBQbG90LmxpbmUocy5tYXAoeCA9PiBbeCwgdiAqIHhdKSwge3N0cm9rZTogXCIjYzAzOTJiXCIsIHN0cm9rZVdpZHRoOiAyLjV9KSxcbiAgICAgIFBsb3QuZG90KFtbZ2FtbWEgKiB2LCBnYW1tYV0sIFtnYW1tYSwgZ2FtbWEgKiB2XV0sIHtmaWxsOiBcIiNjMDM5MmJcIiwgcjogNH0pLFxuICAgICAgUGxvdC50ZXh0KFtbZ2FtbWEgKiB2LCBnYW1tYSwgXCJ04oCyID0gMVwiXV0sXG4gICAgICAgICAgICAgICAge3g6IGQgPT4gZFswXSwgeTogZCA9PiBkWzFdLCB0ZXh0OiBkID0+IGRbMl0sIGR4OiAtOCwgZHk6IC04LCB0ZXh0QW5jaG9yOiBcImVuZFwiLCBmb250U2l6ZTogMTMsIHN0cm9rZTogXCJ3aGl0ZVwiLCBzdHJva2VXaWR0aDogNCwgZmlsbDogXCJibGFja1wifSksXG4gICAgICBQbG90LnRleHQoW1tnYW1tYSwgZ2FtbWEgKiB2LCBcInjigLIgPSAxXCJdXSxcbiAgICAgICAgICAgICAgICB7eDogZCA9PiBkWzBdLCB5OiBkID0+IGRbMV0sIHRleHQ6IGQgPT4gZFsyXSwgZHg6IC02LCBkeTogMTQsIHRleHRBbmNob3I6IFwiZW5kXCIsIGZvbnRTaXplOiAxMywgc3Ryb2tlOiBcIndoaXRlXCIsIHN0cm9rZVdpZHRoOiA0LCBmaWxsOiBcImJsYWNrXCJ9KVxuICAgIF1cbiAgfSk7XG59XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3YnKSJ9XX0=
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../posts/gr-01-special-relativity";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "../..";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

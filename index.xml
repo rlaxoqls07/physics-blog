@@ -84,6 +84,12 @@ Figure&nbsp;3: Worldlines for the twin effect. Observer <img src="https://latex.
 <div id="rem-inertial-worldline-maximizes-proper-time" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em>. </span>Among all future-directed timelike curves joining two fixed timelike-separated events in Minkowski spacetime, the straight inertial worldline locally maximizes, rather than minimizes, the elapsed proper time.</p>
 </div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>We prove the stronger, global statement. Let <img src="https://latex.codecogs.com/png.latex?%5Cgamma%5Ccolon%5B%5Clambda_1,%5Clambda_2%5D%5Cto%5Cmathbb%7BR%7D%5E%7B1,3%7D"> be a future-directed timelike curve from <img src="https://latex.codecogs.com/png.latex?O"> to <img src="https://latex.codecogs.com/png.latex?P">. Since <img src="https://latex.codecogs.com/png.latex?O"> and <img src="https://latex.codecogs.com/png.latex?P"> are timelike separated, there is an inertial coordinate system, obtained by a Poincaré transformation Eq.&nbsp;12, in which <img src="https://latex.codecogs.com/png.latex?O=(0,%5Cvb%7B0%7D)"> and <img src="https://latex.codecogs.com/png.latex?P=(T,%5Cvb%7B0%7D)"> with <img src="https://latex.codecogs.com/png.latex?T=%5CDelta%5Ctau_%7BOP%7D%3E0">; the straight worldline is then <img src="https://latex.codecogs.com/png.latex?%5Cvb%7Bx%7D%5Cequiv%5Cvb%7B0%7D">, and its proper time is <img src="https://latex.codecogs.com/png.latex?T">.</p>
+<p>The timelike condition <img src="https://latex.codecogs.com/png.latex?%5Ceta_%7B%5Cmu%5Cnu%7D%5Cdot%20x%5E%5Cmu%5Cdot%20x%5E%5Cnu%3C0">, with <img src="https://latex.codecogs.com/png.latex?%5Cdot%20x%5E%5Cmu%5Cequiv%5Cdd%7Bx%7D%5E%5Cmu/%5Cdd%7B%5Clambda%7D">, reads <img src="https://latex.codecogs.com/png.latex?(%5Cdot%20t)%5E2%3E%7C%5Cdot%7B%5Cvb%7Bx%7D%7D%7C%5E2%5Cge0">, so <img src="https://latex.codecogs.com/png.latex?%5Cdot%20t"> never vanishes, and future-directedness gives <img src="https://latex.codecogs.com/png.latex?%5Cdot%20t%3E0">. Hence <img src="https://latex.codecogs.com/png.latex?t"> is a strictly increasing function of <img src="https://latex.codecogs.com/png.latex?%5Clambda">, and since Eq.&nbsp;7 is invariant under orientation-preserving reparametrization we may use <img src="https://latex.codecogs.com/png.latex?t%5Cin%5B0,T%5D"> as the parameter. Writing <img src="https://latex.codecogs.com/png.latex?%5Cvb%7Bv%7D(t)=%5Cdd%7B%5Cvb%7Bx%7D%7D/%5Cdd%7Bt%7D">, timelikeness becomes <img src="https://latex.codecogs.com/png.latex?%7C%5Cvb%7Bv%7D(t)%7C%3C1">, and <img src="https://latex.codecogs.com/png.latex?%0A%5CDelta%5Ctau%5B%5Cgamma%5D=%5Cint_0%5ET%5Csqrt%7B1-%7C%5Cvb%7Bv%7D(t)%7C%5E2%7D%5C,%5Cdd%7Bt%7D%5C;%5Cle%5C;%5Cint_0%5ET%5Cdd%7Bt%7D=T%20.%0A"> Equality holds if and only if <img src="https://latex.codecogs.com/png.latex?%5Cvb%7Bv%7D%5Cequiv%5Cvb%7B0%7D"> on <img src="https://latex.codecogs.com/png.latex?%5B0,T%5D"> (the integrand is continuous), that is, if and only if <img src="https://latex.codecogs.com/png.latex?%5Cgamma"> is the straight worldline. In particular the straight worldline is also a local maximum.</p>
+</div></details>
 <p>The calculation in Eq.&nbsp;4 is a concrete instance of Remark&nbsp;1.</p>
 </section>
 <section id="the-minkowski-metric" class="level3">
@@ -93,8 +99,1026 @@ Figure&nbsp;3: Worldlines for the twin effect. Observer <img src="https://latex.
 </section>
 <section id="lorentz-and-poincaré-transformations" class="level3">
 <h3 class="anchored" data-anchor-id="lorentz-and-poincaré-transformations">Lorentz and Poincaré Transformations</h3>
-<p>Consider a linear change of inertial coordinates <span id="eq-linear-lorentz-transformation"><img src="https://latex.codecogs.com/png.latex?%0Ax%5E%5Calpha=%5CLambda%5E%5Calpha%7B%7D_%7B%5Cmu%7Dx%5E%5Cmu,%0A%5Cqquad%0A%5Cdd%7Bx%7D%5E%5Calpha=%5CLambda%5E%5Calpha%7B%7D_%7B%5Cmu%7D%5Cdd%7Bx%7D%5E%5Cmu,%0A%5Ctag%7B9%7D"></span> where <img src="https://latex.codecogs.com/png.latex?%5CLambda%5E%5Calpha%7B%7D_%7B%5Cmu%7D"> is constant. Preservation of the Minkowski interval requires <img src="https://latex.codecogs.com/png.latex?%0A%5Ceta_%7B%5Cmu%5Cnu%7D%5C,%5Cdd%7Bx%7D%5E%5Cmu%5Cdd%7Bx%7D%5E%5Cnu%0A=%5Ceta_%7B%5Calpha%5Cbeta%7D%5C,%5Cdd%7Bx%7D%5E%5Calpha%5Cdd%7Bx%7D%5E%5Cbeta.%0A"> Substitution of Eq.&nbsp;9 gives the Lorentz condition <span id="eq-lorentz-condition"><img src="https://latex.codecogs.com/png.latex?%0A%5Ceta_%7B%5Cmu%5Cnu%7D%0A=%5Ceta_%7B%5Calpha%5Cbeta%7D%0A%20%20%5CLambda%5E%5Calpha%7B%7D_%7B%5Cmu%7D%0A%20%20%5CLambda%5E%5Cbeta%7B%7D_%7B%5Cnu%7D,%0A%5Cqquad%5Ctext%7Bor%20equivalently%7D%5Cqquad%0A%5CLambda%5E%7B%5Cmathsf%20T%7D%5Ceta%5CLambda=%5Ceta.%0A%5Ctag%7B10%7D"></span> Matrices satisfying Eq.&nbsp;10 are called <em>Lorentz transformations</em>. The continuous proper orthochronous Lorentz group has six independent generators: three spatial rotations and three boosts. A boost relates inertial frames moving at a constant relative velocity; a spatial translation is not a Lorentz transformation.</p>
-<p>Including spacetime translations gives the affine transformations <span id="eq-poincare-transformation"><img src="https://latex.codecogs.com/png.latex?%0Ax'%5E%5Cmu=%5CLambda%5E%5Cmu%7B%7D_%7B%5Cnu%7Dx%5E%5Cnu+a%5E%5Cmu,%0A%5Ctag%7B11%7D"></span> which form the <em>Poincaré group</em> <img src="https://latex.codecogs.com/png.latex?%0A%5Coperatorname%7BISO%7D(1,3)%0A=%5Cmathbb%7BR%7D%5E%7B1,3%7D%5Crtimes%20O(1,3).%0A"> The Poincaré group is the full group of affine isometries of Minkowski spacetime. Its transformations are precisely the changes between standard inertial coordinates, up to choices of spatial orientation and time orientation.</p>
+<p>Consider a linear change of inertial coordinates <span id="eq-linear-lorentz-transformation"><img src="https://latex.codecogs.com/png.latex?%0Ax%5E%5Calpha=%5CLambda%5E%5Calpha%7B%7D_%7B%5Cmu%7Dx%5E%5Cmu,%0A%5Cqquad%0A%5Cdd%7Bx%7D%5E%5Calpha=%5CLambda%5E%5Calpha%7B%7D_%7B%5Cmu%7D%5Cdd%7Bx%7D%5E%5Cmu,%0A%5Ctag%7B9%7D"></span> where <img src="https://latex.codecogs.com/png.latex?%5CLambda%5E%5Calpha%7B%7D_%7B%5Cmu%7D"> is constant. Preservation of the Minkowski interval requires <img src="https://latex.codecogs.com/png.latex?%0A%5Ceta_%7B%5Cmu%5Cnu%7D%5C,%5Cdd%7Bx%7D%5E%5Cmu%5Cdd%7Bx%7D%5E%5Cnu%0A=%5Ceta_%7B%5Calpha%5Cbeta%7D%5C,%5Cdd%7Bx%7D%5E%5Calpha%5Cdd%7Bx%7D%5E%5Cbeta.%0A"> Substitution of Eq.&nbsp;9 gives the Lorentz condition <span id="eq-lorentz-condition"><img src="https://latex.codecogs.com/png.latex?%0A%5Ceta_%7B%5Cmu%5Cnu%7D%0A=%5Ceta_%7B%5Calpha%5Cbeta%7D%0A%20%20%5CLambda%5E%5Calpha%7B%7D_%7B%5Cmu%7D%0A%20%20%5CLambda%5E%5Cbeta%7B%7D_%7B%5Cnu%7D,%0A%5Cqquad%5Ctext%7Bor%20equivalently%7D%5Cqquad%0A%5CLambda%5E%7B%5Cmathsf%20T%7D%5Ceta%5CLambda=%5Ceta.%0A%5Ctag%7B10%7D"></span></p>
+<details class="collapsible derivation"><summary><span class="collapsible-title">
+Derivation of Eq.&nbsp;10
+</span></summary><div class="collapsible-body">
+<p>Substituting Eq.&nbsp;9 into the right-hand side of the invariance requirement gives <img src="https://latex.codecogs.com/png.latex?%0A%5Ceta_%7B%5Cmu%5Cnu%7D%5C,%5Cdd%7Bx%7D%5E%5Cmu%5Cdd%7Bx%7D%5E%5Cnu%0A=%5Ceta_%7B%5Calpha%5Cbeta%7D%5CLambda%5E%5Calpha%7B%7D_%7B%5Cmu%7D%5CLambda%5E%5Cbeta%7B%7D_%7B%5Cnu%7D%5C,%5Cdd%7Bx%7D%5E%5Cmu%5Cdd%7Bx%7D%5E%5Cnu%0A"> for every <img src="https://latex.codecogs.com/png.latex?%5Cdd%7Bx%7D%5E%5Cmu">. Define <img src="https://latex.codecogs.com/png.latex?S_%7B%5Cmu%5Cnu%7D%5Cequiv%5Ceta_%7B%5Calpha%5Cbeta%7D%5CLambda%5E%5Calpha%7B%7D_%7B%5Cmu%7D%5CLambda%5E%5Cbeta%7B%7D_%7B%5Cnu%7D-%5Ceta_%7B%5Cmu%5Cnu%7D">. Relabelling <img src="https://latex.codecogs.com/png.latex?%5Calpha%5Cleftrightarrow%5Cbeta"> and using <img src="https://latex.codecogs.com/png.latex?%5Ceta_%7B%5Calpha%5Cbeta%7D=%5Ceta_%7B%5Cbeta%5Calpha%7D"> shows <img src="https://latex.codecogs.com/png.latex?S_%7B%5Cmu%5Cnu%7D=S_%7B%5Cnu%5Cmu%7D">, and the requirement says that the quadratic form <img src="https://latex.codecogs.com/png.latex?S(%5Cxi,%5Cxi)=S_%7B%5Cmu%5Cnu%7D%5Cxi%5E%5Cmu%5Cxi%5E%5Cnu"> vanishes for all <img src="https://latex.codecogs.com/png.latex?%5Cxi%5Cin%5Cmathbb%7BR%7D%5E%7B4%7D">. By polarization, <img src="https://latex.codecogs.com/png.latex?%0AS_%7B%5Cmu%5Cnu%7D%5Cxi%5E%5Cmu%5Czeta%5E%5Cnu%0A=%5Ctfrac12%5Cbigl%5BS(%5Cxi+%5Czeta,%5Cxi+%5Czeta)-S(%5Cxi,%5Cxi)-S(%5Czeta,%5Czeta)%5Cbigr%5D=0%0A%5Cqquad%5Cforall%5C,%5Cxi,%5Czeta,%0A"> so <img src="https://latex.codecogs.com/png.latex?S_%7B%5Cmu%5Cnu%7D=0">, which is the index form of Eq.&nbsp;10. In matrix notation, with <img src="https://latex.codecogs.com/png.latex?%5CLambda"> the matrix whose <img src="https://latex.codecogs.com/png.latex?(%5Calpha,%5Cmu)"> entry is <img src="https://latex.codecogs.com/png.latex?%5CLambda%5E%5Calpha%7B%7D_%7B%5Cmu%7D">, one has <img src="https://latex.codecogs.com/png.latex?%5Ceta_%7B%5Calpha%5Cbeta%7D%5CLambda%5E%5Calpha%7B%7D_%7B%5Cmu%7D%5CLambda%5E%5Cbeta%7B%7D_%7B%5Cnu%7D=(%5CLambda%5E%7B%5Cmathsf%20T%7D)_%7B%5Cmu%7D%7B%7D%5E%7B%5Calpha%7D%5Ceta_%7B%5Calpha%5Cbeta%7D%5CLambda%5E%5Cbeta%7B%7D_%7B%5Cnu%7D=(%5CLambda%5E%7B%5Cmathsf%20T%7D%5Ceta%5CLambda)_%7B%5Cmu%5Cnu%7D">.</p>
+</div></details>
+<p>Matrices satisfying Eq.&nbsp;10 are called <em>Lorentz transformations</em>. The continuous proper orthochronous Lorentz group has six independent generators: three spatial rotations and three boosts. A boost relates inertial frames moving at a constant relative velocity; a spatial translation is not a Lorentz transformation.</p>
+<p>For example, a boost with velocity <img src="https://latex.codecogs.com/png.latex?v"> along the <img src="https://latex.codecogs.com/png.latex?x">-axis (<img src="https://latex.codecogs.com/png.latex?%7Cv%7C%3C1">) acts on the <img src="https://latex.codecogs.com/png.latex?(t,x)"> plane as <span id="eq-x-boost"><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Bpmatrix%7D%20t'%20%5C%5C%20x'%20%5Cend%7Bpmatrix%7D%0A=%5Cbegin%7Bpmatrix%7D%20%5Cgamma%20&amp;%20-%5Cgamma%20v%20%5C%5C%20-%5Cgamma%20v%20&amp;%20%5Cgamma%20%5Cend%7Bpmatrix%7D%0A%5Cbegin%7Bpmatrix%7D%20t%20%5C%5C%20x%20%5Cend%7Bpmatrix%7D,%0A%5Cqquad%0A%5Cgamma=%5Cfrac%7B1%7D%7B%5Csqrt%7B1-v%5E2%7D%7D=%5Ccosh%5Cphi,%0A%5Cquad%0A%5Cgamma%20v=%5Csinh%5Cphi,%0A%5Ctag%7B11%7D"></span> leaving <img src="https://latex.codecogs.com/png.latex?y"> and <img src="https://latex.codecogs.com/png.latex?z"> unchanged, where <img src="https://latex.codecogs.com/png.latex?%5Cphi=%5Coperatorname%7Bartanh%7Dv"> is the rapidity. One checks directly that it satisfies Eq.&nbsp;10, since <img src="https://latex.codecogs.com/png.latex?%5Cgamma%5E2-%5Cgamma%5E2v%5E2=1">. The primed time axis <img src="https://latex.codecogs.com/png.latex?x'=0"> is the worldline <img src="https://latex.codecogs.com/png.latex?x=vt">, and the primed space axis <img src="https://latex.codecogs.com/png.latex?t'=0"> is the line <img src="https://latex.codecogs.com/png.latex?t=vx">; both tilt toward the light cone as <img src="https://latex.codecogs.com/png.latex?%7Cv%7C%5Cto1">. The unit events <img src="https://latex.codecogs.com/png.latex?t'=1"> and <img src="https://latex.codecogs.com/png.latex?x'=1"> sit at <img src="https://latex.codecogs.com/png.latex?(t,x)=(%5Cgamma,%5Cgamma%20v)"> and <img src="https://latex.codecogs.com/png.latex?(%5Cgamma%20v,%5Cgamma)">, on the invariant hyperbolae <img src="https://latex.codecogs.com/png.latex?%5CDelta%20s%5E2=%5Cmp1"> of Eq.&nbsp;2.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="189" data-source-offset="0" style="background: #f1f3f5;"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 188;"><span id="cb1-189">viewof v <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> Inputs<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">range</span>([<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.9</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.9</span>]<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> {<span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">value</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">step</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.01</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">label</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Boost velocity v"</span>})</span></code></pre></div></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="195" data-source-offset="-0" style="background: #f1f3f5;"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 194;"><span id="cb2-195">gamma <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Math</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sqrt</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> v <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> v)</span>
+<span id="cb2-196"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">html</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">`&lt;p class="interactive-readout"&gt;γ = </span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">${</span>gamma<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">toFixed</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">}</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;"> &amp;nbsp;·&amp;nbsp; rapidity φ = </span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">${</span><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Math</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">atanh</span>(v)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">toFixed</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">}</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;"> &amp;nbsp;·&amp;nbsp; unit event t′ = 1 at (x, t) = (</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">${</span>(gamma <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> v)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">toFixed</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">}</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">, </span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">${</span>gamma<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">toFixed</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">}</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">)&lt;/p&gt;`</span></span></code></pre></div></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-2" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="202" data-source-offset="0" style="background: #f1f3f5;"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 201;"><span id="cb3-202">{</span>
+<span id="cb3-203">  <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">const</span> L <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.6</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span></span>
+<span id="cb3-204">  <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">const</span> s <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> d3<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">range</span>(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>L<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> L <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1e-9</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.02</span>)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span></span>
+<span id="cb3-205">  <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">const</span> hyp <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> d3<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">range</span>(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.7</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.7001</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.02</span>)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span></span>
+<span id="cb3-206">  <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">const</span> ks <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> [<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>]<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span></span>
+<span id="cb3-207">  <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">const</span> primed <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> (k<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> which) <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">=&gt;</span></span>
+<span id="cb3-208">    which <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">===</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"t"</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">?</span> s<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">map</span>(x <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">=&gt;</span> [x<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> v <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> x <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> k <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> gamma])      <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">// t' = k</span></span>
+<span id="cb3-209">                  <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> s<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">map</span>(t <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">=&gt;</span> [v <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> t <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> k <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> gamma<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> t])<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span>     <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">// x' = k</span></span>
+<span id="cb3-210">  <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> Plot<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">plot</span>({</span>
+<span id="cb3-211">    <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">width</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">560</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">height</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">560</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">aspectRatio</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span></span>
+<span id="cb3-212">    <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">x</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> {<span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">domain</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> [<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>L<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> L]<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">label</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"x"</span>}<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span></span>
+<span id="cb3-213">    <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">y</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> {<span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">domain</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> [<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>L<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> L]<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">label</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"t"</span>}<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span></span>
+<span id="cb3-214">    <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">clip</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">true</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span></span>
+<span id="cb3-215">    <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">marks</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> [</span>
+<span id="cb3-216">      <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">...</span>ks<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">flatMap</span>(k <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">=&gt;</span> [</span>
+<span id="cb3-217">        Plot<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">line</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">primed</span>(k<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"t"</span>)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> {<span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">stroke</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#c0392b"</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">strokeOpacity</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.18</span>})<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span></span>
+<span id="cb3-218">        Plot<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">line</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">primed</span>(k<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"x"</span>)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> {<span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">stroke</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#c0392b"</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">strokeOpacity</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.18</span>})</span>
+<span id="cb3-219">      ])<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span></span>
+<span id="cb3-220">      Plot<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ruleX</span>([<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>]<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> {<span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">stroke</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#888"</span>})<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span></span>
+<span id="cb3-221">      Plot<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ruleY</span>([<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>]<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> {<span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">stroke</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#888"</span>})<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span></span>
+<span id="cb3-222">      Plot<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">line</span>([[<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>L<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>L]<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> [L<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> L]]<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> {<span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">strokeDasharray</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"5,4"</span>})<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span></span>
+<span id="cb3-223">      Plot<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">line</span>([[<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>L<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> L]<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> [L<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>L]]<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> {<span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">strokeDasharray</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"5,4"</span>})<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span></span>
+<span id="cb3-224">      <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">...</span>[[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>]<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> [<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>]]<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">map</span>(([a<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> b]) <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">=&gt;</span> Plot<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">line</span>(hyp<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">map</span>(u <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">=&gt;</span> [<span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Math</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sinh</span>(u)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> b <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Math</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">cosh</span>(u)])<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> {<span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">stroke</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#2c6fbb"</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">strokeOpacity</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.7</span>}))<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span></span>
+<span id="cb3-225">      <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">...</span>[[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>]<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> [<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>]]<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">map</span>(([b]) <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">=&gt;</span> Plot<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">line</span>(hyp<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">map</span>(u <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">=&gt;</span> [b <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Math</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">cosh</span>(u)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Math</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sinh</span>(u)])<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> {<span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">stroke</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#2c6fbb"</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">strokeOpacity</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.7</span>}))<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span></span>
+<span id="cb3-226">      Plot<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">line</span>(s<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">map</span>(t <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">=&gt;</span> [v <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> t<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> t])<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> {<span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">stroke</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#c0392b"</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">strokeWidth</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.5</span>})<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span></span>
+<span id="cb3-227">      Plot<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">line</span>(s<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">map</span>(x <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">=&gt;</span> [x<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> v <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> x])<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> {<span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">stroke</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#c0392b"</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">strokeWidth</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.5</span>})<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span></span>
+<span id="cb3-228">      Plot<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">dot</span>([[gamma <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> v<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> gamma]<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> [gamma<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> gamma <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> v]]<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> {<span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">fill</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#c0392b"</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">r</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>})<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span></span>
+<span id="cb3-229">      Plot<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">text</span>([[gamma <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> v<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> gamma<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"t′ = 1"</span>]]<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span></span>
+<span id="cb3-230">                {<span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">x</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> d <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">=&gt;</span> d[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>]<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">y</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> d <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">=&gt;</span> d[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>]<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">text</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> d <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">=&gt;</span> d[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>]<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">dx</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">dy</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">textAnchor</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"end"</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">fontSize</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">13</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">stroke</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"white"</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">strokeWidth</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">fill</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"black"</span>})<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span></span>
+<span id="cb3-231">      Plot<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">text</span>([[gamma<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> gamma <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> v<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"x′ = 1"</span>]]<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span></span>
+<span id="cb3-232">                {<span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">x</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> d <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">=&gt;</span> d[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>]<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">y</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> d <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">=&gt;</span> d[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>]<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">text</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> d <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">=&gt;</span> d[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>]<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">dx</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">6</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">dy</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">14</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">textAnchor</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"end"</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">fontSize</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">13</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">stroke</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"white"</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">strokeWidth</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">fill</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"black"</span>})</span>
+<span id="cb3-233">    ]</span>
+<span id="cb3-234">  })<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span></span>
+<span id="cb3-235">}</span></code></pre></div></div>
+<div id="fig-boost-interactive" class="cell-output cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-boost-interactive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="ojs-cell-3" data-nodetype="expression">
+
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-boost-interactive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: A Minkowski diagram of the boost Eq.&nbsp;11. Drag the slider to change <img src="https://latex.codecogs.com/png.latex?v">. Gray: the unprimed axes. Red: the primed axes <img src="https://latex.codecogs.com/png.latex?x'=0"> and <img src="https://latex.codecogs.com/png.latex?t'=0"> and the lines of constant <img src="https://latex.codecogs.com/png.latex?t'"> and <img src="https://latex.codecogs.com/png.latex?x'"> at integer values. Dashed: the light cone. Blue: the hyperbolae <img src="https://latex.codecogs.com/png.latex?-t%5E2+x%5E2=%5Cmp1">, which pass through the unit events of every inertial frame.
+</figcaption>
+</figure>
+</div>
+</div>
+<p>Including spacetime translations gives the affine transformations <span id="eq-poincare-transformation"><img src="https://latex.codecogs.com/png.latex?%0Ax'%5E%5Cmu=%5CLambda%5E%5Cmu%7B%7D_%7B%5Cnu%7Dx%5E%5Cnu+a%5E%5Cmu,%0A%5Ctag%7B12%7D"></span> which form the <em>Poincaré group</em> <img src="https://latex.codecogs.com/png.latex?%0A%5Coperatorname%7BISO%7D(1,3)%0A=%5Cmathbb%7BR%7D%5E%7B1,3%7D%5Crtimes%20O(1,3).%0A"> The Poincaré group is the full group of affine isometries of Minkowski spacetime. Its transformations are precisely the changes between standard inertial coordinates, up to choices of spatial orientation and time orientation.</p>
 
 
 </section>

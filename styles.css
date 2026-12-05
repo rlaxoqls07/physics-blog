@@ -23,3 +23,30 @@ mjx-container[display="true"] {
   max-width: 100%;
   height: auto;
 }
+
+/* Collapsible proofs and derivations (_filters/collapsible.lua). */
+details.collapsible {
+  margin: 1em 0;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  padding: 0 1em;
+}
+details.collapsible > summary {
+  cursor: pointer;
+  padding: 0.5em 0;
+  list-style-position: inside;
+  user-select: none;
+}
+details.collapsible.proof > summary .collapsible-title { font-style: italic; }
+details.collapsible.derivation > summary .collapsible-title { font-weight: 600; }
+details.collapsible[open] > summary { border-bottom: 1px solid #dee2e6; margin-bottom: 0.6em; }
+details.collapsible .collapsible-body { padding-bottom: 0.6em; }
+/* End-of-proof mark, as in amsthm. */
+details.collapsible.proof .collapsible-body > :last-child::after {
+  content: "\220E";
+  float: right;
+  margin-left: 0.5em;
+}
+
+/* Interactive figures */
+.interactive-readout { font-variant-numeric: tabular-nums; }
