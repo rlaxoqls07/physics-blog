@@ -1,0 +1,19 @@
+\begin{tikzpicture}[line cap=round, line join=round]
+			\draw (0,0) circle (2.2);
+			\draw (1.56,1.56) to[out=45, in=180] (3.0,2.1)
+			node[right] {thermal reservoir at temperature $T$};
+			
+			\draw[thick] (-1.2,-0.8) rectangle (1.0,0.8);
+			\node at (-0.1,1.1) {ideal gas};
+			\node at (-0.1,-1.15) {$(V, N)$ fixed};
+			
+			\foreach \p in {(-0.90, 0.50),(-0.50, 0.30),(-0.10, 0.55),( 0.40, 0.40),
+				(-0.80,-0.10),(-0.30, 0.00),( 0.20, 0.10),( 0.50, 0.60),
+				(-1.00,-0.50),(-0.50,-0.45),( 0.00,-0.55),( 0.45,-0.45),
+				( 0.20,-0.25),(-0.65, 0.60)}
+			\fill \p circle (0.035);
+			
+			\draw[->] (0.65, 0.15) -- (1.40, 0.15);
+			\draw[<-] (0.65,-0.15) -- (1.40,-0.15);
+			\node[right] at (1.45,0) {$E$};
+		\end{tikzpicture}

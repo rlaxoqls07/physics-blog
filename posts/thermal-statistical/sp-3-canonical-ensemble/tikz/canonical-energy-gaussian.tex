@@ -1,0 +1,14 @@
+\begin{tikzpicture}[line cap=round, line join=round]
+			\draw[->] (-0.3,0) -- (6.5,0) node[right] {$E$};
+			
+			\draw[thick, smooth, samples=150, domain=0:6]
+			plot (\x,{3*exp(-((\x-3)^2)/1.28)});
+			\node at (1.4,1.6) {$P(E)$};
+			
+			\draw[dashed] (3,0) -- (3,3);
+			\node[below] at (3,0) {$E^*$};
+			
+			\draw[<->] (3,1.82) -- (3.8,1.82);
+			\node[right] at (3.85,1.82)
+			{$\sqrt{\langle \Delta E^2 \rangle} = \sqrt{k_B T^2 C_V} \sim \mathcal{O}(N^{1/2})$};
+		\end{tikzpicture}

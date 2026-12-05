@@ -1,0 +1,19 @@
+\begin{tikzpicture}[line cap=round, line join=round]
+			\draw[->] (0,0) -- (6.4,0) node[right] {$\varepsilon_{\mbf{k}}$};
+			\draw[->] (0,0) -- (0,2.7) node[above] {$\left < n_{\mbf{k}} \right >$};
+			\node[below left] at (0,0) {$0$};
+			\node[left] at (0,2) {$1$};
+			\node[left] at (0,1) {$\tfrac{1}{2}$};
+			\draw (0.05,1) -- (-0.05,1);
+			
+			\draw[thick] (0,2) -- (3,2) -- (3,0);
+			\node[above] at (1.5,2) {$T = 0$};
+			\node[below] at (3,0) {$\mu (T=0) = \varepsilon_F$};
+			
+			\draw[smooth, samples=150, domain=0:6.2]
+			plot (\x, {1 - tanh((\x-3)/0.6)});
+			\node[right] at (3.9,0.75) {$T \ne 0$};
+			
+			\draw[<->] (2.4,2.3) -- (3.6,2.3);
+			\node[above] at (3,2.3) {$\sim k_B T$};
+		\end{tikzpicture}

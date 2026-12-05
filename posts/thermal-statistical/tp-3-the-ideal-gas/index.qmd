@@ -20,7 +20,7 @@ toc-depth: 2
 - At constant $V$, we have $p \propto T$.
 - At constant $p$, we have $V \propto T$,
 - At constant $V$, $T$, we have $p \propto N$.
-- Combining these, we get $pV = N k_B T$, called the [ideal gas law]{.c-red}.^[The ideal gas law is derived from the microscopic dynamics in section 2.VII of Part II (microcanonical ensemble), in section 3.VIII of Part II (canonical ensemble), and in section 4.IV of Part II (Gibbs canonical and grand canonical ensembles).]
+- Combining these, we get $pV = N k_B T$, called the [ideal gas law]{.c-red}.^[The ideal gas law is derived from the microscopic dynamics in [section 2.VII](../sp-2-ensemble-theory/index.qmd#sec-sp-microcanonical-ideal-gas) of Part II (microcanonical ensemble), in [section 3.VIII](../sp-3-canonical-ensemble/index.qmd#sec-sp-canonical-ideal-gas) of Part II (canonical ensemble), and in [section 4.IV](../sp-4-other-ensembles/index.qmd#sec-sp-ideal-gas-other-ensembles) of Part II (Gibbs canonical and grand canonical ensembles).]
 
 #### Ideal gas
 
@@ -110,7 +110,7 @@ toc-depth: 2
 
 #### Equipartition theorem
 
-- In [canonical ensemble]{.c-green}^[The canonical ensemble is constructed in chapter 3 of Part II, and the equipartition theorem is proved for general canonical coordinates in section 3.VII of Part II.], $P(E) \propto e^{- \beta E}$, where $\beta = \frac{1}{k_B T}$. Also, $E = \sum_{i=1}^{N} \mathcal{E}_i (x_i)$. What is the average $\left < \mathcal{E}_i \right >$?
+- In [canonical ensemble]{.c-green}^[The canonical ensemble is constructed in [chapter 3](../sp-3-canonical-ensemble/index.qmd) of Part II, and the equipartition theorem is proved for general canonical coordinates in [section 3.VII](../sp-3-canonical-ensemble/index.qmd#sec-sp-equipartition) of Part II.], $P(E) \propto e^{- \beta E}$, where $\beta = \frac{1}{k_B T}$. Also, $E = \sum_{i=1}^{N} \mathcal{E}_i (x_i)$. What is the average $\left < \mathcal{E}_i \right >$?
 - By definition, we have
   $$
   \begin{aligned}

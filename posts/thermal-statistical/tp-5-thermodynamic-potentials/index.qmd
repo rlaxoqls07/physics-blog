@@ -149,7 +149,7 @@ toc-depth: 2
   T = \left ( \frac{\partial E}{\partial S} \right )_V , \; p = - \left ( \frac{\partial E}{\partial V} \right )_S.
   $$ {#eq-conjugate-variables-for-t-and-p}
    It is often preferred to describe the energy $E$ as a function of temperature $T$ rather than entropy $S$. So, we might like to transform $E(S , \, V)$ into the Helmholtz free energy $F(T , \, V)$.
-- Starting with a function $x= x(y,z)$, the total differential is^[These rules, together with the method of Jacobians, are collected in appendix D.]
+- Starting with a function $x= x(y,z)$, the total differential is^[These rules, together with the method of Jacobians, are collected in [appendix D](../app-d-partial-derivatives-and-jacobians/index.qmd).]
   $$
   dx = \left ( \frac{\partial x}{\partial y} \right )_z dy + \left ( \frac{\partial x}{\partial z} \right )_y dz.
   $$ {#eq-dx-for-x-as-a-function-of-y-and-z}
@@ -442,7 +442,7 @@ toc-depth: 2
   $$
   C_p - C_V = TV \frac{\alpha^2}{\kappa_T}
   $$ {#eq-relation-btw-cv-and-cp-2}
-   This is valid for arbitrary homogeneous substance, since we did not assume anything else, e.g., ideal gas. A shorter derivation using Jacobians is given in appendix D.
+   This is valid for arbitrary homogeneous substance, since we did not assume anything else, e.g., ideal gas. A shorter derivation using Jacobians is given in [appendix D](../app-d-partial-derivatives-and-jacobians/index.qmd).
 
 ## IV. Euler's Equation {#sec-euler-s-equation}
 
@@ -821,7 +821,7 @@ toc-depth: 2
 
 #### Density fluctuation
 
-- We would like to define $P(V)dV$, which is the probability that the volume lies between $V$ and $V+dV$. Using some knowledge from statistical mechanics,^[This is the probability distribution of the volume in the Gibbs canonical ensemble; see section 4.III of Part II.]
+- We would like to define $P(V)dV$, which is the probability that the volume lies between $V$ and $V+dV$. Using some knowledge from statistical mechanics,^[This is the probability distribution of the volume in the Gibbs canonical ensemble; see [section 4.III](../sp-4-other-ensembles/index.qmd#sec-sp-gibbs-canonical) of Part II.]
   $$
   P(V) \propto e^{-\beta G(V)} = e^{-G(V) / k_B T}
   $$

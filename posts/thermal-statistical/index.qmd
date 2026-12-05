@@ -1,7 +1,7 @@
 ---
 title: "Thermal and Statistical Physics"
 subtitle: "Lecture notes for PH.30011 Thermal Physics and PH.30012 Statistical Physics, KAIST, 2026"
-description: "Part I, Thermodynamics: probability, the laws of thermodynamics, thermodynamic potentials, phase transitions, and kinetic theory."
+description: "Probability, the laws of thermodynamics, potentials, phase transitions and kinetic theory (Part I); ensemble theory, the canonical and grand canonical ensembles, and quantum statistical mechanics (Part II)."
 date: 2026-12-05
 categories: [Thermal and Statistical Physics, Lecture Notes]
 toc: false
@@ -74,11 +74,67 @@ On this site, each chapter of the notes is one page, and the keywords box in a p
 
 ### Part II. Statistical Physics
 
-*Coming later.*
+- [Chapter 1. Introduction](sp-1-introduction/index.qmd)
+- [Chapter 2. Ensemble Theory](sp-2-ensemble-theory/index.qmd)
+    - [I. Statistical Ensemble](sp-2-ensemble-theory/index.qmd#sec-statistical-ensemble)
+    - [II. Liouville's Theorem](sp-2-ensemble-theory/index.qmd#sec-sp-liouville)
+    - [III. Statistical Postulate](sp-2-ensemble-theory/index.qmd#sec-statistical-postulate)
+    - [IV. Ergodic Hypothesis](sp-2-ensemble-theory/index.qmd#sec-sp-ergodic)
+    - [V. Microcanonical Ensemble](sp-2-ensemble-theory/index.qmd#sec-sp-microcanonical)
+    - [VI. Entropy](sp-2-ensemble-theory/index.qmd#sec-sp-entropy)
+    - [VII. The Ideal Gas](sp-2-ensemble-theory/index.qmd#sec-sp-microcanonical-ideal-gas)
+    - [VIII. The Gibbs Paradox](sp-2-ensemble-theory/index.qmd#sec-the-gibbs-paradox)
+    - [IX. The Harmonic Oscillator](sp-2-ensemble-theory/index.qmd#sec-the-harmonic-oscillator)
+- [Chapter 3. Canonical Ensemble](sp-3-canonical-ensemble/index.qmd)
+    - [I. Introduction](sp-3-canonical-ensemble/index.qmd#sec-introduction)
+    - [II. Partition Function](sp-3-canonical-ensemble/index.qmd#sec-partition-function)
+    - [III. Ensemble Equivalence](sp-3-canonical-ensemble/index.qmd#sec-ensemble-equivalence)
+    - [IV. Energy Fluctuation](sp-3-canonical-ensemble/index.qmd#sec-sp-energy-fluctuation)
+    - [V. Information Theory](sp-3-canonical-ensemble/index.qmd#sec-information-theory)
+    - [VI. Unbiased Estimates](sp-3-canonical-ensemble/index.qmd#sec-sp-unbiased-estimates)
+    - [VII. Equipartition Theorem](sp-3-canonical-ensemble/index.qmd#sec-sp-equipartition)
+    - [VIII. Ideal Gas](sp-3-canonical-ensemble/index.qmd#sec-sp-canonical-ideal-gas)
+- [Chapter 4. Other Ensembles](sp-4-other-ensembles/index.qmd)
+    - [I. Grand Canonical Ensemble](sp-4-other-ensembles/index.qmd#sec-grand-canonical-ensemble)
+    - [II. Number Fluctuation](sp-4-other-ensembles/index.qmd#sec-number-fluctuation)
+    - [III. Gibbs Canonical Ensemble](sp-4-other-ensembles/index.qmd#sec-sp-gibbs-canonical)
+    - [IV. Ideal Gas](sp-4-other-ensembles/index.qmd#sec-sp-ideal-gas-other-ensembles)
+- [Chapter 5. Quantum Statistical Mechanics](sp-5-quantum-statistical-mechanics/index.qmd)
+    - [I. Density Operator](sp-5-quantum-statistical-mechanics/index.qmd#sec-density-operator)
+    - [II. Statistical Ensemble](sp-5-quantum-statistical-mechanics/index.qmd#sec-statistical-ensemble)
+    - [III. Ensemble Theory](sp-5-quantum-statistical-mechanics/index.qmd#sec-ensemble-theory)
+    - [IV. Identical Particles](sp-5-quantum-statistical-mechanics/index.qmd#sec-identical-particles)
+    - [V. Quantum Ideal Gas : Canonical Ensemble](sp-5-quantum-statistical-mechanics/index.qmd#sec-quantum-ideal-gas-canonical-ensemble)
+    - [VI. Ideal Gas : Grand Canonical Ensemble](sp-5-quantum-statistical-mechanics/index.qmd#sec-ideal-gas-grand-canonical-ensemble)
+- [Chapter 6. Ideal Quantum Gas](sp-6-ideal-quantum-gas/index.qmd)
+    - [I. Ideal Fermi Gas](sp-6-ideal-quantum-gas/index.qmd#sec-ideal-fermi-gas)
+    - [II. Degenerate Fermi Gas](sp-6-ideal-quantum-gas/index.qmd#sec-degenerate-fermi-gas)
 
 ### Appendices
 
-*Coming later.*
+- [Appendix A. Gaussian Integrals](app-a-gaussian-integrals/index.qmd)
+    - [I. One Variable](app-a-gaussian-integrals/index.qmd#sec-app-gaussian-one)
+    - [II. Several Variables](app-a-gaussian-integrals/index.qmd#sec-app-gaussian-several)
+- [Appendix B. The Gamma Function and Laplace's Method](app-b-the-gamma-function-and-laplace-s-method/index.qmd)
+    - [I. The Gamma Function](app-b-the-gamma-function-and-laplace-s-method/index.qmd#sec-app-gamma)
+    - [II. Laplace's Method](app-b-the-gamma-function-and-laplace-s-method/index.qmd#sec-app-laplace)
+    - [III. Stirling's Formula](app-b-the-gamma-function-and-laplace-s-method/index.qmd#sec-app-stirling)
+- [Appendix C. Geometry of High-Dimensional Phase Space](app-c-geometry-of-high-dimensional-phase-space/index.qmd)
+    - [I. Volume and Surface of a Ball](app-c-geometry-of-high-dimensional-phase-space/index.qmd#sec-app-ball)
+    - [II. Concentration of Volume near the Surface](app-c-geometry-of-high-dimensional-phase-space/index.qmd#sec-app-concentration)
+    - [III. Insensitivity of the Entropy to the Shell Thickness](app-c-geometry-of-high-dimensional-phase-space/index.qmd#sec-app-shell)
+- [Appendix D. Partial Derivatives and Jacobians](app-d-partial-derivatives-and-jacobians/index.qmd)
+    - [I. Three Variables Related by One Equation](app-d-partial-derivatives-and-jacobians/index.qmd#sec-app-three-variables)
+    - [II. Jacobians](app-d-partial-derivatives-and-jacobians/index.qmd#sec-app-jacobians)
+    - [III. Maxwell Relations](app-d-partial-derivatives-and-jacobians/index.qmd#sec-app-maxwell)
+    - [IV. Heat Capacities](app-d-partial-derivatives-and-jacobians/index.qmd#sec-app-heat-capacities)
+- [Appendix E. Lagrange Multipliers](app-e-lagrange-multipliers/index.qmd)
+    - [I. Extrema under Constraints](app-e-lagrange-multipliers/index.qmd#sec-app-constraints)
+    - [II. Maximum Entropy](app-e-lagrange-multipliers/index.qmd#sec-app-maxent)
+- [Appendix F. The Dirac Delta Function](app-f-the-dirac-delta-function/index.qmd)
+    - [I. Definition](app-f-the-dirac-delta-function/index.qmd#sec-app-delta-definition)
+    - [II. Properties](app-f-the-dirac-delta-function/index.qmd#sec-app-delta-properties)
+    - [III. Density of States](app-f-the-dirac-delta-function/index.qmd#sec-app-density-of-states)
 
 ## Acknowledgements
 

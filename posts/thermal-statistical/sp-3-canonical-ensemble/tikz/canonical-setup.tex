@@ -1,0 +1,29 @@
+\begin{tikzpicture}[line cap=round, line join=round]
+			\draw[thick] (0,0) rectangle (6,4.5);
+			
+			\foreach \x in {0,0.3,...,5.8}
+			\draw (\x,4.5) -- (\x+0.25,4.75);
+			\foreach \x in {0.3,0.6,...,5.9}
+			\draw (\x-0.25,-0.25) -- (\x,0);
+			\foreach \y in {0.3,0.6,...,4.4}
+			\draw (-0.25,\y-0.25) -- (0,\y);
+			\foreach \y in {0,0.3,...,4.3}
+			\draw (6,\y) -- (6.25,\y+0.25);
+			
+			\draw (0,1.8) -- (2.2,1.8) -- (2.2,0);
+			\node at (0.8,1.25) {$1$};
+			
+			\node at (3.8,3.5) {$2$};
+			\node at (3.8,2.6) {$(E_2,\,V_2,\,N_2)$};
+			
+			\draw[<->] (1.8,0.6) -- (2.6,0.6);
+			\node[right] at (2.6,0.6) {\small energy exchange};
+			
+			\draw[->] (0.5,0.5) -- (-0.7,-0.8)
+			node[below] {$(E_1,\,V_1,\,N_1)$};
+			
+			\node[below] at (3.2,-0.35) {isolated};
+			
+			\draw[->, thick] (6.8,2.25) -- (8.3,2.25);
+			\node[right] at (8.4,2.25) {$T_1 = T_2$};
+		\end{tikzpicture}

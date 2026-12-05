@@ -169,7 +169,7 @@ We first look for some historical development.
   $$
   \ln P_N (k) = \ln N! - \ln k! - \ln (N-k)! +k\ln p + (N-k) \ln q.
   $$
-   Here is where we need [Stirling approximation]{.c-red} to take derivative of $\ln k!$.^[The gamma function, Laplace's method, and Stirling's formula with its first correction are treated in appendix B.]
+   Here is where we need [Stirling approximation]{.c-red} to take derivative of $\ln k!$.^[The gamma function, Laplace's method, and Stirling's formula with its first correction are treated in [appendix B](../app-b-the-gamma-function-and-laplace-s-method/index.qmd).]
 - Stirling approximation
   - Using gamma function,
     $$

@@ -1,0 +1,123 @@
+\begin{tikzpicture}[
+		x=1.15cm,
+		y=1.05cm,
+		>=stealth,
+		thick,
+		font=\small
+		]
+		
+		\fill[blue!10]
+		(0.15,0) rectangle (5.10,4.15);
+		
+		\draw[->]
+		(0,0) -- (11.15,0)
+		node[below right] {$t$};
+		
+		\draw[->]
+		(0,0) -- (0,4.35)
+		node[above] {$\rho$};
+		
+		\draw[dashed, gray!80]
+		(0,1.35) -- (10.95,1.35);
+		
+		\node[left] at (0,1.35)
+		{$\rho_\text{eq}$};
+		
+		\draw[blue!70!black, very thick]
+		plot[
+		domain=0.15:7.15,
+		samples=220,
+		smooth
+		]
+		(
+		\x,
+		{
+			1.35
+			+ 2.45*exp(-0.72*\x)
+			*(1 + 0.10*cos(520*\x))
+			+ 0.035*sin(260*\x)
+		}
+		);
+		
+		\draw[blue!70!black, very thick]
+		(7.15,1.35)
+		.. controls (7.80,1.33) and (8.10,1.48) ..
+		(8.45,2.05)
+		.. controls (8.85,2.75) and (9.15,3.55) ..
+		(9.65,3.72)
+		.. controls (10.05,3.82) and (10.55,2.55) ..
+		(10.90,1.65);
+		
+		\draw[densely dashed, red!70!black]
+		(3.05,0) -- (3.05,1.68);
+		
+		\node[below, red!70!black]
+		at (3.05,0)
+		{$\tau_{\mathrm{rel}}$};
+		
+		\draw[densely dashed, blue!70!black]
+		(5.10,0) -- (5.10,1.50);
+		
+		\node[below, blue!70!black]
+		at (5.10,0)
+		{$T_{\mathrm{lab}}$};
+		
+		\draw[<->, red!70!black, very thick]
+		(3.12,0.82) -- (5.02,0.82);
+		
+		\node[
+		red!70!black,
+		fill=white,
+		fill opacity=0.88,
+		text opacity=1,
+		align=center
+		]
+		at (7,0.47)
+		{equilibrium portion\\used in the time average};
+		
+		\draw[blue!70!black, very thick]
+		(0.15,-0.5) -- (5.10,-0.5);
+		
+		\draw[blue!70!black, very thick]
+		(0.15,-0.41) -- (0.15,-0.59);
+		
+		\draw[blue!70!black, very thick]
+		(5.10,-0.41) -- (5.10,-0.59);
+		
+		\node[blue!70!black, below]
+		at (2.63,-0.6)
+		{finite laboratory observation window};
+		
+		\node[
+		align=center,
+		fill=white,
+		fill opacity=0.88,
+		text opacity=1
+		]
+		(fluctuations) at (6.35,2.05)
+		{small equilibrium\\fluctuations};
+		
+		\node[
+		align=center,
+		fill=white,
+		fill opacity=0.88,
+		text opacity=1
+		]
+		(recurrence) at (8.45,4.10)
+		{extremely rare\\recurrence-like fluctuation};
+		
+		\draw[densely dashed, gray!80]
+		(9.65,0) -- (9.65,3.65);
+		
+		\node[below] at (9.65,0)
+		{$\tau_{\mathrm{rec}}$};
+		
+		\node[align=center] at (7.65,-0.90)
+		{$\tau_{\mathrm{rel}},\tau_{\mathrm{corr}}
+			\ll T_{\mathrm{lab}}
+			\ll \tau_{\mathrm{rec}}$};
+		
+		\node[gray!80, align=center] at (9.25,-1.35)
+		{horizontal time scale not to scale};
+		
+	\end{tikzpicture}

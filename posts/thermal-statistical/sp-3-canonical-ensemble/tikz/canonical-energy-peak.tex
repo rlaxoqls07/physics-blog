@@ -1,0 +1,19 @@
+\begin{tikzpicture}[line cap=round, line join=round]
+			\draw[->] (0,0) -- (8.6,0) node[right] {$E$};
+			\draw[->] (0,0) -- (0,4.3);
+			
+			\draw[smooth, samples=100, domain=0.3:8]
+			plot (\x,{0.6*(\x/4)^2.4})
+			node[above] {$\Omega(E) \sim E^{3N/2}$};
+			
+			\draw[smooth, samples=100, domain=0.9:8]
+			plot (\x,{0.6*exp(0.6*(4-\x))});
+			\node at (7.3,0.6) {$\sim e^{-\beta E}$};
+			
+			\draw[thick, smooth, samples=150, domain=2.6:5.4]
+			plot (\x,{3.2*exp(-((\x-4)^2)/0.245)});
+			\node[above] at (4,3.25) {$\Omega(E)\, e^{-\beta E}$};
+			
+			\draw[dashed] (4,0) -- (4,3.2);
+			\node[below] at (4,0) {$E^*$};
+		\end{tikzpicture}

@@ -1,0 +1,17 @@
+\begin{tikzpicture}[line cap=round, line join=round, xscale=1.4, yscale=2.4]
+			\draw[->] (0,0) -- (6,0) node[right] {$T$};
+			\draw[->] (0,0) -- (0,2.2) node[above] {$C_v$};
+			\node[below left] at (0,0) {$0$};
+			\draw (1,0.04) -- (1,-0.04) node[below] {$T_c$};
+			
+			\draw[dashed, gray] (0,1.5) -- (5.6,1.5) node[right, black] {$C_v^\text{cl} = \frac{3}{2} N k_B$};
+			
+			\draw[dashed, smooth, samples=50, domain=0:1] plot (\x, {1.92567*\x^1.5});
+			\draw[dashed] plot[smooth] coordinates {(1,1.9257) (1.0469,1.8917) (1.0974,1.8600) (1.2104,1.8030) (1.3660,1.7462) (1.6810,1.6741) (2.1821,1.6142) (2.6,1.5866) (3,1.5692)};
+			\draw[thick] plot[smooth] coordinates {(3,1.5692) (3.3377,1.5587) (4.8679,1.5328) (5.5,1.5273)};
+			\node[above] at (4.3,1.56) {$\eta = +1$ (bosons)};
+			
+			\draw[dashed] plot[smooth] coordinates {(0,0) (0.1146,0.2449) (0.2293,0.4783) (0.3439,0.6864) (0.5438,0.9316) (0.6972,1.0626) (0.9495,1.1923) (1.1405,1.2559) (1.4009,1.3135) (2.2674,1.4041) (2.9813,1.4352) (3,1.4359)};
+			\draw[thick] plot[smooth] coordinates {(3,1.4359) (3.9899,1.4576) (5.4133,1.4729) (5.5,1.4735)};
+			\node[below] at (4.3,1.44) {$\eta = -1$ (fermions)};
+		\end{tikzpicture}

@@ -1,0 +1,79 @@
+\begin{tikzpicture}[scale=1.2, >=stealth, thick]
+			
+			\draw[->] (0,-0.35) -- (0,3.0);
+			\draw[->] (0,-0.35) -- (-2.7,-2.0);
+			\draw[->] (0,-0.35) -- (3.5,-1.15);
+			
+			\path[
+			fill=blue!15,
+			draw=none
+			]
+			(-2.15,-0.55)
+			.. controls (-1.55,0.55) and (-0.85,1.55) ..
+			(0.05,1.65)
+			.. controls (0.85,1.72) and (1.70,1.22) ..
+			(2.25,0.45)
+			.. controls (1.65,0.05) and (1.10,-0.60) ..
+			(0.72,-1.45)
+			.. controls (-0.10,-0.95) and (-1.20,-0.62) ..
+			(-2.15,-0.55)
+			-- cycle;
+			
+			\draw[blue!70!black, very thick]
+			(-2.15,-0.55)
+			.. controls (-1.55,0.55) and (-0.85,1.55) ..
+			(0.05,1.65)
+			.. controls (0.85,1.72) and (1.70,1.22) ..
+			(2.25,0.45);
+			
+			\draw[blue!70!black, very thick]
+			(-2.15,-0.55)
+			.. controls (-1.20,-0.62) and (-0.10,-0.95) ..
+			(0.72,-1.45);
+			
+			\draw[blue!70!black, very thick]
+			(2.25,0.45)
+			.. controls (1.65,0.05) and (1.10,-0.60) ..
+			(0.72,-1.45);
+			
+			\foreach \x/\y in {
+				-1.65/-0.20, -1.43/0.18, -1.18/0.55,
+				-1.15/-0.36, -0.92/0.05, -0.72/0.48,
+				-0.53/0.92, -0.67/-0.52, -0.38/-0.10,
+				-0.15/0.35, -0.05/0.82, 0.08/1.25,
+				0.02/-0.62, 0.28/-0.18, 0.38/0.30,
+				0.53/0.78, 0.78/1.21, 0.68/-0.57,
+				0.93/-0.08, 1.02/0.43, 1.27/0.87,
+				1.25/-0.35, 1.50/0.12, 1.73/0.51
+			}{
+				\fill[blue!80!black] (\x,\y) circle (1.15pt);
+			}
+			
+			\node[align=left] (dimension) at (3.35,1.85)
+			{$(6N-1)$-dimensional\\hypersurface};
+			
+			\draw[->]
+			(dimension.west)
+			to[out=190,in=45]
+			(1.38,0.82);
+			
+			\node (energy) at (3.05,-1.65)
+			{constant $E$};
+			
+			\draw[->]
+			(energy.west)
+			to[out=170,in=-25]
+			(0.82,-1.28);
+			
+			\node[blue!70!black] (density) at (-2.75,1.35)
+			{$\rho_{\mathrm{eq}}=\mathrm{const.}$};
+			
+			\draw[->, blue!70!black]
+			(density.south east)
+			to[out=-25,in=145]
+			(-1.05,0.40);
+			
+			\node at (0.65,-2.35)
+			{$6N$-dimensional phase space $\Gamma$};
+			
+		\end{tikzpicture}

@@ -56,7 +56,7 @@ toc-depth: 2
 
 #### Example of equilibrium
 
-- Consider two two-state systems as in the following figure.^[Thermal contact between two general systems, and the statistical definition of temperature that follows from it, is treated in section 2.VI of Part II.]
+- Consider two two-state systems as in the following figure.^[Thermal contact between two general systems, and the statistical definition of temperature that follows from it, is treated in [section 2.VI](../sp-2-ensemble-theory/index.qmd#sec-sp-entropy) of Part II.]
 
   ![Two two-state systems in thermal contact](figures/tp-thermal-contact.svg){#fig-tp-thermal-contact}
 - We can say that the multiplicity of system 1 before the contact is $\Omega_1 (E_1^0)$; the multiplicity of system 2 before contact is $\Omega_2 (E_2 ^0)$. We assume that $E_{\text{tot}} = E_1 + E_2 = \text{constant}$.

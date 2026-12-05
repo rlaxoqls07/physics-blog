@@ -1,0 +1,13 @@
+\begin{tikzpicture}[line cap=round, line join=round, xscale=0.3]
+			\draw[->] (0,0) -- (22.5,0) node[right] {$z$};
+			\draw[->] (0,0) -- (0,5.2) node[above] {$f^-_m (z)$};
+			\node[below left] at (0,0) {$0$};
+			
+			\draw[thick] plot[smooth] coordinates {(0,0) (0.1,0.0966) (0.2231,0.2074) (0.3679,0.3278) (0.6065,0.5075) (1,0.7651) (1.6487,1.1173) (2.7183,1.5756) (4.4817,2.1449) (7.3891,2.8238) (12.1825,3.6065) (16,4.085) (20.0855,4.4869)};
+			
+			\node[right] at (2.2,0.75) {$\displaystyle \simeq z - \frac{z^2}{2^m}$};
+			\node[above left] at (20.5,4.55) {$\displaystyle \simeq \frac{(\ln z)^m}{m!}$};
+			
+			\node[below] at (1.5,-0.35) {(high $T$)};
+			\node[below] at (19,-0.35) {(low $T$)};
+		\end{tikzpicture}

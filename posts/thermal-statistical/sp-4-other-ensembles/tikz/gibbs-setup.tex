@@ -1,0 +1,30 @@
+\begin{tikzpicture}[line cap=round, line join=round]
+			\draw[thick] (0,0) rectangle (6,4.5);
+			
+			\foreach \x in {0,0.3,...,5.8}
+			\draw (\x,4.5) -- (\x+0.25,4.75);
+			\foreach \x in {0.3,0.6,...,5.9}
+			\draw (\x-0.25,-0.25) -- (\x,0);
+			\foreach \y in {0.3,0.6,...,4.4}
+			\draw (-0.25,\y-0.25) -- (0,\y);
+			\foreach \y in {0,0.3,...,4.3}
+			\draw (6,\y) -- (6.25,\y+0.25);
+			
+			\draw (0,2.0) -- (3.4,2.0);
+			\fill[gray!30] (2.5,0) rectangle (2.7,2.0);
+			\draw (2.5,0) rectangle (2.7,2.0);
+			\node at (1.25,0.9) {$(E_s,\,V_s,\,N_s)$};
+			
+			\draw[<->] (0.6,1.6) -- (0.6,2.4);
+			\node[right] at (0.65,2.35) {\small energy};
+			
+			\draw[<->] (2.1,0.35) -- (3.1,0.35);
+			\node[right] at (3.15,0.35) {\small volume};
+			
+			\node at (4.3,3.4) {reservoir at $(T,\,p)$};
+			
+			\node[below] at (3.0,-0.35) {isolated};
+			
+			\draw[->, thick] (6.7,2.25) -- (8.0,2.25);
+			\node[right, align=left] at (8.1,2.25) {$T_s = T_r$\\[2pt] $p_s = p_r$};
+		\end{tikzpicture}
