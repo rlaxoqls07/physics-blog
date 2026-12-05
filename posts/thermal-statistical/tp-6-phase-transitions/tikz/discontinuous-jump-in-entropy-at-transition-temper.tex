@@ -1,0 +1,13 @@
+\begin{tikzpicture}[scale=1.5]
+			\draw[->, thick] (0,0) -- (6,0) node[right] {$T$};
+			\draw[->, thick] (0,0) -- (0,3.5) node[left] {$S$};
+			
+			\draw[dashed, thick] (2.5, 0) node[below] {$T_c$} -- (2.5, 2.5);
+			
+			\draw[thick] (0, 0.6) to[out=40, in=180] (2.5, 1.4);
+			\node at (1.2, 0.8) {liquid};
+			
+			\draw[thick] (2.5, 2.5) to[out=40, in=185] (5.0, 3.2);
+			\node at (3.5, 2.5) {gas};
+			
+		\end{tikzpicture}

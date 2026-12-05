@@ -1,0 +1,35 @@
+\begin{tikzpicture}
+				\begin{axis}[
+					axis lines = center,
+					xlabel = {$x$},
+					ylabel = {$\Delta S$},
+					xmin = 0, xmax = 5,
+					ymin = -2, ymax = 4,
+					domain = 0.05:4.5,
+					samples = 200,
+					restrict y to domain = -4:5,
+					thick,
+					every axis x label/.style={at={(ticklabel* cs:1)},anchor=west},
+					every axis y label/.style={at={(ticklabel* cs:1)},anchor=south},
+					legend pos = north west,
+					legend cell align = {left},
+					legend style = {draw=none, fill=none},
+					xtick=\empty,
+					ytick=\empty,
+					clip=false
+					]
+					
+					\addplot[color=red, very thick] {-ln(x) + x - 1};
+					\addlegendentry{\textcolor{red}{$\Delta S_{\text{tot}} = C[-\ln x + x - 1]$}}
+					
+					\addplot[color=black, thick] {-ln(x)};
+					\addlegendentry{$\Delta S_{\text{sys}} = C[-\ln x]$}
+					
+					\addplot[color=black, thick] {x - 1};
+					\addlegendentry{$\Delta S_{\text{res}} = C[x - 1]$}
+					
+					\addplot[dashed, color=gray, thin] coordinates {(1,-1.5) (1,3.5)};
+					\node[anchor=north] at (axis cs:1,-1.5) {$x=1$};
+					
+				\end{axis}
+			\end{tikzpicture}

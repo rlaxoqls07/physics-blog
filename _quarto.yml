@@ -12,6 +12,8 @@ website:
     left:
       - href: index.qmd
         text: Posts
+      - href: posts/thermal-statistical/index.qmd
+        text: Thermal & Statistical Physics
       - href: about.qmd
         text: About
     right:

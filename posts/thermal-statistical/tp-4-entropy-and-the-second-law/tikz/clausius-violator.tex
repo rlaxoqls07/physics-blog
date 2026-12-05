@@ -1,0 +1,18 @@
+\begin{tikzpicture}[thermo]
+				\reservoirpair{-3.4}{3.4}{1.8}{-1.8}
+				\node[engine] (C) at (-1.8,0) {$\bar{C}$};
+				\node[engine] (R) at (1.8,0) {$R$};
+				\draw[heat] (C.north) -- (-1.8,1.8) node[midway, right] {$Q_c$};
+				\draw[heat] (-1.8,-1.8) -- (C.south) node[midway, right] {$Q_c$};
+				\draw[heat] (1.8,1.8) -- (R.north) node[midway, right] {$Q_h^\prime$};
+				\draw[heat] (R.south) -- (1.8,-1.8) node[midway, right] {$Q_c^\prime$};
+				\draw[work] (R.east) -- ++(1.1,0) node[above] {$W$};
+				\node at (0,-2.55) {\rotatebox{90}{$=$}};
+				\begin{scope}[yshift=-5.1cm]
+					\reservoirpair{-3.4}{3.4}{1.8}{-1.8}
+					\node[engine, minimum size=1.75cm, align=center, font=\small] (S) at (0,0) {Combined\\System};
+					\draw[heat] (0,1.8) -- (S.north) node[midway, right] {$Q_h^\prime - Q_c$};
+					\draw[heat] (S.south) -- (0,-1.8) node[midway, right] {$Q_c^\prime - Q_c$};
+					\draw[work] (S.east) -- ++(1.1,0) node[above] {$W$};
+				\end{scope}
+			\end{tikzpicture}

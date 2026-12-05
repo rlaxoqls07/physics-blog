@@ -1,0 +1,37 @@
+\begin{tikzpicture}[scale=1.5]
+			\draw[->, thick] (-0.5, 0) -- (6.5, 0) node[below right] {$V$};
+			\draw[->, thick] (0, -0.5) -- (0, 4.0) node[left] {$P$};
+			
+			\begin{scope}
+				\clip (0, 0.7) -- (0, 2.5) -- (4.0, 2.5) .. controls (4.6, 2.5) and (5.1, 1.5) .. (5.7, 0.7) -- cycle;
+				\foreach \i in {-3.0, -2.7, ..., 6.0} {
+					\draw[thick] (\i, 0) -- (\i+3, 3);
+				}
+			\end{scope}
+			
+			\draw[thick] (0, 2.5) -- (4.0, 2.5);
+			\node[left] at (0, 2.5) {$p_2$};
+			\draw[thick] (0, 0.7) -- (5.7, 0.7);
+			\node[left] at (0, 0.7) {$p_0$};
+			\draw[thick] (0, 1.0) -- (5.5, 1.0);
+			\node[left] at (0, 1.0) {$p_1$};
+			
+			\draw[thick] (0.6, 3.8) 
+			.. controls (0.8, 1.0) and (2.0, 1.0) .. (2.5, 1.0) 
+			.. controls (3.0, 1.0) and (3.2, 2.5) .. (4.0, 2.5) 
+			.. controls (4.6, 2.5) and (5.1, 1.5) .. (5.5, 1.0) 
+			.. controls (5.7, 0.7) and (5.8, 0.5) .. (5.9, 0.3); 
+			
+			\draw[thick] (0.65, 3.2) -- (0.85, 3.2);
+			\node[right] at (0.85, 3.2) {$\mathrm{A}$};
+			
+			\fill (2.5, 1.0) circle (1.5pt);
+			\node[below] at (2.5, 0.9) {$\mathrm{X}$};
+			
+			\fill (4.0, 2.5) circle (1.5pt);
+			\node[above] at (4.0, 2.6) {$\mathrm{Y}$};
+			
+			\fill (5.7, 0.7) circle (1.5pt);
+			\node[right] at (5.8, 0.7) {$\mathrm{O}$};
+			
+		\end{tikzpicture}

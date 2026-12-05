@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=1.5]
+			\draw[->, thick] (-0.5,0) -- (6.5,0) node[below] {$T$};
+			\draw[->, thick] (0,-0.4) -- (0,4.5) node[left] {$p$};
+			
+			\coordinate (TP) at (2.5, 1.2);
+			
+			\draw[thick] (1.2, -0.1) to[out=40, in=240] (TP);
+			\draw[thick] (TP) to[out=130, in=285] (0.8, 4.2);
+			\draw[thick] (TP) to[out=5, in=220] (6.0, 3.2);
+			
+			\node at (0.9, 1.8) {solid};
+			\node at (3.8, 3.7) {liquid};
+			\node at (4.5, 1.0) {gas};
+
+			\draw[->, very thick, red, -stealth] (1.6, 1.0) -- (1.6, 3.8);
+			
+			\node[red, right, align=left, font=\normalsize] at (1.65, 2.8) {Increase $p$ at const $T$ \\ (Ice melts into water)};
+			
+		\end{tikzpicture}

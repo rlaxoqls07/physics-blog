@@ -1,0 +1,40 @@
+% Extra TikZ preamble for the Thermal and Statistical Physics posts
+% (posts/thermal-statistical/*). Loaded by each post's tikz/_preamble.tex.
+% Copied from the notes' preamble.tex and style.sty; keep in sync with them.
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{cancel}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tikz-cd}
+\usetikzlibrary{patterns}
+
+\definecolor{mygreen}{RGB}{3, 255, 0}
+\definecolor{myblue}{RGB}{0,0,255}
+\definecolor{myred}{RGB}{255,0,0}
+\definecolor{mypink}{RGB}{216, 17, 126}
+
+\newcommand{\dbar}{{\,\mathchar'26\mkern-12mu d}}
+\let\mbf\mathbf
+% \Tr comes from the physics package (tools/tikz-preamble.tex).
+
+\pgfmathdeclarefunction{gauss}{2}{%
+  \pgfmathparse{1/(#2*sqrt(2*pi))*exp(-((x-#1)^2)/(2*#2^2))}%
+}
+
+\tikzset{
+  thermo/.style={>={Latex[length=2.2mm]}, every node/.append style={font=\normalsize}},
+  reservoir/.style={line width=0.7pt},
+  engine/.style={circle, draw, line width=0.7pt, minimum size=1.4cm, inner sep=1pt},
+  heat/.style={->, line width=0.6pt, shorten >=1pt, shorten <=1pt},
+  work/.style={->, line width=0.6pt, shorten <=1pt},
+  gaswall/.style={line width=0.8pt},
+  gas/.style={pattern=north east lines, pattern color=blue!70!black},
+  level/.style={line width=0.8pt},
+  occupied/.style={circle, fill, inner sep=0pt, minimum size=4.5pt},
+}
+\newcommand{\reservoirpair}[4]{%
+  \draw[reservoir] (#1,#3) node[left] {$T_h$} -- (#2,#3);
+  \draw[reservoir] (#1,#4) node[left] {$T_c$} -- (#2,#4);
+}

@@ -1,0 +1,32 @@
+\begin{tikzpicture}[scale=1.5, >=stealth]
+			
+			\fill[cyan!15] (0, 0) rectangle (5.5, 3.5);
+			
+			\fill[white] plot[domain=0.29:4.71, smooth, samples=50] (\x, {0.61*(\x-2.5)^2 + 0.5}) -- (4.71, 3.5) -- (0.29, 3.5) -- cycle;
+			
+			\fill[red!15] plot[domain=1.13:3.87, smooth, samples=50] (\x, {1.6*(\x-2.5)^2 + 0.5}) -- (3.87, 3.5) -- (1.13, 3.5) -- cycle;
+			
+			\draw[->, thick] (0, 0) -- (6, 0) node[below right] {$\phi$};
+			\draw[->, thick] (0, 0) -- (0, 3.8) node[left] {$\chi$};
+			
+			\draw[thick] (-0.2, 2.3) -- (4.8, 2.3);
+			
+			\fill (2.5, 0.5) circle (1.5pt);
+			\draw[dashed] (2.5, 0.5) -- (2.5, 0) node[below] {$1/2$};
+			\draw[dashed] (2.5, 0.5) -- (0, 0.5) node[left] {$\chi_c$};
+			
+			\draw[dashed] (0.79, 2.3) -- (0.79, 0) node[below] {$\phi'$};
+			\draw[dashed] (4.21, 2.3) -- (4.21, 0) node[below] {$\phi''$};
+			
+			\draw[thick] plot[domain=0.29:4.71, smooth, samples=50] (\x, {0.61*(\x-2.5)^2 + 0.5}) node[above] {$\chi_b$};
+			
+			\draw[thick, dashed] plot[domain=1.13:3.87, smooth, samples=50] (\x, {1.6*(\x-2.5)^2 + 0.5}) node[above] {$\chi_s$};
+			
+			\node[red!80!black, align=center] at (2.5, 2.6) {unstable};
+			
+			\node[cyan!80!black, align=center] at (4.7, 1.5) {stable \\ homogeneous};
+			
+			\node[align=center] at (0.90, 3.0) {meta \\ stable};
+			\node[align=center] at (4.10, 3.0) {meta \\ stable};
+			
+		\end{tikzpicture}

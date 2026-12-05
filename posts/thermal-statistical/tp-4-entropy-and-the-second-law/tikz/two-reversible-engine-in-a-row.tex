@@ -1,0 +1,20 @@
+\begin{tikzpicture}[thermo]
+			\draw[reservoir] (-2.6,3.6) node[left] {$T_1$} -- (0.6,3.6);
+			\draw[reservoir] (-2.6,0) node[left] {$T_2$} -- (0.6,0);
+			\draw[reservoir] (-2.6,-3.6) node[left] {$T_3$} -- (0.6,-3.6);
+			\node[engine] (Ea) at (-1,1.8) {$E_a$};
+			\node[engine] (Eb) at (-1,-1.8) {$E_b$};
+			\draw[heat] (-1,3.6) -- (Ea.north) node[midway, right] {$Q_1$};
+			\draw[heat] (Ea.south) -- (-1,0) node[midway, right] {$Q_2$};
+			\draw[heat] (-1,0) -- (Eb.north) node[midway, right] {$Q_2$};
+			\draw[heat] (Eb.south) -- (-1,-3.6) node[midway, right] {$Q_3$};
+			\draw[work] (Ea.east) -- ++(1,0) node[above] {$W_a$};
+			\draw[work] (Eb.east) -- ++(1,0) node[above] {$W_b$};
+			\node at (1.6,0) {\Large $=$};
+			\draw[reservoir] (3,1.8) node[left] {$T_1$} -- (6.2,1.8);
+			\draw[reservoir] (3,-1.8) node[left] {$T_3$} -- (6.2,-1.8);
+			\node[engine] (Ec) at (4.6,0) {$E_c$};
+			\draw[heat] (4.6,1.8) -- (Ec.north) node[midway, right] {$Q_1$};
+			\draw[heat] (Ec.south) -- (4.6,-1.8) node[midway, right] {$Q_3$};
+			\draw[work] (Ec.east) -- ++(1,0) node[above] {$W_a + W_b$};
+		\end{tikzpicture}

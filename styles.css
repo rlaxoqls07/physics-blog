@@ -50,3 +50,28 @@ details.collapsible.proof .collapsible-body > :last-child::after {
 
 /* Interactive figures */
 .interactive-readout { font-variant-numeric: tabular-nums; }
+
+/* Thermal and Statistical Physics notes: colours carried over from the LaTeX source. */
+.c-red { color: #d10000; }          /* definitions and important statements */
+.c-green { color: #138a13; }        /* beyond the undergraduate syllabus */
+.c-blue { color: #1f3fbf; }
+.c-pink { color: #d8117e; }
+h4.advanced, h2.advanced, h3.advanced { color: #138a13; }
+h4 { color: #1f3fbf; margin-top: 1.4em; }   /* \paragraph headings are blue in the PDF */
+.keywords {
+  font-size: 0.9em;
+  color: #555;
+  border-top: 1px solid #dee2e6;
+  padding-top: 0.5em;
+  margin: 2em 0 1em;
+}
+.series-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  flex-wrap: wrap;
+  border-top: 1px solid #dee2e6;
+  margin-top: 3em;
+  padding-top: 1em;
+}
+.series-nav p { margin: 0; }

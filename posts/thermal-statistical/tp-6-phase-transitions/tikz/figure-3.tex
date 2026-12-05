@@ -1,0 +1,65 @@
+\begin{tikzpicture}[scale=1.2]
+			
+			\begin{scope}[yshift=0cm]
+				\def\wavyline{(2,2.5) .. controls (1.6, 1.8) and (2.4, 1.2) .. (2.0, 0.6) .. controls (1.7, 0.2) and (2.2, 0.05) .. (2.2, 0)}
+				
+				\fill[cyan!15] (0,0) -- (0,2.5) -- \wavyline -- cycle;
+				\fill[orange!15] (4,0) -- (4,2.5) -- \wavyline -- cycle;
+				
+				\draw[thick] (0,0) rectangle (4,2.5);
+				\draw[thick] \wavyline;
+				
+				\node at (0.8, 1.8) {$\alpha$ phase};
+				\node at (0.8, 0.7) {$\phi_\alpha$};
+				\node at (3.2, 1.8) {$\beta$ phase};
+				\node at (3.2, 0.7) {$\phi_\beta$};
+				
+				\node[font=\huge] at (5, 1.25) {vs};
+				
+				\fill[green!15] (6,0) rectangle (10,2.5);
+				\draw[thick] (6,0) rectangle (10,2.5);
+
+				\node[text opacity=1, inner sep=3pt, rounded corners=2pt] at (8, 1.25) {$\phi_0$};
+			\end{scope}
+			
+			\begin{scope}[yshift=-4.5cm, xshift=1cm]
+				\draw[thick] (0,3.5) -- (0,0) -- (5,0);
+				
+				\draw[thick] (0.5, 0.2) parabola bend (2.5, 3.0) (4.5, 0.2);
+				
+				\coordinate (A1) at (0.8, 1.0);
+				\coordinate (B1) at (3.9, 1.6);
+				\draw[thick] (A1) -- (B1);
+				
+				\def\phizero{1.5}
+				\coordinate (P0_line1) at (\phizero, 1.15); 
+				\coordinate (P0_curve1) at (\phizero, 2.3); 
+				
+				\draw[dashed] (\phizero, 0) node[below] {$\phi_0$} -- (P0_curve1);
+				\draw[dashed] (P0_line1) -- (0, 1.15) node[left] {$F_{\alpha\beta}$};
+				\draw[dashed] (P0_curve1) -- (0, 2.3) node[left] {$F_{\text{mix}}$};
+				
+				\node[right] at (5.5, 2.2) {$F_{\text{mix}}(\phi_0) > F_{\alpha\beta}(\phi_0)$};
+			\end{scope}
+			
+			\begin{scope}[yshift=-9cm, xshift=1cm]
+				\draw[thick] (0,3.5) -- (0,0) -- (5,0);
+				
+				\draw[thick] (0.5, 3.2) parabola bend (2.5, 0.5) (4.5, 3.2);
+				
+				\coordinate (A2) at (1.3, 1.45);
+				\coordinate (B2) at (4.05, 2.1);
+				\draw[thick] (A2) -- (B2);
+				
+				\def\phizerobot{3.2}
+				\coordinate (P0_line2) at (\phizerobot, 1.92); 
+				\coordinate (P0_curve2) at (\phizerobot, 0.85); 
+				
+				\draw[dashed] (\phizerobot, 0) node[below] {$\phi_0$} -- (P0_line2);
+				\draw[dashed] (P0_curve2) -- (0, 0.85) node[left] {$F_{\text{mix}}$};
+				\draw[dashed] (P0_line2) -- (0, 1.92) node[left] {$F_{\alpha\beta}$};
+				
+				\node[right] at (5.5, 1.5) {$F_{\text{mix}}(\phi_0) < F_{\alpha\beta}(\phi_0)$};
+			\end{scope}
+			
+		\end{tikzpicture}

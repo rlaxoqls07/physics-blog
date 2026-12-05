@@ -1,0 +1,8 @@
+\begin{tikzpicture}[thermo]
+			\draw[reservoir] (-2.2,1.9) node[left] {$T_h$} -- (2.2,1.9) node[midway, above=1mm] {Hot reservoir};
+			\draw[reservoir] (-2.2,-1.9) node[left] {$T_c$} -- (2.2,-1.9) node[midway, below=1mm] {Cold reservoir};
+			\node[engine, minimum size=1.9cm] (E) at (0,0) {Engine};
+			\draw[heat] (0,1.9) -- (E.north) node[midway, right] {$Q_h$};
+			\draw[heat] (E.south) -- (0,-1.9) node[midway, right] {$Q_c$};
+			\draw[work] (E.east) -- ++(1.2,0) node[above] {$W$};
+		\end{tikzpicture}

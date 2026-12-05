@@ -1,0 +1,32 @@
+\begin{tikzpicture}[xscale=8, yscale=2.7, >=stealth]
+			\draw[->, thick] (-0.05, 0) -- (1.1, 0) node[below] {$\phi$};
+			\draw[->, thick] (0, -1.6) -- (0, 0.3) node[left] {$\Delta F_{\text{mix}}$};
+			
+			\draw[thick] (0, 0.03) -- (0, -0.03) node[above left] {$0$};
+			\draw[thick] (1, 0.03) -- (1, -0.03) node[above right] {$1$};
+			
+			\draw[thick] (0,0) .. controls (0.2, -2.2) and (0.8, -2.2) .. (1,0);
+			\node[right] at (0.82, -1.3) {$T > T_c$};
+			
+			\draw[thick] (0,0) 
+			.. controls (0.05, -0.6) and (0.15, -0.9) .. (0.25, -0.9) 
+			.. controls (0.35, -0.9) and (0.45, -0.4) .. (0.5, -0.4) 
+			.. controls (0.55, -0.4) and (0.65, -0.9) .. (0.75, -0.9) 
+			.. controls (0.85, -0.9) and (0.95, -0.6) .. (1,0);
+			\node[right] at (0.80, -0.2) {$T < T_c$};
+			
+			\draw[thick] (0.15, -0.9) -- (0.85, -0.9);
+			
+			
+			\draw[dashed] (0.25, -0.9) -- (0.25, 0) node[above] {$\phi'$};
+			\draw[dashed] (0.75, -0.9) -- (0.75, 0) node[above] {$\phi''$};
+			\draw[dashed] (0.35, -0.765) -- (0.35 , 0) node[above] {$\phi_\alpha$};
+			\draw[dashed] (0.6,-0.62) -- (0.6, 0) node[above] {$\phi_\beta$};
+			\draw[thick, red] (0.35, -0.765) -- (0.6 , -0.62);
+			\draw[dashed] (0.5, -0.9) -- (0.5, 0) node[above] {$\phi_0$};
+			
+			\draw[->, thick] (0.5, -1.15) node[below] {De-mixed state} -- (0.5, -0.7);
+			
+			
+			\node at (0.5, -0.678) {$\textcolor{red}{\mathbf{\times}}$};
+		\end{tikzpicture}

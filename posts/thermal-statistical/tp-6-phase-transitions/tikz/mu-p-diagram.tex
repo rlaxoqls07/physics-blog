@@ -1,0 +1,26 @@
+\begin{tikzpicture}[scale=1.5, >=stealth]
+				\draw[->, thick] (0,0) -- (5,0) node[below] {$p$};
+				\draw[->, thick] (0,0) -- (0,4) node[left] {$\mu$};
+				
+				\coordinate (Pc) at (1.8, 2.2);
+				
+				\def\gasStable{(0.2, 0.4) .. controls (0.8, 1.2) and (1.3, 1.8) .. (Pc)}
+				\def\gasUnstable{(Pc) .. controls (2.3, 2.6) and (3.0, 3.3) .. (3.8, 4.0)}
+				
+				\def\liqUnstable{(0.5, 1.8) .. controls (1.0, 1.95) and (1.4, 2.1) .. (Pc)}
+				\def\liqStable{(Pc) .. controls (2.5, 2.45) and (3.5, 2.8) .. (4.5, 3.1)}
+				
+				\draw[thick] \gasStable \gasUnstable;
+				\draw[thick] \liqUnstable \liqStable;
+				
+				\node[above right] at (3.8, 4.0) {gas phase};
+				\node[below right] at (4.5, 3.1) {liquid phase};
+				\draw[dashed] (Pc) -- (1.8, 0) node[below] {$p_c$};
+				
+				\begin{scope}[yshift=-0.15cm] 
+					\draw[thick, red, dashed] \gasStable;
+					\draw[thick, red, dashed] \liqStable;
+				\end{scope}
+				
+				\node[red, align=left] at (3.1, 2.1) {stable\\phases};
+			\end{tikzpicture}

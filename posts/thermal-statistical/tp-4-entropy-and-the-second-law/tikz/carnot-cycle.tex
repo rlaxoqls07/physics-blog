@@ -1,0 +1,48 @@
+\begin{tikzpicture}[
+			scale=1.5,
+			>=Stealth,
+			forward_arrow/.style={
+				postaction={decorate, decoration={markings, mark=at position 0.55 with {\arrow{>}}}}
+			},
+			backward_arrow/.style={
+				postaction={decorate, decoration={markings, mark=at position 0.55 with {\arrow{<}}}}
+			}
+			]
+			
+			\fill[cyan!15]
+			(2,0) --
+			plot[domain=2:4, samples=50] (\x, {8/\x}) --
+			plot[domain=4:5.657, samples=50] (\x, {128/(\x*\x*\x)}) --
+			(5.657,0) -- cycle;
+			
+			\fill[white]
+			(2,0) --
+			plot[domain=2:2.828, samples=50] (\x, {32/(\x*\x*\x)}) --
+			plot[domain=2.828:5.657, samples=50] (\x, {4/\x}) --
+			(5.657,0) -- cycle;
+			
+			\draw[dashed, red, thick] plot[domain=1.3:5.5, samples=50] (\x, {8/\x}) node[right] {$T_h$};
+			\draw[dashed, blue, thick] plot[domain=1.8:6.2, samples=50] (\x, {4/\x}) node[right] {$T_c$};
+			
+			\draw[->, thick] (0,0) -- (0,5.5) node[left] {$P$};
+			\draw[->, thick] (0,0) -- (6.5,0) node[below] {$V$};
+			
+			\draw[thick, red, forward_arrow] plot[domain=2:4, samples=50] (\x, {8/\x});
+			\draw[thick, black, forward_arrow] plot[domain=4:5.657, samples=50] (\x, {128/(\x*\x*\x)});
+			\draw[thick, blue, backward_arrow] plot[domain=2.828:5.657, samples=50] (\x, {4/\x});
+			\draw[thick, black, backward_arrow] plot[domain=2:2.828, samples=50] (\x, {32/(\x*\x*\x)});
+			
+			\filldraw (2,4) circle (1.5pt) node[above right] {1};
+			\filldraw (4,2) circle (1.5pt) node[above right] {2};
+			\filldraw (5.657,0.707) circle (1.5pt) node[right] {3};
+			\filldraw (2.828,1.414) circle (1.5pt) node[below left] {4};
+			
+			\node[red, font=\bfseries] at (3.3, 3.3) {$Q_H$};
+			\draw[->, red, thick] (3.1, 3.1) -- (2.8, 2.7);
+			
+			\node[blue, font=\bfseries] at (4.6, 0.4) {$Q_C$};
+			\draw[->, blue, thick] (4.1, 0.9) -- (4.4, 0.6);
+			
+			\node[font=\large\bfseries, text=cyan!80!black] at (3.5, 1.7) {$W$};
+			
+		\end{tikzpicture}

@@ -1,0 +1,36 @@
+\begin{tikzpicture}[scale=1.1]
+			\draw[->, thick] (0,0) -- (6,0) node[right] {$T$};
+			\draw[->, thick] (0,0) -- (0,5) node[above] {$S$};
+			\node[below left] at (0,0) {O};
+			
+			\coordinate (H0_0) at (0,0);
+			\coordinate (H0_C) at (1, 2.5); 
+			\coordinate (H0_2) at (2, 3.5);
+			\coordinate (H0_3) at (3, 4);
+			\coordinate (H0_A) at (4, 4.2); 
+			\coordinate (H0_5) at (5, 4.5);
+			
+			\coordinate (Hn0_0) at (0,0);
+			\coordinate (Hn0_1) at (1, 1);
+			\coordinate (Hn0_2) at (2, 1.8);
+			\coordinate (Hn0_3) at (3, 2.3);
+			\coordinate (Hn0_B) at (4, 2.5); 
+			\coordinate (Hn0_5) at (5, 2.8);
+			\coordinate (Hn0_6) at (6, 3.0);
+			
+			\draw[thick, smooth] plot coordinates {(H0_0) (H0_C) (H0_2) (H0_3) (H0_A) (H0_5)} node[right] {$H=0$};
+			\draw[thick, smooth] plot coordinates {(Hn0_0) (Hn0_1) (Hn0_2) (Hn0_3) (Hn0_B) (Hn0_5) (Hn0_6)} node[right] {$H \neq 0$};
+			
+			\coordinate (A) at (H0_A);
+			\coordinate (B) at (Hn0_B);
+			\coordinate (C) at (H0_C);
+			
+			\fill[black] (A) circle (2pt) node[above] {A};
+			\fill[black] (B) circle (2pt) node[below right] {B};
+			\fill[black] (C) circle (2pt) node[left] {C};
+			
+			\draw[->, thick] (A) -- (B) node[midway, left, font=\normalsize] {(i)};
+			
+			\draw[->, thick] (B) -- (C) node[midway, above, font=\normalsize] {(ii)};
+			
+		\end{tikzpicture}

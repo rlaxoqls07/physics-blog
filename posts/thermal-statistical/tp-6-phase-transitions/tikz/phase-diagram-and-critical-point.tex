@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=1.5, font=\large]
+			\draw[->, thick] (0,0) -- (6.5,0) node[below] {$T$};
+			\draw[->, thick] (0,0) -- (0,4.5) node[left] {$p$};
+			
+			\coordinate (TP) at (2.5, 1.2);
+			\coordinate (CP) at (5.5, 3.8);
+			
+			\draw[thick] (1.0, 0) to[out=30, in=230] (TP);
+			\draw[thick] (TP) to[out=70, in=260] (3.2, 4.3);
+			\draw[thick] (TP) to[out=20, in=225] (CP);
+			
+			\fill (TP) circle (2pt);
+			\fill (CP) circle (2pt);
+			
+			\node at (1.5, 2.8) {solid};
+			\node at (4.0, 3.5) {liquid};
+			\node at (5, 1.0) {gas};
+			
+			\node[align=center] at (3.3, 1) {triple point};
+			\node[right] at (5.6, 4.0) {critical point};
+		\end{tikzpicture}

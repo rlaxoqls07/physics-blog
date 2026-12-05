@@ -1,0 +1,27 @@
+\begin{tikzpicture}
+		\draw (0,0) ellipse (0.15 and 0.3);
+		\draw (0,0.3) -- (4,0.3);
+		\draw (0,-0.3) -- (4,-0.3);
+		\draw (4,0) ellipse (0.15 and 0.3);
+		
+		\draw[->, thick] (-0.15,0) -- (-0.8,0) node[below] {$f$};
+		\draw[->, thick] (4.15,0) -- (4.8,0) node[below] {$f$};
+		
+		\draw[decorate,decoration={brace,amplitude=6pt,mirror}] (0.1,-0.5) -- (3.9,-0.5) node[midway,below=8pt] {$L$};
+		
+		\begin{scope}[yshift=-2.5cm]
+			\draw (0,0) ellipse (0.15 and 0.3);
+			\draw (0,0.3) -- (5.5,0.3);
+			\draw (0,-0.3) -- (5.5,-0.3);
+			\draw (5.5,0) ellipse (0.15 and 0.3);
+			\draw[dashed] (4,0) ellipse (0.15 and 0.3);
+			
+			\draw[->, thick] (-0.15,0) -- (-1.2,0) node[below] {$f+df$};
+			\draw[->, thick] (5.65,0) -- (6.7,0) node[below] {$f+df$};
+			
+			\draw[decorate,decoration={brace,amplitude=6pt,mirror}] (0.1,-0.5) -- (3.9,-0.5) node[midway,below=8pt] {$L$};
+			\draw[decorate,decoration={brace,amplitude=6pt,mirror}] (4.1,-0.5) -- (5.4,-0.5) node[midway,below=8pt] {$dL$};
+			
+			\draw[dashed] (4, 2.2) -- (4, 0.4);
+		\end{scope}
+	\end{tikzpicture}
