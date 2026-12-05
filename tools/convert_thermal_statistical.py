@@ -4,7 +4,7 @@
     python3 tools/convert_thermal_statistical.py "<path to Lecture note(merged)>" [PARTS]
 
 PARTS is a comma-separated list of the parts to publish: I (thermodynamics),
-II (statistical physics), A (appendices). Default: I. References to a chapter
+II (statistical physics), A (appendices). Default: I,II,A. References to a chapter
 that is not published are printed as plain text, without a link.
 
 Reads Thermal_Statistical_master.tex for the order of the lecture files, splits
@@ -29,7 +29,7 @@ OUT = ROOT / "posts" / "thermal-statistical"
 SERIES = "Thermal and Statistical Physics"
 
 WARN = []
-PUBLISH = {"I"}
+PUBLISH = {"I", "II", "A"}
 
 
 def warn(msg):
@@ -345,6 +345,10 @@ class Converter:
         return False
 
     def display_math(self, content, env=None):
+        mp = re.match(r"\s*\\begin\{minipage\}(?:\[[^\]]*\])?\{[^}]*\}(.*)\\end\{minipage\}\s*$", content, re.S)
+        if mp:
+            # a displayed sentence (\[ \begin{minipage} text \end{minipage} \]): show it as centred text
+            return "\n\n::: {.display-text}\n%s\n:::\n\n" % self.inline(mp.group(1))
         if "\\begin{tikzcd}" in content:
             return self.tikz_figure(content.strip(), caption=None, label=None)
         # A \footnote inside a display cannot stay in the math: move it after the display.
@@ -517,7 +521,8 @@ class Converter:
     def tabular(self, spec, body):
         body = re.sub(r"\\(hline|toprule|midrule|bottomrule)", "", body)
         rows = [r for r in re.split(r"\\\\", body)]
-        rows = [r for r in rows if r.strip()]
+        # drop empty and spacer rows such as "$ $ \\\\"
+        rows = [r for r in rows if re.sub(r"[\s$&]", "", r)]
         cells = [[self.inline(c).replace("|", "\\|") for c in self.split_amp(r)] for r in rows]
         ncol = max(len(r) for r in cells)
         cells = [r + [""] * (ncol - len(r)) for r in cells]
@@ -601,7 +606,8 @@ class Converter:
                             break
                         j += 1
                     m, labels = self.fix_math(s[i + 1 : j], False)
-                    out.append("$%s$" % m)
+                    if m.strip():          # "$ $" (a spacer) renders as nothing
+                        out.append("$%s$" % m)
                     i = j + 1
                 continue
             if c == "{":
@@ -907,6 +913,16 @@ SOURCE_PATCHES = [
 ]
 
 
+# Lecture files that exist but are not (yet) \input by the master file, and the
+# file after which each group is placed. Remove an entry once the master
+# file includes it.
+EXTRA_INPUTS = {
+    # Degenerate Bose gas, white dwarfs, blackbody radiation: they continue
+    # chapter 6 (Ideal Quantum Gas) of Part II.
+    "SP_les_19": ["SP_les_20", "SP_les_21", "SP_les_22"],
+}
+
+
 def load_chapters(src):
     master = (src / "Thermal_Statistical_master.tex").read_text()
     master = strip_comments(master)
@@ -918,6 +934,9 @@ def load_chapters(src):
             part = {"Thermodynamics": "I", "Statistical Physics": "II", "Appendices": "A"}[m.group(1)]
         elif part:
             seq.append((part, m.group(2)))
+            for extra in EXTRA_INPUTS.get(m.group(2), []):
+                if extra not in doc:
+                    seq.append((part, extra))
     chapters = []
     counters = {"I": 0, "II": 0, "A": 0}
     for part, fn in seq:

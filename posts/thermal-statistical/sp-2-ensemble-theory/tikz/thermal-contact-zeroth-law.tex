@@ -1,0 +1,58 @@
+\begin{tikzpicture}[
+			scale=1.1,
+			>=stealth,
+			thick,
+			system label/.style={
+				align=center,
+				font=\large
+			},
+			note/.style={
+				align=center,
+				font=\small
+			}
+			]
+			\draw[line width=1.3pt, rounded corners=3pt]
+			(0,0) rectangle (10,4.5);
+			\draw[line width=0.45pt, rounded corners=2pt]
+			(0.14,0.14) rectangle (9.86,4.36);
+			
+			\draw[line width=1.1pt]
+			(5,0.14) -- (5,4.36);
+			
+			\node[system label] at (2.5,3.15)
+			{\textbf{System 1}\\[3pt]
+				$(E_1,V_1,N_1)$};
+			
+			\node[system label] at (7.5,3.15)
+			{\textbf{System 2}\\[3pt]
+				$(E_2,V_2,N_2)$};
+			
+			\draw[<->, blue!70!black, very thick]
+			(3.35,2.05) -- (6.65,2.05);
+			
+			\node[
+			fill=white,
+			text=blue!70!black,
+			inner sep=3pt
+			] at (5,2.05)
+			{energy exchange};
+			
+			\node[note] at (2.5,1.10)
+			{$V_1,N_1=\text{constant}$};
+			
+			\node[note] at (7.5,1.10)
+			{$V_2,N_2=\text{constant}$};
+			
+			\node[above, align=center] at (5,4.55)
+			{thermally isolated composite system};
+			
+			\node[below] at (3.2,-0.15)
+			{$E_1+E_2=E=\text{constant}$};
+			
+			\node[
+			below,
+			red!70!black,
+			font=\bfseries
+			] at (7.6,-0.15)
+			{At equilibrium: $E_1=E_1^*$};
+		\end{tikzpicture}

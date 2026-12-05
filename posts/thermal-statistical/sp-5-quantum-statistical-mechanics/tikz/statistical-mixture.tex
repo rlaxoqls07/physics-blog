@@ -1,0 +1,19 @@
+\begin{tikzpicture}[line cap=round, line join=round]
+		\draw[thick] (0,0) rectangle (9,3.6);
+		
+		\foreach \x/\k in {1.2/1, 3.2/2, 7.6/\alpha} {
+			\draw (\x,1.8) ellipse [x radius=0.8, y radius=1.4];
+			\fill (\x-0.45,2.6) circle (0.03);
+			\node[right] at (\x-0.4,2.6) {$|\psi_{\k}\rangle$};
+			\node at (\x,1.8) {$\vdots$};
+			\fill (\x-0.45,0.95) circle (0.03);
+			\node[right] at (\x-0.4,0.95) {$|\psi_{\k}\rangle$};
+			\node[below] at (\x,-0.1) {$w_{\k}$};
+		}
+		
+		\node at (5.4,1.8) {$\cdots$};
+		\node[below] at (5.4,-0.1) {$\cdots$};
+		
+		\node at (4.5,-1.4)
+		{$\displaystyle w_i = \frac{n_i}{N}$: fractional population of $|\psi_i\rangle$, \quad $\displaystyle \sum_i w_i = 1$};
+	\end{tikzpicture}

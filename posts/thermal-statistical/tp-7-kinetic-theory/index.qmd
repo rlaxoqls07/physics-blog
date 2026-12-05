@@ -27,14 +27,14 @@ toc-depth: 2
   $$
   \left < A \right > = \int A(\mbf{q}(t) , \mbf{p}(t)) f(\mbf{q}, \mbf{p},t)d\mbf{q}\,d\mbf{p}
   $$
-- To bridge the gap between experimental measurement and theoretical calculation, we invoke the [Ergodic hypothesis]{.c-red}^[The ergodic hypothesis is discussed in section 2.IV of Part II.]. It postulates that over a long period, a system will visit all accessible microstates in the phase space with equal probability. Under this assumption, the time-average and the ensemble average are fundamentally identical ($\overline{A} = \left <A \right >$). This powerful hypothesis makes macroscopic physical quantities theoretically calculable.
+- To bridge the gap between experimental measurement and theoretical calculation, we invoke the [Ergodic hypothesis]{.c-red}^[The ergodic hypothesis is discussed in [section 2.IV](../sp-2-ensemble-theory/index.qmd#sec-sp-ergodic) of Part II.]. It postulates that over a long period, a system will visit all accessible microstates in the phase space with equal probability. Under this assumption, the time-average and the ensemble average are fundamentally identical ($\overline{A} = \left <A \right >$). This powerful hypothesis makes macroscopic physical quantities theoretically calculable.
 - Therefore, classical thermodynamics is not merely a direct scaling-up of classical mechanics. It is the statistical emergence of macroscopic laws from microscopic reversible dynamics. By applying statistical methods to classical mechanics, we establish a profound theoretical framework that gives rigorous microscopic definitions to phenomenological concepts like temperature, heat, and entropy.
 
 ## I. Liouville's Theorem {#sec-tp-liouville}
 
 #### Derivation of Liouville's theorem
 
-- Consider an isolated classical system of $N$ particles.^[The same theorem is derived for the probability density $\rho$ of a statistical ensemble in section 2.II of Part II.] As mentioned previously, there are several microstates that represent the same macrostate. Suppose that the microstates are dense enough to use the continuum limit, so that we can introduce a phase space distribution function $f(\mbf{q} , \mbf{p} , t) d\mbf{q}\,d\mbf{p}$, where
+- Consider an isolated classical system of $N$ particles.^[The same theorem is derived for the probability density $\rho$ of a statistical ensemble in [section 2.II](../sp-2-ensemble-theory/index.qmd#sec-sp-liouville) of Part II.] As mentioned previously, there are several microstates that represent the same macrostate. Suppose that the microstates are dense enough to use the continuum limit, so that we can introduce a phase space distribution function $f(\mbf{q} , \mbf{p} , t) d\mbf{q}\,d\mbf{p}$, where
   $$
   \mbf{q} = \{\mbf{q}_1, \cdots , \mbf{q}_{3N}\} , \quad \mbf{p} = \{\mbf{p}_1 , \cdots , \mbf{p}_{3N}\}.
   $$
@@ -569,4 +569,6 @@ toc-depth: 2
 [← Part I, Chapter 6. Phase Transitions](../tp-6-phase-transitions/index.qmd)
 
 [Contents](../index.qmd)
+
+[Part II, Chapter 1. Introduction →](../sp-1-introduction/index.qmd)
 :::

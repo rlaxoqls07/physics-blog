@@ -1,0 +1,96 @@
+\begin{tikzpicture}[
+			x=1.2cm,
+			y=1.2cm,
+			>=stealth,
+			thick,
+			font=\small
+		]
+			\draw[->] (0,0) -- (6.4,0) node[below right] {$E_1$};
+			\draw[->] (0,0) -- (0,4.8) node[above left] {$E_2$};
+
+			\draw[blue!70!black, very thick]
+				(0.55,4.25) -- (5.85,0.35);
+
+			\node[blue!70!black, align=center]
+				at (5.05,2.75)
+				{$E_1+E_2=E$};
+
+			\draw[->, blue!70!black]
+				(5.05,2.50)
+				to[out=-90,in=25]
+				(4.75,1.16);
+
+			\coordinate (Equilibrium) at (2.20,3.04);
+			\coordinate (Initial) at (4.05,1.68);
+
+			\draw[
+				->,
+				red!75!black,
+				line width=1.4pt,
+				decorate,
+				decoration={
+					snake,
+					amplitude=0.7mm,
+					segment length=4mm,
+					post length=2mm
+				}
+			]
+				(Initial) -- (Equilibrium);
+
+			\node[red!75!black]
+				at (3.55,3.35)
+				{time evolution};
+
+			\draw[->, red!75!black]
+				(3.55,3.17)
+				to[out=-90,in=70]
+				(3.35,2.30);
+
+			\fill[black] (Initial) circle (2.3pt);
+
+			\node[align=center]
+				at (4.85,1.05)
+				{initial state\\
+				 $(E_1^{(0)},E_2^{(0)})$};
+
+			\draw[->]
+				(4.55,1.22)
+				to[out=145,in=-25]
+				(4.10,1.63);
+
+			\fill[red!75!black] (Equilibrium) circle (2.5pt);
+
+			\node[
+				red!75!black,
+				align=center
+			] at (2.25,4.15)
+				{equilibrium state\\
+				 $\Omega(E_1)$ is maximal};
+
+			\draw[->, red!75!black]
+				(2.25,3.82) -- (2.21,3.12);
+
+			\draw[densely dashed, gray!80]
+				(Initial) -- (4.05,0);
+
+			\draw[densely dashed, gray!80]
+				(Initial) -- (0,1.68);
+
+			\node[below] at (4.05,0)
+				{$E_1^{(0)}$};
+
+			\node[left] at (0,1.68)
+				{$E_2^{(0)}$};
+
+			\draw[densely dashed, red!70!black]
+				(Equilibrium) -- (2.20,0);
+
+			\draw[densely dashed, red!70!black]
+				(Equilibrium) -- (0,3.04);
+
+			\node[below, red!75!black] at (2.20,0)
+				{$E_1^\ast$};
+
+			\node[left, red!75!black] at (0,3.04)
+				{$E_2^\ast$};
+		\end{tikzpicture}

@@ -1,0 +1,12 @@
+\begin{tikzpicture}[line cap=round, line join=round, xscale=2.2, yscale=1.1]
+			\draw[->] (0,0) -- (2.7,0) node[right] {$T$};
+			\draw[->] (0,-3.8) -- (0,1.6) node[above] {$\mu$};
+			\node[left] at (0,1) {$\varepsilon_F$};
+			\draw (0.03,1) -- (-0.03,1);
+			\draw (1,-0.06) -- (1,0.06) node[above right] {$T_F$};
+			
+			\draw[thick] plot[smooth] coordinates {(0,1) (0.1,0.9917) (0.2,0.9652) (0.2372,0.9486) (0.3041,0.9122) (0.3517,0.8792) (0.4140,0.8280) (0.4973,0.7460) (0.6109,0.6109) (0.7682,0.3841) (0.9887,0) (1.3000,-0.6500) (1.7399,-1.7399) (2.3607,-3.5411)};
+			
+			\node[right] at (0.25,1.25) {$\simeq \varepsilon_F \left [ 1 - \frac{\pi^2}{12} \left ( \frac{k_B T}{\varepsilon_F} \right )^2 \right ]$};
+			\node[right] at (2.0,-2.3) {$\simeq k_B T \ln \left ( \frac{n \lambda^3}{g} \right )$};
+		\end{tikzpicture}
