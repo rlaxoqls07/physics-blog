@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Ideal Fermi Gas, Degenerate Fermi Gas, Degenerate Bose Gas, White Dwarf Stars, and Blackbody Radiation.">
+<meta name="description" content="Ideal Fermi Gas, Degenerate Fermi Gas, Degenerate Bose Gas, White Dwarf Stars, Blackbody Radiation, and Lattice Vibrations.">
 
 <title>Ideal Quantum Gas – Taebin’s Physics Notes</title>
 <style>
@@ -161,7 +161,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../../../styles.css">
 <meta property="og:title" content="Ideal Quantum Gas – Taebin’s Physics Notes">
-<meta property="og:description" content="Ideal Fermi Gas, Degenerate Fermi Gas, Degenerate Bose Gas, White Dwarf Stars, and Blackbody Radiation.">
+<meta property="og:description" content="Ideal Fermi Gas, Degenerate Fermi Gas, Degenerate Bose Gas, White Dwarf Stars, Blackbody Radiation, and Lattice Vibrations.">
 <meta property="og:image" content="https://rlaxoqls07.github.io/physics-blog/posts/thermal-statistical/sp-6-ideal-quantum-gas/figures/quantum-heat-capacity.svg">
 <meta property="og:site_name" content="Taebin’s Physics Notes">
 </head>
@@ -417,6 +417,7 @@ window.Quarto = {
   <li><a href="#sec-degenerate-bose-gas" id="toc-sec-degenerate-bose-gas" class="nav-link" data-scroll-target="#sec-degenerate-bose-gas">III. Degenerate Bose Gas</a></li>
   <li><a href="#sec-white-dwarf-stars" id="toc-sec-white-dwarf-stars" class="nav-link" data-scroll-target="#sec-white-dwarf-stars">IV. White Dwarf Stars</a></li>
   <li><a href="#sec-blackbody-radiation" id="toc-sec-blackbody-radiation" class="nav-link" data-scroll-target="#sec-blackbody-radiation">V. Blackbody Radiation</a></li>
+  <li><a href="#sec-lattice-vibrations" id="toc-sec-lattice-vibrations" class="nav-link" data-scroll-target="#sec-lattice-vibrations">VI. Lattice Vibrations</a></li>
   </ul>
 </nav>
     </div>
@@ -436,7 +437,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    Ideal Fermi Gas, Degenerate Fermi Gas, Degenerate Bose Gas, White Dwarf Stars, and Blackbody Radiation.
+    Ideal Fermi Gas, Degenerate Fermi Gas, Degenerate Bose Gas, White Dwarf Stars, Blackbody Radiation, and Lattice Vibrations.
   </div>
 </div>
 
@@ -1186,8 +1187,156 @@ E = - \frac{\partial}{\partial \beta } \ln Q,
 p = \frac{1}{3} \frac{E}{V}
 \]</span> as in <a href="#eq-p-e-3v" class="quarto-xref">Eq.&nbsp;1</a>.</li>
 </ul>
+</section>
+<section id="classical-maxwellboltzmann-distribution" class="level4">
+<h4 class="anchored" data-anchor-id="classical-maxwellboltzmann-distribution">Classical Maxwell–Boltzmann Distribution</h4>
+<ul>
+<li>In the classical Maxwell–Boltzmann distribution, we have <span class="math display">\[
+\left &lt; n \right &gt; \sim e^{-\beta \varepsilon_{\mbf{k}}} = e^{-\beta \hbar \omega}.
+\]</span> Then we get <span class="math display">\[
+u(\omega) d \omega = \frac{\hbar}{4\pi^2 c^2} \omega^3 e^{-\beta \hbar \omega},
+\]</span> which known as the <span id="term-wiens-law" class="c-red term-def">Wien’s law</span>. This explains the high temperature regime.</li>
+<li>In the opposite limit <span class="math inline">\(\hbar \omega \ll k_B T\)</span>, we can use the continuum limit. <span class="math display">\[
+u(\omega) d \omega = \frac{c}{4} k_B T \frac{\omega^2}{\pi^2 c^3} \sim k_B T \frac{\omega^2}{\pi^2 c^2}
+\]</span> This is known as the <span id="term-rayleigh-jeans-law" class="c-red term-def">Rayleigh–Jeans law</span>. Note that this has a <span id="term-uv-catastrophe" class="c-red term-def">UV catastrophe</span>, which is a divergence of density.</li>
+</ul>
+<div class="keywords">
+<p><em>Keywords:</em> Lattice vibrations</p>
+</div>
+</section>
+</section>
+<section id="sec-lattice-vibrations" class="level2">
+<h2 class="anchored" data-anchor-id="sec-lattice-vibrations">VI. Lattice Vibrations</h2>
+<section id="setup-1" class="level4">
+<h4 class="anchored" data-anchor-id="setup-1">Setup</h4>
+<ul>
+<li><p>Consider a solid of <span class="math inline">\(N\)</span> atoms.</p>
+<div id="fig-lattice-springs" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lattice-springs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/lattice-springs.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lattice-springs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13: A solid of <span class="math inline">\(N\)</span> atoms modeled as a lattice of point masses.
+</figcaption>
+</figure>
+</div>
+<p>The Hamiltonian can be written as <span class="math display">\[
+\Ham = \sum_i \frac{\mbf{p}_i^2}{2m} + \sum_{i&lt;j} v(\mbf{x}_i - \mbf{x}_j).
+\]</span> Considering that the fluctuation is small, we can introduce the relative displacement <span class="math display">\[
+\mbf{u}_i = \mbf{x}_i - \mbf{x}_i ^0.
+\]</span> Then, <span class="math display">\[
+V(\mbf{x}) = \left . V(\{\mbf{x}_i\}) \right \vert_{\mbf{x}_i = \mbf{x}_i ^0} + \cancelto{0}{\sum_i \left . \frac{\partial V}{\partial \mbf{x}_i} \right \vert_{\mbf{x}_i = \mbf{x}_i ^0}} (\mbf{x}_i - \mbf{x}_i ^0) + \frac{1}{2} \left . \sum_{i,j} \frac{\partial ^2 V}{\partial \mbf{x}_i \mbf{x}_j} \right \vert_{\begin{smallmatrix}
+    \mbf{x}_i = \mbf{x}_i ^0\\
+    \mbf{x}_j = \mbf{x}_j ^0
+\end{smallmatrix}} (\mbf{x}_i - \mbf{x}_i ^0) (\mbf{x}_j - \mbf{x}_j ^0).
+\]</span> So, <span class="math display">\[
+\Ham \simeq \sum_i \frac{1}{2} m \dot{\mbf{u}}_i ^2 + \frac{1}{2} \sum_{i,j} V_{ij}^{(2)} \mbf{u}_i \mbf{u}_j.
+\]</span></p></li>
+<li><p>We can transform the Hamiltonian into <span class="math display">\[
+\Ham = \frac{1}{2} \sum_{i=1}^{3N} m \left ( \dot{\mbf{q}}_i ^2 + \omega_i ^2 \mbf{q}_i ^2 \right ),
+\]</span> which is a non-interacting system made of <span class="math inline">\(3N\)</span> harmonic oscillators.</p></li>
+</ul>
+</section>
+<section id="einstein-theory" class="level4">
+<h4 class="anchored" data-anchor-id="einstein-theory">Einstein theory</h4>
+<ul>
+<li><p>We developed a theory for distinguishable independent harmonic oscillators. For a single harmonic oscillator, <span class="math display">\[
+E = \hbar \omega \left (n+ \frac{1}{2} \right ),
+\]</span> and the full partition function is given by <span class="math inline">\(Z_N = Z_1 ^N\)</span>, where <span class="math display">\[
+Z_1 = \sum_{n=0}^\infty e^{-\beta \hbar \omega(n+ \frac{1}{2})} = e^{- \frac{1}{2} \beta \hbar \omega} \frac{1}{1 - e^{-\beta \hbar \omega}}.
+\]</span> The internal energy can be derived as <span class="math display">\[
+E_1 = -\frac{\partial}{\partial \beta} \ln Z_1 = \frac{1}{2} \hbar \omega + \frac{\hbar \omega e^{-\beta \hbar \omega}}{1 - e^{-\beta \hbar \omega}} = \hbar \omega \left ( \frac{1}{2} + \frac{1}{e^{\beta \hbar \omega} - 1} \right ).
+\]</span> Then the heat capacity for single harmonic oscillator is <span class="math display">\[
+\begin{aligned}
+  C_1 &amp;= \frac{\partial \beta}{\partial T}\, \frac{\partial E_1}{\partial \beta}\\
+  &amp;= - \frac{1}{k_B T^2} \, \frac{(\hbar \omega)^2 e^{\beta \hbar \omega}}{(e^{\beta \hbar \omega} - 1)^2} = k_B (\beta \hbar \omega)^2 \, \frac{e^{\beta \hbar \omega}}{(e^{\beta \hbar \omega} - 1)^2},
+\end{aligned}
+\]</span> and the full heat capacity is <span class="math inline">\(C_N = 3N \cdot C_1\)</span>.</p></li>
+<li><p>Taking <span class="math inline">\(\beta \hbar \omega = x\)</span>, we look for the limit where <span class="math inline">\(x \ll 1\)</span> and <span class="math inline">\(x \gg 1\)</span>. <span class="math display">\[
+C_N \sim \frac{x^2 e^x}{(e^x - 1)^2} \sim \begin{cases}
+  3N k_B &amp; x \ll 1\\
+  x^2 e^{-x} &amp; x \gg 1.
+\end{cases}
+\]</span> But experimentally, we had <span class="math inline">\(C_N \sim T^3\)</span> at <span class="math inline">\(x \gg 1\)</span>.</p>
+<div id="fig-einstein-heat-capacity" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-einstein-heat-capacity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/einstein-heat-capacity.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-einstein-heat-capacity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14: Heat capacity of a solid. Both curves approach the classical value <span class="math inline">\(3 N k_B\)</span> at high temperature.
+</figcaption>
+</figure>
+</div></li>
+</ul>
+</section>
+<section id="from-atoms-to-normal-modes" class="level4">
+<h4 class="anchored" data-anchor-id="from-atoms-to-normal-modes">From atoms to normal modes</h4>
+<ul>
+<li>The <span class="math inline">\(3N\)</span> oscillators of the setup are normal modes with frequencies <span class="math inline">\(\omega_i\)</span>, so in general <span class="math display">\[
+C_N = \sum_{i=1}^{3N} C_1(\omega_i) = \int_0^\infty d\omega \, \mathcal{D}(\omega) \, C_1(\omega), \qquad \int_0^\infty d\omega \, \mathcal{D}(\omega) = 3N.
+\]</span> The Einstein theory takes <span class="math inline">\(\mathcal{D}(\omega) = 3N \delta(\omega - \omega_E)\)</span>, as if each atom vibrated alone between fixed neighbours. At low <span class="math inline">\(T\)</span> only the modes with <span class="math inline">\(\hbar \omega \lesssim k_B T\)</span> are excited, and <span class="math inline">\(\mathcal{D}(\omega) \propto \omega^s\)</span> gives <span class="math inline">\(C_N \propto T^{s+1}\)</span>, so the observed <span class="math inline">\(T^3\)</span> requires <span class="math inline">\(\mathcal{D}(\omega) \propto \omega^2\)</span>: there must be modes of arbitrarily low frequency.</li>
+<li>They exist because <span class="math inline">\(v\)</span> depends only on <span class="math inline">\(\mbf{x}_i - \mbf{x}_j\)</span>. A uniform translation of the crystal costs no energy, so a displacement wave <span class="math inline">\(\mbf{u}_i \propto e^{i (\mbf{k} \cdot \mbf{x}_i^0 - \omega t)}\)</span> has <span class="math inline">\(\omega \to 0\)</span> as <span class="math inline">\(k \to 0\)</span>, that is, <span class="math inline">\(\omega = vk\)</span> at long wavelength. The normal modes are collective sound waves rather than single atoms, and, as for photons in the previous section, a mode <span class="math inline">\((\mbf{k}, \alpha)\)</span> with <span class="math inline">\(n_{\mbf{k} \alpha}\)</span> quanta can be read as <span class="math inline">\(n_{\mbf{k} \alpha}\)</span> bosons of energy <span class="math inline">\(\hbar \omega\)</span> and momentum <span class="math inline">\(\hbar \mbf{k}\)</span>, with <span class="math inline">\(\mu = 0\)</span>.</li>
+</ul>
+</section>
+<section id="debye-theory-phonon" class="level4">
+<h4 class="anchored" data-anchor-id="debye-theory-phonon">Debye theory, Phonon</h4>
+<ul>
+<li>These quanta are called <span class="c-red">phonons</span>. At long wavelength, <span class="math display">\[
+E = v |\mbf{p}| = v \hbar k = \hbar \omega.
+\]</span></li>
+<li>Since we have <span class="math inline">\(2\)</span> transverse and <span class="math inline">\(1\)</span> longitudinal directions, we get <span class="math display">\[
+\begin{aligned}
+  3N = \sum_{\mbf{k} , \alpha} 1 \quad \overset{V \to \infty}{\longrightarrow} \quad &amp; 3V \int \frac{d^3 \mbf{k}}{(2\pi)^3}\\
+  =&amp;\frac{3V}{2\pi^2} \int _0 ^{k_{\max}} dk \, k^2\\
+  =&amp; \frac{V}{2\pi^2} k_{\max}^3.
+\end{aligned}
+\]</span> So, <span class="math display">\[
+k_{\max} = \left ( \frac{6\pi^2 N}{V} \right )^{1/3}.
+\]</span> We define the <span id="term-debye-frequency" class="c-red term-def">Debye frequency</span> as <span class="math display">\[
+\omega_D = v k_{\max} = v \left ( 6\pi^2 n \right )^{1/3}.
+\]</span></li>
+<li>Then, we get the energy as following. <span class="math display">\[
+\begin{aligned}
+  E &amp;= \sum_{\mbf{k} , \alpha} \hbar \omega_{\alpha , \mbf{k}} \left ( \left &lt; n_\mbf{k} \right &gt; + \frac{1}{2} \right )\\
+  &amp;= 3 \sum_{\mbf{k}} \hbar k v \left ( \frac{1}{2} + \frac{1}{e^{\beta \hbar kv} - 1} \right )\\
+  &amp;= E_0 + 3 V \int \frac{d^3 \mbf{k}}{(2\pi)^3} \, \frac{\hbar kv}{e^{\beta \hbar kv} - 1}
+\end{aligned}
+\]</span> Here, the <span class="math inline">\(\frac{1}{2}\)</span> factor gives the zero-point energy <span class="math inline">\(E_0\)</span>. Unlike that of the cavity in the previous section, it is finite, because the sum over modes stops at <span class="math inline">\(k_{\max}\)</span>: <span class="math display">\[
+E_0 = \frac{3V}{2\pi^2} \int_0^{k_{\max}} dk \, k^2 \, \frac{\hbar k v}{2} = \frac{3V \hbar v}{16\pi^2} \, k_{\max}^4 = \frac{9}{8} N \hbar \omega_D.
+\]</span> It does not depend on <span class="math inline">\(T\)</span>, so it does not contribute to the heat capacity. <span class="math display">\[
+\begin{aligned}
+  E &amp;= E_0 + \frac{3V}{2\pi^2} \int _0 ^{k_{\max}} dk \, k^2 \, \frac{\hbar kv}{e^{\beta \hbar kv} - 1}\\
+  &amp;= E_0 + \frac{3V}{2\pi^2} \, \frac{\hbar v}{(\beta \hbar v)^4} \int_0 ^{\beta \hbar \omega_D} dt \, \frac{t^3}{e^t - 1}
+\end{aligned}
+\]</span> Note that the prefactor is <span class="math display">\[
+\frac{\hbar v}{(\beta \hbar v)^4} = \frac{k_B T}{(\beta \hbar v)^3} = (k_B T)^4 \left / \left ( \hbar \frac{\omega_D}{(6\pi^2 n)^{1/3} } \right )^3 \right . = \frac{(k_B T)^4 6\pi ^2 n}{(\hbar \omega_D)^3}.
+\]</span> Then, <span class="math display">\[
+E = E_0 + 9N (k_B T) \, \frac{1}{(\beta \hbar \omega_D)^3} \int_0 ^{\beta \hbar \omega_D} dt \, \frac{t^3}{e^t - 1}.
+\]</span></li>
+<li>We know the integral <span class="math display">\[
+D(x) = \frac{3}{x^3} \int_0 ^x dt \, \frac{t^3}{e^t - 1} = \begin{cases}
+  \displaystyle 1 - \frac{3x}{8} + \frac{x^2}{20} - \cdots &amp;x \ll 1\\[12pt]
+  \displaystyle \frac{\pi^4}{5x^3} + \cdots &amp; x \gg 1.
+\end{cases}
+\]</span> Defining the <span id="term-debye-temperature" class="c-red term-def">Debye temperature</span> as <span class="math display">\[
+\beta \hbar \omega_D = \frac{\hbar \omega_D}{k_B T} = \frac{T_D}{T},
+\]</span> we get the energy as <span class="math display">\[
+E - E_0 \simeq \begin{cases}
+  \displaystyle 3N k_B T \left ( 1 - \frac{3}{8} \left ( \frac{T_D}{T} \right ) + \cdots \right ) &amp; T \gg T_D\\[12pt]
+  \displaystyle 3N k_B T \, \frac{\pi^4}{5} \left ( \frac{T}{T_D} \right )^3 &amp; T \ll T_D.
+\end{cases}
+\]</span></li>
+<li>Taking derivative to get the heat capacity, the leading behavior is <span class="math display">\[
+C_N \simeq \begin{cases}
+  \displaystyle 3N k_B &amp; T \gg T_D\\[12pt]
+  \displaystyle \frac{12\pi^4}{5} N k_B \left ( \frac{T}{T_D} \right )^3 &amp; T \ll T_D.
+\end{cases}
+\]</span> This accurately explains the behavior that is observed experimentally before.</li>
+</ul>
 <div id="term-backlinks" class="term-backlinks">
-<p><strong>Defined here:</strong> <a href="../../../terms/black-hole.html" class="term-chip">black hole</a>, <a href="../../../terms/blackbody-radiation.html" class="term-chip">blackbody radiation</a>, <a href="../../../terms/bose-einstein-condensation.html" class="term-chip">Bose–Einstein condensation</a>, <a href="../../../terms/bose-einstein-function.html" class="term-chip">Bose-Einstein function</a>, <a href="../../../terms/casimir-effect.html" class="term-chip">Casimir effect</a>, <a href="../../../terms/chandrasekhar-limit.html" class="term-chip">Chandrasekhar limit</a>, <a href="../../../terms/critical-temperature.html" class="term-chip">critical temperature</a>, <a href="../../../terms/degenerate-bose-gas.html" class="term-chip">degenerate Bose gas</a>, <a href="../../../terms/degenerate-fermi-gas.html" class="term-chip">degenerate Fermi gas</a>, <a href="../../../terms/fermi-energy.html" class="term-chip">Fermi energy</a>, <a href="../../../terms/fermi-momentum.html" class="term-chip">Fermi momentum</a>, <a href="../../../terms/fermi-temperature.html" class="term-chip">Fermi temperature</a>, <a href="../../../terms/fermi-wavenumber.html" class="term-chip">Fermi wavenumber</a>, <a href="../../../terms/fermi-dirac-function.html" class="term-chip">Fermi-Dirac function</a>, <a href="../../../terms/ideal-fermi-gas.html" class="term-chip">ideal Fermi gas</a>, <a href="../../../terms/main-sequence.html" class="term-chip">main sequence</a>, <a href="../../../terms/neutron-star.html" class="term-chip">neutron star</a>, <a href="../../../terms/normal-ordering.html" class="term-chip">normal ordering</a>, <a href="../../../terms/red-giant.html" class="term-chip">red giant</a>, <a href="../../../terms/shock-wave.html" class="term-chip">shock wave</a>, <a href="../../../terms/sommerfeld-expansion.html" class="term-chip">Sommerfeld expansion</a>, <a href="../../../terms/spectral-radiation-density.html" class="term-chip">spectral radiation density</a>, <a href="../../../terms/spin-degeneracy-factor.html" class="term-chip">spin degeneracy factor</a>, <a href="../../../terms/stefan-boltzmann-relation.html" class="term-chip">Stefan–Boltzmann relation</a>, <a href="../../../terms/supernova.html" class="term-chip">supernova</a>, <a href="../../../terms/white-dwarf.html" class="term-chip">white dwarf</a></p>
+<p><strong>Defined here:</strong> <a href="../../../terms/black-hole.html" class="term-chip">black hole</a>, <a href="../../../terms/blackbody-radiation.html" class="term-chip">blackbody radiation</a>, <a href="../../../terms/bose-einstein-condensation.html" class="term-chip">Bose–Einstein condensation</a>, <a href="../../../terms/bose-einstein-function.html" class="term-chip">Bose-Einstein function</a>, <a href="../../../terms/casimir-effect.html" class="term-chip">Casimir effect</a>, <a href="../../../terms/chandrasekhar-limit.html" class="term-chip">Chandrasekhar limit</a>, <a href="../../../terms/critical-temperature.html" class="term-chip">critical temperature</a>, <a href="../../../terms/debye-frequency.html" class="term-chip">Debye frequency</a>, <a href="../../../terms/debye-temperature.html" class="term-chip">Debye temperature</a>, <a href="../../../terms/degenerate-bose-gas.html" class="term-chip">degenerate Bose gas</a>, <a href="../../../terms/degenerate-fermi-gas.html" class="term-chip">degenerate Fermi gas</a>, <a href="../../../terms/fermi-energy.html" class="term-chip">Fermi energy</a>, <a href="../../../terms/fermi-momentum.html" class="term-chip">Fermi momentum</a>, <a href="../../../terms/fermi-temperature.html" class="term-chip">Fermi temperature</a>, <a href="../../../terms/fermi-wavenumber.html" class="term-chip">Fermi wavenumber</a>, <a href="../../../terms/fermi-dirac-function.html" class="term-chip">Fermi-Dirac function</a>, <a href="../../../terms/ideal-fermi-gas.html" class="term-chip">ideal Fermi gas</a>, <a href="../../../terms/main-sequence.html" class="term-chip">main sequence</a>, <a href="../../../terms/neutron-star.html" class="term-chip">neutron star</a>, <a href="../../../terms/normal-ordering.html" class="term-chip">normal ordering</a>, <a href="../../../terms/phonon.html" class="term-chip">phonon</a>, <a href="../../../terms/rayleigh-jeans-law.html" class="term-chip">Rayleigh–Jeans law</a>, <a href="../../../terms/red-giant.html" class="term-chip">red giant</a>, <a href="../../../terms/shock-wave.html" class="term-chip">shock wave</a>, <a href="../../../terms/sommerfeld-expansion.html" class="term-chip">Sommerfeld expansion</a>, <a href="../../../terms/spectral-radiation-density.html" class="term-chip">spectral radiation density</a>, <a href="../../../terms/spin-degeneracy-factor.html" class="term-chip">spin degeneracy factor</a>, <a href="../../../terms/stefan-boltzmann-relation.html" class="term-chip">Stefan–Boltzmann relation</a>, <a href="../../../terms/supernova.html" class="term-chip">supernova</a>, <a href="../../../terms/uv-catastrophe.html" class="term-chip">UV catastrophe</a>, <a href="../../../terms/white-dwarf.html" class="term-chip">white dwarf</a>, <a href="../../../terms/wiens-law.html" class="term-chip">Wien’s law</a></p>
 <p><strong>Also used:</strong> <a href="../../../terms/boson.html" class="term-chip">boson</a>, <a href="../../../terms/clausius-clapeyron-equation.html" class="term-chip">Clausius-Clapeyron equation</a>, <a href="../../../terms/density-of-states.html" class="term-chip">density of states</a>, <a href="../../../terms/entropy.html" class="term-chip">entropy</a>, <a href="../../../terms/fermi-dirac-distribution.html" class="term-chip">Fermi–Dirac distribution</a>, <a href="../../../terms/fermion.html" class="term-chip">fermion</a>, <a href="../../../terms/fugacity.html" class="term-chip">fugacity</a>, <a href="../../../terms/grand-partition-function.html" class="term-chip">grand partition function</a>, <a href="../../../terms/heat-capacity.html" class="term-chip">heat capacity</a>, <a href="../../../terms/helmholtz-free-energy.html" class="term-chip">Helmholtz free energy</a>, <a href="../../../terms/ideal-gas.html" class="term-chip">ideal gas</a>, <a href="../../../terms/isothermal-compressibility.html" class="term-chip">isothermal compressibility</a>, <a href="../../../terms/latent-heat.html" class="term-chip">latent heat</a>, <a href="../../../terms/partition-function.html" class="term-chip">partition function</a>, <a href="../../../terms/temperature.html" class="term-chip">temperature</a></p>
 <p><a href="../../../graph/index.html">Open the term graph</a></p>
 </div>
