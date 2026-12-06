@@ -1,14 +1,65 @@
+/* ------------------------------------------------------------------ */
+/* Colour palette. Every colour below is a variable so that the dark   */
+/* theme (navbar toggle, theme-dark.scss) only has to redefine them.   */
+/* ------------------------------------------------------------------ */
+:root {
+  --pn-surface: #f8f9fb;        /* theorem and backlink boxes */
+  --pn-rule: #2c3e50;           /* theorem left rule */
+  --pn-muted-rule: #8a8f98;
+  --pn-border: #dee2e6;
+  --pn-border-strong: #ced4da;
+  --pn-red: #d10000;            /* definitions (LaTeX \red) */
+  --pn-green: #138a13;          /* beyond the syllabus */
+  --pn-blue: #1f3fbf;
+  --pn-pink: #d8117e;
+  --pn-magenta: #b5179e;        /* bridge terms */
+  --pn-magenta-border: #f0c2e3;
+  --pn-muted: #6c757d;
+  --pn-highlight: #fff3bf;
+  --pn-def-bg: #fbf8f8;
+  --pn-canvas: #fff;            /* graph canvas, tooltips, label halos */
+  --pn-text-1: #343a40;
+  --pn-text-2: #495057;
+  --pn-ink: #212529;
+  --pn-edge: #adb5bd;
+  --pn-edge-2: #868e96;
+  --pn-shadow: rgba(0,0,0,.12);
+}
+body.quarto-dark {
+  --pn-surface: #1f2329;
+  --pn-rule: #7d93ad;
+  --pn-muted-rule: #7c838d;
+  --pn-border: #343a43;
+  --pn-border-strong: #4a515c;
+  --pn-red: #ff6b6b;
+  --pn-green: #5fcf6a;
+  --pn-blue: #82a4ff;
+  --pn-pink: #f78bc4;
+  --pn-magenta: #e47ad4;
+  --pn-magenta-border: #6e3a64;
+  --pn-muted: #9aa1ab;
+  --pn-highlight: #4d4317;
+  --pn-def-bg: #241e20;
+  --pn-canvas: #181b20;
+  --pn-text-1: #d6d9de;
+  --pn-text-2: #b9bec6;
+  --pn-ink: #f1f3f5;
+  --pn-edge: #6c737d;
+  --pn-edge-2: #8a929c;
+  --pn-shadow: rgba(0,0,0,.5);
+}
+
 /* Theorem-like environments: a thin rule on the left, as in a printed text. */
 .theorem, .proof {
   margin: 1.2em 0;
 }
 div.theorem {
-  border-left: 3px solid #2c3e50;
+  border-left: 3px solid var(--pn-rule);
   padding: 0.4em 0 0.4em 1em;
-  background: #f8f9fb;
+  background: var(--pn-surface);
 }
 div.theorem.remark, div.theorem.exercise {
-  border-left-color: #8a8f98;
+  border-left-color: var(--pn-muted-rule);
   background: transparent;
 }
 
@@ -27,7 +78,7 @@ mjx-container[display="true"] {
 /* Collapsible proofs and derivations (_filters/collapsible.lua). */
 details.collapsible {
   margin: 1em 0;
-  border: 1px solid #dee2e6;
+  border: 1px solid var(--pn-border);
   border-radius: 4px;
   padding: 0 1em;
 }
@@ -39,7 +90,7 @@ details.collapsible > summary {
 }
 details.collapsible.proof > summary .collapsible-title { font-style: italic; }
 details.collapsible.derivation > summary .collapsible-title { font-weight: 600; }
-details.collapsible[open] > summary { border-bottom: 1px solid #dee2e6; margin-bottom: 0.6em; }
+details.collapsible[open] > summary { border-bottom: 1px solid var(--pn-border); margin-bottom: 0.6em; }
 details.collapsible .collapsible-body { padding-bottom: 0.6em; }
 /* End-of-proof mark, as in amsthm. */
 details.collapsible.proof .collapsible-body > :last-child::after {
@@ -52,16 +103,16 @@ details.collapsible.proof .collapsible-body > :last-child::after {
 .interactive-readout { font-variant-numeric: tabular-nums; }
 
 /* Thermal and Statistical Physics notes: colours carried over from the LaTeX source. */
-.c-red { color: #d10000; }          /* definitions and important statements */
-.c-green { color: #138a13; }        /* beyond the undergraduate syllabus */
-.c-blue { color: #1f3fbf; }
-.c-pink { color: #d8117e; }
-h4.advanced, h2.advanced, h3.advanced { color: #138a13; }
-h4 { color: #1f3fbf; margin-top: 1.4em; }   /* \paragraph headings are blue in the PDF */
+.c-red { color: var(--pn-red); }          /* definitions and important statements */
+.c-green { color: var(--pn-green); }        /* beyond the undergraduate syllabus */
+.c-blue { color: var(--pn-blue); }
+.c-pink { color: var(--pn-pink); }
+h4.advanced, h2.advanced, h3.advanced { color: var(--pn-green); }
+h4 { color: var(--pn-blue); margin-top: 1.4em; }   /* \paragraph headings are blue in the PDF */
 .keywords {
   font-size: 0.9em;
-  color: #555;
-  border-top: 1px solid #dee2e6;
+  color: var(--pn-muted);
+  border-top: 1px solid var(--pn-border);
   padding-top: 0.5em;
   margin: 2em 0 1em;
 }
@@ -70,7 +121,7 @@ h4 { color: #1f3fbf; margin-top: 1.4em; }   /* \paragraph headings are blue in t
   justify-content: space-between;
   gap: 1em;
   flex-wrap: wrap;
-  border-top: 1px solid #dee2e6;
+  border-top: 1px solid var(--pn-border);
   margin-top: 3em;
   padding-top: 1em;
 }
@@ -85,31 +136,31 @@ h4 { color: #1f3fbf; margin-top: 1.4em; }   /* \paragraph headings are blue in t
 /* Hover links in posts: a dotted underline, so they read as glossary links, not citations. */
 a.term-link {
   color: inherit;
-  text-decoration: underline dotted #8a8f98;
+  text-decoration: underline dotted var(--pn-muted-rule);
   text-underline-offset: 3px;
 }
-a.term-link:hover { color: #1f3fbf; text-decoration-color: #1f3fbf; }
+a.term-link:hover { color: var(--pn-blue); text-decoration-color: var(--pn-blue); }
 .tippy-box[data-theme~="term"] { text-align: left; }
 .term-card { font-size: 0.9rem; line-height: 1.45; padding: 0.2rem 0.1rem; }
 .term-card-head { margin-bottom: 0.35rem; }
-.term-card-subject { color: #6c757d; font-size: 0.8rem; margin-left: 0.25rem; }
+.term-card-subject { color: var(--pn-muted); font-size: 0.8rem; margin-left: 0.25rem; }
 .term-card-dot, .tg-swatch {
   display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%;
   margin-right: 0.4em; vertical-align: baseline;
 }
 .term-card-def { max-height: 16rem; overflow: auto; margin-bottom: 0.4rem; }
 .term-card-def mjx-container[display="true"] { margin: 0.4em 0 !important; }
-.term-card-foot { color: #6c757d; font-size: 0.8rem; border-top: 1px solid #dee2e6; padding-top: 0.3rem; }
-.term-card-bridge { color: #b5179e; font-weight: 600; }
+.term-card-foot { color: var(--pn-muted); font-size: 0.8rem; border-top: 1px solid var(--pn-border); padding-top: 0.3rem; }
+.term-card-bridge { color: var(--pn-magenta); font-weight: 600; }
 .term-def { scroll-margin-top: 5rem; }
-.term-def:target { background: #fff3bf; border-radius: 3px; }
+.term-def:target { background: var(--pn-highlight); border-radius: 3px; }
 
 /* "Terms in this post" box at the end of each post */
 .term-backlinks {
   font-size: 0.9em;
-  border: 1px solid #dee2e6;
+  border: 1px solid var(--pn-border);
   border-radius: 4px;
-  background: #f8f9fb;
+  background: var(--pn-surface);
   padding: 0.7em 1em 0.1em;
   margin: 2.5em 0 1em;
 }
@@ -118,16 +169,16 @@ a.term-link:hover { color: #1f3fbf; text-decoration-color: #1f3fbf; }
 
 /* Term pages */
 .term-definition {
-  border-left: 3px solid #d10000;
-  background: #fbf8f8;
+  border-left: 3px solid var(--pn-red);
+  background: var(--pn-def-bg);
   padding: 0.5em 1em;
   margin: 1em 0 0.6em;
 }
 .term-bridge {
   display: inline-block;
   font-size: 0.85em;
-  color: #b5179e;
-  border: 1px solid #f0c2e3;
+  color: var(--pn-magenta);
+  border: 1px solid var(--pn-magenta-border);
   border-radius: 3px;
   padding: 0.1em 0.6em;
 }
@@ -137,18 +188,18 @@ a.term-link:hover { color: #1f3fbf; text-decoration-color: #1f3fbf; }
 .tg-controls label { margin: 0; cursor: pointer; white-space: nowrap; }
 .tg-controls input[type="checkbox"] { margin-right: 0.3em; }
 .tg-subjects { display: inline-flex; flex-wrap: wrap; gap: 0.2em 1em; }
-.tg-path input[list] { width: 12em; padding: 0.15em 0.4em; border: 1px solid #ced4da; border-radius: 3px; }
-.tg-sep { color: #6c757d; }
+.tg-path input[list] { width: 12em; padding: 0.15em 0.4em; border: 1px solid var(--pn-border-strong); border-radius: 3px; }
+.tg-sep { color: var(--pn-muted); }
 .tg-body { display: flex; gap: 1em; align-items: stretch; }
-.tg-canvas { flex: 1 1 auto; min-width: 0; border: 1px solid #dee2e6; border-radius: 4px; background: #fff; }
+.tg-canvas { flex: 1 1 auto; min-width: 0; border: 1px solid var(--pn-border); border-radius: 4px; background: var(--pn-canvas); }
 .tg-svg { width: 100%; height: auto; display: block; cursor: grab; }
-.tg-panel { flex: 0 0 22rem; max-height: 640px; overflow: auto; font-size: 0.9rem; border: 1px solid #dee2e6; border-radius: 4px; padding: 0.8em 1em; }
+.tg-panel { flex: 0 0 22rem; max-height: 640px; overflow: auto; font-size: 0.9rem; border: 1px solid var(--pn-border); border-radius: 4px; padding: 0.8em 1em; }
 .tg-panel h3 { font-size: 1.15rem; margin-top: 0.2em; }
-.tg-panel h4 { font-size: 0.95rem; margin: 1em 0 0.3em; color: #495057; }
+.tg-panel h4 { font-size: 0.95rem; margin: 1em 0 0.3em; color: var(--pn-text-2); }
 .tg-panel ul { padding-left: 1.1em; margin-bottom: 0.4em; }
 .tg-def { margin: 0.5em 0; }
-.tg-meta, .tg-hint, .tg-count { color: #6c757d; }
-.tg-swatch-page { border-radius: 2px; border: 3px solid; background: #fff; }
+.tg-meta, .tg-hint, .tg-count { color: var(--pn-muted); }
+.tg-swatch-page { border-radius: 2px; border: 3px solid; background: var(--pn-canvas); }
 .tg-pathout { margin-top: 0.6em; font-size: 0.95rem; min-height: 1.5em; }
 @media (max-width: 991px) {
   .tg-body { flex-direction: column; }
@@ -156,45 +207,72 @@ a.term-link:hover { color: #1f3fbf; text-decoration-color: #1f3fbf; }
 }
 .tg-toolbar { display: flex; align-items: center; gap: 0.8em; min-height: 2.1em; margin-bottom: 0.4em; font-size: 0.9rem; }
 .tg-toolbar [name="fit"] { margin-left: auto; }
-.tg-crumb { color: #495057; }
+.tg-crumb { color: var(--pn-text-2); }
 .tg-hops { margin: 0; cursor: pointer; }
-.tg-note { color: #8a8f98; font-size: 0.85em; }
+.tg-note { color: var(--pn-muted-rule); font-size: 0.85em; }
 .tg-canvas { position: relative; }
 .tg-tip {
   position: absolute; pointer-events: none; z-index: 5;
-  background: #fff; border: 1px solid #ced4da; border-radius: 4px; box-shadow: 0 2px 6px rgba(0,0,0,.12);
+  background: var(--pn-canvas); border: 1px solid var(--pn-border-strong); border-radius: 4px; box-shadow: 0 2px 6px var(--pn-shadow);
   padding: 0.3em 0.6em; font-size: 0.8rem; line-height: 1.35; max-width: 18rem;
 }
-.tg-tip span { color: #6c757d; }
+.tg-tip span { color: var(--pn-muted); }
 .tg { outline: none; }
 
 /* Overview: thin, faint edges; subject regions captioned. */
-.tg-link { stroke: #adb5bd; stroke-opacity: 0.25; stroke-width: 0.6; }
-.tg-link-depends { stroke: #495057; stroke-opacity: 0.6; stroke-width: 1; }
+.tg-link { stroke: var(--pn-edge); stroke-opacity: 0.25; stroke-width: 0.6; }
+.tg-link-depends { stroke: var(--pn-text-2); stroke-opacity: 0.6; stroke-width: 1; }
 .tg-region { font-size: 15px; font-weight: 700; opacity: 0.75; pointer-events: none; }
-.tg-arrowhead { fill: #495057; }
+.tg-arrowhead { fill: var(--pn-text-2); }
 
 /* Focus view */
-.tg-focus-link.tg-link-uses, .tg-focus-link.tg-link-defined { stroke: #868e96; stroke-opacity: 0.55; stroke-width: 1.2; }
-.tg-focus-link.tg-link-defined { stroke: #d10000; stroke-opacity: 0.45; }
-.tg-focus-link.tg-link-depends { stroke: #343a40; stroke-opacity: 0.85; stroke-width: 1.5; }
-.tg-focus-link.tg-link-shared { stroke: #ced4da; stroke-opacity: 0.5; stroke-width: 0.8; stroke-dasharray: 3 3; }
+.tg-focus-link.tg-link-uses, .tg-focus-link.tg-link-defined { stroke: var(--pn-edge-2); stroke-opacity: 0.55; stroke-width: 1.2; }
+.tg-focus-link.tg-link-defined { stroke: var(--pn-red); stroke-opacity: 0.45; }
+.tg-focus-link.tg-link-depends { stroke: var(--pn-text-1); stroke-opacity: 0.85; stroke-width: 1.5; }
+.tg-focus-link.tg-link-shared { stroke: var(--pn-border-strong); stroke-opacity: 0.5; stroke-width: 0.8; stroke-dasharray: 3 3; }
 .tg-link.tg-onpath { stroke: #f59f00; stroke-opacity: 1; stroke-width: 3; }
 .tg-sector { font-size: 13px; font-weight: 700; pointer-events: none; }
 .tg-node { cursor: pointer; }
 .tg-node .tg-ring { fill: none; stroke-width: 1.5; stroke-dasharray: 2 2; }
-.tg-node.tg-centre circle:not(.tg-ring), .tg-node.tg-centre rect { stroke: #212529; stroke-width: 2.5; }
+.tg-node.tg-centre circle:not(.tg-ring), .tg-node.tg-centre rect { stroke: var(--pn-ink); stroke-width: 2.5; }
 .tg-node.tg-shared { opacity: 0.75; }
-.tg-node:hover circle:not(.tg-ring), .tg-node:hover rect { stroke: #212529; stroke-width: 2; }
-.tg-label { font-size: 10px; pointer-events: none; fill: #343a40; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.tg-node:hover circle:not(.tg-ring), .tg-node:hover rect { stroke: var(--pn-ink); stroke-width: 2; }
+.tg-label { font-size: 10px; pointer-events: none; fill: var(--pn-text-1); paint-order: stroke; stroke: var(--pn-canvas); stroke-width: 3px; }
 .tg-label-page { font-size: 11px; font-weight: 600; }
 .tg-focus-mode .tg-label { font-size: 12px; }
 .tg-focus-mode .tg-label-page { font-size: 12.5px; }
 .tg-label.tg-role-centre { font-size: 16px; font-weight: 700; }
-.tg-label.tg-role-shared { fill: #6c757d; font-size: 11px; }
+.tg-label.tg-role-shared { fill: var(--pn-muted); font-size: 11px; }
 
 /* Side panel: neighbours grouped by subject */
 .tg-group { margin: 0.2em 0 0.5em; }
-.tg-group-head { font-size: 0.8rem; font-weight: 600; color: #495057; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 0.15em; }
+.tg-group-head { font-size: 0.8rem; font-weight: 600; color: var(--pn-text-2); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 0.15em; }
 .tg-group p { margin: 0; }
-.tg-open { text-decoration: none; color: #8a8f98; }
+.tg-open { text-decoration: none; color: var(--pn-muted-rule); }
+
+/* ------------------------------------------------------------------ */
+/* Dark mode: pieces that variables alone do not cover                 */
+/* ------------------------------------------------------------------ */
+
+/* TikZ figures (in posts and as listing thumbnails) are black-on-transparent SVG. Inverting lightness and turning
+   the hue back by 180deg gives light strokes on the dark page while keeping
+   red as red and blue as blue (only lighter). Figures with white fills become
+   dark grey, which matches the page. */
+body.quarto-dark #quarto-content img[src$=".svg"] {
+  filter: invert(0.9) hue-rotate(180deg);
+}
+
+/* Hover cards (tippy, "quarto term" theme). */
+body.quarto-dark .tippy-box[data-theme~="quarto"] {
+  background-color: #22262d;
+  color: #d6d9de;
+  border-color: #444b55;
+  box-shadow: 0 4px 14px rgba(0,0,0,.55);
+}
+body.quarto-dark .tippy-box[data-theme~="quarto"] > .tippy-arrow::before,
+body.quarto-dark .tippy-box[data-theme~="quarto"] > .tippy-arrow::after { color: #22262d; border-top-color: #22262d; border-bottom-color: #22262d; }
+
+/* Term graph: subject colours are tuned for white. Brighten the captions
+   drawn in them a little so they keep their contrast on the dark canvas. */
+body.quarto-dark .tg-region,
+body.quarto-dark .tg-sector { filter: brightness(1.35); }
