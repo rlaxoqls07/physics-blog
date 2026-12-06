@@ -1,0 +1,33 @@
+\begin{tikzpicture}[scale=0.9, >=stealth, every node/.style={font=\small}]
+			\tikzset{midarrow/.style={decoration={markings, mark=at position 0.55 with {\arrow{>}}}, postaction={decorate}}}
+			
+			\draw[thick, black] (0, 0) ellipse (3.5cm and 1.6cm);
+			\node[black, left] at (-3.6, 0) {$B$};
+			
+			\fill[gray!20] (0, 0.2) circle (0.35cm);
+			\draw[thick, gray!80!black] (0, 0.2) circle (0.35cm);
+			\node[gray!80!black] at (0, 0.2) {\scriptsize Hole};
+			
+			\coordinate (b0) at (-2.2, 0);
+			\coordinate (b) at (2.2, 0);
+			
+			\draw[thick, blue, midarrow] (b0) to[out=70, in=110] node[above] {$\gamma_1$} (b);
+			\draw[thick, blue, midarrow] (b0) to[out=30, in=150] node[above=1.2pt] {$\gamma_2$} (b);
+			
+			\draw[thick, red, midarrow] (b0) to[out=-45, in=-135] node[below] {$\delta$} (b);
+			
+			\filldraw[black] (b0) circle (1.5pt) node[left] {$b_0$};
+			\filldraw[black] (b) circle (1.5pt) node[right] {$b$};
+			
+			\draw[thick, black] (0, 4) ellipse (3.5cm and 1.6cm);
+			\node[black, left] at (-3.6, 4) {$\tilde{B}$};
+			
+			\coordinate (e1) at (1.5, 4.6);
+			\coordinate (e2) at (2.5, 3.4);
+			
+			\filldraw[blue] (e1) circle (1.5pt) node[above] {$[\gamma_1] = [\gamma_2]$};
+			\filldraw[red] (e2) circle (1.5pt) node[above] {$[\delta]$};
+			
+			\draw[->, thick, dashed] (e1) -- node[left] {$p$} (b);
+			\draw[->, thick, dashed] (e2) -- node[right] {$p$} (b);
+		\end{tikzpicture}

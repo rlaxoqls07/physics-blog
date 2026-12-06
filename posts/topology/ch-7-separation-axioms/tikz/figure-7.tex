@@ -1,0 +1,24 @@
+\begin{tikzpicture}[scale=0.9, every node/.style={font=\small}]
+			\draw[thick, black] (-3, 0) ellipse (3cm and 2cm);
+			\node[black, above] at (-3, 2) {X};
+			
+			\draw[thick, blue, dashed] (-3.5, 0) ellipse (1.5cm and 1cm);
+			\node[blue, above] at (-3.5, 1) {$U$ (open)};
+			
+			\filldraw[black] (-3.5, 0) circle (2pt) node[above, yshift=2pt] {x};
+			\node[blue, below] at (-3.5, -0.3) {$g_k(x) = 0$};
+			
+			\node[red] at (-1, 0) {$X \setminus U$};
+			\node[red] at (-1, -0.4) {\footnotesize $g_k = 1$ here};
+			
+			\draw[thick, ->, black] (0.5, 0) -- (1.5, 0) node[midway, above] {$g_k$};
+			
+			\fill[blue!15] (2.2, 0) rectangle (2.4, 2);
+			\fill[red!15] (2.2, -2) rectangle (2.4, 0);
+			\draw[thick, gray!80] (2.3, -2) -- (2.3, 2);
+			
+			\node[right, blue] at (2.4, 2) {\textbf{0}};
+			\node[right, red] at (2.4, -2) {\textbf{1}};
+			
+			\draw[thick, dashed, black] (2.0, 0) -- (2.6, 0) node[right] {\textbf{1/2}};
+		\end{tikzpicture}

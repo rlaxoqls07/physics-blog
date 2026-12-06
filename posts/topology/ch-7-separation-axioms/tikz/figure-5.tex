@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=1, >=stealth, every node/.style={font=\small}]
+			\draw[thick, black] (0, 0) ellipse (4cm and 2.8cm);
+			\node[black, above] at (0, 2.8) {X};
+			
+			\draw[thick, fill=red!10, draw=red] (2.0, 0) circle (1.2cm);
+			\node[red] at (2.0, 0.3) {C};
+			\node[red] at (2.0, -0.3) {$g_k = 1$};
+			
+			\draw[thick, blue] (-1.8, 0) ellipse (1.8cm and 1.4cm);
+			\node[blue] at (-3.1, 0.9) {$B_m$};
+			
+			\draw[thick, dashed, green!60!black] (-1.8, 0) ellipse (1.3cm and 0.9cm);
+			\node[green!60!black] at (-0.9, 0.5) {$\overline{B_n}$};
+			
+			\draw[thick, fill=green!10, draw=green!60!black] (-1.8, 0) ellipse (0.9cm and 0.6cm);
+			
+			\filldraw[black] (-1.8, 0.15) circle (1.5pt) node[left=1pt] {x};
+			\node[green!60!black] at (-1.8, -0.25) {$g_k = 0$};
+			
+		\end{tikzpicture}

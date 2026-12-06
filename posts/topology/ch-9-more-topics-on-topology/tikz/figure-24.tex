@@ -1,0 +1,19 @@
+\begin{tikzpicture}[
+				>=stealth,
+				thick
+				]
+				
+				\draw (0, 0) rectangle (3.0, 3.0);
+				
+				\node[above] at (1.5, 3.0) {$1$};
+				\node[left] at (0, 1.5) {$1$};
+				
+				\foreach \x in {0.5, 1.0, 1.5, 2.0, 2.5} {
+					\draw[orange] (\x, 0) -- (\x, 3.0);
+				}
+				
+				\foreach \y in {0.5, 1.0, 1.5, 2.0, 2.5} {
+					\draw[red] (0, \y) -- (3.0, \y);
+				}
+				
+			\end{tikzpicture}

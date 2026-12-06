@@ -1,0 +1,36 @@
+\begin{tikzpicture}[scale=1, every node/.style={font=\small}]
+			
+			\fill[gray!5] (0, -2) rectangle (6, 2);
+			\draw[thick, gray!80] (0, -2) -- (6, -2); 
+			\draw[thick, gray!80] (0, -2) -- (0, 2);  
+			
+			\node[left] at (0, 2) {$M$};
+			\node[left] at (0, 0.66) {$M/3$};
+			\node[left] at (0, 0) {$0$};
+			\node[left] at (0, -0.66) {$-M/3$};
+			\node[left] at (0, -2) {$-M$};
+			\node[below] at (3, -2) {Domain $A$};
+			
+			\draw[dashed, gray!80!black, thick] (0, 0.66) -- (6, 0.66);
+			\draw[dashed, gray!80!black, thick] (0, -0.66) -- (6, -0.66);
+			
+			\draw[line width=1.5pt, black] (0, 0.5) 
+			.. controls (1, 2) and (2, 0.5) .. (3, -0.5) 
+			.. controls (4, -2.5) and (5, -1) .. (6, 1.5);
+			\node[right] at (5.7, 1.7) {$h(x)$};
+			
+			\draw[line width=4pt, red] (0.25, -2) -- (1.4, -2); 
+			\draw[line width=4pt, red] (5.6, -2) -- (6, -2); 
+			\draw[line width=4pt, blue] (3.3, -2) -- (4.8, -2); 
+			
+			\node[right, text width=6.5cm, align=left] at (6.5, 0) {
+				\textcolor{red}{\textbf{Top Third:} $A^+ = h^{-1}([M/3, M])$}\\[0.8em]
+				\textcolor{blue}{\textbf{Bottom Third:} $A^- = h^{-1}([-M, -M/3])$}\\[1.2em]
+				\textbf{The Logic:}\\
+				1. Identify where $h$ is extremely high ($A^+$) and extremely low ($A^-$).\\
+				2. Because $A^+$ and $A^-$ are disjoint closed sets, Urysohn's Lemma allows us to build a continuous "step" function $g(x)$.\\
+				3. We force $g(x) = +M/3$ on $A^+$ and $g(x) = -M/3$ on $A^-$.\\
+				4. When we calculate the residual $h(x) - g(x)$, the maximum possible error drops from $M$ to $2M/3$.
+			};
+			
+		\end{tikzpicture}

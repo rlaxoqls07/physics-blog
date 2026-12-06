@@ -56,6 +56,14 @@ def subject_of(page: str, cfg: dict) -> str | None:
     return None
 
 
+def in_definition_box(body: str, offset: int) -> bool:
+    """Is offset inside a ::: {... .tb-definition} box (tools/convert_topology.py)?"""
+    start = body.rfind("\n::: {", 0, offset)
+    if start < 0 or ".tb-definition" not in body[start: body.find("\n", start + 1)]:
+        return False
+    return body.find("\n:::\n", start + 1) >= offset or body.find("\n:::\n", start + 1) < 0
+
+
 def mask(text: str, keep_inline_math: bool = False) -> str:
     """Blank out everything that is not running prose, keeping offsets intact.
 

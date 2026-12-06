@@ -17,6 +17,8 @@ website:
         text: Posts
       - href: posts/thermal-statistical/index.qmd
         text: Thermal & Statistical Physics
+      - href: posts/topology/index.qmd
+        text: Topology
       - href: graph/index.qmd
         text: Term Graph
       - href: terms/index.qmd

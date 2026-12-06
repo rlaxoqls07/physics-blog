@@ -1,0 +1,36 @@
+\begin{tikzpicture}[
+	>=stealth,
+	thick,
+	->-/.style={postaction={decorate, decoration={markings, mark=at position 0.55 with {\arrow{>}}}}}
+	]
+	
+	\draw[->-] (0,3) -- (3,3) node[midway, above] {$f \circ \gamma$};
+	\draw[->-] (0,0) -- (3,0) node[midway, below] {$g \circ \gamma$};
+	\draw[->-] (0,3) -- (0,0) node[midway, left] {$\delta$};
+	\draw[->-] (3,3) -- (3,0) node[midway, right] {$\delta$};
+	
+	\begin{scope}[shift={(4.5,0)}, red!80!black]
+		\draw (0,0) rectangle (2.5,3);
+		\draw (0,0.75) -- (2.5,0.75);
+		\draw (0,1.5) -- (2.5,1.5);
+		\draw (0,2.25) -- (2.5,2.25);
+		\node[black] at (1.25, 2.7) {$\vdots$};
+	\end{scope}
+	
+	\begin{scope}[shift={(0,-2.5)}]
+		\draw[red!80!black, ->-] (0,0) -- (0,1.5);      
+		\draw[red!80!black, ->-] (0,1.5) -- (3,1.5);    
+		\draw[red!80!black, ->-] (3,1.5) -- (3,0);      
+		
+		\node[right] at (3.5, 0.75) {\textcolor{red!80!black}{:} $\bar{\delta} * (f \circ \gamma) * \delta$};
+	\end{scope}
+	
+	\begin{scope}[shift={(0,-5.0)}]
+		\draw[red!80!black, dashed] (0,0) -- (0,1.5) -- (3,1.5) -- (3,0);
+		\draw[red!80!black, ->-] (0,0) -- (3,0);
+		
+		\node[right] at (3.8, 1.8) {\Large $\sim$};
+		\node[right] at (3.5, 0.75) {\textcolor{red!80!black}{:} $g \circ \gamma$};
+	\end{scope}
+	
+\end{tikzpicture}

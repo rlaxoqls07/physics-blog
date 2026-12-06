@@ -1,0 +1,73 @@
+\begin{tikzpicture}[scale=0.8, >=stealth, every node/.style={font=\small}]
+			
+			\tikzset{midarrow/.style={decoration={markings, mark=at position 0.55 with {\arrow{>}}}, postaction={decorate}}}
+			
+			\node[align=left, draw, fill=gray!5, rounded corners, inner sep=6pt] at (-4, 4.2) {
+				\textbf{Continuity of $\tilde{f}$:} \\[0.5ex] 
+				Since $f(\delta) \subseteq U$, the lift of $f \circ \delta$ stays in $V$.\\[0.5ex]
+				Therefore, $\tilde{f}(y') \in V$ for all $y' \in W$, \\[0.5ex]
+				which means $\tilde{f}(W) \subseteq V$.
+			};
+			
+			\draw[thick] (-4, 0) ellipse (3.4cm and 2.2cm);
+			\node[above] at (-4, 2.2) {$Y$};
+			
+			\coordinate (y0) at (-6.5, 0);
+			\coordinate (y) at (-3.2, -0.1);
+			\coordinate (yp) at (-1.5, 0.2);
+			
+			\draw[thick, blue] (-2.2, 0.3) ellipse (1.6cm and 1.3cm);
+			\node[blue, above left] at (-2.3, 1.4) {$\tilde{f}^{-1}(V)$};
+			
+			\draw[thick, red] (-2.2, -0.1) ellipse (1.6cm and 1.2cm);
+			\node[red, below left] at (-2.1, -1.2) {$f^{-1}(U)$};
+			
+			\draw[thick, fill=green!10, draw=green!60!black] (-2.3, 0.1) ellipse (1.2cm and 0.7cm);
+			\node[green!60!black, below] at (-2.3, -0.5) {$W$};
+			
+			\draw[thick, midarrow] (y0) to[bend left=15] node[above] {$\alpha$} (y);
+			\draw[thick, purple, midarrow] (y) to[bend right=20] node[below, font=\scriptsize] {$\delta$} (yp);
+			
+			\filldraw (y0) circle (1.5pt) node[left] {$y_0$};
+			\filldraw (y) circle (1.5pt) node[above=1pt] {$y$};
+			\filldraw (yp) circle (1.5pt) node[left] {$y'$};
+			
+			\node[align=left, text=gray!80!black] at (-4, -3.2) {
+				$W$: path-connected open nbhd $\subseteq f^{-1}(U)$ \\[0.5ex]
+				$\alpha * \delta$: path from $y_0$ to $y'$ \\[0.5ex]
+				$\tilde{f}(y') = \widetilde{f \circ (\alpha * \delta)}(1)$
+			};
+			
+			\draw[thick] (3.5, -2.5) ellipse (3cm and 1.6cm);
+			\node[above] at (3.5, -0.9) {$B$};
+			
+			\coordinate (b0) at (1.5, -2.5);
+			\coordinate (fy) at (5.0, -2.5);
+			
+			\draw[thick, midarrow] (b0) to[bend left=15] node[below] {$f \circ \alpha$} (fy);
+			
+			\draw[thick, red, fill=red!5] (5.0, -2.5) circle (0.8cm);
+			\node[red, right, align=left] at (5.8, -2.5) {$U$};
+			
+			\filldraw (b0) circle (1.5pt) node[left] {$b_0$};
+			\filldraw (fy) circle (1.5pt); 
+			
+			\draw[thick] (3.5, 2.5) ellipse (3cm and 1.6cm);
+			\node[above] at (3.5, 4.1) {$E$};
+			
+			\coordinate (e0) at (1.5, 2.5);
+			\coordinate (ty) at (5.0, 2.5);
+			
+			\draw[thick, midarrow] (e0) to[bend left=15] node[above] {$\widetilde{f \circ \alpha}$} (ty);
+			
+			\draw[thick, blue, fill=blue!5] (5.0, 2.5) circle (0.8cm);
+			\node[blue, right, align=left] at (5.8, 2.5) {$V$};
+			
+			\filldraw (e0) circle (1.5pt) node[left] {$e_0$};
+			\filldraw (ty) circle (1.5pt) node[below=1pt] {$\tilde{f}(y)$};
+			
+			\draw[->, thick] (-1.0, -0.8) to[bend right=15] node[above right] {$f$} (0.8, -2.0);
+			\draw[->, thick] (3.8, 0.7) -- node[right] {$p$} (3.8, -0.7);
+			\draw[->, thick] (-1.0, 0.8) to[bend left=15] node[below right] {$\tilde{f}$} (0.8, 2.0);
+			
+		\end{tikzpicture}

@@ -1,0 +1,52 @@
+\begin{tikzpicture}[
+		>=stealth,
+		thick
+		]
+		
+		\begin{scope}[shift={(0,3.5)}]
+			\begin{scope}
+				\clip (-2.5, -2.5) rectangle (2.5, 2.5);
+				\foreach \i in {-6,...,6} {
+					\draw[orange, thick] (-2.5+\i*0.6, -3) -- (1.0+\i*0.6, 3);
+					\draw[red, thick] (-2.5+\i*0.6, 3) -- (1.0+\i*0.6, -3);
+				}
+			\end{scope}
+			
+			\draw[->, thick] (-3, 0) -- (3, 0);
+			\draw[->, thick] (0, -3) -- (0, 3);
+			
+			\draw[->, orange, very thick] (0,0) -- (0.5, 0.85) node[above right] {\bfseries $v_\lambda$};
+			\draw[->, red, very thick] (0,0) -- (-0.5, 0.85) node[above left] {\bfseries $v_{1/\lambda}$};
+			
+			\node at (2.5, 2.5) {$\mathbb{R}^2$};
+			\node[orange] at (1.5, 1.8) {\bfseries {$\tilde{\mathcal{F}}_\lambda$}};
+			\node[red] at (2.0, -1.5) {\bfseries $\tilde{\mathcal{F}}_{1/\lambda}$};
+			\node[anchor=west] at (2.5, 1.0) {$\tilde{\mathcal{F}} : \text{foliation}$};
+			
+			\node[orange] at (-2.0, -1.5) {$\dots$};
+			\node[red] at (1.0, -2.5) {$\dots$};
+		\end{scope}
+		
+		
+		
+		\draw[->, thick] (-3.2, 1.0) to[out=210, in=150] (-3.2, -0.9);
+		
+		\begin{scope}[shift={(0,-2.0)}]
+			\begin{scope}
+				\clip (0,0) ellipse (3 and 1.5);
+				\foreach \i in {-3,...,3} {
+					\draw[orange, thick] (-3.0+\i*1.2, -1.8) to[out=60, in=240] (-1.0+\i*1.2, 1.8);
+					\draw[red, thick] (-3.0+\i*1.2, 1.8) to[out=-60, in=120] (-1.0+\i*1.2, -1.8);
+				}
+			\end{scope}
+			
+			\draw[thick] (0,0) ellipse (3 and 1.5);
+			
+			\fill[white] (-1.2, 0.1) to[out=-70, in=250] (1.2, 0.1) to[out=110, in=70] (-1.2, 0.1);
+			\draw[thick] (-1.2, 0.1) to[out=-70, in=250] (1.2, 0.1);
+			\draw[thick] (-0.95, -0.05) to[out=70, in=110] (0.95, -0.05);
+			
+			\draw[thick] (0, -1.5) arc (-90:90:0.25 and 0.725);
+			\draw[thick, dashed] (0, -0.05) arc (90:270:0.25 and 0.725);
+		\end{scope}		
+	\end{tikzpicture}

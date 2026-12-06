@@ -1,0 +1,37 @@
+\begin{tikzpicture}[scale=0.9, >=stealth]
+		
+		\filldraw[fill=blue!10, draw=blue, thick] (3, 0) ellipse (1.5cm and 0.5cm);
+		\node[blue, right] at (4.5, 0.5) {$U$};
+		
+		\filldraw (3, 0) circle (1.5pt) node[below=2pt] {$b$};
+		
+		\node at (3, 4) {Base Space $B$};
+		
+		
+		\filldraw[fill=red!10, draw=red, thick] (-3, 2.25) ellipse (1.5cm and 0.5cm);
+		\node[red, left] at (-4.6, 2.25) {$V_\alpha$};
+		
+		\filldraw[fill=red!10, draw=red, thick] (-3, 0.75) ellipse (1.5cm and 0.5cm);
+		\node[red, left] at (-4.6, 0.75) {$V_\beta$};
+		
+		\filldraw[fill=red!10, draw=red, thick] (-3, -0.75) ellipse (1.5cm and 0.5cm);
+		\node[red, left] at (-4.6, -0.75) {$V_\gamma$};
+		
+		\filldraw[fill=red!10, draw=red, thick] (-3, -2.25) ellipse (1.5cm and 0.5cm);
+		\node[red, left] at (-4.6, -2.25) {$V_\delta$};
+		
+		\draw[decorate, decoration={brace, amplitude=8pt}, thick] 
+		(-5.2, -2.6) -- (-5.2, 2.6) 
+		node[midway, left=12pt] {$p^{-1}(U) = \displaystyle\coprod_{i} V_i$};
+		
+		\node at (-3, 4) {Total Space $E$};
+		
+		
+		\draw[->, thick] (-1.5, 4) -- (1.5, 4) node[midway, above] {$p$};
+		
+		\draw[->, thick, gray!80!black] (-1.5, 2.25) to[out=0, in=135] node[pos=0.4, above=2pt] {$p$} (1.8, 0.2);
+		\draw[->, thick, gray!80!black] (-1.5, 0.75) to[out=0, in=155] (1.6, 0.1);
+		\draw[->, thick, gray!80!black] (-1.5, -0.75) to[out=0, in=205] (1.6, -0.1);
+		\draw[->, thick, gray!80!black] (-1.5, -2.25) to[out=0, in=225] (1.8, -0.2);
+		
+	\end{tikzpicture}

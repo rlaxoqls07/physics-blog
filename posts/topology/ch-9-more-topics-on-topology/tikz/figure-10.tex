@@ -1,0 +1,82 @@
+\begin{tikzpicture}[
+		>=stealth,
+		thick
+		]
+		
+		\begin{scope}[shift={(0,0)}]
+			\draw (0,0) .. controls (-1.5, 0.8) and (-1.5, -0.8) .. (0,0);
+			\draw (0,0) .. controls (1.5, 0.8) and (1.5, -0.8) .. (0,0);
+			\fill (0,0) circle (2pt);
+		\end{scope}
+		
+		
+		\begin{scope}[shift={(0,-2)}]
+			\draw (0,0) .. controls (-1.5, 0.8) and (-1.5, -0.8) .. (0,0);
+			\draw (0,0) -- (0.5, 0.3); 
+			\draw (0,0) -- (0.5, -0.3); 
+			\fill (0,0) circle (2pt);
+			\node at (0, -0.8) {$A$};
+			
+			\node at (2.5, 0) {$\sim$};
+			
+			\begin{scope}[shift={(4.5,0)}]
+				\draw (0,0) .. controls (-1.5, 0.8) and (-1.5, -0.8) .. (0,0);
+				\fill (0,0) circle (2pt);
+			\end{scope}
+			
+			\node[anchor=west] at (6.0, 0) {$\pi_1(A) \cong \mathbb{Z}$};
+		\end{scope}
+		
+		
+		\begin{scope}[shift={(0,-4)}]
+			\draw (0,0) .. controls (1.5, 0.8) and (1.5, -0.8) .. (0,0);
+			\draw (0,0) -- (-0.5, 0.3); 
+			\draw (0,0) -- (-0.5, -0.3); 
+			\fill (0,0) circle (2pt);
+			\node at (0, -0.8) {$B$};
+			
+			\node at (2.5, 0) {$\sim$};
+			
+			\begin{scope}[shift={(4.5,0)}]
+				\draw (0,0) .. controls (1.5, 0.8) and (1.5, -0.8) .. (0,0);
+				\fill (0,0) circle (2pt);
+			\end{scope}
+			
+			\node[anchor=west] at (6.0, 0) {$\pi_1(B) \cong \mathbb{Z}$};
+		\end{scope}
+		
+		
+		\begin{scope}[shift={(0,-6)}]
+			\draw (0,0) -- (0.5, 0.3);
+			\draw (0,0) -- (0.5, -0.3);
+			\draw (0,0) -- (-0.5, 0.3);
+			\draw (0,0) -- (-0.5, -0.3);
+			\fill (0,0) circle (2pt);
+			\node at (0, -0.8) {$A \cap B$};
+			
+			\node at (2.5, 0) {$\sim$};
+			
+			\begin{scope}[shift={(4.5,0)}]
+				\fill (0,0) circle (2pt);
+				\node at (0, -0.6) {point};
+			\end{scope}
+			
+			\node[anchor=west] at (6.0, 0) {$\pi_1(A \cap B) \cong 1$};
+		\end{scope}
+		
+		
+		\begin{scope}[shift={(0,-8.5)}]
+			\node at (-1.5, 0) {$\Rightarrow$};
+			
+			\node[anchor=west] at (-1.0, 0) {
+				$\pi_1 \Big($ 
+				\tikz[baseline=-0.5ex, scale=0.35, thick]{
+					\draw (0,0) .. controls (-1.5, 0.8) and (-1.5, -0.8) .. (0,0);
+					\draw (0,0) .. controls (1.5, 0.8) and (1.5, -0.8) .. (0,0);
+					\fill (0,0) circle (3pt);
+				}
+				$\Big) \cong \mathbb{Z} * \mathbb{Z} := F_2$
+			};
+		\end{scope}
+		
+	\end{tikzpicture}

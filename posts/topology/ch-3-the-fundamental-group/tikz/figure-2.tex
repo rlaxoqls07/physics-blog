@@ -1,0 +1,28 @@
+\begin{tikzpicture}[scale=0.9]
+	\draw[teal, thick] (0,0) -- (0,2) node[midway, left] {$C_{x_0}$};
+	\draw[teal, thick] (2,0) -- (2,2) node[midway, right] {$C_{x_0}$};
+	\draw[red, thick] (0,0) -- (2,0) node[midway, below] {$f$};
+	\draw[blue, thick] (0,2) -- (2,2) node[midway, above] {$f'$};
+	\node at (1,1) {$F$};
+	
+	\begin{scope}[xshift=4cm]
+		\draw[teal, thick] (0,0) -- (0,2) node[midway, left] {$C_{x_0}$};
+		\draw[teal, thick] (2,0) -- (2,2) node[midway, right] {$C_{x_0}$};
+		\draw[red, thick] (0,0) -- (2,0) node[midway, below] {$g$};
+		\draw[blue, thick] (0,2) -- (2,2) node[midway, above] {$g'$};
+		\node at (1,1) {$G$};
+	\end{scope}
+	
+	\begin{scope}[yshift=-3cm, xshift=0.75cm]
+		\draw[teal, thick] (0,0) -- (0,2) node[midway, left] {$C_{x_0}$};
+		\draw[teal, thick] (4,0) -- (4,2) node[midway, right] {$C_{x_0}$};
+		
+		\draw[red, thick] (0,0) -- (4,0) node[midway, below] {$f*g$};
+		\draw[blue, thick] (0,2) -- (4,2) node[midway, above] {$f'*g'$};
+		
+		\draw[black, thick] (2,0) -- (2,2);
+		
+		\node at (1,1) {$F$};
+		\node at (3,1) {$G$};
+	\end{scope}
+\end{tikzpicture}

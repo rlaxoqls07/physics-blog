@@ -1,0 +1,115 @@
+\begin{tikzpicture}[
+	>=stealth,
+	thick,
+	single/.style={postaction={decorate, decoration={markings, mark=at position 0.55 with {\arrow{>}}}}},
+	double/.style={postaction={decorate, decoration={markings, mark=at position 0.52 with {\arrow{>}}, mark=at position 0.58 with {\arrow{>}}}}},
+	redsingle/.style={postaction={decorate, decoration={markings, mark=at position 0.55 with {\arrow[red]{>}}}}},
+	reddouble/.style={postaction={decorate, decoration={markings, mark=at position 0.52 with {\arrow[red]{>}}, mark=at position 0.58 with {\arrow[red]{>}}}}}
+	]
+	
+	
+	\begin{scope}[shift={(-2.5,0)}]
+		\draw[single] (-2.0, -1.5) -- (1.0, -1.5) node[midway, below] {$a$};
+		\draw[single] (-2.0, 1.5) -- (1.0, 1.5) node[midway, above] {$a$};
+		\draw[double] (-2.0, -1.5) -- (-2.0, 1.5) node[midway, left] {$b$};
+		\draw[double] (1.0, -1.5) -- (1.0, 1.5) node[midway, right] {$b$};
+		
+		\draw[red] (-2.0, 0.7) -- (-1.2, 1.5); 
+		\draw[red] (-2.0, -0.7) -- (-1.2, -1.5); 
+		
+		\draw[red] (0.2, 1.5) -- (1.0, 0.7); 
+		
+		\draw[red] (0.2, -1.5) -- (1.0, -0.7); 
+		
+		\draw[fill=white] (0.5, 0.6) circle (0.08);
+		
+		\draw[red, dashed] (0.2, -1.5) -- (1.0, -2.3) -- (1.8, -1.5) -- (1.0, -0.7) -- cycle;
+	\end{scope}
+	
+	\draw[red, ->] (-1.5, -0.7) .. controls (0, 3.0) and (4, 3.0) .. (6.0, 1.2);
+	
+	\node at (1.5, 0) {$=$};
+	
+	\begin{scope}[shift={(5.5,0)}]
+		\draw (0,0) ellipse (2.2 and 1.3);
+		\draw (-0.7, 0.1) to[out=-70, in=250] (0.7, 0.1);
+		\draw (-0.55, -0.05) to[out=70, in=110] (0.55, -0.05);
+		
+		\draw[fill=white] (1.1, 0.5) circle (0.08);
+		
+		\filldraw[fill=white, draw=red, thick] (1.4, 0) -- (2.0, 0.6) -- (2.6, 0) -- (2.0, -0.6) -- cycle;
+		
+		\end{scope}
+	
+	
+	
+	\begin{scope}[shift={(-2.0, -4.5)}]
+		\draw[red, redsingle] (-0.8, -0.8) -- (0.8, -0.8) node[midway, below] {$c$};
+		\draw[red, redsingle] (-0.8, 0.8) -- (0.8, 0.8) node[midway, above] {$c$};
+		\draw[red, reddouble] (-0.8, -0.8) -- (-0.8, 0.8) node[midway, left] {$d$};
+		\draw[red, reddouble] (0.8, -0.8) -- (0.8, 0.8) node[midway, right] {$d$};
+	\end{scope}
+	
+	\node at (1.5, -4.5) {$\Rightarrow$};
+	
+	\begin{scope}[shift={(5.5, -4.5)}]
+		\draw (0,0) ellipse (2.2 and 1.3);
+		\draw (-0.7, 0.1) to[out=-70, in=250] (0.7, 0.1);
+		\draw (-0.55, -0.05) to[out=70, in=110] (0.55, -0.05);
+		
+		\draw[fill=white] (1.1, 0.5) circle (0.08);
+		
+		\filldraw[fill=white, draw=red, thick] (1.4, 0) -- (2.0, 0.6) -- (2.6, 0) -- (2.0, -0.6) -- cycle;
+		
+		\draw (1.8, 0.05) to[out=-70, in=250] (2.2, 0.05);
+		\draw (1.87, -0.02) to[out=70, in=110] (2.13, -0.02);
+	\end{scope}
+	
+	
+	
+	\node at (-2.5, -9.0) {$\Rightarrow$};
+	
+	\begin{scope}[shift={(1.5, -9.0)}]
+		\draw plot[smooth cycle, tension=0.7] coordinates {
+			(-3.0,0) (-1.5,0.8) (0,0.5) (1.5,0.8) (3.0,0) (1.5,-0.8) (0,-0.5) (-1.5,-0.8)
+		};
+		\draw (-2.0, 0.1) to[out=-70, in=250] (-0.8, 0.1);
+		\draw (-1.8, 0.03) to[out=70, in=110] (-1.0, 0.03);
+		\draw (0.8, 0.1) to[out=-70, in=250] (2.0, 0.1);
+		\draw (1.0, 0.03) to[out=70, in=110] (1.8, 0.03);
+		
+		\draw[fill=white] (2.3, 0.3) circle (0.08);
+	\end{scope}
+	
+	
+	
+	\begin{scope}[shift={(1.5, -14.0)}]
+		
+		\begin{scope}[shift={(-3.0, 0)}]
+			\draw[single] (-1.0, -1.8) -- (1.0, -1.8) node[midway, below] {$a$};
+			\draw[single] (-1.0, 1.8) -- (1.0, 1.8) node[midway, above] {$a$};
+			\draw[double] (-1.8, -1.0) -- (-1.8, 1.0) node[midway, left] {$b$};
+			\draw[double] (1.8, -1.0) -- (1.8, 1.0) node[midway, right] {$b$};
+			
+			\draw[redsingle] (1.8, 1.0) -- (1.0, 1.8) node[midway, above right] {$d$}; 
+			\draw[redsingle] (1.0, -1.8) -- (1.8, -1.0) node[midway, below right] {$c$}; 
+			\draw[redsingle] (-1.0, -1.8) -- (-1.8, -1.0) node[midway, below left] {$d$}; 
+			\draw[redsingle] (-1.8, 1.0) -- (-1.0, 1.8) node[midway, above left] {$c$}; 
+			
+			\draw[fill=white] (0.5, 0.5) circle (0.08);
+		\end{scope}
+		
+		\node at (0.5, 0) {$\sim$};
+		
+		\begin{scope}[shift={(3.5, 0)}]
+			\draw (0,0) .. controls (1.5, 3.0) and (-1.5, 3.0) .. (0,0);  
+			\draw (0,0) .. controls (1.5, -3.0) and (-1.5, -3.0) .. (0,0); 
+			\draw (0,0) .. controls (3.0, 1.5) and (3.0, -1.5) .. (0,0);  
+			\draw (0,0) .. controls (-3.0, 1.5) and (-3.0, -1.5) .. (0,0); 
+			
+			\fill (0,0) circle (0.08);
+		\end{scope}
+		
+	\end{scope}
+	
+\end{tikzpicture}

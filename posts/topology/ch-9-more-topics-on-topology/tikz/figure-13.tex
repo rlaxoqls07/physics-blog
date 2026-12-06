@@ -1,0 +1,13 @@
+\begin{tikzcd}
+		&& {\pi_1 (U, x_0)} && \\
+		{\pi_1 (U \cap V, x_0)} && {\pi_1 (X, x_0)} && H \\
+		&& {\pi_1 (V, x_0)}
+		\arrow["{j_1}", from=1-3, to=2-3]
+		\arrow["{\phi_1}", from=1-3, to=2-5]
+		\arrow["{i_1}", from=2-1, to=1-3]
+		\arrow[from=2-1, to=2-3]
+		\arrow["{i_2}"', from=2-1, to=3-3]
+		\arrow["\exists \ \Phi", red, dashed, from=2-3, to=2-5]
+		\arrow["{j_2}"', from=3-3, to=2-3]
+		\arrow["{\phi_2}"', from=3-3, to=2-5]
+	\end{tikzcd}

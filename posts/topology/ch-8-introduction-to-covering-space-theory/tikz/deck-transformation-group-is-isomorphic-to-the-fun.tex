@@ -1,0 +1,59 @@
+\begin{tikzpicture}[scale=1, >=stealth]
+		\tikzset{midarrow/.style={decoration={markings, mark=at position 0.55 with {\arrow{>}}}, postaction={decorate}}}
+		
+		\draw[thick, black] (0, 0) ellipse (4.5cm and 1.8cm);
+		\node[black, left] at (-4.6, 0) {$B$};
+		
+		\fill[gray!20] (-2, 0.4) circle (0.35cm);
+		\draw[thick, gray!80!black] (-2, 0.4) circle (0.35cm);
+		\node[gray!80!black] at (-2, 0.4) {\scriptsize Hole};
+		
+		\coordinate (b0) at (-2, -0.6);
+		\coordinate (b) at (2, -0.6);
+		
+		\filldraw[black] (b0) circle (1.5pt) node[below] {$b_0$};
+		\filldraw[black] (b) circle (1.5pt) node[below] {$p(\tilde{b})$};
+		
+		\draw[thick, red, midarrow] (b0) to[out=140, in=180] (-2, 1.2) to[out=0, in=40] node[pos=0.5, right] {$\alpha$} (b0);
+		
+		\draw[thick, blue, midarrow] (b0) to[bend right=20] node[below] {$\sigma$} (b);
+		
+		\draw[thick, black] (0, 5) ellipse (4.5cm and 2.5cm);
+		\node[black, left] at (-4.6, 5) {$\tilde{B}$};
+		
+		\coordinate (tb0) at (-3.2, 4.2);
+		\coordinate (tb1) at (-0.8, 4.2);
+		\coordinate (tb) at (0.8, 6.2);
+		\coordinate (tb_phi) at (3.2, 6.2);
+		
+		\filldraw[black] (tb0) circle (1.5pt) node[below left] {$\tilde{b}_0$};
+		\filldraw[black] (tb1) circle (1.5pt) node[below right] {$\tilde{b}_1 = \phi_{[\alpha]}(\tilde{b}_0)$};
+		\filldraw[black] (tb) circle (1.5pt) node[above] {$\tilde{b}$};
+		\filldraw[black] (tb_phi) circle (1.5pt) node[above] {$\phi_{[\alpha]}(\tilde{b})$};
+		
+		\draw[thick, red, midarrow] (tb0) to[bend left=40] node[above] {$\tilde{\alpha}$ (lift of $\alpha$)} (tb1);
+		
+		\draw[thick, blue, midarrow] (tb0) to[bend left=15] node[above left] {$\tilde{\sigma}$} (tb);
+		
+		\draw[thick, blue, dashed, midarrow] (tb1) to[bend left=15] node[below right] {lift of $\sigma$} (tb_phi);
+		
+		\draw[->, thick, green!60!black, dotted] (tb0) to[bend right=25] node[below] {$\phi_{[\alpha]}$} (tb1);
+		\draw[->, thick, green!60!black, dotted] (tb) to[bend right=25] node[below] {$\phi_{[\alpha]}$} (tb_phi);
+		
+		\draw[->, thick, gray!80, dashed] (tb0) -- (b0);
+		\draw[->, thick, gray!80, dashed] (tb1) -- (b0);
+		\draw[->, thick, gray!80, dashed] (tb) -- (b);
+		\draw[->, thick, gray!80, dashed] (tb_phi) -- (b);
+		
+		\node[gray!80!black, left] at (-2.8, 1.8) {$p$};
+		\node[gray!80!black, left] at (2.8, 1.8) {$p$};
+		
+		\node[align=left, draw, fill=gray!5, rounded corners, inner sep=8pt, text width=6cm] at (6.5, 2.5) {
+			\textbf{Construction of $\phi_{[\alpha]}(\tilde{b})$:}\\[0.8em]
+			\textbf{1.} To find where $\tilde{b}$ goes, trace its history $\tilde{\sigma}$ back to $\tilde{b}_0$.\\[0.5em]
+			\textbf{2.} The loop $\alpha$ lifts to a path $\tilde{\alpha}$ connecting $\tilde{b}_0$ to $\tilde{b}_1$.\\[0.5em]
+			\textbf{3.} Lifting $\alpha * \sigma$ means first walking to $\tilde{b}_1$, then lifting $\sigma$ from there.\\[0.5em]
+			\textbf{4.} The deck transformation $\phi_{[\alpha]}$ rigidly shifts the entire path $\tilde{\sigma}$ to this new sheet.
+		};
+		
+	\end{tikzpicture}

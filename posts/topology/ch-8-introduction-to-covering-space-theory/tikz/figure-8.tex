@@ -1,0 +1,65 @@
+\begin{tikzpicture}[scale=1, >=stealth, every node/.style={font=\small}]
+			
+			\tikzset{midarrow/.style={decoration={markings, mark=at position 0.55 with {\arrow{>}}}, postaction={decorate}}}
+			
+			\node[align=left, draw, fill=gray!5, rounded corners, inner sep=6pt] at (-4, 3.5) {
+				\textbf{Declare:} \\[0.5ex] 
+				$\tilde{f}(y) = \widetilde{f \circ \alpha}(1)$
+			};
+			
+			\draw[thick] (-4, 0) ellipse (2.2cm and 1.6cm);
+			\node[above] at (-4, 1.6) {$Y$};
+			
+			\coordinate (y0) at (-5.2, 0);
+			\coordinate (y) at (-2.8, 0);
+			
+			\draw[thick, midarrow] (y0) to[bend right=50] node[below] {$\alpha$} (y);
+			\draw[thick, red, midarrow] (y0) to[bend left=50] node[above] {$\beta$} (y);
+			
+			\filldraw (y0) circle (1.5pt) node[left] {$y_0$};
+			\filldraw (y) circle (1.5pt) node[right] {$y$};
+			
+			\node[align=center, text=gray!80!black] at (-4, -2.2) {
+				\textbf{1.} $\alpha * \bar{\beta}$ is a loop \\ based at $y_0$
+			};
+			
+			\draw[thick] (2.5, -2.5) ellipse (2.6cm and 1.6cm);
+			\node[above] at (2.5, -0.9) {$B$};
+			
+			\coordinate (b0) at (0.8, -2.5);
+			\coordinate (fy) at (4.2, -2.5);
+			
+			\draw[thick, midarrow] (b0) to[bend left=50] node[above] {$f \circ \alpha$} (fy);
+			\draw[thick, red, midarrow] (b0) to[bend right=50] node[below] {$f \circ \beta$} (fy);
+			
+			\filldraw (b0) circle (1.5pt) node[left] {$b_0$};
+			\filldraw (fy) circle (1.5pt) node[right] {$f(y)$};
+			
+			\node[align=center, text=gray!80!black] at (2.5, -4.7) {
+				\textbf{2.} Mapped to loop \\ $(f \circ \alpha) * \overline{(f \circ \beta)}$ at $b_0$
+			};
+			
+			\draw[thick] (2.5, 2.5) ellipse (2.6cm and 1.6cm);
+			\node[above] at (2.5, 4.1) {$E$};
+			
+			\coordinate (e0) at (0.8, 2.5);
+			\coordinate (ey) at (4.2, 2.5);
+			
+			\draw[thick, midarrow] (e0) to[bend left=50] node[above] {$\widetilde{f \circ \alpha}$} (ey);
+			\draw[thick, red, midarrow] (e0) to[bend right=50] node[below] {$\widetilde{f \circ \beta}$} (ey);
+			
+			\filldraw (e0) circle (1.5pt) node[left] {$e_0$};
+			\filldraw (ey) circle (1.5pt); 
+			
+			\node[align=center, text=gray!80!black] at (2.5, 4.8) {
+				\textbf{3.} Hypothesis $\implies$ lifts to a closed loop at $e_0$ \\
+				$\therefore \widetilde{f \circ \alpha}(1) = \widetilde{f \circ \beta}(1)$
+			};
+			
+			\draw[->, thick] (-1.2, -0.8) to[bend right=10] node[below left] {$f$} (-0.1, -1.5);
+			
+			\draw[->, thick] (3.0, 0.7) -- node[right] {$p$} (3.0, -0.7);
+			
+			\draw[->, dashed, thick, blue] (1, -0.8) to[bend left=20] node[left] {lift} (1, 0.8);
+			
+		\end{tikzpicture}

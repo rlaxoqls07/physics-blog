@@ -1,0 +1,12 @@
+\begin{tikzpicture}[scale=0.8, every node/.style={font=\scriptsize}]
+			\draw[gray!90] (0, 0) -- (10, 0) node[right] {step $n$};
+			\draw[gray!90] (0, 0) -- (0, 4) node[above] {Error Decay};
+			
+			\foreach \x/\y in {1/3, 2/2, 3/1.33, 4/0.89, 5/0.59, 6/0.4, 7/0.26, 8/0.18, 9/0.12} {
+				\fill[Cerulean!80] (\x-0.3, 0) rectangle (\x+0.3, \y);
+				\node[above, gray!90] at (\x, \y) {\pgfmathparse{(2/3)^\x}\pgfmathprintnumber[fixed,precision=3]{\pgfmathresult}};
+			}
+			
+			\draw[thick, dashed, RawSienna] (0.5, 3.5) .. controls (2.5, 1.5) and (5, 0.5) .. (9.5, 0.1);
+			\node[RawSienna, right] at (7, 2) {$(2/3)^n \to 0$};
+		\end{tikzpicture}
