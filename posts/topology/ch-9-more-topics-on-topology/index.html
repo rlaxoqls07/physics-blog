@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="The Seifert-van Kampen Theorem, and Mapping Class Group.">
+
+<title>More Topics on Topology – Taebin’s Physics Notes</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-571acde573a3a9828925b70c56ca5ce3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-d71b2ead70a5e20ce98063c7c661c97d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-571acde573a3a9828925b70c56ca5ce3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<!--
+  MathJax 3 configuration, loaded before Quarto's own MathJax script.
+  - `physics` gives \dd, \vb, \qty, \pdv, \dv, \ev, \bra, \ket, ... as in the LaTeX `physics` package.
+  - Site-wide macros go in `tex.macros` below (keep them in sync with tools/tikz-preamble.tex).
+-->
+<script>
+window.MathJax = {
+  loader: { load: ['[tex]/physics', '[tex]/mathtools', '[tex]/cancel'] },
+  tex: {
+    packages: { '[+]': ['physics', 'mathtools', 'cancel'] },
+    tags: 'none',
+    macros: {
+      Ham: '\\mathcal{H}',
+      Lag: '\\mathcal{L}',
+      Mid: '\\,\\middle|\\,',
+      R: '\\mathbb{R}',
+      C: '\\mathbb{C}',
+      Z: '\\mathbb{Z}',
+      ISO: '\\operatorname{ISO}',
+      tr: '\\operatorname{tr}',
+      sgn: '\\operatorname{sgn}',
+      // Thermal and Statistical Physics notes
+      // inexact differential, drawn with MathJax's own fonts like \\mathchar'26\\mkern-12mu d
+      dbar: '{\\,\\rlap{\\raise{0.55ex}{\\mkern3.5mu\\scriptstyle -}}d}',
+      mbf: ['\\mathbf{#1}', 1],
+      bm: ['\\boldsymbol{#1}', 1],
+      Tr: '\\operatorname{Tr}',
+      // Topology notes (macros of their preamble.tex)
+      N: '\\mathbb{N}',
+      Q: '\\mathbb{Q}',
+      O: '\\emptyset',
+      Top: '\\mathcal{T}',
+      Bas: '\\mathcal{B}',
+      Phomo: '\\simeq_p',
+      Homeo: '\\operatorname{Homeo}',
+      MCG: '\\operatorname{MCG}',
+      deck: '\\operatorname{Deck}',
+      Aut: '\\operatorname{Aut}',
+      Inn: '\\operatorname{Inn}',
+      Out: '\\operatorname{Out}',
+      SL: '\\operatorname{SL}',
+      Ker: '\\operatorname{ker}',
+      im: '\\operatorname{Im}',
+      notimplies: '\\nRightarrow'
+    }
+  }
+};
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../../styles.css">
+<meta property="og:title" content="More Topics on Topology – Taebin’s Physics Notes">
+<meta property="og:description" content="The Seifert-van Kampen Theorem, and Mapping Class Group.">
+<meta property="og:image" content="https://rlaxoqls07.github.io/physics-blog/posts/topology/ch-9-more-topics-on-topology/figures/figure-1.svg">
+<meta property="og:site_name" content="Taebin’s Physics Notes">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Taebin’s Physics Notes</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../posts/thermal-statistical/index.html"> 
+<span class="menu-text">Thermal &amp; Statistical Physics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../posts/topology/index.html"> 
+<span class="menu-text">Topology</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../graph/index.html"> 
+<span class="menu-text">Term Graph</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../terms/index.html"> 
+<span class="menu-text">Glossary</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/rlaxoqls07/physics-blog"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../../index.xml"> <i class="bi bi-rss" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#sec-9-1-the-seifert-van-kampen-theorem" id="toc-sec-9-1-the-seifert-van-kampen-theorem" class="nav-link active" data-scroll-target="#sec-9-1-the-seifert-van-kampen-theorem">9.1 The Seifert-van Kampen Theorem</a></li>
+  <li><a href="#sec-9-2-mapping-class-group" id="toc-sec-9-2-mapping-class-group" class="nav-link" data-scroll-target="#sec-9-2-mapping-class-group">9.2 Mapping Class Group</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">More Topics on Topology</h1>
+<p class="subtitle lead">Topology · Chapter 9</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">Topology</div>
+    <div class="quarto-category">Lecture Notes</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    The Seifert-van Kampen Theorem, and Mapping Class Group.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- Generated by tools/convert_topology.py from the LaTeX notes; edit the source and re-run. -->
+<div class="lecture-mark">
+<p>Lecture 20 · 28 May 2026 · Fundamental group of surfaces</p>
+</div>
+<section id="sec-9-1-the-seifert-van-kampen-theorem" class="level2">
+<h2 class="anchored" data-anchor-id="sec-9-1-the-seifert-van-kampen-theorem">9.1 The Seifert-van Kampen Theorem</h2>
+<p>Recall that for a path connected space <span class="math inline">\(X\)</span> and two points <span class="math inline">\(x_0 , x_1 \in X\)</span>, we can construct an isomorphism <span class="math inline">\(\pi_1 (X,x_0) \cong \pi_1 (X,x_1)\)</span> by using a path <span class="math inline">\(\alpha\)</span> from <span class="math inline">\(x_0\)</span> to <span class="math inline">\(x_1\)</span>. <span class="math display">\[
+\phi_\alpha : \pi_1 (X,x_0) \to \pi_1 (X,x_1) \quad [\gamma] \mapsto [\bar{\alpha} * \gamma * \alpha ]
+\]</span> Let <span class="math inline">\(f,g : X \to Y\)</span> and suppose that <span class="math inline">\(f \sim g\)</span>, i.e., there exists a continuous map <span class="math inline">\(F: [0,1] \times [0,1] \to Y\)</span> such that <span class="math inline">\(\left . F \right \vert _{[0,1] \times \{0\}} = f\)</span>, <span class="math inline">\(\left . F \right \vert_{[0,1] \times \{1\}} = g\)</span>. We can also take <span class="math inline">\(\delta := \left . F \right \vert_{\{0\} \times [0,1]}\)</span> be a path in <span class="math inline">\(Y\)</span> and <span class="math inline">\(\gamma : [0,1] \to X\)</span> be a loop in <span class="math inline">\(X\)</span> based at <span class="math inline">\(x_0 \in X\)</span>.</p>
+<p><img src="figures/figure-1.svg" class="img-fluid"></p>
+<p>Then we can consider the induced homomorphisms <span class="math inline">\(f_* : \pi_1 (X,x_0) \to \pi_1 (Y,f(x_0))\)</span> and <span class="math inline">\(g_* : \pi_1 (X,x_0) \to \pi_1 (Y,g(x_0))\)</span>.</p>
+<p><img src="figures/figure-2.svg" class="img-fluid"></p>
+<p>Then, we can naturally think of the following question.</p>
+<p><strong>Question.</strong> Are <span class="math inline">\(g_*\)</span> and <span class="math inline">\(\phi_g \circ f_*\)</span> the same? We can calculate <span class="math inline">\(\phi_\delta \circ f_* ([\delta])\)</span>. <span class="math display">\[
+\phi_\delta \circ f_* ([\gamma]) = \phi_\delta ([f\circ \gamma]) = \left [ \bar{\delta} * (f \circ \gamma) * \delta \right ]
+\]</span> Since <span class="math inline">\(g_*( (\gamma)) = [g \circ \gamma]\)</span> and <span class="math inline">\(f \circ \gamma \sim g \circ \gamma\)</span>, we get that the question above is true. Using the idea of pasting lemma, we can also consider the following figure to prove this.</p>
+<p><img src="figures/figure-3.svg" class="img-fluid"></p>
+<div id="definition-70" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 70</strong> (Homotopy equivalence)</span></p>
+<p>A function <span class="math inline">\(f : X \to Y\)</span> is called a <span id="term-homotopy-equivalence" class="term-def"><strong>homotoppy equivalence</strong></span> if there exists <span class="math inline">\(g : Y \to X\)</span> such that <span class="math display">\[
+f \circ g \sim \mathrm{id}_Y, \quad g \circ f \sim \mathrm{id}_X.
+\]</span> In this case, <span class="math inline">\(g\)</span> is called a <span id="term-homotopy-inverse" class="term-def"><strong>homotopy inverse</strong></span> of <span class="math inline">\(f\)</span>.</p>
+</div>
+<p>Then, we can consider the following diagram.</p>
+<p><img src="figures/figure-4.svg" class="img-fluid"></p>
+<p>We have <span class="math inline">\(\phi \circ (g_* \circ f_*) = \mathrm{id}_X\)</span>, which leads <span class="math inline">\(g_* \circ f_*\)</span> is an isomorphism. Also, <span class="math inline">\(f_* \circ g_*\)</span> is an isomorphism. Then, we get that <span class="math inline">\(f_*\)</span> is an isomorphism. Therefore, a homotopy equivalence induces an isomorphism on the fundamental group.</p>
+<div id="definition-71" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 71</strong> (Retraction)</span></p>
+<p>Let <span class="math inline">\(A \subset X\)</span> be a subspace. A map <span class="math inline">\(\gamma : X \to A\)</span> is called a <span id="term-retraction" class="term-def"><strong>retraction</strong></span> if <span class="math inline">\(\left . \gamma \right \vert_A = \mathrm{id}_A\)</span>, i.e., <span class="math inline">\(\gamma (a) = a\)</span> for all <span class="math inline">\(a \in A\)</span>.</p>
+</div>
+<p>If <span class="math inline">\(\iota : A \to X\)</span> is an inclusion map, <span class="math inline">\(\gamma \circ \iota = \mathrm{id}_A\)</span>, <span class="math inline">\(\iota \circ \gamma = \gamma\)</span>, and then <span class="math display">\[
+X \overset{\gamma}{\to} A \overset{\iota}{\to} A \subset X.
+\]</span></p>
+<div id="definition-72" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 72</strong> (Deformation retraction)</span></p>
+<p>A <span id="term-deformation-retraction" class="term-def"><strong>deformation retraction</strong></span> onto <span class="math inline">\(A \subset X\)</span> is a homotopy between a retraction <span class="math inline">\(\gamma : X \to A \subset X\)</span> and the identity map <span class="math inline">\(\mathrm{id}_X\)</span>. In this case, <span class="math inline">\(\gamma\)</span> is a homotopy equivalence, hence induces an isomorphism on <span class="math inline">\(\pi_1\)</span>.</p>
+</div>
+<p><strong>Notation.</strong> If <span class="math inline">\(f : X \to Y\)</span> is a homotopy equivalence, we say that <span class="math inline">\(X, Y\)</span> are homotopic, or <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> have the same homotopy type.</p>
+<p>While the fundamental group provides a powerful algebraic invariant for classifying topological spaces, computing it directly from its definition is often highly non-trivial. Fortunately, the concept of homotopy equivalence that we discussed previously provides a crucial computational bridge. We know that if two spaces <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are homotopy equivalent, their fundamental groups are isomorphic, denoted <span class="math inline">\(\pi_1(X) \cong \pi_1(Y)\)</span>.</p>
+<p>Consequently, if we can demonstrate that a complex space deformation retracts onto a simpler, well-understood subspace, we can completely determine its fundamental group by evaluating the simpler space. This elegant correspondence allows us to bypass difficult geometric parameterizations and compute algebraic invariants with significantly less effort.</p>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>Take <span class="math inline">\(X\)</span> as an annulus and <span class="math inline">\(A\)</span> be a circle inside it. We know that <span class="math inline">\(\pi_1 (A) \cong \Z\)</span>. Does this imply that <span class="math inline">\(\pi_1 (X) \cong \Z\)</span>?</p>
+</div>
+<p><img src="figures/figure-5.svg" class="img-fluid"></p>
+<p>Now we can naturally think of <span class="math inline">\(\pi_1 (S)\)</span> for a more general surface <span class="math inline">\(S\)</span>.</p>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>A torus with one point missing is path homotopic to a wedge of two circles <span class="math inline">\(S_1 \vee S_1\)</span>, i.e., <span class="math inline">\(\pi_1 (T^2 \setminus \text{1 point}) \cong \pi_1 (S_1 \vee S_1)\)</span>.</p>
+</div>
+<p>We can prove this by a deformation of a square.</p>
+<p><img src="figures/figure-6.svg" class="img-fluid"></p>
+<p><img src="figures/figure-7.svg" class="img-fluid"></p>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>Now we can think of a double-torus (which has two genus) with a single point missing. Then, this is homotopy equivalent to four wedge of circles <span class="math inline">\(S_1 \vee S_1 \vee S_1 \vee S_1\)</span>.</p>
+</div>
+<p><img src="figures/figure-8.svg" class="img-fluid"></p>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>More generally, consider a surface with <span class="math inline">\(g\)</span> genus. Then, <span class="math display">\[
+\pi_1 (\text{Surface of $g$ genus} \setminus \text{1 point}) \cong \pi_1 (\underbrace{S^1 \vee S^1 \vee \cdots \vee S^1}_{\text{$2g$ circles}})
+\]</span></p>
+<p><img src="figures/figure-9.svg" class="img-fluid"></p>
+</div>
+<div id="theorem-49" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 49</strong> (Seifert-van Kampen (Classical version))</span></p>
+<p>Let <span class="math inline">\(X = A \cup B\)</span> where <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> are open in <span class="math inline">\(X\)</span> and <span class="math inline">\(A,B , A \cap B\)</span> are all path-connected. Take <span class="math inline">\(x_0 \in A \cap B\)</span>. Let <span class="math display">\[
+j : \pi_1 (A,x_0) * \pi_1 (B, x_0) \to \pi_1 (X,x_0).
+\]</span> be a homomorphism. Then <span class="math inline">\(j\)</span> is surjective, and its kernel is the least normal subgroup <span class="math inline">\(N\)</span> of the free product that contains all elements represented by words of the form <span class="math inline">\(i_1 (g)^{-1} * i_2 (g)\)</span> for <span class="math inline">\(g \in \pi_1 (A \cap B , x_0)\)</span> and <span class="math display">\[
+\begin{aligned}
+  i_1 &amp;: \pi_1 (A \cap B ) \to \pi_1 (A)\\
+  i_2 &amp;: \pi_1 (A \cap B) \to \pi_1 (B)
+\end{aligned}
+\]</span> which are induced by inclusions.</p>
+</div>
+<p>Take <span class="math inline">\(a_1 b_1 a_2 b_2 \cdots a_n b_n\)</span> where <span class="math inline">\(a_i \in \pi_1 (A)\)</span>, <span class="math inline">\(b_i \in \pi_1 (B)\)</span>. We know that there is a natural map from <span class="math inline">\(\pi_1 (A , x_0)\)</span>, <span class="math inline">\(\pi_1 (B , x_0)\)</span> to <span class="math inline">\(\pi_1 (X,x_0)\)</span> respectively. Say <span class="math inline">\(j_1 , j_2\)</span> which are induced by inclusions. Then, <span class="math display">\[
+j (a_1 b_1 \cdots a_n b_n) = j_1 (a_1)j_2 (b_1) \cdots j_1 (a_n) j_2 (b_n).
+\]</span> We can easily check that <span class="math inline">\(j\)</span> is surjective. Take a loop in <span class="math inline">\(X\)</span>. Divide it into parts in <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> respectively. Then, concatenate them in a row. So, the map is surjective.</p>
+<div class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Corollary</strong></span></p>
+<p>If <span class="math inline">\(A \cap B\)</span> is simply connected, <span class="math inline">\(\pi_1 (A) * \pi_1 (B) \cong \pi_1 (X)\)</span>.</p>
+</div>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>Consider <span class="math inline">\(X = S_1 \vee S_1\)</span>.</p>
+<p><img src="figures/figure-10.svg" class="img-fluid"></p>
+<p>Here, <span class="math inline">\(F_2\)</span> is a free group of rank <span class="math inline">\(2\)</span>.</p>
+</div>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>More generally, a fundamental group of a surface with <span class="math inline">\(g\)</span> genus with a point missing is isomorphic to <span class="math inline">\(F_{2g}\)</span>.</p>
+</div>
+<p><img src="figures/figure-11.svg" class="img-fluid"></p>
+<p>Then how is the generator presented in <span class="math inline">\(X\)</span>?<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> This is presented as the boundary of the octagon. We can label each edge of the octagon considering the identification.</p>
+<p><img src="figures/figure-12.svg" class="img-fluid"></p>
+<div class="lecture-mark">
+<p>Lecture 21 · 2 Jun 2026 · Seifert-van Kampen theorem</p>
+</div>
+<p>Now we introduce the Seifert-van Kampen theorem.</p>
+<div id="theorem-50" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 50</strong> (Seifert-van Kampen)</span></p>
+<p>Let <span class="math inline">\(X = U \cup V\)</span> where <span class="math inline">\(U\)</span> and <span class="math inline">\(V\)</span> are open in <span class="math inline">\(X\)</span>. Assume that <span class="math inline">\(U\)</span>, <span class="math inline">\(V\)</span>, and <span class="math inline">\(U \cap V\)</span> are path-connected. Let <span class="math inline">\(H\)</span> be a group and let <span class="math display">\[
+\phi_1 : \pi_1 (U, x_0) \to H \quad \text{and} \quad \phi_2 : \pi_1 (V, x_0) \to H
+\]</span> be homomorphisms. Let <span class="math inline">\(i_1\)</span>, <span class="math inline">\(i_2\)</span>, <span class="math inline">\(j_1\)</span>, <span class="math inline">\(j_2\)</span> be the homomorphisms indicated in the following diagram, each induced by inclusion.</p>
+<p><img src="figures/figure-13.svg" class="img-fluid"></p>
+<p>If <span class="math inline">\(\phi_1 \circ i_1 = \phi_2 \circ i_2\)</span>, then there is a unique homomorphism <span class="math inline">\(\Phi : \pi_1 (X, x_0) \to H\)</span> such that <span class="math inline">\(\Phi \circ j_1 = \phi_1\)</span> and <span class="math inline">\(\Phi \circ j_2 = \phi_2\)</span>.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>We prove this theorem in 4 steps.</p>
+<p><strong>Step 1</strong> Let <span class="math inline">\(\rho : \left \{ \text{loops based at$x\_0$in$U$or$V$} \right \} \to H\)</span>. <span class="math display">\[
+\rho (f) := \begin{cases}
+  \phi_1 ([f]_U) &amp; \text{when $f$ lies in $U$}\\
+  \phi_2 ([f]_V) &amp; \text{when $f$ lies in $V$}.
+\end{cases}
+\]</span> If <span class="math inline">\(f\)</span> lies in <span class="math inline">\(U \cap V\)</span>, <span class="math display">\[
+\begin{aligned}
+  \phi_1 ([f]_U) &amp;= \phi_1 (i_1 ([f]_{U \cap V}))\\
+  &amp;\underset{\text{assumption}}{=} \phi_2 (i_2 ([f]_{U \cap V})) = \phi_2 ([f]_V).
+\end{aligned}
+\]</span> So, <span class="math inline">\(\rho\)</span> is well-defined. Take <span class="math inline">\(f,g\)</span> be loops in <span class="math inline">\(U\)</span> or <span class="math inline">\(V\)</span>. Then, <span class="math display">\[
+\begin{aligned}
+  \rho (f * g) &amp;= \phi_1 ([f*g]_)\\
+  &amp;= \phi_1 ([f]_U * [g]_U)\\
+  &amp;= \phi_1 ([f]_U) * \phi_1 ([g]_U)\\
+  &amp;= \rho (f) * \rho (g).
+\end{aligned}
+\]</span></p>
+<p><strong>Step 2</strong> Construct <span class="math inline">\(\sigma : \left \{\text{paths in$U$or$V$} \right \} \to H\)</span>. For each <span class="math inline">\(x \in X\)</span>, we choose a path <span class="math inline">\(\alpha_x\)</span> from <span class="math inline">\(x_0\)</span> to <span class="math inline">\(x\)</span> satisfying the followings:</p>
+<ul>
+<li>if <span class="math inline">\(x=x_0\)</span>, <span class="math inline">\(\alpha_x\)</span> is a constant path at <span class="math inline">\(x_0\)</span>,</li>
+<li>if <span class="math inline">\(x \in U \cap V\)</span>, <span class="math inline">\(\alpha_x\)</span> is a path in <span class="math inline">\(U \cap V\)</span>,</li>
+<li>if <span class="math inline">\(x \in U \setminus V\)</span>, <span class="math inline">\(\alpha_x\)</span> is a path in <span class="math inline">\(U\)</span>,</li>
+<li>if <span class="math inline">\(x \in V \setminus U\)</span>, <span class="math inline">\(\alpha_x\)</span> is a path in <span class="math inline">\(V\)</span>.</li>
+</ul>
+<p>Let <span class="math inline">\(f\)</span> be a path in <span class="math inline">\(U\)</span>; <span class="math inline">\(f\)</span> is a path from <span class="math inline">\(x\)</span> to <span class="math inline">\(y\)</span> for some <span class="math inline">\(x,y \in U\)</span>. Define <span class="math inline">\(L(f) = \alpha_x * f * \overline{\alpha_y}\)</span>. Then, <span class="math display">\[
+\sigma(f) = \rho (L(f)).
+\]</span> When <span class="math inline">\(f\)</span> is a loop based at <span class="math inline">\(x_0\)</span>, <span class="math display">\[
+\sigma(f) = \rho (C_{x_0} * f * \overline{C_{x_0}}) = \rho (f).
+\]</span> So, <span class="math inline">\(\sigma\)</span> is an extension of <span class="math inline">\(\rho\)</span>.</p>
+<ol type="i">
+<li><p>If <span class="math inline">\(f,g\)</span> are paths in <span class="math inline">\(U\)</span> or <span class="math inline">\(V\)</span> with <span class="math inline">\(f \sim g\)</span>, both <span class="math inline">\(f\)</span>, <span class="math inline">\(g\)</span> are paths from <span class="math inline">\(x\)</span> to <span class="math inline">\(y\)</span>. So, <span class="math inline">\(\alpha_x * f * \overline{\alpha_y} \sim \alpha_x * g * \overline{\alpha_y}\)</span>. Then, <span class="math display">\[
+\sigma(f) = \rho(\alpha_x * f * \overline{\alpha_y}) = \rho (\alpha_x * g * \overline{\alpha_y}) = \sigma(g).
+\]</span></p></li>
+<li><p>If <span class="math inline">\(f,g\)</span> are paths in <span class="math inline">\(U\)</span> or <span class="math inline">\(V\)</span> such as <span class="math inline">\(f(0) = x\)</span>, <span class="math inline">\(f(1) = g(0) = y\)</span>, <span class="math inline">\(g(1) = z\)</span>, then <span class="math display">\[
+\begin{aligned}
+  \sigma(f*g) &amp;= \rho (\alpha_x * (f*g) ( \overline{\alpha_z})\\
+  &amp;= \rho (\alpha_x * f * \overline{\alpha_y} * \alpha_y * g * \overline{\alpha_z})\\
+  &amp;= \rho(\alpha_x * f * \overline{\alpha_y}) * \rho (\alpha_y * g * \overline{\alpha_z})\\
+  &amp;= \sigma(f) * \sigma(g)
+\end{aligned}
+\]</span></p></li>
+</ol>
+<p><strong>Step 3</strong> Construct <span class="math inline">\(\tau : \text{paths in$X$} \to H\)</span>. Let <span class="math inline">\(f\)</span> be any path in <span class="math inline">\(X\)</span>. By the lebesgue number lemma, we can divide <span class="math inline">\(f\)</span> into <span class="math display">\[
+f = f_1 * \cdots * f_n
+\]</span> such that each <span class="math inline">\(f_i\)</span> lies in <span class="math inline">\(U\)</span> or <span class="math inline">\(V\)</span>. Then, <span class="math display">\[
+\tau(f) = \sigma(f_1) * \sigma(f_2) * \cdots * \sigma(f_n).
+\]</span> Also by dividing <span class="math inline">\(f_i\)</span> into <span class="math inline">\(f_i '\)</span> and <span class="math inline">\(f_i ''\)</span> at the mid point <span class="math inline">\(z\)</span>, <span class="math display">\[
+\begin{aligned}
+  \sigma(f_i) &amp;= \rho (\alpha_{x_i} * f_i * \overline{\alpha_{x_{i+1}}})\\
+  &amp;= \rho ( \alpha_{x_i} * f_i ' * \overline{\alpha_z} * \alpha_z * f_i '' * \overline{\alpha_{x_{i+1}}})\\
+  &amp;= \rho(\alpha_{x_i} * f_i ' * \overline{\alpha_z}) * (\alpha_z * f_i '' * \overline{\alpha_{x_{i+1}}}).
+\end{aligned}
+\]</span> Therefore, <span class="math inline">\(\tau\)</span> is independent of the choice of the subdivision <span class="math inline">\(\sigma(f_i ') * \sigma(f_i '')\)</span>. This implies that <span class="math inline">\(\tau\)</span> is an extension of <span class="math inline">\(\sigma\)</span>. We can also easily show that <span class="math inline">\(\tau\)</span> satisfies (i) and (ii) above.</p>
+<p><strong>Step 4</strong> Now we construct <span class="math inline">\(\Phi\)</span>. Let <span class="math inline">\(f\)</span> be a loop based at <span class="math inline">\(x_0\)</span>. Define <span class="math display">\[
+\Phi ([f]) = \tau(f).
+\]</span> Then, by (i), <span class="math inline">\(\Phi\)</span> is well-defined. Also by (ii), <span class="math inline">\(\Phi\)</span> is a group homomorphism. Suppose that <span class="math inline">\(f\)</span> lies in <span class="math inline">\(U\)</span>. Then, <span class="math inline">\([f] = j_1 ([f]_U)\)</span>. <span class="math display">\[
+\begin{aligned}
+  &amp;\Phi ([f]) = \Phi (j_1 ([f]_U))\\
+  &amp;= \tau(f) = \rho (f) = \phi_1 ([f]_U).
+\end{aligned}
+\]</span> So, we get that <span class="math inline">\(\Phi \circ j_1 = \phi_1\)</span>. Similarly, <span class="math inline">\(\Phi \circ j_2 = \phi_2\)</span>.</p>
+</div></details>
+<p>Now we show that the classical version of Seifert-van Kampen theorem is identical to the previous statement of the Seifert-van Kampen theorem. Consider <span class="math inline">\(j : \pi_1 (U, x_0) * \pi_1 (V, x_0) \to \pi_1 (X, x_0)\)</span>, <span class="math inline">\(a_1 b_1 \cdots a_n b_n \mapsto j_1 (a_1) j_2 (a_2) \cdots j_1 (a_n) j_2 (b_n)\)</span>. We can observe that <span class="math inline">\(j\)</span> is surjective. Let <span class="math inline">\(N\)</span> be a group generated by elements of the form <span class="math inline">\(i_1 (g)^{-1} i_2 (g)\)</span> for <span class="math inline">\(g \in \pi_1 (U \cap V, x_0)\)</span> and their conjugates. We claim that <span class="math inline">\(N \subset \ker j\)</span>. Take <span class="math inline">\(g \in \pi_1 (U \cap V, x_0)\)</span>. <span class="math display">\[
+j \circ i_1 = j_1 \circ i_1 (g) = i_* (g), \qquad j \circ i_2 (g) = j_2 \circ i_2 (g) = i_* (g)
+\]</span></p>
+<p><span class="math display">\[
+j \left ( i_1^{-1} (g) i_2 (g) \right ) = \left (i_* (g) \right )^{-1} i_* (g) = 1
+\]</span> By the claim <span class="math inline">\(j\)</span> induces a group homomorphism <span class="math inline">\(k : \pi_1 (U) * \pi_1 (V) / N \to \pi_1 (X)\)</span>. <span class="math display">\[
+\begin{aligned}
+  \phi_1 &amp;: \pi_1 (U) \to \pi_1 (U) * \pi_1 (V) \to \pi_1 (U) * \pi_1 (V) / N, \quad g \mapsto g \mapsto gN\\
+  \phi_2 &amp;: \pi_1 (V) \to \pi_1 (U) * \pi_1 (V) \to \pi_1 (U) * \pi_1 (V) / N, \quad g \mapsto g \mapsto gN\\
+\end{aligned}
+\]</span></p>
+<p><img src="figures/figure-14.svg" class="img-fluid"></p>
+<p>If <span class="math inline">\(g \in \pi_1 (U \cap V)\)</span>, <span class="math display">\[
+\phi_1 (i_1 (g)) = i_1 (g) N = i_2 (g) N = \phi_2 (i_2 (g)).
+\]</span> By Seifert-van Kampen theorem, there exists <span class="math inline">\(\Phi : \pi_1 (X) \to \pi_1 (U) * \pi_1 (V) / N\)</span> such that <span class="math inline">\(\Phi \circ j_1 = \phi_1\)</span> and <span class="math inline">\(\Phi \circ j_2 = \phi_2\)</span>. Let <span class="math inline">\(g\in \pi_1 (U)\)</span>. Then, <span class="math display">\[
+k(gN) = j(g) = j_1 (g),
+\]</span> and <span class="math display">\[
+\Phi (k(gN)) = \Phi (j_1 (g)) = \phi_1 (g) = gN.
+\]</span> So, <span class="math inline">\(\Phi \circ k\)</span> is in the identity, hence <span class="math inline">\(k\)</span> is injective, and <span class="math inline">\(N = \ker j\)</span>. Therefore, <span class="math inline">\(\pi_1 (X) \cong \pi_1 (U) * \pi_1 (V) / N\)</span>.</p>
+<div class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Corollary</strong></span></p>
+<p>If <span class="math inline">\(U \cap V\)</span> is simply connected, then <span class="math display">\[
+\pi_1 (X) \cong \pi_1 (U) * \pi_1 (V).
+\]</span></p>
+</div>
+<div class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Corollary</strong></span></p>
+<p>If <span class="math inline">\(V\)</span> is simply connected, then there exists an isomorphism <span class="math inline">\(k : \pi_1 (U) / N \to \pi_1 (X)\)</span> where <span class="math inline">\(N\)</span> is the smallest normal subgroup containing the image of <span class="math inline">\(i_1 : \pi_1 (U \cap V) \to \pi_1 (U)\)</span>.</p>
+</div>
+<p>The first corollary gives the following figure, which was introduced before.</p>
+<p><img src="figures/figure-15.svg" class="img-fluid"></p>
+<p>For the second corollary, consider the following figure.</p>
+<p><img src="figures/figure-16.svg" class="img-fluid"></p>
+<p>Let <span class="math inline">\(X\)</span> be a surface with <span class="math inline">\(g\)</span> genus. <span class="math inline">\(U\)</span> is identical to <span class="math inline">\(X\)</span> with an inner hole missing, and <span class="math inline">\(V\)</span> is a disk which is slightly bigger than the hole of <span class="math inline">\(U\)</span>. Then, We get <span class="math inline">\(U \cap V\)</span> as an annulus in the figure. The purple loop <span class="math inline">\(\gamma\)</span> is the generator of <span class="math inline">\(U \cap V\)</span>. Then, <span class="math display">\[
+\begin{aligned}
+  \pi_1 (X) &amp;\cong \pi_1 (U) / N = F_{2g} / \left &lt; i_1 ([\gamma]) \right &gt;\\
+  &amp;= \left &lt; a_1 , b_1 , \cdots , a_g , b_g \mid a_1 b_1 \cdots a_g b_g a_1 ^{-1} b_1 ^{-1} \cdots a_g ^{-1} b_g ^{-1} \right &gt;.
+\end{aligned}
+\]</span></p>
+<div class="lecture-mark">
+<p>Lecture 22 · 4 Jun 2026 · Mapping class group</p>
+</div>
+</section>
+<section id="sec-9-2-mapping-class-group" class="level2">
+<h2 class="anchored" data-anchor-id="sec-9-2-mapping-class-group">9.2 Mapping Class Group</h2>
+<p>Let <span class="math inline">\(X\)</span> be a path connected, locally path connected, semi-locally simply connected space. Then, <span class="math inline">\(X\)</span> has the universal covering.</p>
+<p><img src="figures/figure-17.svg" class="img-fluid"></p>
+<p>Group of all covering transformations is isomorphic to <span class="math inline">\(\pi_1 (X)\)</span>. We also have the Galois correspondence <span class="math display">\[
+\textbf{subgroups of $\pi_1 (X)$} \longleftrightarrow \textbf{path-connected covering of $X$}.
+\]</span></p>
+<div id="definition-73" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 73</strong> (Mapping class group)</span></p>
+<p>Let <span class="math inline">\(S\)</span> be a closed orientable surface. We define the <span id="term-mapping-class-group" class="term-def"><strong>mapping class group</strong></span> <span class="math inline">\(\MCG (S)\)</span> as <span class="math display">\[
+\MCG (S) = \Homeo^+ (S) / \text{homotopy},
+\]</span> where <span class="math inline">\(\Homeo^+ (S)\)</span> is the group of orientation-preserving homeomorphisms. Allowing all of <span class="math inline">\(\Homeo (S)\)</span> gives the <strong>extended mapping class group</strong> <span class="math inline">\(\MCG^\pm (S)\)</span>, which contains <span class="math inline">\(\MCG (S)\)</span> as a subgroup of index <span class="math inline">\(2\)</span>.</p>
+</div>
+<p>If we have <span class="math inline">\(f,g \in \Homeo^+ (S)\)</span> with <span class="math inline">\(f \sim g\)</span>, we identify them. So, <span class="math inline">\(\MCG (S)\)</span> is a group of homotopy classes of orientation-preserving self-homeomorphisms of <span class="math inline">\(S\)</span>.</p>
+<div id="theorem-51" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 51</strong> (Dehn–Nielsen–Baer)</span></p>
+<p>If <span class="math inline">\(S\)</span> is a closed orientable surface of genus <span class="math inline">\(g \ge 1\)</span>, then <span class="math inline">\(\MCG^\pm (S) \cong \Out(\pi_1 (S)) = \Aut(\pi_1 (S)) / \Inn (\pi_1 (S))\)</span>, and <span class="math inline">\(\MCG (S)\)</span> is the index-<span class="math inline">\(2\)</span> subgroup of orientation-preserving classes.</p>
+</div>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>Let <span class="math inline">\(S = S^2\)</span>. Because <span class="math inline">\(S^2\)</span> is simply connected, any loop on <span class="math inline">\(S\)</span> is homotopic to a constant path. Furthermore, because the mapping class group <span class="math inline">\(\MCG(S)\)</span> is trivial, any orientation-preserving homeomorphism from S to itself is isotopic to the identity map.</p>
+</div>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>Let <span class="math inline">\(S= T^2\)</span>. We have <span class="math inline">\(\pi_1 (T^2) = \Z^2\)</span> and <span class="math inline">\(\Out(\Z^2) = \operatorname{GL}_2 (\Z)\)</span>, so <span class="math inline">\(\MCG^\pm (T^2) \cong \operatorname{GL}_2 (\Z)\)</span> and <span class="math inline">\(\MCG (T^2) \cong \SL_2 (\Z)\)</span>. Consider <span class="math inline">\(f : T^2 \to T^2\)</span>.</p>
+<p><img src="figures/figure-18.svg" class="img-fluid"></p>
+<p>Then, we have <span class="math inline">\(f \circ p = p \circ \tilde{f}\)</span>. Here, <span class="math inline">\(\tilde{f}\)</span> exists because of the following fact that we’ve discussed earlier. For a map <span class="math inline">\(f: Y \to B\)</span> and a covering map <span class="math inline">\(p : E \to B\)</span>, <span class="math inline">\(f_* (\pi_1(Y)) \subset p_* (\pi_1 (E))\)</span> if and only if there exists a map <span class="math inline">\(\tilde{f} : Y \to E\)</span> such that the following diagram satisfies.</p>
+<p><img src="figures/figure-19.svg" class="img-fluid"></p>
+<p>Here, <span class="math inline">\(f \in \SL_2 (\Z)\)</span>. So, in matrix form, <span class="math display">\[
+f = \begin{pmatrix}
+  a&amp;b\\c&amp;d
+\end{pmatrix} \Rightarrow \lambda^2 - (a+d)\lambda + \underbrace{ad-bc}_{=1 (\because f \in \SL)} = 0.
+\]</span> Then, this equation has</p>
+<ol type="1">
+<li>two distinct real eigenvalues if <span class="math inline">\(|\operatorname{tr} f| &gt; 2\)</span>,</li>
+<li>unique real eigenvalue if <span class="math inline">\(|\operatorname{tr}f| = 2\)</span>,</li>
+<li>no real eigenvalue if <span class="math inline">\(|\operatorname{tr} f | &lt; 2\)</span>.</li>
+</ol>
+<p>For the last case, <span class="math inline">\(f^n = I_2\)</span> for <span class="math inline">\(n=1,2,3,4\)</span> or <span class="math inline">\(6\)</span>. For the second case, there is an eigenvector. Up to homotopy, there is a simple closed curve invariant under <span class="math inline">\(f\)</span>.</p>
+<p><img src="figures/figure-20.svg" class="img-fluid"></p>
+<p>For the first case, if <span class="math inline">\(\lambda\)</span> is an eigenvalue, <span class="math inline">\(1/\lambda\)</span> is also an eigenvalue. So, we can consider the following figure.</p>
+<p><img src="figures/figure-21.svg" class="img-fluid"></p>
+<p>So, locally,</p>
+<p><img src="figures/figure-22.svg" class="img-fluid"></p>
+<p>Most elements of <span class="math inline">\(\MCG (T^2)\)</span> are called <strong>Anosov</strong>.</p>
+</div>
+<div id="theorem-52" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 52</strong> (Thurston)</span></p>
+<p>Let <span class="math inline">\(S\)</span> be a <span class="math inline">\(g\)</span>-genus surface where <span class="math inline">\(g \ge 2\)</span>. Let <span class="math inline">\(f \in \MCG (S)\)</span>. Then, there are three possibilities.</p>
+<ol type="1">
+<li><p><span class="math inline">\(f^n = \mathrm{id}\)</span> in <span class="math inline">\(\MCG (S)\)</span> for some <span class="math inline">\(n \ge 1\)</span>, i.e., <span class="math inline">\(f^n\)</span> is isotopic to the identity. We call this case periodic.</p></li>
+<li><p>There exists a disjoint collection of simple closed curves invariant under <span class="math inline">\(f\)</span>. We call this case reducible.</p>
+<p><img src="figures/figure-23.svg" class="img-fluid"></p></li>
+<li><p>Pseudo-Anosov. There exists <span class="math inline">\(\mathcal{F}_1\)</span>, <span class="math inline">\(\mathcal{F}_2\)</span> invariant under <span class="math inline">\(f\)</span>, i.e., there exists <span class="math inline">\(\lambda &gt; 1\)</span> such that <span class="math inline">\(f\)</span> stretches <span class="math inline">\(\mathcal{F}_1\)</span> by <span class="math inline">\(\lambda\)</span> and compresses <span class="math inline">\(\mathcal{F}_2\)</span> by <span class="math inline">\(1/\lambda\)</span>, where the local pictures is either</p>
+<ol type="1">
+<li><p>the regular case</p>
+<p><img src="figures/figure-24.svg" class="img-fluid"></p></li>
+<li><p>or the exception.</p>
+<p><img src="figures/figure-25.svg" class="img-fluid"></p></li>
+</ol>
+<p>and (b) happens at only finitely many points. In (b), the purple shaped gets extended or compressed by <span class="math inline">\(\lambda\)</span> or <span class="math inline">\(1/\lambda\)</span>.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p></li>
+</ol>
+</div>
+<div id="theorem-53" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 53</strong></span></p>
+<p><span class="math inline">\(\MCG(S)\)</span> is finitely generated by <strong>Dehn twists</strong>.</p>
+<p><img src="figures/figure-26.svg" class="img-fluid"></p>
+</div>
+<div id="definition-74" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 74</strong> (Cayley graph)</span></p>
+<p>Let <span class="math inline">\(G\)</span> be a group and <span class="math inline">\(X\)</span> be a finitely gerenated sets. Define the <span id="term-cayley-graph" class="term-def"><strong>Cayley graph</strong></span> <span class="math inline">\(\Gamma (G,X)\)</span> with vertices as elements of <span class="math inline">\(G\)</span>, and edges connect <span class="math inline">\(g\)</span> and <span class="math inline">\(g \cdot x\)</span> for some <span class="math inline">\(x \in X\)</span>.</p>
+</div>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>For example, <span class="math inline">\(\Gamma (\Z , \{1\})\)</span> and <span class="math inline">\(\Gamma(\Z , \{2,3\})\)</span> looks like the following.</p>
+<p><img src="figures/figure-27.svg" class="img-fluid"></p>
+</div>
+<p>Now we can give metric to these graphs.</p>
+<div id="definition-75" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 75</strong> (Quasi-isometry)</span></p>
+<p>Let <span class="math inline">\(f : (X, d_X) \to (Y, d_Y)\)</span>. We say that <span class="math inline">\(f\)</span> is <span id="term-quasi-isometry" class="term-def"><strong>quasi-isometry</strong></span> if there exists <span class="math inline">\(K \ge 1\)</span> such that</p>
+<ol type="1">
+<li>For all <span class="math inline">\(x_1 , x_2 \in X\)</span>, <span class="math display">\[
+\frac{1}{K} d_Y (f(x_1), f(x_2)) - K \le d_X (x_1 , x_2) \le d_Y (f(x_1) , f(x_2)) + K
+\]</span></li>
+<li>and <span class="math display">\[
+\begin{aligned}
+  N_K (f(x)) &amp;:= \left \{ y\in Y \mid \text{there exists $x \in X$ such that $d_Y (y, f(x)) &lt; K$} \right \}\\
+  &amp;= Y
+\end{aligned}
+\]</span></li>
+</ol>
+<p>In this case, we say that <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <span id="term-quasi-isometric" class="term-def"><strong>quasi-isometric</strong></span>.</p>
+</div>
+<div id="proposition-11" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Proposition 11</strong></span></p>
+<p>If <span class="math inline">\(X_1\)</span> and <span class="math inline">\(X_2\)</span> are two finitely generated sets of <span class="math inline">\(G\)</span>, <span class="math display">\[
+\Gamma(G,X_1) \underset{\begin{smallmatrix}
+    \text{Quasi-}\\
+    \text{isometic}
+\end{smallmatrix}}{\sim} \Gamma (G,X_2).
+\]</span></p>
+</div>
+<p>We can prove that most proportion of the elements in <span class="math inline">\(B_r (\mathrm{id})\)</span> are pseudo-Anosov.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<div id="theorem-54" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 54</strong> (Inhyeok Choi)</span></p>
+<p>Let <span class="math inline">\(S\)</span> be connected, oriented surface of finite type with complexity <span class="math inline">\(3g-3+p &gt; 0\)</span> where <span class="math inline">\(g\)</span> is the genus and <span class="math inline">\(p\)</span> is the number of punctures. Let <span class="math inline">\(X\)</span> be an arbitrary finite generating set for the mapping class group <span class="math inline">\(\MCG(S)\)</span>. Let <span class="math inline">\(B_r (\mathrm{id})\)</span> denote the closed ball of radius <span class="math inline">\(r\)</span> centered at the identity in the word-metric Cayley graph <span class="math inline">\(\Gamma (\MCG(S) , X)\)</span>, i.e., for each <span class="math inline">\(r &gt; 1\)</span>, <span class="math inline">\(B_r (\mathrm{id}) \subseteq \Gamma (\MCG(S) , X)\)</span>. As <span class="math inline">\(r \to \infty\)</span>, the proportion of mapping classes in <span class="math inline">\(B_r (\mathrm{id})\)</span> that are pseudo-Anosov approaches 1: <span class="math display">\[
+\lim_{r \to \infty} \frac{\# \left \{ f \in B_r (\mathrm{id}) \mid \text{$f$ is pseudo-Anosov} \right \}}{\# B_r (\mathrm{id})} = 1.
+\]</span></p>
+</div>
+<p>Actually, we have a stronger form of this theorem. The proportion of mapping classes that are not pseudo-Anosov (i.e., those that are periodic or reducible) decays exponentially fast as the radius <span class="math inline">\(r\)</span> increases.</p>
+<div id="theorem-55" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 55</strong> (Inhyeok Choi)</span></p>
+<p>Let <span class="math inline">\(S\)</span> be connected, oriented surface of finite type with complexity <span class="math inline">\(3g-3+p &gt; 0\)</span> where <span class="math inline">\(g\)</span> is the genus and <span class="math inline">\(p\)</span> is the number of punctures. Let <span class="math inline">\(X\)</span> be an arbitrary finite generating set for the mapping class group <span class="math inline">\(\MCG(S)\)</span>. Let <span class="math inline">\(B_r (\mathrm{id})\)</span> denote the closed ball of radius <span class="math inline">\(r\)</span> centered at the identity in the word-metric Cayley graph <span class="math inline">\(\Gamma (\MCG(S) , X)\)</span>, i.e., for each <span class="math inline">\(r &gt; 1\)</span>, <span class="math inline">\(B_r (\mathrm{id}) \subseteq \Gamma (\MCG(S) , X)\)</span>. There exists a constant <span class="math inline">\(c &gt; 0\)</span> (which depends on the choice of the generating set <span class="math inline">\(X\)</span>) such that for all <span class="math inline">\(r\)</span>, <span class="math display">\[
+\frac{\# \left \{ f \in B_r (\mathrm{id}) \mid \text{$f$ is not pseudo-Anosov} \right \}}{\# B_r (\mathrm{id})} \le e^{-cr}.
+\]</span></p>
+</div>
+<p><strong>THE END</strong></p>
+<div id="term-backlinks" class="term-backlinks">
+<p><strong>Defined here:</strong> <a href="../../../terms/cayley-graph.html" class="term-chip">Cayley graph</a>, <a href="../../../terms/deformation-retraction.html" class="term-chip">deformation retraction</a>, <a href="../../../terms/homotopy-equivalence.html" class="term-chip">homotopy equivalence</a>, <a href="../../../terms/homotopy-inverse.html" class="term-chip">homotopy inverse</a>, <a href="../../../terms/mapping-class-group.html" class="term-chip">mapping class group</a>, <a href="../../../terms/quasi-isometric.html" class="term-chip">quasi-isometric</a>, <a href="../../../terms/quasi-isometry.html" class="term-chip">quasi-isometry</a>, <a href="../../../terms/retraction.html" class="term-chip">retraction</a></p>
+<p><strong>Also used:</strong> <a href="../../../terms/covering-map.html" class="term-chip">covering map</a>, <a href="../../../terms/fundamental-group.html" class="term-chip">fundamental group</a>, <a href="../../../terms/homeomorphism.html" class="term-chip">homeomorphism</a>, <a href="../../../terms/homotopic.html" class="term-chip">homotopic</a>, <a href="../../../terms/lebesgue-number.html" class="term-chip">Lebesgue number</a>, <a href="../../../terms/path-connected.html" class="term-chip">path-connected</a>, <a href="../../../terms/semi-locally-simply-connected.html" class="term-chip">semi-locally simply connected</a>, <a href="../../../terms/simply-connected.html" class="term-chip">simply connected</a>, <a href="../../../terms/universal-covering.html" class="term-chip">universal covering</a></p>
+<p><a href="../../../graph/index.html">Open the term graph</a></p>
+</div>
+<div class="series-nav">
+<p><a href="../../../posts/topology/ch-8-introduction-to-covering-space-theory/index.html">← Chapter 8. Introduction to Covering Space Theory</a></p>
+<p><a href="../../../posts/topology/index.html">Contents</a></p>
+</div>
+
+
+</section>
+
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>Actually, the missing disk in <span class="math inline">\(A\)</span> and disk <span class="math inline">\(B\)</span> should not overlap with the genus of <span class="math inline">\(X\)</span>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Actually, the blue line should follow the red and blue lines.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Look for the paper <em>Counting pseudo-Anosovs as weakly contracting isometries</em> (arXiv:2408.00603) by Inhyeok Choi (KIAS).<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main> <!-- /main -->
+<!--
+  Term graph: hover links in posts.
+  Loads graph/terms.json (tools/build_term_graph.py) and turns the first
+  occurrence of each term in a post's prose into a link to its term page,
+  with a hover card showing the defining sentence. Math, headings, code,
+  existing links and the defining span itself are never touched.
+-->
+<script>
+(function () {
+  "use strict";
+
+  function siteRoot() {
+    var s = document.querySelector('script[src*="site_libs/"]');
+    if (!s) return null;
+    var src = s.getAttribute("src");
+    return new URL(src.slice(0, src.indexOf("site_libs/")), document.baseURI);
+  }
+
+  var SKIP = "h1,h2,h3,h4,h5,h6,a,code,pre,script,style,.math,mjx-container,summary," +
+             ".term-backlinks,.series-nav,.quarto-title,#title-block-header,.term-def,.callout-title," +
+             "nav,.sidebar,.toc-actions,figcaption,.figure-caption,.keywords";
+
+  function textNodes(root) {
+    var out = [];
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !/\S/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if (!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (walker.nextNode()) out.push(walker.currentNode);
+    return out;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function card(t, data, root) {
+    var page = data.pages.find(function (p) { return p.path === t.defined_in.page; });
+    var subj = data.subjects.find(function (s) { return s.id === t.subject; });
+    var defUrl = new URL(page.url + (t.defined_in.anchor ? "#" + t.defined_in.anchor : ""), root);
+    var h = '<div class="term-card">' +
+      '<div class="term-card-head"><span class="term-card-dot" style="background:' + subj.color + '"></span>' +
+      '<strong>' + escapeHtml(t.name.replace(/\$/g, "")) + '</strong> <span class="term-card-subject">' + escapeHtml(subj.name) + '</span></div>';
+    if (t.definition_html) h += '<div class="term-card-def">' + t.definition_html + '</div>';
+    h += '<div class="term-card-foot">Defined in <a href="' + defUrl + '">' + escapeHtml(page.title) + '</a>' +
+      ' · used in ' + t.uses.length + ' page' + (t.uses.length === 1 ? '' : 's') +
+      (t.bridge ? ' · <span class="term-card-bridge">bridge term</span>' : '') +
+      ' · <a href="' + new URL(t.url, root) + '">term page</a></div></div>';
+    return h;
+  }
+
+  function run(data, root) {
+    var here = new URL(location.href);
+    var rel = decodeURI(here.pathname).slice(decodeURI(root.pathname).length);
+    if (rel === "" || rel.endsWith("/")) rel += "index.html";
+    var page = data.pages.find(function (p) { return p.url === rel; });
+    if (!page || !page.terms.length) return;
+    var main = document.querySelector("main#quarto-document-content") || document.querySelector("main");
+    if (!main) return;
+    var byId = {};
+    data.terms.forEach(function (t) { byId[t.id] = t; });
+
+    page.terms.forEach(function (id) {
+      var t = byId[id];
+      if (!t || !t.patterns.length) return;
+      var rx = new RegExp("(?<![\\w-])(?:" + t.patterns.join("|") + ")(?![\\w-])", t.case_sensitive ? "" : "i");
+      var nodes = textNodes(main);
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        var m = rx.exec(n.nodeValue);
+        if (!m) continue;
+        var after = n.splitText(m.index);
+        after.splitText(m[0].length);
+        var a = document.createElement("a");
+        a.className = "term-link";
+        a.href = new URL(t.url, root);
+        a.dataset.term = t.id;
+        a.textContent = after.nodeValue;
+        after.parentNode.replaceChild(a, after);
+        break;
+      }
+    });
+
+    var links = main.querySelectorAll("a.term-link");
+    if (window.tippy) {
+      window.tippy(links, {
+        content: function (el) { return card(byId[el.dataset.term], data, root); },
+        allowHTML: true, interactive: true, maxWidth: 460, theme: "quarto term",
+        placement: "bottom-start", appendTo: document.body, delay: [250, 0],
+        onShow: function (inst) {
+          if (window.MathJax && MathJax.typesetPromise) {
+            setTimeout(function () { MathJax.typesetPromise([inst.popper]); }, 0);
+          }
+        }
+      });
+    } else {
+      links.forEach(function (el) { el.title = byId[el.dataset.term].name.replace(/\$/g, ""); });
+    }
+  }
+
+  function start() {
+    var root = siteRoot();
+    if (!root) return;
+    fetch(new URL("graph/terms.json", root))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) { if (data) run(data, root); })
+      .catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/rlaxoqls07\.github\.io\/physics-blog\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

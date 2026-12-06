@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Introduction, Topological Spaces, Product Topology, Order topology, Subspace topology, Closed Sets and Limit Points, Continuous Functions, Quotient Topology, and Topological Groups.">
+
+<title>Topological Spaces and Continuous Functions – Taebin’s Physics Notes</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-571acde573a3a9828925b70c56ca5ce3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-d71b2ead70a5e20ce98063c7c661c97d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-571acde573a3a9828925b70c56ca5ce3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<!--
+  MathJax 3 configuration, loaded before Quarto's own MathJax script.
+  - `physics` gives \dd, \vb, \qty, \pdv, \dv, \ev, \bra, \ket, ... as in the LaTeX `physics` package.
+  - Site-wide macros go in `tex.macros` below (keep them in sync with tools/tikz-preamble.tex).
+-->
+<script>
+window.MathJax = {
+  loader: { load: ['[tex]/physics', '[tex]/mathtools', '[tex]/cancel'] },
+  tex: {
+    packages: { '[+]': ['physics', 'mathtools', 'cancel'] },
+    tags: 'none',
+    macros: {
+      Ham: '\\mathcal{H}',
+      Lag: '\\mathcal{L}',
+      Mid: '\\,\\middle|\\,',
+      R: '\\mathbb{R}',
+      C: '\\mathbb{C}',
+      Z: '\\mathbb{Z}',
+      ISO: '\\operatorname{ISO}',
+      tr: '\\operatorname{tr}',
+      sgn: '\\operatorname{sgn}',
+      // Thermal and Statistical Physics notes
+      // inexact differential, drawn with MathJax's own fonts like \\mathchar'26\\mkern-12mu d
+      dbar: '{\\,\\rlap{\\raise{0.55ex}{\\mkern3.5mu\\scriptstyle -}}d}',
+      mbf: ['\\mathbf{#1}', 1],
+      bm: ['\\boldsymbol{#1}', 1],
+      Tr: '\\operatorname{Tr}',
+      // Topology notes (macros of their preamble.tex)
+      N: '\\mathbb{N}',
+      Q: '\\mathbb{Q}',
+      O: '\\emptyset',
+      Top: '\\mathcal{T}',
+      Bas: '\\mathcal{B}',
+      Phomo: '\\simeq_p',
+      Homeo: '\\operatorname{Homeo}',
+      MCG: '\\operatorname{MCG}',
+      deck: '\\operatorname{Deck}',
+      Aut: '\\operatorname{Aut}',
+      Inn: '\\operatorname{Inn}',
+      Out: '\\operatorname{Out}',
+      SL: '\\operatorname{SL}',
+      Ker: '\\operatorname{ker}',
+      im: '\\operatorname{Im}',
+      notimplies: '\\nRightarrow'
+    }
+  }
+};
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../../styles.css">
+<meta property="og:title" content="Topological Spaces and Continuous Functions – Taebin’s Physics Notes">
+<meta property="og:description" content="Introduction, Topological Spaces, Product Topology, Order topology, Subspace topology, Closed Sets and Limit Points, Continuous Functions, Quotient Topology, and Topological Groups.">
+<meta property="og:image" content="https://rlaxoqls07.github.io/physics-blog/posts/topology/ch-1-topological-spaces-and-continuous-functions/figures/figure-1.svg">
+<meta property="og:site_name" content="Taebin’s Physics Notes">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Taebin’s Physics Notes</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../posts/thermal-statistical/index.html"> 
+<span class="menu-text">Thermal &amp; Statistical Physics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../posts/topology/index.html"> 
+<span class="menu-text">Topology</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../graph/index.html"> 
+<span class="menu-text">Term Graph</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../terms/index.html"> 
+<span class="menu-text">Glossary</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/rlaxoqls07/physics-blog"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../../index.xml"> <i class="bi bi-rss" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#sec-1-1-introduction" id="toc-sec-1-1-introduction" class="nav-link active" data-scroll-target="#sec-1-1-introduction">1.1 Introduction</a></li>
+  <li><a href="#sec-1-2-topological-spaces" id="toc-sec-1-2-topological-spaces" class="nav-link" data-scroll-target="#sec-1-2-topological-spaces">1.2 Topological Spaces</a></li>
+  <li><a href="#sec-1-3-product-topology" id="toc-sec-1-3-product-topology" class="nav-link" data-scroll-target="#sec-1-3-product-topology">1.3 Product Topology</a></li>
+  <li><a href="#sec-1-4-order-topology" id="toc-sec-1-4-order-topology" class="nav-link" data-scroll-target="#sec-1-4-order-topology">1.4 Order topology</a></li>
+  <li><a href="#sec-1-5-subspace-topology" id="toc-sec-1-5-subspace-topology" class="nav-link" data-scroll-target="#sec-1-5-subspace-topology">1.5 Subspace topology</a></li>
+  <li><a href="#sec-1-6-closed-sets-and-limit-points" id="toc-sec-1-6-closed-sets-and-limit-points" class="nav-link" data-scroll-target="#sec-1-6-closed-sets-and-limit-points">1.6 Closed Sets and Limit Points</a></li>
+  <li><a href="#sec-1-7-continuous-functions" id="toc-sec-1-7-continuous-functions" class="nav-link" data-scroll-target="#sec-1-7-continuous-functions">1.7 Continuous Functions</a></li>
+  <li><a href="#sec-1-8-quotient-topology" id="toc-sec-1-8-quotient-topology" class="nav-link" data-scroll-target="#sec-1-8-quotient-topology">1.8 Quotient Topology</a></li>
+  <li><a href="#sec-1-9-topological-groups" id="toc-sec-1-9-topological-groups" class="nav-link" data-scroll-target="#sec-1-9-topological-groups">1.9 Topological Groups</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Topological Spaces and Continuous Functions</h1>
+<p class="subtitle lead">Topology · Chapter 1</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">Topology</div>
+    <div class="quarto-category">Lecture Notes</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Introduction, Topological Spaces, Product Topology, Order topology, Subspace topology, Closed Sets and Limit Points, Continuous Functions, Quotient Topology, and Topological Groups.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- Generated by tools/convert_topology.py from the LaTeX notes; edit the source and re-run. -->
+<div class="lecture-mark">
+<p>Lecture 1 · 3 Mar 2026 · Introduction, Topology, Basis</p>
+</div>
+<section id="sec-1-1-introduction" class="level2">
+<h2 class="anchored" data-anchor-id="sec-1-1-introduction">1.1 Introduction</h2>
+<p>Mathematics is about classification. In topology, we study classification of space, i.e., a set with a “shape”, up to homeomorphisms.</p>
+</section>
+<section id="sec-1-2-topological-spaces" class="level2">
+<h2 class="anchored" data-anchor-id="sec-1-2-topological-spaces">1.2 Topological Spaces</h2>
+<div id="definition-1" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 1</strong> (Real line)</span></p>
+<p>The <strong>real line</strong> <span class="math inline">\(\R\)</span> is a set of all real numbers.</p>
+</div>
+<div id="definition-2" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 2</strong> (Topology)</span></p>
+<p>Let <span class="math inline">\(X\)</span> be a set. A <strong>topology</strong> <span class="math inline">\(\Top\)</span> on <span class="math inline">\(X\)</span> is a collection of subsets of <span class="math inline">\(X\)</span> such that</p>
+<ol type="1">
+<li><span class="math inline">\(\phi , \, X \in \Top\)</span>,</li>
+<li>union of arbitrary subcollection of <span class="math inline">\(\Top\)</span> is in <span class="math inline">\(\Top\)</span>,</li>
+<li>intersection of finite subcollection of <span class="math inline">\(\Top\)</span> is in <span class="math inline">\(\Top\)</span>.</li>
+</ol>
+</div>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>Consider <span class="math inline">\(X = \{a , \, b , \, c\}\)</span>. <span class="math display">\[
+\begin{aligned}
+  \mathcal{T}_1 &amp;= \{\phi , \, X\}\\
+  \mathcal{T}_2 &amp;= \{\phi , \, X , \, \{a\}\}\\
+  \mathcal{T}_3 &amp;= \{\phi , \, X , \, \{a\} , \, \{b, \, c\}\}
+\end{aligned}
+\]</span> are topologies on <span class="math inline">\(X\)</span>. <span class="math display">\[
+\mathcal{T}_4 = \{ \phi , \, X , \, \{a\} , \, \{b\} \}
+\]</span> is not a topology on <span class="math inline">\(X\)</span> because it does not satisfy condition 2.</p>
+</div>
+<div id="definition-3" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 3</strong> (Maximal, trivial topology)</span></p>
+<ol type="1">
+<li>A <span id="term-maximal-topology" class="term-def"><strong>maximal topology</strong></span> is a set of all subsets of <span class="math inline">\(X\)</span>.</li>
+<li>A <span id="term-trivial-topology" class="term-def"><strong>trivial topology</strong></span> is a set with only <span class="math inline">\(\phi\)</span> and <span class="math inline">\(X\)</span>.</li>
+</ol>
+</div>
+<div id="definition-4" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 4</strong> (Open, closed set)</span></p>
+<p>We say an element in <span class="math inline">\(\mathcal{T}\)</span> is an <span id="term-open-set" class="term-def"><strong>open set</strong></span> in <span class="math inline">\((X , \, \mathcal{T})\)</span>. The complement of an open set is called a <span id="term-closed-set" class="term-def"><strong>closed set</strong></span>.</p>
+</div>
+<div id="definition-5" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 5</strong> (Basis)</span></p>
+<p>A <span id="term-basis" class="term-def"><strong>basis</strong></span> <span class="math inline">\(\mathcal{B}\)</span> is a collection of subsets of <span class="math inline">\(X\)</span> such that</p>
+<ol type="1">
+<li>for any <span class="math inline">\(x\in X\)</span>, there exists <span class="math inline">\(B \in \mathcal{B}\)</span> such that <span class="math inline">\(x \in B\)</span>,</li>
+<li>if <span class="math inline">\(x \in B_1 \cap B_2\)</span> for some <span class="math inline">\(B_1 , \, B_2 \in \mathcal{B}\)</span>, then there exists <span class="math inline">\(B_3 \in \mathcal{B}\)</span> such that <span class="math inline">\(x \in B_3 \subseteq B_1 \cap B_2\)</span>.</li>
+</ol>
+</div>
+<div id="definition-6" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 6</strong> (Topology generated by basis)</span></p>
+<p>Let <span class="math inline">\(\mathcal{B}\)</span> be a basis on <span class="math inline">\(X\)</span>, and let <span class="math inline">\(\mathcal{T}\)</span> be the collection of all subsets <span class="math inline">\(U \subseteq X\)</span> such that for all <span class="math inline">\(x \in U\)</span>, there exists <span class="math inline">\(B \in \mathcal{B}\)</span> such that <span class="math inline">\(x\in B \subset U\)</span>. Then, <span class="math inline">\(\mathcal{T}\)</span> is a topology on <span class="math inline">\(X\)</span>, called the <span id="term-topology-generated-by-a-basis" class="term-def"><strong>topology generated by a basis</strong></span> <span class="math inline">\(\mathcal{B}\)</span>.</p>
+</div>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>For <span class="math inline">\(\R\)</span>, the set of open intervals form a basis.</p>
+</div>
+<p>We can also find a basis from a topology <span class="math inline">\(\mathcal{T}\)</span>. But this might not be unique. For example, take <span class="math inline">\(\R^2\)</span>. Also, take two bases</p>
+<ol type="1">
+<li><p><span class="math inline">\(\mathcal{B} = \text{a collection of the sets of the form}\)</span> <span class="math display">\[
+\left \{x \in \R^2 \, \vert \, d (p, x) &lt;r \;\text{for some} \; p \in \R^2 , \; r &gt;0 \right \}.
+\]</span></p></li>
+<li><p><span class="math inline">\(\mathcal{B}' = \text{a collection of all open rectangles}\)</span>.</p></li>
+</ol>
+<div id="definition-7" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 7</strong> (Finer, Coarser)</span></p>
+<p>Let <span class="math inline">\(\mathcal{T}\)</span>, <span class="math inline">\(\mathcal{T}'\)</span> be topologies on <span class="math inline">\(X\)</span>. If <span class="math inline">\(\mathcal{T} \subset \mathcal{T}'\)</span>, we say that <span class="math inline">\(\mathcal{T}'\)</span> is <strong>finer</strong>, or <span class="math inline">\(\Top\)</span> is <strong>coarser</strong>.</p>
+</div>
+<p>How can we give a shape on a set <span class="math inline">\(X\)</span> when we are given a topology? Giving a shape is determining whether two points are nearby or not. So usually, we need a metric <span class="math inline">\(d\)</span>. But, in topology, many subsets do not have a notion of metric. So, we say that two points are in a neighborhood if they are in the same open set. We’ll learn about this more precisely later.</p>
+<div class="lecture-mark">
+<p>Lecture 2 · 3 Mar 2026 · Product, order, subspace topology</p>
+</div>
+<div id="lemma-1" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Lemma 1</strong></span></p>
+<p>Let <span class="math inline">\(X\)</span> be a set, and let <span class="math inline">\(\Bas\)</span> be a basis for a topology <span class="math inline">\(\Top\)</span> on <span class="math inline">\(X\)</span>. Then <span class="math inline">\(\Top\)</span> equals the collection of all unions of elements of <span class="math inline">\(\Bas\)</span>.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>By definition of a topology generated by a basis, <span class="math inline">\(\Bas \subseteq \Top_\Bas\)</span>. Denote the collection of all unions of elements of <span class="math inline">\(\Bas\)</span> as <span class="math inline">\(\Top'\)</span>. Then, <span class="math inline">\(\Top' \subseteq \Top_\Bas\)</span>. But, we also want <span class="math inline">\(\Top_\Bas \subseteq \Top'\)</span>. Let <span class="math inline">\(U \in \Top_\Bas\)</span>. Then, for each <span class="math inline">\(x \in U\)</span>, there exists <span class="math inline">\(B_x \in \Bas\)</span> such that <span class="math inline">\(x \in B_x \subseteq U\)</span>. Thus, <span class="math display">\[
+U = \bigcup_{x \in U} B_x \in \Top',
+\]</span> which ends the proof.</p>
+</div></details>
+<div class="thm-box tb-remark">
+<p><span class="thm-head"><strong>Remark</strong></span></p>
+<p>We call the topology on <span class="math inline">\(\R\)</span> generated by <span class="math inline">\(\Bas = \left \{ \text{open intervals} \right \}\)</span> the <span id="term-standard-topology" class="term-def"><strong>standard topology</strong></span> on <span class="math inline">\(\R\)</span>.</p>
+</div>
+<div id="lemma-2" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Lemma 2</strong></span></p>
+<p>Let <span class="math inline">\(X\)</span> be a topological space with topology <span class="math inline">\(\Top\)</span>; let <span class="math inline">\(\mathcal{C}\)</span> be the collection of subsets of <span class="math inline">\(X\)</span>. Suppose that for each <span class="math inline">\(U \in \Top\)</span> and each <span class="math inline">\(x \in U\)</span>, there exists <span class="math inline">\(C \in \mathcal{C}\)</span> such that <span class="math inline">\(x \in C \subseteq U\)</span>. Then, <span class="math inline">\(\mathcal{C}\)</span> is a basis for <span class="math inline">\(\Top\)</span>.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>To show that <span class="math inline">\(\mathcal{C}\)</span> is a basis, we need to check the two conditions. The first condition is easy from the hypothesis. Since <span class="math inline">\(X\)</span> itself is an open set, there is an element <span class="math inline">\(C \in \mathcal{C}\)</span> such that <span class="math inline">\(x \in C \subset X\)</span>. To check the second condition, let <span class="math inline">\(x\in C_1 \cap C_2\)</span> for <span class="math inline">\(C_1 , \, C_2 \in \mathcal{C}\)</span>. Since <span class="math inline">\(C_1 \cap C_2\)</span> is open, by the hypothesis, there is an element <span class="math inline">\(C_3\)</span> in <span class="math inline">\(\mathcal{C}\)</span> such that <span class="math inline">\(x\in C_3 \subset C_1 \cap C_2\)</span>. So, <span class="math inline">\(\mathcal{C}\)</span> satisfies the conditions for a basis. Now we need to show that the topology generated by <span class="math inline">\(\mathcal{C}\)</span>, which we denote as <span class="math inline">\(\Top'\)</span>, equals the topology <span class="math inline">\(\Top\)</span>. If <span class="math inline">\(U \in \Top\)</span> and <span class="math inline">\(x \in U\)</span>, the hypothesis guarantees there is an element <span class="math inline">\(C \in \mathcal{C}\)</span> such that <span class="math inline">\(x \in C \subseteq U\)</span>. Since <span class="math inline">\(U\)</span> can be formed by the union of all such basis elements <span class="math inline">\(C\)</span>, it follows that <span class="math inline">\(U \in \Top'\)</span>.</p>
+<p>Conversely, if <span class="math inline">\(W \in \Top'\)</span>, then <span class="math inline">\(W\)</span> equals a union of elements of <span class="math inline">\(\mathcal{C}\)</span> by the previous lemma. Since each element of <span class="math inline">\(\mathcal{C}\)</span> belongs to <span class="math inline">\(\Top\)</span>, and arbitrary unions of open sets remain open in a topology, <span class="math inline">\(W\)</span> must also belong to <span class="math inline">\(\Top\)</span>. Therefore, <span class="math inline">\(\Top = \Top'\)</span>.</p>
+</div></details>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>Let <span class="math inline">\(\Bas = \left \{ \text{open intervals}\right \}\)</span> and <span class="math inline">\(\Bas' = \left \{ [ a, \, b) \mid a&lt;b \in \R \right \}\)</span>. Can we compare <span class="math inline">\(\Top_\Bas\)</span> and <span class="math inline">\(\Top_{\Bas '}\)</span>? Take <span class="math display">\[
+(a,\, b) = \bigcup_{n \ge N} \left [ a + \frac{1}{n} , \, b \right ) \subseteq \Top_{\Bas '}.
+\]</span> Then, <span class="math inline">\(\Top_\Bas \subseteq \Top_{\Bas'}\)</span>. To show that <span class="math inline">\(\Top_{\Bas '}\)</span> is strictly finer than <span class="math inline">\(\Top_\Bas\)</span>, we just need to show that <span class="math inline">\(\Bas' \nsubseteq \Top_\Bas\)</span>. Take a basis element <span class="math inline">\([a,b)\)</span> in <span class="math inline">\(\Bas'\)</span>. The point <span class="math inline">\(a\)</span> belongs to this set. If <span class="math inline">\([a,b)\)</span> were open in the standard topology <span class="math inline">\(\Top_\Bas\)</span>, there would have to exist a standard open interval <span class="math inline">\((c,d)\)</span> such that <span class="math inline">\(a\in (c,d) \subseteq [a,b)\)</span>. However, any open interval <span class="math inline">\((c,d)\)</span> containing <span class="math inline">\(a\)</span> must contain points strictly less than <span class="math inline">\(a\)</span>. These points are not in <span class="math inline">\([a,b)\)</span>, so <span class="math inline">\((c,d) \nsubseteq [a,b)\)</span>. Therefore, <span class="math inline">\([a,b) \notin \Top_\Bas\)</span>.</p>
+</div>
+</section>
+<section id="sec-1-3-product-topology" class="level2">
+<h2 class="anchored" data-anchor-id="sec-1-3-product-topology">1.3 Product Topology</h2>
+<div id="definition-8" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 8</strong> (Product topology)</span></p>
+<p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be topological spaces. The <span id="term-product-topology" class="term-def"><strong>product topology</strong></span> on <span class="math inline">\(X \times Y\)</span> is the topology having as basis the collection <span class="math inline">\(\Bas\)</span> of all sets of the form <span class="math inline">\(U \times V\)</span> where <span class="math inline">\(U\)</span> and <span class="math inline">\(V\)</span> are open subsets of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> respectively.</p>
+</div>
+<div id="theorem-1" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 1</strong></span></p>
+<p>Let <span class="math inline">\(\Bas\)</span> and <span class="math inline">\(\mathcal{C}\)</span> be bases for the topology of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> respectively. Then, the collection <span class="math display">\[
+\mathcal{D} = \left \{B \times C \mid B \in \Bas , \; C \in \mathcal{C} \right \}
+\]</span> is a basis for the topology of <span class="math inline">\(X \times Y\)</span>.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>We just apply <a href="#lemma-2">Lemma 2</a>. Given <span class="math inline">\(W \subseteq X \times Y\)</span> and a point <span class="math inline">\(x \times y \in W\)</span>, there is a basis element <span class="math inline">\(U \times V\)</span> such that <span class="math inline">\(x \times y \in U \times V \subset W\)</span>. Because <span class="math inline">\(\Bas\)</span> and <span class="math inline">\(\mathcal{C}\)</span> are bases for <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> respectively, we can choose <span class="math inline">\(B \in \Bas\)</span> and <span class="math inline">\(C \in \mathcal{C}\)</span> such that <span class="math inline">\(x \in B \subset U\)</span> and <span class="math inline">\(y \in C \subset V\)</span>. Then, <span class="math inline">\(x \times y \in B \times C \subset W\)</span>. Thus, the collection <span class="math inline">\(\mathcal{D}\)</span> is a basis for <span class="math inline">\(X \times Y\)</span>.</p>
+</div></details>
+<div id="definition-9" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 9</strong> (Subbasis)</span></p>
+<p>A <span id="term-subbasis" class="term-def"><strong>subbasis</strong></span> <span class="math inline">\(\mathcal{S}\)</span> for a topology on <span class="math inline">\(X\)</span> is a collection of subsets of <span class="math inline">\(X\)</span> such that for all <span class="math inline">\(x \in X\)</span>, there exists <span class="math inline">\(S \in \mathcal{S}\)</span> such that <span class="math inline">\(x \in S\)</span>.</p>
+</div>
+<p>The topology <span class="math inline">\(T_{\mathcal{S}}\)</span> generated by the subbasis <span class="math inline">\(\mathcal{S}\)</span> is the collection of all unions of finite intersections of element of <span class="math inline">\(\mathcal{S}\)</span>.</p>
+<p><strong>Question.</strong> Let <span class="math inline">\(\Bas_{\mathcal{S}}\)</span> as all finite intersection of elements in <span class="math inline">\(\mathcal{S}\)</span>. Check that <span class="math inline">\(\Bas_{\mathcal{S}}\)</span> is a basis.</p>
+<p><strong>Question.</strong> Can we always find a subbasis from a basis that recovers the topology generated by the original basis?<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<div id="definition-10" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 10</strong> (Projection map)</span></p>
+<p>Let <span class="math inline">\(J\)</span> be an arbitrary index set; let <span class="math inline">\(X_\alpha\)</span> be topological spaces; let <span class="math inline">\(X = \prod_{\alpha \in J} X_\alpha\)</span>. The <strong>projection map</strong> <span class="math inline">\(\pi_\alpha\)</span> is a map from <span class="math inline">\(X\)</span> to <span class="math inline">\(X_\alpha\)</span>. <span class="math display">\[
+\pi_\alpha : X \to X_\alpha , \quad (x_\alpha)_{\alpha \in J} \mapsto x_\alpha
+\]</span></p>
+</div>
+<p>We can set a subbasis for the product topology on <span class="math inline">\(X\)</span>. <span class="math display">\[
+\mathcal{S} = \left \{ \pi_\alpha ^{-1} (U) \mid \text{$U$ is open in $X_\alpha$ for some $\alpha \in J$} \right \}
+\]</span> This may not be a basis when <span class="math inline">\(J\)</span> is an infinite index set, but this is always a subbasis.</p>
+<p>The product topology <span class="math inline">\(\Top\)</span> on <span class="math inline">\(X\)</span> is defined to be the topology generated by <span class="math inline">\(\mathcal{S}\)</span>. The basis <span class="math inline">\(\Bas\)</span> is defined as the following. <span class="math display">\[
+\Bas_\mathcal{S} = \left \{ \prod_{\alpha \in J} U_\alpha \mid \text{$U_\alpha$ is open in $X_\alpha$ where $U_\alpha = X_\alpha$ for all but finitely many $\alpha \in J$} \right \}
+\]</span></p>
+<div id="definition-11" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 11</strong> (Box topology)</span></p>
+<p>Box topology is defined by the following basis. <span class="math display">\[
+\Bas_\mathcal{S} = \left \{ \prod_{\alpha \in J} U_\alpha \mid \text{$U_\alpha$ is open in $X_\alpha$} \right \}
+\]</span></p>
+</div>
+<p>Box topology is always finer than the product topology. The two coincide when <span class="math inline">\(J\)</span> is finite, and the box topology is strictly finer when <span class="math inline">\(J\)</span> is infinite (and infinitely many <span class="math inline">\(X_\alpha\)</span> are not indiscrete).</p>
+</section>
+<section id="sec-1-4-order-topology" class="level2">
+<h2 class="anchored" data-anchor-id="sec-1-4-order-topology">1.4 Order topology</h2>
+<div id="definition-12" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 12</strong> (Order)</span></p>
+<p>For a given <strong>order</strong> <span class="math inline">\(&lt;\)</span> on <span class="math inline">\(X\)</span>,</p>
+<ol type="1">
+<li>for any <span class="math inline">\(a, b \in X\)</span>, exactly one of the following holds: <span class="math display">\[
+a&lt;b , \quad b&lt;a , \quad \text{or} \quad a=b;
+\]</span></li>
+<li>for any <span class="math inline">\(a,b,c \in X\)</span>, if <span class="math inline">\(a&lt;b\)</span> and <span class="math inline">\(b&lt;c\)</span>, then <span class="math inline">\(a&lt;c\)</span>.</li>
+</ol>
+</div>
+<div id="definition-13" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 13</strong> (Order topology)</span></p>
+<p>Let <span class="math inline">\(X\)</span> be a set with order. Let <span class="math inline">\(\Bas\)</span> be the collection of all sets of the following types.</p>
+<ol type="1">
+<li>All open intervals <span class="math inline">\((a,b)\)</span> in <span class="math inline">\(X\)</span>.</li>
+<li>All intervals of the form <span class="math inline">\([a_0 , b]\)</span> where <span class="math inline">\(a_0\)</span> is the smallest element of <span class="math inline">\(X\)</span> if any.</li>
+<li>All intervals of the form <span class="math inline">\((a , b_0]\)</span> where <span class="math inline">\(b_0\)</span> is the biggest element of <span class="math inline">\(X\)</span> if any.</li>
+</ol>
+<p>The <span id="term-order-topology" class="term-def"><strong>order topology</strong></span> is a topology generated by the basis <span class="math inline">\(\Bas\)</span> above.</p>
+</div>
+<div id="definition-14" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 14</strong> (Ray)</span></p>
+<p>If <span class="math inline">\(X\)</span> is an ordered set, and <span class="math inline">\(a\)</span> is an element of <span class="math inline">\(X\)</span>, there are four subsets of <span class="math inline">\(X\)</span> that are called <strong>rays</strong> determined by <span class="math inline">\(a\)</span>.</p>
+<ol type="1">
+<li><span class="math inline">\((a, +\infty) = \left \{x \mid x&gt;a \right \}\)</span></li>
+<li><span class="math inline">\((-\infty , a) = \left \{x \mid x&lt;a \right \}\)</span></li>
+<li><span class="math inline">\([a , +\infty) = \left \{x \mid x \ge a \right \}\)</span></li>
+<li><span class="math inline">\((-\infty , a ] = \left \{x \mid x \le a \right \}\)</span></li>
+</ol>
+<p>Sets of the first two types are called <span id="term-open-rays" class="term-def"><strong>open rays</strong></span>, and sets of the last two types are called <span id="term-closed-rays" class="term-def"><strong>closed rays</strong></span>.</p>
+</div>
+<div class="thm-box tb-remark">
+<p><span class="thm-head"><strong>Remark</strong></span></p>
+<p>The set of open rays form a subbasis for an order topology.</p>
+</div>
+</section>
+<section id="sec-1-5-subspace-topology" class="level2">
+<h2 class="anchored" data-anchor-id="sec-1-5-subspace-topology">1.5 Subspace topology</h2>
+<div id="definition-15" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 15</strong> (Subspace topology)</span></p>
+<p>Let <span class="math inline">\((X,\Top)\)</span> be a topological space, and let <span class="math inline">\(Y\)</span> be a subset of <span class="math inline">\(X\)</span>. The collection <span class="math display">\[
+\Top_Y = \left \{Y \cap U \mid U \in \Top \right \}
+\]</span> is a topology on <span class="math inline">\(Y\)</span>, called the <span id="term-subspace-topology" class="term-def"><strong>subspace topology</strong></span>. With this topology, <span class="math inline">\(Y\)</span> is called a <strong>subspace</strong> of <span class="math inline">\(X\)</span>.</p>
+</div>
+<div id="lemma-3" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Lemma 3</strong></span></p>
+<p>If <span class="math inline">\(\Bas\)</span> is a basis for the topology of <span class="math inline">\(X\)</span>, then the collection <span class="math display">\[
+\Bas_Y = \left \{B \cap Y \mid B \in \Bas \right \}
+\]</span> is a basis for the subspace topology on <span class="math inline">\(Y\)</span>.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>Given <span class="math inline">\(U\)</span> open in <span class="math inline">\(X\)</span>, and <span class="math inline">\(y\in U \cap Y\)</span>, we can choose an element <span class="math inline">\(B\)</span> of <span class="math inline">\(\Bas\)</span> such that <span class="math inline">\(y \in B \subset U\)</span>. Then, <span class="math inline">\(y \in B \cap Y \subset U \cap Y\)</span>. It follows from <a href="#lemma-2">Lemma 2</a> that <span class="math inline">\(\Bas_Y\)</span> is a basis for the subspace topology on <span class="math inline">\(Y\)</span>.</p>
+</div></details>
+<div id="lemma-4" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Lemma 4</strong></span></p>
+<p>Let <span class="math inline">\(Y\)</span> be a subspace of <span class="math inline">\(X\)</span>. If <span class="math inline">\(U\)</span> is open in <span class="math inline">\(Y\)</span>, and <span class="math inline">\(Y\)</span> is open in <span class="math inline">\(X\)</span>, then <span class="math inline">\(U\)</span> is open in <span class="math inline">\(X\)</span>.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>Since <span class="math inline">\(U\)</span> is open in <span class="math inline">\(Y\)</span>, <span class="math inline">\(U = Y \cap V\)</span> for some set <span class="math inline">\(V\)</span> open in <span class="math inline">\(X\)</span>. Since <span class="math inline">\(Y\)</span> and <span class="math inline">\(V\)</span> are both open in <span class="math inline">\(X\)</span>, so is <span class="math inline">\(Y \cap V\)</span>.</p>
+</div></details>
+<div id="lemma-5" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Lemma 5</strong></span></p>
+<p>If <span class="math inline">\(A\)</span> is a subspace of <span class="math inline">\(X\)</span> and <span class="math inline">\(B\)</span> is a subspace of <span class="math inline">\(Y\)</span>, then the product topology on <span class="math inline">\(A \times B\)</span> is the same as the topology <span class="math inline">\(A \times B\)</span> inherits as a subspace of <span class="math inline">\(X \times Y\)</span>.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>The set <span class="math inline">\(U \times V\)</span> is a basis element for <span class="math inline">\(X \times Y\)</span>, where <span class="math inline">\(U\)</span> is open in <span class="math inline">\(X\)</span>, and <span class="math inline">\(V\)</span> is open in <span class="math inline">\(Y\)</span>. Then, <span class="math inline">\((U \times V) \cap (A \times B)\)</span> is the general basis element for the subspace topology on <span class="math inline">\(A \times B\)</span>. We have <span class="math inline">\((U \times V) \cap (A \times B) = (U \cap A) \times (V \cap B)\)</span>. Since <span class="math inline">\(U \cap A\)</span> and <span class="math inline">\(V \cap B\)</span> are open sets for the subspace topologies on <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, respectively, the set <span class="math inline">\((U \cap A) \times (V \cap B)\)</span> is the basis element for the product topology on <span class="math inline">\(A \times B\)</span>. Since the basies for subspace topology on <span class="math inline">\(A \times B\)</span> and the product topology on <span class="math inline">\(A \times B\)</span> are the same, the topologies are the same.</p>
+</div></details>
+<div class="lecture-mark">
+<p>Lecture 3 · 10 Mar 2026 · Limit point, Continuous function</p>
+</div>
+</section>
+<section id="sec-1-6-closed-sets-and-limit-points" class="level2">
+<h2 class="anchored" data-anchor-id="sec-1-6-closed-sets-and-limit-points">1.6 Closed Sets and Limit Points</h2>
+<p>Now we can introduce some basic concepts associated with topological spaces.</p>
+<div id="definition-16" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 16</strong> (Interior, closure)</span></p>
+<p>Let <span class="math inline">\(A\)</span> be a subset of a space <span class="math inline">\(X\)</span>. The <span id="term-interior" class="term-def"><strong>interior</strong></span> of <span class="math inline">\(A\)</span> is the largest open set contained in <span class="math inline">\(A\)</span>. The <span id="term-closure" class="term-def"><strong>closure</strong></span> of <span class="math inline">\(A\)</span> is the smallest closed set containing <span class="math inline">\(A\)</span>. The interior of <span class="math inline">\(A\)</span> is denoted as <span class="math inline">\(\overset{\circ}{A}\)</span>, and the closure of <span class="math inline">\(A\)</span> is denoted as <span class="math inline">\(\overline{A}\)</span>.</p>
+</div>
+<p>The interior of <span class="math inline">\(A\)</span> is the union of all open sets contained in <span class="math inline">\(A\)</span>. The closure of <span class="math inline">\(A\)</span> is the intersection of all closed sets containing <span class="math inline">\(A\)</span>.</p>
+<div id="theorem-2" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 2</strong></span></p>
+<p>Let <span class="math inline">\(Y\)</span> be a subspace of <span class="math inline">\(X\)</span>, let <span class="math inline">\(A\)</span> be a subset of <span class="math inline">\(Y\)</span>. Denote <span class="math inline">\(\overline{A}\)</span> as the closure of <span class="math inline">\(A\)</span> in <span class="math inline">\(X\)</span>. Then the closure of <span class="math inline">\(A\)</span> in <span class="math inline">\(Y\)</span> equals <span class="math inline">\(\overline{A} \cap Y\)</span>.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>Let <span class="math inline">\(B\)</span> be a closure of <span class="math inline">\(A\)</span> in <span class="math inline">\(Y\)</span>. There exists a closed subset <span class="math inline">\(C\)</span> in <span class="math inline">\(X\)</span> such that <span class="math inline">\(B = C \cap Y\)</span>. Then, <span class="math inline">\(C\)</span> is a closed set of <span class="math inline">\(X\)</span> containing <span class="math inline">\(A\)</span>; because <span class="math inline">\(\overline{A}\)</span> is the intersection of all closed sets. Thus, we get that <span class="math inline">\(\overline{A} \subset C\)</span>. Then, <span class="math inline">\(\overline{A} \cap Y \subseteq C \cap Y = B\)</span>. Now we prove the other direction. Since <span class="math inline">\(\overline{A}\)</span> is closed in <span class="math inline">\(X\)</span>, <span class="math inline">\(\overline{A}\cap Y\)</span> is also closed in <span class="math inline">\(Y\)</span>. Since <span class="math inline">\(\overline{A} \cap Y\)</span> containes <span class="math inline">\(A\)</span>, we have <span class="math inline">\(B \subset \overline{A} \cap Y\)</span>.</p>
+</div></details>
+<p><strong>Convention.</strong> Let <span class="math inline">\(A, B \subseteq X\)</span>. <span class="math inline">\(A\)</span> <strong>intersects</strong> <span class="math inline">\(B\)</span> if <span class="math inline">\(A \cap B \ne \emptyset\)</span>. An open set <span class="math inline">\(U\)</span> containing <span class="math inline">\(x \in X\)</span> is called a <span id="term-neighborhood" class="term-def"><strong>neighborhood</strong></span> of <span class="math inline">\(x\)</span> in <span class="math inline">\(X\)</span>.</p>
+<div id="theorem-3" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 3</strong></span></p>
+<p>Let <span class="math inline">\(A\)</span> be a subset of the topological space <span class="math inline">\(X\)</span>.</p>
+<ol type="1">
+<li><p><span class="math inline">\(x \in \overline{A}\)</span> if and only if every neighborhood of <span class="math inline">\(x\)</span> intersects <span class="math inline">\(A\)</span>.</p></li>
+<li><p><span class="math inline">\(x \in \overline{A}\)</span> if and only if every basis element containing <span class="math inline">\(x\)</span> intersects <span class="math inline">\(A\)</span>.</p></li>
+</ol>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p><span class="math inline">\(\;\)</span></p>
+<ol type="1">
+<li>We prove the contrapositive, i.e., <span class="math display">\[
+\text{$x \notin \overline{A}$ $\Leftrightarrow$ $\exists$ open set $U$ containing $x$ that does not intersect $A$.}
+\]</span> If <span class="math inline">\(x \notin \overline{A}\)</span>, the set <span class="math inline">\(U = X \setminus \overline{A}\)</span> is an open set containing <span class="math inline">\(x\)</span> that does not intersect <span class="math inline">\(A\)</span>. Conversely, if there exists an open set <span class="math inline">\(U\)</span> containing <span class="math inline">\(x\)</span> that does not intersect <span class="math inline">\(A\)</span>, then <span class="math inline">\(X \setminus U\)</span> is a closed set containing <span class="math inline">\(A\)</span>. By definition of the closure <span class="math inline">\(\overline{A}\)</span>, the set <span class="math inline">\(X \setminus U\)</span> must contain <span class="math inline">\(\overline{A}\)</span>, therefore, <span class="math inline">\(x \notin \overline{A}\)</span>.</li>
+<li>If every open set containing <span class="math inline">\(x\)</span> intersects <span class="math inline">\(A\)</span>, so does every basis element <span class="math inline">\(B\)</span> containing <span class="math inline">\(x\)</span>, because <span class="math inline">\(B\)</span> is an open set. Conversely, if every basis element containing <span class="math inline">\(x\)</span> intersects <span class="math inline">\(A\)</span>, so does every open set <span class="math inline">\(U\)</span> containing <span class="math inline">\(x\)</span>, because <span class="math inline">\(U\)</span> contains a basis element that contains <span class="math inline">\(x\)</span>.</li>
+</ol>
+</div></details>
+<div id="definition-17" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 17</strong> (Limit point)</span></p>
+<p>Let <span class="math inline">\(A\)</span> be a subset of <span class="math inline">\(X\)</span>. A point <span class="math inline">\(x \in X\)</span> is called a <span id="term-limit-point" class="term-def"><strong>limit point</strong></span> of <span class="math inline">\(A\)</span> if <span class="math inline">\(x \in \overline{A \setminus \{x\}}\)</span>.</p>
+</div>
+<div id="theorem-4" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 4</strong></span></p>
+<p>Let <span class="math inline">\(A\)</span> be a subset of a topological space <span class="math inline">\(X\)</span>; let <span class="math inline">\(A'\)</span> be the set of all limit points of <span class="math inline">\(A\)</span>. Then, <span class="math inline">\(\overline{A} = A \cup A'\)</span>. In other words, <span class="math display">\[
+\overline{A} \setminus A = \left \{\text{limit points of $A$ not in $A$} \right \}
+\]</span></p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>If <span class="math inline">\(x \in A'\)</span>, every neighborhood of <span class="math inline">\(x\)</span> intersects <span class="math inline">\(A\)</span> in a point different from <span class="math inline">\(x\)</span>. Therefore, by the previous theorem, <span class="math inline">\(x \in \overline{A}\)</span>. Hence <span class="math inline">\(A' \subset \overline{A}\)</span>. Since by definition <span class="math inline">\(A \subset \overline{A}\)</span>, it follows that <span class="math inline">\(A \cup A' \subset \overline{A}\)</span>. To show the reverse inclusion, let <span class="math inline">\(x \in \overline{A}\)</span> and show that <span class="math inline">\(x \in A \cup A'\)</span>. If <span class="math inline">\(x\)</span> lies in <span class="math inline">\(A\)</span>, it is trivial that <span class="math inline">\(x \in A \cup A'\)</span>. Suppose that <span class="math inline">\(x \notin A\)</span>. Since <span class="math inline">\(x \in \overline{A}\)</span>, we know that every neighborhood <span class="math inline">\(U\)</span> of <span class="math inline">\(x\)</span> intersects <span class="math inline">\(A\)</span>; because <span class="math inline">\(x\notin A\)</span>, the set must intersect <span class="math inline">\(A\)</span> in a point different from <span class="math inline">\(x\)</span>. Then, <span class="math inline">\(x \in A'\)</span>, so that <span class="math inline">\(x \in A \cup A'\)</span>.</p>
+</div></details>
+<div class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Corollary</strong></span></p>
+<p>A subset of a topological space is closed if and only if it contains all its limit points.</p>
+</div>
+<p>One’s experience with open and closed sets and limit points in the real line and the plane can be misleading when one considers more general topological spaces. Similarly, one’s experience with the properties of convergent sequences in <span class="math inline">\(\R\)</span> and <span class="math inline">\(\R^2\)</span> can be misleading when one deals with more general topological spaces. We give a notion of convergence in a general topological space.</p>
+<div id="definition-18" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 18</strong> (Converge)</span></p>
+<p>Let <span class="math inline">\((x_n)_{n \in \N}\)</span> be a sequence of points in <span class="math inline">\(X\)</span>. <span class="math inline">\((x_n)\)</span> <span id="term-convergence" class="term-def"><strong>converges</strong></span> to <span class="math inline">\(x \in X\)</span> if for all neighborhood <span class="math inline">\(U\)</span> of <span class="math inline">\(x\)</span>, there exists <span class="math inline">\(N\)</span> such that <span class="math inline">\(x _n \in U\)</span>, for all <span class="math inline">\(n \ge N\)</span>.</p>
+</div>
+<p>But, there is a problem that the limit of a sequence may not be unique. So, we introduce the following definition.</p>
+<div id="definition-19" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 19</strong> (Hausdorff space)</span></p>
+<p>A topological space <span class="math inline">\(X\)</span> is called a <span id="term-hausdorff-space" class="term-def"><strong>Hausdorff space</strong></span> if for any <span class="math inline">\(x \ne y \in X\)</span>, there exists a neighborhood <span class="math inline">\(U\)</span>, <span class="math inline">\(V\)</span> of <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, respectively, such that <span class="math inline">\(U \cap V = \emptyset\)</span>.</p>
+</div>
+<div id="theorem-5" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 5</strong></span></p>
+<p>If <span class="math inline">\(X\)</span> is Hausdorff, every sequence <span class="math inline">\((x_n)\)</span> in <span class="math inline">\(X\)</span> converges to at most one point in <span class="math inline">\(X\)</span>.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>Suppose that <span class="math inline">\(x_n\)</span> is a sequence of points of <span class="math inline">\(X\)</span> that converges to <span class="math inline">\(x\)</span>. If <span class="math inline">\(y \ne x\)</span>, let <span class="math inline">\(U\)</span> and <span class="math inline">\(V\)</span> be disjoint neighborhoods of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, respectively. Since <span class="math inline">\(U\)</span> contains <span class="math inline">\(x_n\)</span> for all but finitely many values of <span class="math inline">\(n\)</span>, the set <span class="math inline">\(V\)</span> cannot. Therefore, <span class="math inline">\(x_n\)</span> cannot converge to <span class="math inline">\(y\)</span>.</p>
+</div></details>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>If <span class="math inline">\(X\)</span> is a simply ordered set equipped with an order topology, then <span class="math inline">\(X\)</span> is Hausdorff.</p>
+</div>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>If <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> are Hausdorff, then the product <span class="math inline">\(X \times Y\)</span> is also Hausdorff. Take two points <span class="math inline">\((x_1 , y_1) \ne (x_2 , y_2) \in X \times Y\)</span>. WLOG, say <span class="math inline">\(y_1 \ne y_2\)</span>, and take an open set <span class="math inline">\(V_1\)</span>, <span class="math inline">\(V_2\)</span> for <span class="math inline">\(y_1\)</span> and <span class="math inline">\(y_2\)</span> respectively so that <span class="math inline">\(V_1 \cap V_2 = \emptyset\)</span>. Also, take <span class="math inline">\(U\)</span> as an open set in <span class="math inline">\(X\)</span> containing <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span>. Then, <span class="math inline">\((U \times V_1) \cap (U \times V_2) = \emptyset\)</span>.</p>
+</div>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>Let Y<span class="math inline">\(\subseteq\)</span>X be a subspace. If <span class="math inline">\(X\)</span> is Hausdorff, then <span class="math inline">\(Y\)</span> is also Hausdorff.</p>
+</div>
+</section>
+<section id="sec-1-7-continuous-functions" class="level2">
+<h2 class="anchored" data-anchor-id="sec-1-7-continuous-functions">1.7 Continuous Functions</h2>
+<p>Now we generalize the notion of continuous functions into topological spaces.</p>
+<div id="definition-20" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 20</strong> (Continuous)</span></p>
+<p>Let <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> be topological spaces. A function <span class="math inline">\(f : X \to Y\)</span> is called <span id="term-continuous" class="term-def"><strong>continuous</strong></span> if for all open subset <span class="math inline">\(V\)</span> in <span class="math inline">\(Y\)</span>, the preimage <span class="math inline">\(f^{-1} (V)\)</span> is open in <span class="math inline">\(X\)</span>.</p>
+</div>
+<div class="thm-box tb-remark">
+<p><span class="thm-head"><strong>Remark</strong></span></p>
+<p>It is enough to check with basis elements of topology of <span class="math inline">\(Y\)</span>.</p>
+</div>
+<div class="thm-box tb-remark">
+<p><span class="thm-head"><strong>Remark</strong></span></p>
+<p>In fact, it is enough to check with subbasis of <span class="math inline">\(Y\)</span>.</p>
+</div>
+<div class="thm-box tb-remark">
+<p><span class="thm-head"><strong>Remark</strong></span></p>
+<p>If <span class="math inline">\(f : \R \to \R\)</span> where <span class="math inline">\(\R\)</span> is equipped with the standard topology, then <span class="math inline">\(f\)</span> is continuous with respect to the definition above if and only if <span class="math inline">\(f\)</span> is continuous with respect to the <span class="math inline">\(\varepsilon - \delta\)</span> definition.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>Given <span class="math inline">\(x_0 \in \R\)</span>, and <span class="math inline">\(\varepsilon &gt; 0\)</span>, the interval <span class="math inline">\(V = \left ( f(x_0) - \varepsilon , f(x_0) + \varepsilon \right )\)</span> is an open set of the range space <span class="math inline">\(\R\)</span>. Therefore, <span class="math inline">\(f^{-1} (V)\)</span> is an open set in the domain space <span class="math inline">\(\R\)</span>. Because <span class="math inline">\(f^{-1}(V)\)</span> contains the point <span class="math inline">\(x_0\)</span>, it contains some basis element <span class="math inline">\((a,b)\)</span> about <span class="math inline">\(x_0\)</span>. We choose <span class="math inline">\(\delta\)</span> to be the smaller of the two numbers <span class="math inline">\(x_0 - a\)</span> and <span class="math inline">\(b-x_0\)</span>. Then, if <span class="math inline">\(|x-x_0| &lt; \delta\)</span>, the point <span class="math inline">\(x\)</span> must be in <span class="math inline">\((a,b)\)</span>, so that <span class="math inline">\(f(x) \in V\)</span>, and <span class="math inline">\(|f(x) - f(x_0)| &lt; \varepsilon\)</span>.</p>
+</div></details>
+<div id="theorem-6" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 6</strong></span></p>
+<p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be topological spaces; let <span class="math inline">\(f : X \to Y\)</span>. Then the following are equivalent.</p>
+<ol type="1">
+<li><p><span class="math inline">\(f\)</span> is continuous.</p></li>
+<li><p>For every subset <span class="math inline">\(A\)</span> of <span class="math inline">\(X\)</span>, <span class="math inline">\(f(\overline{A}) \subset \overline{f(A)}\)</span>.</p></li>
+<li><p>For every closed set <span class="math inline">\(B\)</span> of <span class="math inline">\(Y\)</span>, <span class="math inline">\(f^{-1}(B)\)</span> is closed in <span class="math inline">\(X\)</span>.</p></li>
+<li><p><span id="item-pointwise-conti"></span>For every <span class="math inline">\(x \in X\)</span> and for every neighborhood <span class="math inline">\(V\)</span> of <span class="math inline">\(f(x)\)</span> in <span class="math inline">\(Y\)</span>, there exists a neighborhood <span class="math inline">\(U\)</span> of <span class="math inline">\(x\)</span> such that <span class="math inline">\(f(U) \subset V\)</span>.</p></li>
+</ol>
+<p>If <a href="#item-pointwise-conti">(4)</a> holds for <span class="math inline">\(x\in X\)</span>, we say that <span class="math inline">\(f\)</span> is continuous at the point <span class="math inline">\(x\)</span>.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>We show (1) <span class="math inline">\(\Rightarrow\)</span> (2) <span class="math inline">\(\Rightarrow\)</span> (3) <span class="math inline">\(\Rightarrow\)</span> (1), and that (1) <span class="math inline">\(\Rightarrow\)</span> (4) <span class="math inline">\(\Rightarrow\)</span> (1). (1) <span class="math inline">\(\Rightarrow\)</span> (2). Assume that <span class="math inline">\(f\)</span> is continuous. Let <span class="math inline">\(A\)</span> be a subset of <span class="math inline">\(X\)</span>. We show that if <span class="math inline">\(x \in \overline{A}\)</span>, then <span class="math inline">\(f(x) \in \overline{f(A)}\)</span>. Let <span class="math inline">\(V\)</span> be a neighborhood of <span class="math inline">\(f(x)\)</span>. Then, <span class="math inline">\(f^{-1}(V)\)</span> is an open set of <span class="math inline">\(X\)</span> containing <span class="math inline">\(x\)</span>. This must intersect <span class="math inline">\(A\)</span> in some point <span class="math inline">\(y\)</span>. Then, <span class="math inline">\(V\)</span> intersects <span class="math inline">\(f(A)\)</span> in the point <span class="math inline">\(f(y)\)</span>, so that <span class="math inline">\(f(x) \in \overline{f(A)}\)</span>. (2) <span class="math inline">\(\Rightarrow\)</span> (3). Let <span class="math inline">\(B\)</span> be closed in <span class="math inline">\(Y\)</span>, and let <span class="math inline">\(A = f^{-1}(B)\)</span>. We prove that <span class="math inline">\(A\)</span> is closed in <span class="math inline">\(X\)</span>, i.e., <span class="math inline">\(\overline{A} = A\)</span>. We have <span class="math inline">\(f(A) = f(f^{-1}(B)) \subset B\)</span>. Therefore, if <span class="math inline">\(x \in \overline{A}\)</span>, <span class="math display">\[
+f(x) \in f(\overline{A}) \subset \overline{f(A)} \subset \overline{B} = B,
+\]</span> so that <span class="math inline">\(x \in f^{-1}(B) = A\)</span>. Thus, <span class="math inline">\(\overline{A} \subset A\)</span>, so that <span class="math inline">\(\overline{A} = A\)</span>. (3) <span class="math inline">\(\Rightarrow\)</span> (1). Let <span class="math inline">\(V\)</span> be an open set of <span class="math inline">\(Y\)</span>. Let <span class="math inline">\(B = Y \setminus V\)</span>. Then, <span class="math display">\[
+f^{-1}(B) = f^{-1}(Y) \setminus f^{-1}(V) = X \setminus f^{-1}(V).
+\]</span> By hypothesis, <span class="math inline">\(f^{-1}(B)\)</span> is closed in <span class="math inline">\(X\)</span>, so that <span class="math inline">\(f^{-1}(V)\)</span> is open in <span class="math inline">\(X\)</span>. (1) <span class="math inline">\(\Rightarrow\)</span> (4). Let <span class="math inline">\(x \in X\)</span> and let <span class="math inline">\(V\)</span> be a neighborhood of <span class="math inline">\(f(x)\)</span>. Then the set <span class="math inline">\(U = f^{-1}(V)\)</span> is a neighborhood of <span class="math inline">\(x\)</span> such that <span class="math inline">\(f(U) \subset V\)</span>. (4) <span class="math inline">\(\Rightarrow\)</span> (1). Let <span class="math inline">\(V\)</span> be an open set of <span class="math inline">\(Y\)</span>, and let <span class="math inline">\(x \in f^{-1}(V)\)</span>. Then, <span class="math inline">\(f(x) \in V\)</span>, so that by hypothesis, there is a neighborhood <span class="math inline">\(U_x\)</span> of <span class="math inline">\(x\)</span> such that <span class="math inline">\(f(U_x) \subset V\)</span>. Then, <span class="math inline">\(U_x \subset f^{-1} (V)\)</span>. Then, <span class="math inline">\(f^{-1}(V)\)</span> can be written as the union of open sets <span class="math inline">\(U_x\)</span>, so that it is open.</p>
+</div></details>
+<div id="definition-21" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 21</strong> (Homeomorphism)</span></p>
+<p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be topological spaces. <span class="math inline">\(f: X \to Y\)</span> is called a <span id="term-homeomorphism" class="term-def"><strong>homeomorphism</strong></span> if <span class="math inline">\(f\)</span> is bijective and bot h the function <span class="math inline">\(f\)</span> and the inverse <span class="math inline">\(f^{-1}\)</span> are continuous.</p>
+</div>
+<div id="definition-22" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 22</strong> (Topological property)</span></p>
+<p>Any property of topological spaces that is preserved under homeomorphism is called a <span id="term-topological-property" class="term-def"><strong>topological property</strong></span>.</p>
+</div>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>Being Hausdorff is a topological property.</p>
+</div>
+<div class="lecture-mark">
+<p>Lecture 4 · 12 Mar 2026 · Continuous functions, Quotient topology</p>
+</div>
+<div id="definition-23" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 23</strong> (Embedding)</span></p>
+<p>If a function <span class="math inline">\(f : X \to Y\)</span> is a continuous injection such that <span class="math inline">\(f : X \to f(X)\)</span> is a homeomorphism, it is called a <span id="term-embedding" class="term-def"><strong>(topological) embedding</strong></span>.</p>
+</div>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>A function <span class="math inline">\(f: S^1 \hookrightarrow S^3\)</span> called a knot, is an embedding. Consider <span class="math inline">\(f_1\)</span> and <span class="math inline">\(f_2\)</span>. We say that <span class="math inline">\(f_1\)</span> and <span class="math inline">\(f_2\)</span> are the same if there exists a continuous map <span class="math inline">\(F: S^1 \times [0, \, 1] \to S^3\)</span> such that <span class="math inline">\(F \vert_{S^1 \times \{0\}} = f_1\)</span>, <span class="math inline">\(F \vert_{S^1 \times \{1\}} = f_2\)</span>, then <span class="math inline">\(F \vert_{S^1 \times \{t\}}\)</span> is an embedding for all <span class="math inline">\(t \in [0, \, 1]\)</span>. Actually, this function <span class="math inline">\(F\)</span> is called a homotopy.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/figure-1.svg" class="img-fluid figure-img"></p>
+<figcaption>Figure-8 knot</figcaption>
+</figure>
+</div>
+</div>
+<div id="theorem-7" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 7</strong></span></p>
+<p>Let <span class="math inline">\(X, Y, Z, W\)</span> be topological spaces.</p>
+<ol type="1">
+<li><p><span class="math inline">\(f: X \to Y\)</span> such that <span class="math inline">\(f(X) = \{y_0\}\)</span> i.e., a constant function is a continuous map.</p></li>
+<li><p>Let <span class="math inline">\(A \subseteq X\)</span> be a subspace. Then, the inclusion map <span class="math inline">\(\iota : A \hookrightarrow X\)</span> is a continuous map.</p></li>
+<li><p>Let <span class="math inline">\(f: X \to Y\)</span>, <span class="math inline">\(g : Y \to Z\)</span> be continuous maps. Then, <span class="math inline">\(g \circ f : X \to Z\)</span> is a continuous map.</p></li>
+<li><p>Let <span class="math inline">\(f: X \to Y\)</span> be a continuous map, and <span class="math inline">\(A \subseteq X\)</span> be a subspace. Then, <span class="math inline">\(f \vert_A : A \to Y\)</span> is a continuous map.</p></li>
+<li><p>Let <span class="math inline">\(f: X \to Y\)</span> be a continuous map, and consider the subspace relation <span class="math inline">\(f(X) \subseteq Z \subseteq Y \subseteq W\)</span>. Then, <span class="math inline">\(g : X \to Z\)</span> and <span class="math inline">\(h: X \to W\)</span> are both continuous maps.</p></li>
+<li><p>Let <span class="math inline">\(f: X \to Y\)</span> be a continuous map, where <span class="math inline">\(X = \bigcup_{\alpha} U_\alpha\)</span>, <span class="math inline">\(U_\alpha\)</span> are open. Then, <span class="math inline">\(f \vert_{U_\alpha} : U_\alpha \to Y\)</span> is a continuous map for all <span class="math inline">\(\alpha\)</span>.</p></li>
+</ol>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>This only needs one line proof for each statement.</p>
+</div></details>
+<div id="theorem-8" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 8</strong> (Pasting lemma)</span></p>
+<p>Let <span class="math inline">\(A, B\)</span> be closed subsets of <span class="math inline">\(X\)</span>, where <span class="math inline">\(X = A \cup B\)</span>; let <span class="math inline">\(f: A\to Y\)</span>, <span class="math inline">\(g: B \to Y\)</span> are continuous. Suppose <span class="math inline">\(f(x) = g(x)\)</span> for all <span class="math inline">\(x \in A \cap B\)</span>. Then, <span class="math inline">\(h: X \to Y\)</span> defined by <span class="math display">\[
+h(x) = \begin{cases}
+  f(x) &amp; x\in A\\
+  g(x) &amp; x \in B
+\end{cases}
+\]</span> is continuous.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>Consider <span class="math inline">\(C \subseteq Y\)</span> be closed set. Then, <span class="math display">\[
+h^{-1} (C) = f^{-1}(C) \cup g^{-1} (C).
+\]</span> Since <span class="math inline">\(f\)</span> is continuous, <span class="math inline">\(f^{-1}(C)\)</span> is closed in <span class="math inline">\(A\)</span>, and therefore closed in <span class="math inline">\(X\)</span>. This also works for <span class="math inline">\(g^{-1}(C)\)</span>. Thus, <span class="math inline">\(h^{-1}(C)\)</span> is closed in <span class="math inline">\(X\)</span>.</p>
+</div></details>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>A knot is an example of application of pasting lemma. It is hard to construct a map that handles the entire loop. Instead, we construct it piece-by-piece, and use the pasting lemma.</p>
+</div>
+<div id="theorem-9" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 9</strong></span></p>
+<p>Let <span class="math inline">\(A, X, Y\)</span> be topological spaces. The function <span class="math inline">\(f : A \to X \times Y\)</span> is continuous if and only if <span class="math display">\[
+\begin{aligned}
+  f_1 = \pi_1 \circ f &amp;: A \to X \quad a \mapsto \pi_1 (f(a))\\
+  f_2 = \pi_2 \circ f &amp;: B \to X \quad a \mapsto \pi_2 (f(a))
+\end{aligned}
+\]</span> are continuous, where <span class="math inline">\(\pi_1\)</span> and <span class="math inline">\(\pi_2\)</span> are projection maps <span class="math inline">\(\pi_1 : X \times Y \to X\)</span>, and <span class="math inline">\(\pi_2 : X \times Y \to Y\)</span>.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>(<span class="math inline">\(\Rightarrow\)</span>) is obvious. We only prove (<span class="math inline">\(\Leftarrow\)</span>). Let <span class="math inline">\(U \times V\)</span> be a basis element of <span class="math inline">\(X \times Y\)</span>. <span class="math display">\[
+f^{-1} (U \times V) = f_1 ^{-1} (U) \cap f_2 ^{-1} (V)
+\]</span> This ends the proof since the terms in the right hand side are open.</p>
+</div></details>
+</section>
+<section id="sec-1-8-quotient-topology" class="level2">
+<h2 class="anchored" data-anchor-id="sec-1-8-quotient-topology">1.8 Quotient Topology</h2>
+<div id="definition-24" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 24</strong> (Quotient map)</span></p>
+<p>Let <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> be topological spaces; let <span class="math inline">\(p : X \to Y\)</span> be a continuous surjective map. The map <span class="math inline">\(p\)</span> is called a <span id="term-quotient-map" class="term-def"><strong>quotient map</strong></span> if, <span class="math inline">\(U \subseteq Y\)</span> is open in <span class="math inline">\(Y\)</span> if and only if <span class="math inline">\(p^{-1}(U) \subseteq X\)</span> is open in <span class="math inline">\(X\)</span>.</p>
+</div>
+<p>This is stronger than continuity. Note that this does not guarantee that <span class="math inline">\(p\)</span> is an open map.</p>
+<div id="definition-25" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 25</strong> (Saturated)</span></p>
+<p><span class="math inline">\(A\subseteq X\)</span> is called <span id="term-saturated" class="term-def"><strong>saturated</strong></span> with respect to <span class="math inline">\(p\)</span> if <span class="math inline">\(A = p^{-1} (B)\)</span> for <span class="math inline">\(B \subseteq Y\)</span>.</p>
+</div>
+<p>So, for all <span class="math inline">\(y_0 \in Y\)</span>, if <span class="math inline">\(p^{-1}(y_0)\)</span> intersects <span class="math inline">\(A\)</span>, then <span class="math inline">\(p^{-1}(y_0) \subseteq A\)</span>.</p>
+<p>Using this definition, we find that <span class="math inline">\(p\)</span> maps saturated open sets in <span class="math inline">\(X\)</span> to open sets in <span class="math inline">\(Y\)</span>.</p>
+<div id="definition-26" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 26</strong> (Quotient topology)</span></p>
+<p>Let <span class="math inline">\(X\)</span> be a space, and <span class="math inline">\(A\)</span> be a set. Consider a surjective map <span class="math inline">\(p : X \to A\)</span>. Define a topology <span class="math inline">\(\Top\)</span> on <span class="math inline">\(A\)</span> by setting <span class="math inline">\(U \subseteq A\)</span> is open in <span class="math inline">\(A\)</span> if and only if <span class="math inline">\(p^{-1}(U)\)</span> is open in <span class="math inline">\(X\)</span>. This topology is called the <span id="term-quotient-topology" class="term-def"><strong>quotient topology</strong></span> induced by <span class="math inline">\(p\)</span>.</p>
+</div>
+<div class="thm-box tb-remark">
+<p><span class="thm-head"><strong>Remark</strong></span></p>
+<p>This is the unique topology on <span class="math inline">\(A\)</span> so that <span class="math inline">\(p\)</span> is a quotient map.</p>
+</div>
+<div id="definition-27" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 27</strong> (Quotient space)</span></p>
+<p>Let <span class="math inline">\(X\)</span> be a topological space, and let <span class="math inline">\(X^*\)</span> be a partition of <span class="math inline">\(X\)</span> into disjoint subsets, whose union is <span class="math inline">\(X\)</span>. Let <span class="math inline">\(p : X \to X^*\)</span>, <span class="math inline">\(x \mapsto [x]\)</span> where <span class="math inline">\([x]\)</span> is the element of <span class="math inline">\(X^*\)</span> containing <span class="math inline">\(x\)</span>. <span class="math inline">\(p\)</span> is a surjective map. Give <span class="math inline">\(X^*\)</span> the topology so that <span class="math inline">\(p\)</span> is a quotient map. Then, <span class="math inline">\(X^*\)</span> with this topology is called a <span id="term-quotient-space" class="term-def"><strong>quotient space</strong></span> of <span class="math inline">\(X\)</span>.</p>
+</div>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>Consider <span class="math inline">\([0, \, 1] \times [0, \, 1]\)</span>. Define <span class="math display">\[
+\begin{aligned}
+  X^* &amp;= \left \{x \times y \mid 0&lt;x, y &lt;1 \right \}\\
+  &amp; \cup \left \{x\times0 , \, x \times 1 \mid 0&lt;x&lt;1 \right \}\\
+  &amp; \cup \left \{0\times y , \, 1 \times y \mid 0&lt;y&lt;1 \right \}\\
+  &amp; \cup \left \{{0\times 0 , \, 0 \times 1 , \, 1 \times 0 , \, 1 \times 1} \right \}.
+\end{aligned}
+\]</span> This description of <span class="math inline">\(X^*\)</span> is a mathematical way of saying that we pasted the edges of a rectangle to form a torus <span class="math inline">\(T^2\)</span>.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/figure-2.svg" class="img-fluid figure-img"></p>
+<figcaption>Pasting edges of rectangle to make a torus <span class="math inline">\(T^2\)</span></figcaption>
+</figure>
+</div>
+<div class="lecture-mark">
+<p>Lecture 5 · 17 Mar 2026 · Quotient topology, Topological groups</p>
+</div>
+<div id="theorem-10" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 10</strong></span></p>
+<p>Let <span class="math inline">\(g : X \to Z\)</span> be a continuous surjection. Let <span class="math inline">\(X^* = \left \{g^{-1} (z) \mid z \in Z \right \}\)</span>, and let <span class="math inline">\(p : X \to X^*\)</span> be the natural projection mapping each <span class="math inline">\(x\)</span> to the set <span class="math inline">\(g^{-1}(g(x))\)</span>. Give <span class="math inline">\(X^*\)</span> the quotient topology induced by <span class="math inline">\(p\)</span>. Then,</p>
+<ol type="1">
+<li><p><span class="math inline">\(g\)</span> induces a continuous bijection <span class="math inline">\(f : X^* \to Z\)</span>,</p></li>
+<li><p><span class="math inline">\(f\)</span> is a homeomorphism if and only if <span class="math inline">\(g\)</span> is a quotient map,</p></li>
+<li><p>if <span class="math inline">\(Z\)</span> is Hausdorff, so is <span class="math inline">\(X^*\)</span>.</p></li>
+</ol>
+<p><img src="figures/figure-3.svg" class="img-fluid"></p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>We first get a map between sets <span class="math inline">\(f : X^* \to Z\)</span>, <span class="math inline">\(g^{-1}(z) \mapsto z\)</span> which is clearly bijective. For continuity, let <span class="math inline">\(V \subseteq Z\)</span> be an open set. We claim that <span class="math inline">\(f^{-1}(V)\)</span> is open in <span class="math inline">\(X^*\)</span>. This is equivalent to saying <span class="math inline">\(p^{-1} (f^{-1}(V))\)</span> is open in <span class="math inline">\(X\)</span>. But, since <span class="math inline">\(g = f \circ p\)</span>, this is equivalent to saying <span class="math inline">\(g^{-1}(V)\)</span> is open in <span class="math inline">\(X\)</span>, which is true. Now we claim that <span class="math inline">\(f\)</span> is a homeomorphism if and only if <span class="math inline">\(g\)</span> is a quotient map. Suppose that <span class="math inline">\(f\)</span> is a homeomorphism. Then, both <span class="math inline">\(f\)</span> and the projection map <span class="math inline">\(p : X \to X^*\)</span> are quotient maps, so that their composite <span class="math inline">\(g\)</span> is a quotient map. Conversely, suppose that <span class="math inline">\(g\)</span> is a quotient map. Then, it follows that <span class="math inline">\(f\)</span> is bijective. So, <span class="math inline">\(f\)</span> is a homeomorphism. Suppose that <span class="math inline">\(Z\)</span> is Hausdorff. Given distinct points of <span class="math inline">\(X^*\)</span>, their images under <span class="math inline">\(f\)</span> are distinct and thus possess disjoint neighborhoods <span class="math inline">\(U\)</span> and <span class="math inline">\(V\)</span>. Then, <span class="math inline">\(f^{-1}(U)\)</span> and <span class="math inline">\(f^{-1}(V)\)</span> are disjoint neighborhoods of two given points in <span class="math inline">\(X^*\)</span>.</p>
+</div></details>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>For the previous example with <span class="math inline">\([0, \, 1] \times [ 0 , \, 1]\)</span>, let <span class="math inline">\(X = [0, \, 1] \times [ 0 , \, 1]\)</span>, <span class="math inline">\(Z = T^2\)</span>, <span class="math inline">\(X^*\)</span> as usual.</p>
+</div>
+</section>
+<section id="sec-1-9-topological-groups" class="level2">
+<h2 class="anchored" data-anchor-id="sec-1-9-topological-groups">1.9 Topological Groups</h2>
+<p>Let <span class="math inline">\(G\)</span> be a group, and <span class="math inline">\(g \in G\)</span> with <span class="math inline">\(g : X \to X\)</span>. We claim that <span class="math inline">\(g\)</span> is a bijection. For surjectivity, let <span class="math inline">\(x \in X\)</span>. Then, <span class="math display">\[
+g \cdot (g^{-1} \cdot x) = (g * g^{-1}) \cdot x = e \cdot x  = x.
+\]</span> For injectivity, let <span class="math inline">\(x,y \in X\)</span> such that <span class="math inline">\(g \cdot x = g \cdot y\)</span>. Then, <span class="math display">\[
+g^{-1} \cdot (g \cdot x) = g^{-1} \cdot (g \cdot y),
+\]</span> which leads that <span class="math inline">\(x=y\)</span>. Thus, <span class="math inline">\(g\)</span> is a bijection, called the group action of <span class="math inline">\(G\)</span> on the set <span class="math inline">\(X\)</span>. Also, when <span class="math inline">\(X\)</span> is a topological space, (almost) always <span class="math inline">\(G \subseteq \operatorname{Hom}(X)\)</span>.</p>
+<div id="definition-28" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 28</strong> (Orbit)</span></p>
+<p>Let <span class="math inline">\(G\)</span> be a group; let <span class="math inline">\(x\in X\)</span>. The <span id="term-orbit" class="term-def"><strong>orbit</strong></span> of <span class="math inline">\(x\)</span> is <span class="math inline">\(\left \{ g \cdot x \mid g \in G \right \}\)</span>. Clearly, the collection of all orbits is a partition of <span class="math inline">\(X\)</span> into disjoint subsets. We denote the collection of all orbits as <span class="math inline">\(X / G\)</span>.</p>
+</div>
+<p>By using the partition above, we can get a quotient topology.</p>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>Let <span class="math inline">\(\Z^2\)</span> act on the Euclidean plane <span class="math inline">\(\R^2\)</span>. Define the group action as <span class="math inline">\((m, \, n) \cdot (x, \, y) = (x+m , \, y+n)\)</span>. Because every point <span class="math inline">\((x, y) \in \R^2\)</span> can be translated by integers to fall within the unit square, we can choose the square <span class="math inline">\([0, \, 1] \times [0, \, 1]\)</span> as the <strong>fundamental domain</strong>. Every point in the plane is equivalent to at least one point in the squaure. Since <span class="math inline">\((x,0)\)</span> matches to <span class="math inline">\((x,1)\)</span> and <span class="math inline">\((0,y)\)</span> matches to <span class="math inline">\((1,y)\)</span>, we can check that this is a torus <span class="math inline">\(T^2\)</span>.</p>
+</div>
+<div class="thm-box tb-remark">
+<p><span class="thm-head"><strong>Remark</strong></span></p>
+<p>Actually, we can only make a torus by using <span class="math inline">\(\R^2 / \Z^2\)</span>, i.e., <span class="math inline">\(\R^2 / \Z^2 \cong T^2\)</span>. If we want to make a different shape, we would use different sets rather than <span class="math inline">\(\Z^2\)</span>. This is related to fundamental groups.</p>
+</div>
+<div id="term-backlinks" class="term-backlinks">
+<p><strong>Defined here:</strong> <a href="../../../terms/basis.html" class="term-chip">basis</a>, <a href="../../../terms/closed-rays.html" class="term-chip">closed rays</a>, <a href="../../../terms/closed-set.html" class="term-chip">closed set</a>, <a href="../../../terms/closure.html" class="term-chip">closure</a>, <a href="../../../terms/continuous.html" class="term-chip">continuous</a>, <a href="../../../terms/convergence.html" class="term-chip">convergence</a>, <a href="../../../terms/embedding.html" class="term-chip">embedding</a>, <a href="../../../terms/hausdorff-space.html" class="term-chip">Hausdorff space</a>, <a href="../../../terms/homeomorphism.html" class="term-chip">homeomorphism</a>, <a href="../../../terms/interior.html" class="term-chip">interior</a>, <a href="../../../terms/limit-point.html" class="term-chip">limit point</a>, <a href="../../../terms/maximal-topology.html" class="term-chip">maximal topology</a>, <a href="../../../terms/neighborhood.html" class="term-chip">neighborhood</a>, <a href="../../../terms/open-rays.html" class="term-chip">open rays</a>, <a href="../../../terms/open-set.html" class="term-chip">open set</a>, <a href="../../../terms/orbit.html" class="term-chip">orbit</a>, <a href="../../../terms/order-topology.html" class="term-chip">order topology</a>, <a href="../../../terms/product-topology.html" class="term-chip">product topology</a>, <a href="../../../terms/quotient-map.html" class="term-chip">quotient map</a>, <a href="../../../terms/quotient-space.html" class="term-chip">quotient space</a>, <a href="../../../terms/quotient-topology.html" class="term-chip">quotient topology</a>, <a href="../../../terms/saturated.html" class="term-chip">saturated</a>, <a href="../../../terms/standard-topology.html" class="term-chip">standard topology</a>, <a href="../../../terms/subbasis.html" class="term-chip">subbasis</a>, <a href="../../../terms/subspace-topology.html" class="term-chip">subspace topology</a>, <a href="../../../terms/topological-property.html" class="term-chip">topological property</a>, <a href="../../../terms/topology-generated-by-a-basis.html" class="term-chip">topology generated by a basis</a>, <a href="../../../terms/trivial-topology.html" class="term-chip">trivial topology</a></p>
+<p><strong>Also used:</strong> <a href="../../../terms/fundamental-group.html" class="term-chip">fundamental group</a></p>
+<p><a href="../../../graph/index.html">Open the term graph</a></p>
+</div>
+<div class="series-nav">
+<p><a href="../../../posts/topology/index.html">Contents</a></p>
+<p><a href="../../../posts/topology/ch-2-connectedness/index.html">Chapter 2. Connectedness →</a></p>
+</div>
+
+
+</section>
+
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>We cannot <em>always</em> find a strictly smaller subbasis.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main> <!-- /main -->
+<!--
+  Term graph: hover links in posts.
+  Loads graph/terms.json (tools/build_term_graph.py) and turns the first
+  occurrence of each term in a post's prose into a link to its term page,
+  with a hover card showing the defining sentence. Math, headings, code,
+  existing links and the defining span itself are never touched.
+-->
+<script>
+(function () {
+  "use strict";
+
+  function siteRoot() {
+    var s = document.querySelector('script[src*="site_libs/"]');
+    if (!s) return null;
+    var src = s.getAttribute("src");
+    return new URL(src.slice(0, src.indexOf("site_libs/")), document.baseURI);
+  }
+
+  var SKIP = "h1,h2,h3,h4,h5,h6,a,code,pre,script,style,.math,mjx-container,summary," +
+             ".term-backlinks,.series-nav,.quarto-title,#title-block-header,.term-def,.callout-title," +
+             "nav,.sidebar,.toc-actions,figcaption,.figure-caption,.keywords";
+
+  function textNodes(root) {
+    var out = [];
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !/\S/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if (!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (walker.nextNode()) out.push(walker.currentNode);
+    return out;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function card(t, data, root) {
+    var page = data.pages.find(function (p) { return p.path === t.defined_in.page; });
+    var subj = data.subjects.find(function (s) { return s.id === t.subject; });
+    var defUrl = new URL(page.url + (t.defined_in.anchor ? "#" + t.defined_in.anchor : ""), root);
+    var h = '<div class="term-card">' +
+      '<div class="term-card-head"><span class="term-card-dot" style="background:' + subj.color + '"></span>' +
+      '<strong>' + escapeHtml(t.name.replace(/\$/g, "")) + '</strong> <span class="term-card-subject">' + escapeHtml(subj.name) + '</span></div>';
+    if (t.definition_html) h += '<div class="term-card-def">' + t.definition_html + '</div>';
+    h += '<div class="term-card-foot">Defined in <a href="' + defUrl + '">' + escapeHtml(page.title) + '</a>' +
+      ' · used in ' + t.uses.length + ' page' + (t.uses.length === 1 ? '' : 's') +
+      (t.bridge ? ' · <span class="term-card-bridge">bridge term</span>' : '') +
+      ' · <a href="' + new URL(t.url, root) + '">term page</a></div></div>';
+    return h;
+  }
+
+  function run(data, root) {
+    var here = new URL(location.href);
+    var rel = decodeURI(here.pathname).slice(decodeURI(root.pathname).length);
+    if (rel === "" || rel.endsWith("/")) rel += "index.html";
+    var page = data.pages.find(function (p) { return p.url === rel; });
+    if (!page || !page.terms.length) return;
+    var main = document.querySelector("main#quarto-document-content") || document.querySelector("main");
+    if (!main) return;
+    var byId = {};
+    data.terms.forEach(function (t) { byId[t.id] = t; });
+
+    page.terms.forEach(function (id) {
+      var t = byId[id];
+      if (!t || !t.patterns.length) return;
+      var rx = new RegExp("(?<![\\w-])(?:" + t.patterns.join("|") + ")(?![\\w-])", t.case_sensitive ? "" : "i");
+      var nodes = textNodes(main);
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        var m = rx.exec(n.nodeValue);
+        if (!m) continue;
+        var after = n.splitText(m.index);
+        after.splitText(m[0].length);
+        var a = document.createElement("a");
+        a.className = "term-link";
+        a.href = new URL(t.url, root);
+        a.dataset.term = t.id;
+        a.textContent = after.nodeValue;
+        after.parentNode.replaceChild(a, after);
+        break;
+      }
+    });
+
+    var links = main.querySelectorAll("a.term-link");
+    if (window.tippy) {
+      window.tippy(links, {
+        content: function (el) { return card(byId[el.dataset.term], data, root); },
+        allowHTML: true, interactive: true, maxWidth: 460, theme: "quarto term",
+        placement: "bottom-start", appendTo: document.body, delay: [250, 0],
+        onShow: function (inst) {
+          if (window.MathJax && MathJax.typesetPromise) {
+            setTimeout(function () { MathJax.typesetPromise([inst.popper]); }, 0);
+          }
+        }
+      });
+    } else {
+      links.forEach(function (el) { el.title = byId[el.dataset.term].name.replace(/\$/g, ""); });
+    }
+  }
+
+  function start() {
+    var root = siteRoot();
+    if (!root) return;
+    fetch(new URL("graph/terms.json", root))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) { if (data) run(data, root); })
+      .catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/rlaxoqls07\.github\.io\/physics-blog\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

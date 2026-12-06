@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="The Metric Topology, Sequences and Continuity, Uniform Convergence, Compactness in Metric Spaces, and Limit point and Sequential Compactness.">
+
+<title>Metric Spaces – Taebin’s Physics Notes</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-571acde573a3a9828925b70c56ca5ce3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-d71b2ead70a5e20ce98063c7c661c97d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-571acde573a3a9828925b70c56ca5ce3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<!--
+  MathJax 3 configuration, loaded before Quarto's own MathJax script.
+  - `physics` gives \dd, \vb, \qty, \pdv, \dv, \ev, \bra, \ket, ... as in the LaTeX `physics` package.
+  - Site-wide macros go in `tex.macros` below (keep them in sync with tools/tikz-preamble.tex).
+-->
+<script>
+window.MathJax = {
+  loader: { load: ['[tex]/physics', '[tex]/mathtools', '[tex]/cancel'] },
+  tex: {
+    packages: { '[+]': ['physics', 'mathtools', 'cancel'] },
+    tags: 'none',
+    macros: {
+      Ham: '\\mathcal{H}',
+      Lag: '\\mathcal{L}',
+      Mid: '\\,\\middle|\\,',
+      R: '\\mathbb{R}',
+      C: '\\mathbb{C}',
+      Z: '\\mathbb{Z}',
+      ISO: '\\operatorname{ISO}',
+      tr: '\\operatorname{tr}',
+      sgn: '\\operatorname{sgn}',
+      // Thermal and Statistical Physics notes
+      // inexact differential, drawn with MathJax's own fonts like \\mathchar'26\\mkern-12mu d
+      dbar: '{\\,\\rlap{\\raise{0.55ex}{\\mkern3.5mu\\scriptstyle -}}d}',
+      mbf: ['\\mathbf{#1}', 1],
+      bm: ['\\boldsymbol{#1}', 1],
+      Tr: '\\operatorname{Tr}',
+      // Topology notes (macros of their preamble.tex)
+      N: '\\mathbb{N}',
+      Q: '\\mathbb{Q}',
+      O: '\\emptyset',
+      Top: '\\mathcal{T}',
+      Bas: '\\mathcal{B}',
+      Phomo: '\\simeq_p',
+      Homeo: '\\operatorname{Homeo}',
+      MCG: '\\operatorname{MCG}',
+      deck: '\\operatorname{Deck}',
+      Aut: '\\operatorname{Aut}',
+      Inn: '\\operatorname{Inn}',
+      Out: '\\operatorname{Out}',
+      SL: '\\operatorname{SL}',
+      Ker: '\\operatorname{ker}',
+      im: '\\operatorname{Im}',
+      notimplies: '\\nRightarrow'
+    }
+  }
+};
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../../styles.css">
+<meta property="og:title" content="Metric Spaces – Taebin’s Physics Notes">
+<meta property="og:description" content="The Metric Topology, Sequences and Continuity, Uniform Convergence, Compactness in Metric Spaces, and Limit point and Sequential Compactness.">
+<meta property="og:site_name" content="Taebin’s Physics Notes">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Taebin’s Physics Notes</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../posts/thermal-statistical/index.html"> 
+<span class="menu-text">Thermal &amp; Statistical Physics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../posts/topology/index.html"> 
+<span class="menu-text">Topology</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../graph/index.html"> 
+<span class="menu-text">Term Graph</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../terms/index.html"> 
+<span class="menu-text">Glossary</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/rlaxoqls07/physics-blog"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../../index.xml"> <i class="bi bi-rss" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#sec-5-1-the-metric-topology" id="toc-sec-5-1-the-metric-topology" class="nav-link active" data-scroll-target="#sec-5-1-the-metric-topology">5.1 The Metric Topology</a></li>
+  <li><a href="#sec-5-2-sequences-and-continuity" id="toc-sec-5-2-sequences-and-continuity" class="nav-link" data-scroll-target="#sec-5-2-sequences-and-continuity">5.2 Sequences and Continuity</a></li>
+  <li><a href="#sec-5-3-uniform-convergence" id="toc-sec-5-3-uniform-convergence" class="nav-link" data-scroll-target="#sec-5-3-uniform-convergence">5.3 Uniform Convergence</a></li>
+  <li><a href="#sec-5-4-compactness-in-metric-spaces" id="toc-sec-5-4-compactness-in-metric-spaces" class="nav-link" data-scroll-target="#sec-5-4-compactness-in-metric-spaces">5.4 Compactness in Metric Spaces</a></li>
+  <li><a href="#sec-5-5-limit-point-and-sequential-compactness" id="toc-sec-5-5-limit-point-and-sequential-compactness" class="nav-link" data-scroll-target="#sec-5-5-limit-point-and-sequential-compactness">5.5 Limit point and Sequential Compactness</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Metric Spaces</h1>
+<p class="subtitle lead">Topology · Chapter 5</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">Topology</div>
+    <div class="quarto-category">Lecture Notes</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    The Metric Topology, Sequences and Continuity, Uniform Convergence, Compactness in Metric Spaces, and Limit point and Sequential Compactness.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- Generated by tools/convert_topology.py from the LaTeX notes; edit the source and re-run. -->
+<section id="sec-5-1-the-metric-topology" class="level2">
+<h2 class="anchored" data-anchor-id="sec-5-1-the-metric-topology">5.1 The Metric Topology</h2>
+<div id="definition-46" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 46</strong> (Metric)</span></p>
+<p>A <span id="term-metric" class="term-def"><strong>metric</strong></span> <span class="math inline">\(d\)</span> on a set <span class="math inline">\(X\)</span> is a function <span class="math inline">\(d : X \times X \to \R\)</span> such that</p>
+<ol type="1">
+<li><span class="math inline">\(d(x,y) \ge 0\)</span> for all <span class="math inline">\(x,y \in X\)</span>, and <span class="math inline">\(d(x,y) = 0\)</span> if and only if <span class="math inline">\(x=y\)</span>.</li>
+<li><span class="math inline">\(d(x,y) = d(y,x)\)</span> for all <span class="math inline">\(x,y \in X\)</span>, which means that <span class="math inline">\(d\)</span> is symmetric.</li>
+<li><span class="math inline">\(d(x,y) + d(y,z) \ge d(x,z)\)</span> for all <span class="math inline">\(x,y,z \in X\)</span>, which is called as the triangle inequality.</li>
+</ol>
+<p><span class="math inline">\(d(x,y)\)</span> is usually called the <strong>distance</strong> between <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>.</p>
+</div>
+<div id="definition-47" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 47</strong> (Ball)</span></p>
+<p>The <span id="term-ball" class="term-def"><strong>ball</strong></span> centered at <span class="math inline">\(x\)</span> is <span class="math inline">\(B_d (x, \varepsilon) = \left \{y \in X \mid d(x,y) &lt; \varepsilon \right \}\)</span> where <span class="math inline">\(x \in X\)</span>, <span class="math inline">\(\varepsilon &gt; 0\)</span>.</p>
+</div>
+<p>Then, <span class="math inline">\(\mathcal{B} = \left \{B_d (x , \varepsilon) \mid x \in X , \varepsilon &gt; 0 \right \}\)</span> is a basis.</p>
+<div id="definition-48" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 48</strong> (Metric topology)</span></p>
+<p>The topology generated by this basis is called the <span id="term-metric-topology" class="term-def"><strong>metric topology</strong></span> induced by the metric <span class="math inline">\(d\)</span>.</p>
+</div>
+<div id="definition-49" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 49</strong> (Metrizable)</span></p>
+<p>A topological space <span class="math inline">\(X\)</span> is said to be <span id="term-metrizable" class="term-def"><strong>metrizable</strong></span> if there exists a metric <span class="math inline">\(d\)</span> such that the metric topology induced by <span class="math inline">\(d\)</span> is same as the topology on <span class="math inline">\(X\)</span>.</p>
+</div>
+<div id="definition-50" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 50</strong> (Bounded)</span></p>
+<p>For <span class="math inline">\(A \subset (X,d)\)</span>, <span class="math inline">\(A\)</span> is <span id="term-bounded" class="term-def"><strong>bounded</strong></span> if <span class="math inline">\(\sup \left \{d(x,y) \mid x,y \in A \right \} &lt; \infty\)</span>. Here, <span class="math inline">\(\sup \{d(x,y) \mid x,y \in A\}\)</span> is the diameter of <span class="math inline">\(A\)</span>.</p>
+</div>
+<div class="thm-box tb-remark">
+<p><span class="thm-head"><strong>Remark</strong></span></p>
+<p>Let <span class="math inline">\(d, \bar{d}\)</span> be metrics on <span class="math inline">\(X\)</span>. Here, <span class="math inline">\(\bar{d} : X \times X \to \R\)</span>, <span class="math inline">\((x,y) \mapsto \min \{d(x,y) , 1 \}\)</span>. The metric topology induced by <span class="math inline">\(d\)</span> is equal to the metric topology induced by <span class="math inline">\(\bar{d}\)</span>. Boundedness is not a topological property.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>To show that the metrics <span class="math inline">\(d\)</span> and <span class="math inline">\(\bar{d}\)</span> induce the same topology, we must show that every basis element (open ball) in the topology induced by <span class="math inline">\(d\)</span> contains a basis element in the topology induced by <span class="math inline">\(\bar{d}\)</span>, and vice versa.</p>
+<p>First, observe that for any radius <span class="math inline">\(r &lt; 1\)</span>, the metrics are identical. Therefore, the open balls of radius <span class="math inline">\(r\)</span> are exactly the same set: <span class="math display">\[
+B_{\bar{d}}(x, r) = B_d(x, r) \quad \text{for all } r &lt; 1.
+\]</span></p>
+<p><strong>Step 1: <span class="math inline">\(\mathcal{T}_d \subseteq \mathcal{T}_{\bar{d}}\)</span></strong> Let <span class="math inline">\(B_d(x, \varepsilon)\)</span> be a basis element in the topology induced by <span class="math inline">\(d\)</span>. We need to find a <span class="math inline">\(\delta &gt; 0\)</span> such that <span class="math inline">\(B_{\bar{d}}(x, \delta) \subseteq B_d(x, \varepsilon)\)</span>.</p>
+<p>Choose <span class="math inline">\(\delta = \min \left( \varepsilon, \frac{1}{2} \right)\)</span>. Since <span class="math inline">\(\delta &lt; 1\)</span>, we know <span class="math inline">\(B_{\bar{d}}(x, \delta) = B_d(x, \delta)\)</span>. Furthermore, since <span class="math inline">\(\delta \le \varepsilon\)</span>, <span class="math inline">\(B_d(x, \delta) \subseteq B_d(x, \varepsilon)\)</span>. Therefore: <span class="math display">\[
+B_{\bar{d}}(x, \delta) \subseteq B_d(x, \varepsilon).
+\]</span></p>
+<p><strong>Step 2: <span class="math inline">\(\mathcal{T}_{\bar{d}} \subseteq \mathcal{T}_d\)</span></strong> Let <span class="math inline">\(B_{\bar{d}}(x, \varepsilon)\)</span> be a basis element in the topology induced by <span class="math inline">\(\bar{d}\)</span>. We need to find a <span class="math inline">\(\delta &gt; 0\)</span> such that <span class="math inline">\(B_d(x, \delta) \subseteq B_{\bar{d}}(x, \varepsilon)\)</span>.</p>
+<p>Again, choose <span class="math inline">\(\delta = \min \left( \varepsilon, \frac{1}{2} \right)\)</span>. Since <span class="math inline">\(\delta &lt; 1\)</span>, we know <span class="math inline">\(B_d(x, \delta) = B_{\bar{d}}(x, \delta)\)</span>. Since <span class="math inline">\(\delta \le \varepsilon\)</span>, we have: <span class="math display">\[
+B_d(x, \delta) \subseteq B_{\bar{d}}(x, \varepsilon).
+\]</span></p>
+<p>Because any open ball in one metric contains an open ball from the other metric centered at the same point, the two collections of open balls serve as bases for the exact same topology.</p>
+</div></details>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>In <span class="math inline">\(\R^2\)</span>, we have the Euclidean metric. The <span id="term-square-metric" class="term-def"><strong>square metric</strong></span> <span class="math inline">\(\rho\)</span> is <span class="math inline">\(\sup \{|x_2 - x_1| , |y_2 - y_1|\}\)</span>.</p>
+</div>
+<p>Any two metrics on <span class="math inline">\(\R^n\)</span> defined by some norms induce the same topology on <span class="math inline">\(\R^n\)</span>.</p>
+<div class="lecture-mark">
+<p>Lecture 10 · 7 Apr 2026 · Continuity</p>
+</div>
+<p>Let <span class="math inline">\(\R^J\)</span> where <span class="math inline">\(J\)</span> is an arbitrary index set. Let <span class="math inline">\(x = \left ( x_\alpha \right )_{\alpha \in J}\)</span>, <span class="math inline">\(y = \left ( y_{\alpha} \right )_{\alpha \in J} \in \R^J\)</span>. Let <span class="math inline">\(d\)</span> be the standard metric on <span class="math inline">\(\R\)</span> <span class="math inline">\(d = |x-y|\)</span>. Also, let <span class="math inline">\(\bar{d} (x,y) = \min \left \{ d (x,y) , \, 1 \right \}\)</span>.</p>
+<div id="definition-51" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 51</strong> (Uniform metric, Uniform topology)</span></p>
+<p>Define <span class="math inline">\(\bar{\rho} (x,y) = \sup \left \{ \bar{d}(x_\alpha , y_\alpha ) \mid \alpha \in J \right \}\)</span>. <span class="math inline">\(\bar{\rho}\)</span> is called the <span id="term-uniform-metric" class="term-def"><strong>uniform metric</strong></span> on <span class="math inline">\(\R^J\)</span>, and the metric topology induced by <span class="math inline">\(\bar{\rho}\)</span> is called the <strong>uniform topology.</strong></p>
+</div>
+<p>Consider three bases. <span class="math display">\[
+\begin{aligned}
+  \Bas_1 &amp;= \left \{ \prod_{\alpha \in J} U_\alpha \mid \text{$U_\alpha$ is open in $\R$} \right \}\\
+  \Bas_2 &amp;= \left \{ B_{\bar{\rho}} (x, \varepsilon) \mid x \in \R^J , \varepsilon &gt; 0 \right \}\\
+  \Bas_3 &amp;= \left \{ \prod_{\alpha \in J} U_\alpha \mid \text{$U_\alpha$ is open in $\R$ and $U_\alpha = \R$ for all but finitely many $\alpha \in J$} \right \}
+\end{aligned}
+\]</span> These are bases for topologies on <span class="math inline">\(\R^J\)</span>. <span class="math display">\[
+\begin{aligned}
+  \Top_{\Bas_1} &amp;= \text{Box topology}\\
+  \Top_{\Bas_2} &amp;= \text{Uniform topology}\\
+  \Top_{\Bas_3} &amp;= \text{Product topology}
+\end{aligned}
+\]</span></p>
+<p><strong>Claim.</strong> We claim that <span class="math inline">\(\Top_{\Bas_1} \supseteq \Top_{\Bas_2} \supseteq \Top_{\Bas_3}\)</span>. We trivially know that <span class="math inline">\(\Top_{\Bas_1}\)</span> is finer than <span class="math inline">\(\Top_{\Bas_3}\)</span>. Also, showing <span class="math inline">\(\Top_{\Bas_1} \supseteq \Top_{\Bas_2}\)</span> is easy. We only show that <span class="math inline">\(\Top_{\Bas_2} \supseteq \Top_{\Bas_3}\)</span>.</p>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>It’s enough to show that <span class="math inline">\(\Bas_3 \subset \Top_{\Bas_2}\)</span>. Let <span class="math inline">\(\prod_{\alpha \in J} U_\alpha \in \Bas_3\)</span>. We want to show that for all <span class="math inline">\(x \in \prod_{\alpha \in J} U_\alpha\)</span>, there exists <span class="math inline">\(B_{\bar{\rho}} (x, \varepsilon) \subset \prod_{\alpha \in J} U_\alpha\)</span>. Say there exsts <span class="math inline">\(\alpha_1 , \cdots, \alpha_n \in J\)</span> so that <span class="math display">\[
+\begin{cases}
+U_{\alpha_i} \ne \R &amp; \text{for $1 \le i \le n$}\\
+U_{\alpha_i} = \R &amp; \text{for all other $\alpha \in J$}.
+\end{cases}
+\]</span> For each <span class="math inline">\(i\)</span>, we choose <span class="math inline">\(\varepsilon_i &gt; 0\)</span> so that <span class="math inline">\(B_{\bar{d}} (x_{\alpha_i} , \varepsilon_i) \subseteq U_{\alpha_i}\)</span>. Take <span class="math inline">\(\varepsilon = \min \left \{ \varepsilon_i \right \}_{1 \le i \le n} &gt; 0\)</span>. Then, <span class="math inline">\(B_{\bar{\rho}} (x, \varepsilon) \subseteq \prod_{\alpha \in J} U_\alpha\)</span>.</p>
+</div></details>
+<p><strong>Question.</strong> Is <span class="math inline">\(\Top_{\Bas_3}\)</span> itself metrizable? Yes, when <span class="math inline">\(J\)</span> is countable. Let <span class="math inline">\(x = \left ( x_i \right )_{i \ge 1}\)</span>, <span class="math inline">\(y = \left ( y_i \right )_{i \ge 1} \in \R^\omega\)</span> where <span class="math inline">\(\omega\)</span> is a countable index set. Set <span class="math display">\[
+D(x,y) = \sup \left \{\frac{\bar{d}(x_i , y_i)}{i} \mid i \ge 1 \right \}.
+\]</span></p>
+<div id="theorem-23" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 23</strong></span></p>
+<p><span class="math inline">\(D(x,y)\)</span> is a metric, and it induces a product topology on <span class="math inline">\(\R^\omega\)</span>.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p><strong>Step 1 : <span class="math inline">\(D\)</span> is a metric.</strong> We only need to show the triangular inequality. Let <span class="math inline">\(x ,y,z \in \R^\omega\)</span>. For each <span class="math inline">\(i\)</span>, <span class="math display">\[
+\frac{\bar{d}(x_i , z_i)}{i} \le \frac{\bar{d}(y_i , z_i)}{i} + \frac{\bar{d}(x_i , y_i)}{i}.
+\]</span> Taking supremum, <span class="math inline">\(D(x,z) \le D(x,y) + D(y,z)\)</span>.</p>
+<p><strong>Step 2 : <span class="math inline">\(D\)</span> induces a product topology on <span class="math inline">\(\R^\omega\)</span></strong> We compare <span class="math inline">\(\Top_D\)</span> and <span class="math inline">\(\Top_{\Bas _3}\)</span>.</p>
+<p><strong>Step 2-1 : <span class="math inline">\(\Top_D \subseteq \Top_{\Bas_3}\)</span></strong> It sufficies to show that <span class="math inline">\(B_D \subseteq \Top_{\Bas_3}\)</span>. Consider <span class="math inline">\(B_D (x, \varepsilon)\)</span>. Choose <span class="math inline">\(N\)</span> large enough so that <span class="math inline">\(1/N &lt; \varepsilon\)</span>. Let <span class="math inline">\(V = \left ( x_1 - \varepsilon , x_1 + \varepsilon \right ) \times \cdots \times \left (x_N - \varepsilon , x_N + \varepsilon \right ) \times \R \times \cdots \times \R \times \cdots \subseteq \R^\omega\)</span>. Then, <span class="math inline">\(V \in \Bas_3\)</span>. For any <span class="math inline">\(y \in \R^\omega\)</span> and <span class="math inline">\(i \ge N\)</span>, <span class="math display">\[
+\frac{\bar{d}(x_i , y_i)}{i} \le \frac{1}{i} \le \frac{1}{N} &lt; \varepsilon.
+\]</span> So, <span class="math display">\[
+D(x,y) \le \max \left \{ \frac{\bar{d}(x_1 , y_1)}{1} , \frac{\bar{d}(x_2 , y_2)}{2} , \cdots , \frac{\bar{d}(x_N , y_N)}{N} , \frac{1}{N} \right \}.
+\]</span> If <span class="math inline">\(y \in V\)</span>, <span class="math inline">\(D(x,y) &lt; \varepsilon\)</span>, then <span class="math inline">\(x \in V \subseteq B_D (x, \varepsilon)\)</span>. Therefore, <span class="math inline">\(B_D (x, \varepsilon) \subseteq \Top_{\Bas_3}\)</span>.</p>
+<p><strong>Step 2-2 : <span class="math inline">\(\Top_D \supseteq \Top_{\Bas_3}\)</span></strong> If sufficies to show that <span class="math inline">\(\Bas_3 \subseteq \Bas_D\)</span>. Consider <span class="math inline">\(U \in \Bas_3\)</span>, i.e., <span class="math inline">\(U = \prod_{i \ge 1} U_i\)</span>, where <span class="math inline">\(U_1 ,\cdots, U_n\)</span> are open in <span class="math inline">\(\R\)</span> and <span class="math inline">\(U_j = \R\)</span> for all <span class="math inline">\(j &gt; n\)</span>. Let <span class="math inline">\(x \in U\)</span>. For each <span class="math inline">\(i = 1 , \cdots, n\)</span>, choose <span class="math inline">\(0 &lt; \varepsilon_i \le 1\)</span> such that <span class="math inline">\((x_i - \varepsilon_i , x_i + \varepsilon_i) \subset U_i\)</span>. Let <span class="math display">\[
+\varepsilon = \min \left \{ \frac{\varepsilon_i}{i} \mid 1 \le i \le n \right \},
+\]</span> and <span class="math inline">\(y \in B_D (x, \varepsilon)\)</span>. Then, for each <span class="math inline">\(i\)</span>, <span class="math display">\[
+\frac{\bar{d}(x_i , y_i)}{i} \underset{\text{Def}}{\le } D(x,y) \underset{\begin{smallmatrix}
+    \text{By our}\\
+    \text{choice}
+\end{smallmatrix}}{&lt;} \varepsilon.
+\]</span> For <span class="math inline">\(1 \le i \le n\)</span>, <span class="math display">\[
+\bar{d}(x_i , y_i) &lt; i \varepsilon \le \varepsilon_i
+\]</span> by our definition of <span class="math inline">\(\varepsilon\)</span>. Therefore, <span class="math inline">\(y \in U\)</span>, and <span class="math inline">\(B_D (x, \varepsilon) \subset U\)</span>.</p>
+</div></details>
+</section>
+<section id="sec-5-2-sequences-and-continuity" class="level2">
+<h2 class="anchored" data-anchor-id="sec-5-2-sequences-and-continuity">5.2 Sequences and Continuity</h2>
+<div id="theorem-24" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 24</strong></span></p>
+<p>Let <span class="math inline">\(f : X \to Y\)</span> where <span class="math inline">\(X\)</span> is metrizable by <span class="math inline">\(d_X\)</span> and <span class="math inline">\(Y\)</span> is metrizable by <span class="math inline">\(d_Y\)</span>. Then, <span class="math inline">\(f\)</span> is continuous if and only if, for all <span class="math inline">\(x \in X\)</span>, <span class="math inline">\(\varepsilon &gt; 0\)</span>, there exists <span class="math inline">\(\delta &gt; 0\)</span> such that if <span class="math inline">\(d_X (x,y) &lt; \delta\)</span>, then <span class="math inline">\(d_Y (f(x) , f(y)) &lt; \varepsilon\)</span>.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>We proved this for <span class="math inline">\(X = Y = \R\)</span>.</p>
+</div></details>
+<div class="thm-box tb-remark">
+<p><span class="thm-head"><strong>Remark</strong></span></p>
+<p>This is the <span class="math inline">\(\varepsilon - \delta\)</span> definition of continuity on general metric spaces.</p>
+</div>
+<div id="lemma-11" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Lemma 11</strong> (Sequence lemma)</span></p>
+<p>Let <span class="math inline">\(X\)</span> be a space and <span class="math inline">\(A \subseteq X\)</span>. Say <span class="math inline">\((a_i)\)</span> is a sequence of points in <span class="math inline">\(A\)</span> that converges to <span class="math inline">\(x \in X\)</span>. Then, <span class="math inline">\(x \in \bar{A}\)</span>. The converse holds if <span class="math inline">\(X\)</span> is metrizable.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>(<span class="math inline">\(\Rightarrow\)</span>) Assume that a sequence <span class="math inline">\((a_n)\)</span> entirely contained in <span class="math inline">\(A\)</span> converges to <span class="math inline">\(x\)</span>. We want to prove that <span class="math inline">\(x\)</span> is in the closure of <span class="math inline">\(A\)</span>. By definition, <span class="math inline">\(x\)</span> is in the closure if every possible open neighborhood around <span class="math inline">\(x\)</span> intersects <span class="math inline">\(A\)</span>.</p>
+<p>Let <span class="math inline">\(U\)</span> be any arbitrary open neighborhood around <span class="math inline">\(x\)</span>. Because the sequence converges to <span class="math inline">\(x\)</span>, all the points in the sequence from some index onward must eventually fall inside <span class="math inline">\(U\)</span>. Since every point in this sequence belongs to <span class="math inline">\(A\)</span>, it is guaranteed that <span class="math inline">\(U\)</span> contains points of <span class="math inline">\(A\)</span>. Therefore, <span class="math inline">\(U \cap A \neq \emptyset\)</span>. Because this holds for any arbitrary neighborhood <span class="math inline">\(U\)</span>, we conclude that <span class="math inline">\(x \in \bar{A}\)</span>.</p>
+<p>(<span class="math inline">\(\Leftarrow\)</span>) Assume that the space is metrizable with a metric <span class="math inline">\(d\)</span>, and let <span class="math inline">\(x\)</span> be a point in the closure of <span class="math inline">\(A\)</span>. Our goal is to construct a specific sequence of points from <span class="math inline">\(A\)</span> that converges to <span class="math inline">\(x\)</span>.</p>
+<p>Because <span class="math inline">\(x \in \bar{A}\)</span>, we know that any open neighborhood we define around <span class="math inline">\(x\)</span> must contain at least one point from <span class="math inline">\(A\)</span>. Since we have a metric distance <span class="math inline">\(d\)</span>, we can construct a sequence of shrinking open balls centered at <span class="math inline">\(x\)</span>. For each positive integer <span class="math inline">\(n\)</span>, consider the ball <span class="math inline">\(B_d(x, 1/n)\)</span>.</p>
+<p>Because each of these balls is an open neighborhood of <span class="math inline">\(x\)</span>, they must all intersect <span class="math inline">\(A\)</span>. Therefore, for each step <span class="math inline">\(n\)</span>, we are able to choose a point <span class="math inline">\(a_n\)</span> that belongs to both <span class="math inline">\(B_d(x, 1/n)\)</span> and <span class="math inline">\(A\)</span>.</p>
+<p>This process generates a sequence <span class="math inline">\((a_n)\)</span> consisting entirely of points in <span class="math inline">\(A\)</span>. By our construction, the distance from each <span class="math inline">\(a_n\)</span> to <span class="math inline">\(x\)</span> is strictly less than <span class="math inline">\(1/n\)</span>. As <span class="math inline">\(n\)</span> approaches infinity, this bounding radius <span class="math inline">\(1/n\)</span> shrinks to zero, which strictly forces the sequence to converge to <span class="math inline">\(x\)</span>. This completes the proof.</p>
+</div></details>
+<div class="thm-box tb-remark">
+<p><span class="thm-head"><strong>Remark</strong></span></p>
+<p>A topological space <span class="math inline">\(X\)</span> is <span id="term-first-countable" class="term-def"><strong>first countable</strong></span> if for all <span class="math inline">\(x \in X\)</span>, there exists a countable collection <span class="math inline">\(\left \{U_n \right \}\)</span> of open neighborhoods such that for all open set <span class="math inline">\(U\)</span> containing <span class="math inline">\(x\)</span>, there exists <span class="math inline">\(U_n\)</span> such that <span class="math inline">\(x \in U_n \subset U\)</span>. In words, we say <span class="math inline">\(X\)</span> has countable local basis for all <span class="math inline">\(x \in Z\)</span>.</p>
+</div>
+<div id="theorem-25" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 25</strong></span></p>
+<p>Let <span class="math inline">\(f : X \to Y\)</span> where <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are spaces. If <span class="math inline">\(f : X \to Y\)</span> is continuous, then for every sequence <span class="math inline">\(x_n \in X\)</span> converging to <span class="math inline">\(x \in X\)</span>, we have <span class="math inline">\(f(x_n) \to f(x)\)</span> in <span class="math inline">\(Y\)</span>. The converse holds if <span class="math inline">\(X\)</span> is metrizable.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>(<span class="math inline">\(\Rightarrow\)</span>) Suppose that <span class="math inline">\(f\)</span> is continuous and <span class="math inline">\(x_n\)</span> is some sequence converging to <span class="math inline">\(x\)</span>. Let <span class="math inline">\(V\)</span> be an open neighborhood of <span class="math inline">\(f(x)\)</span>. Then, <span class="math inline">\(f^{-1} (V)\)</span> is an open neighborhood of <span class="math inline">\(x\)</span>. So, for all <span class="math inline">\(n\)</span> large enough, <span class="math inline">\(x_n \in f^{-1} (V)\)</span>, so <span class="math inline">\(f(x_n ) \in V\)</span>. (<span class="math inline">\(\Leftarrow\)</span>) Suppose that <span class="math inline">\(X\)</span> is metrizable so that there exists a metric <span class="math inline">\(d\)</span> on <span class="math inline">\(X\)</span>. Recall that <span class="math inline">\(f\)</span> is continuous if and only if for all <span class="math inline">\(A \subset X\)</span>, <span class="math inline">\(f(\bar{A}) \subseteq \overline{f(A)}\)</span>. Let <span class="math inline">\(A \subset X\)</span> and <span class="math inline">\(x \in \bar{A}\)</span>. By the previous lemma, there exists a sequence <span class="math inline">\((a_i)\)</span> in <span class="math inline">\(A\)</span> such that <span class="math inline">\(a_i \to x\)</span>. By our assumption that convergent sequence is mapped to covergent sequence, <span class="math inline">\(f(a_i) \to f(x) \in \overline{f(A)}\)</span>. So, <span class="math inline">\(f(\bar{A}) \subseteq \overline{f(A)}\)</span>, which is equivalent to <span class="math inline">\(f\)</span> is continuous.</p>
+</div></details>
+<div class="thm-box tb-remark">
+<p><span class="thm-head"><strong>Remark</strong></span></p>
+<p>These lemma and theorems hold also if <span class="math inline">\(X\)</span> is first countable rather than metrizable.</p>
+</div>
+<div class="lecture-mark">
+<p>Lecture 11 · 9 Apr 2026 · Uniform convergence, Compactness</p>
+</div>
+<p>Recall that if an index set <span class="math inline">\(J\)</span> is countable, the product space <span class="math inline">\(\R^J\)</span> is metrizable. What happens when <span class="math inline">\(J\)</span> is uncountable? To answer this, we first establish a necessary condition for metrizability.</p>
+<div id="lemma-12" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Lemma 12</strong></span></p>
+<p>If a space <span class="math inline">\(X\)</span> is metrizable, it is first countable.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>For any point <span class="math inline">\(x \in X\)</span>, consider the collection of open balls <span class="math inline">\(\Bas = \left \{ B_d \left ( x , \frac{1}{n} \right ) \mid n \in \Z_+ \right \}\)</span>. Then, for any open set <span class="math inline">\(U\)</span> containing <span class="math inline">\(x\)</span>, there exists some radius <span class="math inline">\(r&gt;0\)</span> such that <span class="math inline">\(x \in B_d (x,r) \subset U\)</span>. By taking <span class="math inline">\(n\)</span> large enough, we can ensure that <span class="math inline">\(\frac{1}{n} &lt; r\)</span>, which means that <span class="math inline">\(B_d \left ( x , \frac{1}{n} \right ) \subset U\)</span>. Because <span class="math inline">\(\Z_+\)</span> is countable, <span class="math inline">\(\Bas\)</span> forms a countable local basis at <span class="math inline">\(x\)</span>. Therefore, every metrizable space is first-countable.</p>
+</div></details>
+<div id="proposition-1" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Proposition 1</strong></span></p>
+<p>The uncountable product <span class="math inline">\(\R^J\)</span> is not metrizable.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>We prove by contradiction. Assume that <span class="math inline">\(\R^J\)</span> with an uncountable index set <span class="math inline">\(J\)</span> were metrizable; then it must also be first-countable. This means that there must exist a countable local basis at the origin <span class="math inline">\(0 \in \R^J\)</span>, which we denote as <span class="math inline">\(\left \{B_n \right \}_{n \in \Z^+}\)</span>. By definition of product topology, every open set <span class="math inline">\(B_n\)</span> must contain an open set <span class="math inline">\(U_n\)</span> <span class="math display">\[
+U_n = \prod_{\alpha \in J} U_\alpha ^n \subset B_n
+\]</span> where <span class="math inline">\(U_\alpha^n = \R\)</span> for all but finitely many <span class="math inline">\(\alpha\)</span>. Let <span class="math inline">\(S_n\)</span> represent this finite set of exceptional coordinates for each <span class="math inline">\(n\)</span>. Define a set <span class="math inline">\(S\)</span> as the union of all these finite exceptional sets across all <span class="math inline">\(n\)</span>. <span class="math display">\[
+S = \bigcup_{n \ge 1} S_n
+\]</span> Since <span class="math inline">\(S\)</span> is a countable union of finite sets, <span class="math inline">\(S\)</span> must be countable. Because <span class="math inline">\(J\)</span> is uncountable and <span class="math inline">\(S\)</span> is countable, the set <span class="math inline">\(J \setminus S\)</span> cannot be empty. Choose an index <span class="math inline">\(\beta \in J \setminus S\)</span>. Now we construct an open neighborhood <span class="math inline">\(V = \prod_{\alpha \in J} V_\alpha\)</span> containing the origin. Define the coordinates of <span class="math inline">\(V\)</span> such that <span class="math inline">\(V_\alpha = \R\)</span> for all <span class="math inline">\(\alpha \ne \beta\)</span>, and <span class="math inline">\(V_\beta = (-1, 1)\)</span>. Because <span class="math inline">\(\{B_n\}\)</span> is supposed to be a local basis at <span class="math inline">\(0\)</span>, and <span class="math inline">\(0 \in V\)</span>, there must exist some basis element <span class="math inline">\(B_n \subset V\)</span>. Since <span class="math inline">\(U_n \subset B_n\)</span>, this implies <span class="math inline">\(U_n \subset V\)</span>. For this to be true, the coordinates must be subsets of each other, i.e., <span class="math inline">\(U_\beta^n \subset V_\beta\)</span>. However, because <span class="math inline">\(\beta \notin S\)</span>, it is not in <span class="math inline">\(S_n\)</span>, meaning <span class="math inline">\(U_\beta ^n\)</span> was never restricted. Thus, <span class="math inline">\(U_\beta ^n = \R\)</span>. This forces <span class="math inline">\(\R \subset (-1, 1 )\)</span>, which is a contradiction. Therefore, <span class="math inline">\(\R^J\)</span> is not metrizable when <span class="math inline">\(J\)</span> is uncountable.</p>
+</div></details>
+</section>
+<section id="sec-5-3-uniform-convergence" class="level2">
+<h2 class="anchored" data-anchor-id="sec-5-3-uniform-convergence">5.3 Uniform Convergence</h2>
+<p>Suppose a sequence of functions <span class="math inline">\(f_n : X \to Y\)</span>. We say that <span class="math inline">\(f_n \to f\)</span> if the sequence of values <strong>pointwisely converge</strong>, meaning <span class="math inline">\(f_n (x) \to f(x)\)</span> for every <span class="math inline">\(x \in X\)</span>. In general, even when each <span class="math inline">\(f_n\)</span> is continuous, the limit <span class="math inline">\(f\)</span> is not guaranted to be continuous.</p>
+<div id="definition-52" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 52</strong> (Uniform convergence)</span></p>
+<p>Let <span class="math inline">\(f_n : X \to (Y,d)\)</span> be a sequence of functions. We say that <span class="math inline">\(f_n\)</span> <span id="term-uniform-convergence" class="term-def"><strong>uniformly converges</strong></span> to <span class="math inline">\(f\)</span> if for all <span class="math inline">\(\varepsilon &gt; 0\)</span>, there exists <span class="math inline">\(N \ge 1\)</span> such that <span class="math inline">\(d \left (f_n (x) , f(x) \right ) &lt; \varepsilon\)</span> for all <span class="math inline">\(x \in X\)</span>, and <span class="math inline">\(n \ge N\)</span>.</p>
+</div>
+<div id="theorem-26" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 26</strong></span></p>
+<p>If <span class="math inline">\(f_n \to f\)</span> uniformly and each <span class="math inline">\(f_n\)</span> is continuous, <span class="math inline">\(f\)</span> is continuous.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>Let <span class="math inline">\(V\)</span> be an open set in <span class="math inline">\(Y\)</span>. Let <span class="math inline">\(x_0 \in f^{-1} (V)\)</span>, and <span class="math inline">\(y_0 = f(x_0) \in V\)</span>. Then, there exists <span class="math inline">\(\varepsilon &gt; 0\)</span> such that <span class="math inline">\(B_d (y_0 , \varepsilon) \subset V\)</span>. By the uniform convergence, there exists <span class="math inline">\(N \ge 1\)</span> such that for all <span class="math inline">\(n \ge N\)</span> and <span class="math inline">\(x \in X\)</span>, <span class="math inline">\(d \left ( f_n (x) , f(x) \right ) &lt; \varepsilon / 3\)</span>. <span class="math inline">\(f_N (x)\)</span> is continuous. Let <span class="math inline">\(B = B_d \left ( f_N (x_0) , \varepsilon / 3 \right )\)</span> and <span class="math inline">\(U = f_N ^{-1} (B)\)</span>. Let <span class="math inline">\(x \in U\)</span>. We have the following.</p>
+<ul>
+<li><span class="math inline">\(d \left ( f(x) , f_N (x) \right ) &lt; \varepsilon / 3\)</span></li>
+<li><span class="math inline">\(d \left ( f_N (x) , f_N (x_0) \right ) &lt; \varepsilon /3\)</span></li>
+<li><span class="math inline">\(d \left ( f_N (x_0) , f(x_0) \right ) &lt; \varepsilon / 3\)</span></li>
+</ul>
+<p>Then, by the triangular inequality, <span class="math inline">\(d \left ( f(x) , f(x_0) \right ) &lt; \varepsilon\)</span>. So, <span class="math inline">\(f(U) \subset B_d (y_0 , \varepsilon) \subset V\)</span>, and therefore, <span class="math inline">\(f^{-1} (V)\)</span> is open.</p>
+</div></details>
+</section>
+<section id="sec-5-4-compactness-in-metric-spaces" class="level2">
+<h2 class="anchored" data-anchor-id="sec-5-4-compactness-in-metric-spaces">5.4 Compactness in Metric Spaces</h2>
+<div id="theorem-27" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 27</strong> (Heine-Borel theorem)</span></p>
+<p>Let <span class="math inline">\(A\)</span> be a subset of <span class="math inline">\(\R^n\)</span>. <span class="math inline">\(A\)</span> is compact if and only if <span class="math inline">\(A\)</span> is closed and bounded with respect to either the standard Euclidean metric <span class="math inline">\(d\)</span> or the square metric <span class="math inline">\(\rho\)</span>.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>(<span class="math inline">\(\Rightarrow\)</span>) Suppose that <span class="math inline">\(A\)</span> is compact. Since <span class="math inline">\(\R^n\)</span> is Hausdorff, <span class="math inline">\(A\)</span> is closed. Consider <span class="math inline">\(\mathcal{A} = \left \{ B_\rho (0,m ) \mid m \in \Z_+ \right \}\)</span>. Clearly <span class="math inline">\(\mathcal{A}\)</span> covers <span class="math inline">\(\R^n\)</span>. By compactness, there exists <span class="math inline">\(A_1 , \cdots, A_n \in \mathcal{A}\)</span> such that <span class="math inline">\(\bigcup_{i=1}^{n} A_i \supset A\)</span> where <span class="math inline">\(A_i = B_\rho (0,m_i)\)</span>. Take <span class="math inline">\(m = \max \{m_1 , \cdots, m_n\}\)</span>. Then, <span class="math inline">\(B_\rho (0,m) \supset \bigcup A_i \supset A\)</span>. (<span class="math inline">\(\Leftarrow\)</span>) Suppose that <span class="math inline">\(A\)</span> closed and bounded with respect to <span class="math inline">\(\rho\)</span>. There exists <span class="math inline">\(M &gt; 0\)</span> such that <span class="math inline">\(\rho(x,y) &lt; M\)</span> for all <span class="math inline">\(x,y \in A\)</span>. Let <span class="math inline">\(x_0 \in A\)</span>. Then, for all <span class="math inline">\(x \in A\)</span>, <span class="math display">\[
+\rho(x,0) \le \rho(x,x_0) + \rho(x_0 , 0) &lt; M + \rho(x_0 , 0) := M'.
+\]</span> Then, for a closed set <span class="math inline">\(A\)</span>, <span class="math inline">\(A \le \left [ - M' , M' \right ]^n\)</span> which is compact. Therefore, <span class="math inline">\(A\)</span> is a closed subset of a compact set, which means that <span class="math inline">\(A\)</span> is also compact.</p>
+</div></details>
+<div id="theorem-28" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 28</strong> (Extreme Value Theorem)</span></p>
+<p>Let <span class="math inline">\(f : X \to Y\)</span> be a continuous map where <span class="math inline">\(X\)</span> is compact, and <span class="math inline">\(Y\)</span> is a simply ordered set with order topology. Then, there exists <span class="math inline">\(c,d \in X\)</span> such that <span class="math inline">\(f(c) \le f(x) \le f(d)\)</span> for all <span class="math inline">\(x \in X\)</span>.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>Since <span class="math inline">\(f\)</span> is continuous and <span class="math inline">\(X\)</span> is compact, <span class="math inline">\(f(X)\)</span> is also compact. Suppose that <span class="math inline">\(f(X)\)</span> has no largest element. Then, the collection <span class="math inline">\(\mathcal{A} = \left \{(- \infty , a ) \mid a \in f(X) \right \}\)</span> is an open covering of <span class="math inline">\(f(X)\)</span>. But, since <span class="math inline">\(f(X)\)</span> is compact, there exists <span class="math inline">\(a_1 , \cdots , a_n \in f(X)\)</span> such that <span class="math inline">\(\left \{ (-\infty , a_1) , \cdots , (-\infty , a_n) \right \}\)</span> covers <span class="math inline">\(f(X)\)</span>. Take <span class="math inline">\(a = \max \{a_1 , \cdots , a_n\} \in f(X)\)</span>. Then, <span class="math inline">\(a \notin (-\infty , a_i)\)</span> for all <span class="math inline">\(i\)</span>. So, this is a contradiction. Indeed, <span class="math inline">\(f(X)\)</span> must have the largest element. We can use similar argument for smallest element.</p>
+</div></details>
+<div id="proposition-2" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Proposition 2</strong></span></p>
+<p>Let <span class="math inline">\((X,d)\)</span> be a metric space, and a nonempty subset <span class="math inline">\(A\)</span> of <span class="math inline">\(X\)</span>. Define <span class="math inline">\(d(x,A) = \inf \left \{d(x,a) \mid a \in A \right \}\)</span>. Then, the function <span class="math inline">\(f : X \to \R\)</span>, <span class="math inline">\(x \mapsto d(x,A)\)</span> is continuous.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>Let <span class="math inline">\(\varepsilon &gt; 0\)</span> and set <span class="math inline">\(\delta = \varepsilon\)</span>. We want to show that when <span class="math inline">\(d(x,y) &lt; \delta = \varepsilon\)</span>, then <span class="math display">\[
+\left \vert d(x,A) - d(y,A) \right \vert \le d(x,y) &lt; \varepsilon.
+\]</span> For each <span class="math inline">\(a \in A\)</span>, <span class="math display">\[
+d(x,A) \le d(x,a) \le d(x,y) + d(y,a).
+\]</span> Then, <span class="math display">\[
+\begin{aligned}
+  &amp; d(x,A) - d(x,y) \le d(y,a) \quad \text{for all $a\in A$.}\\
+  \Rightarrow &amp; d(x,A) - d(x,y) \le d(y,A)\\
+  \Rightarrow &amp; d(x,A) - d(y,A) \le d(x,y).
+\end{aligned}
+\]</span> We can use the same argument with <span class="math inline">\(x \leftrightarrow y\)</span>. Then, <span class="math display">\[
+d(y,A) - d(x,A) \le d(x,y).
+\]</span> Therefore, we get the result <span class="math inline">\(\left \vert d(x,A) - d(y,A) \right \vert \le d(x,y)\)</span>.</p>
+</div></details>
+<div id="lemma-13" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Lemma 13</strong> (Lebesgue number lemma)</span></p>
+<p>Let <span class="math inline">\(\mathcal{A}\)</span> be an open covering of the metric space <span class="math inline">\((X,d)\)</span>. If <span class="math inline">\(X\)</span> is compact, there exists a number <span class="math inline">\(\delta &gt; 0\)</span> such that for each subset of <span class="math inline">\(X\)</span> having diameter less than <span class="math inline">\(\delta\)</span>, there exists an element of <span class="math inline">\(\mathcal{A}\)</span> containing it. The number <span class="math inline">\(\delta\)</span> is called a <span id="term-lebesgue-number" class="term-def"><strong>Lebesgue number</strong></span>.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>If <span class="math inline">\(X\)</span> itself is an element of <span class="math inline">\(\mathcal{A}\)</span>, then any positive number is a Lebesgue number for <span class="math inline">\(\mathcal{A}\)</span>. Assume that <span class="math inline">\(X\)</span> is not an element of <span class="math inline">\(\mathcal{A}\)</span>. Choose a finite subcollection <span class="math inline">\(\left \{A_1 , \cdots , A_n \right \}\)</span> of <span class="math inline">\(\mathcal{A}\)</span> that covers <span class="math inline">\(X\)</span>. For each <span class="math inline">\(i\)</span>, set <span class="math inline">\(C_i = X \setminus A_i\)</span> and define <span class="math inline">\(f : X \to \R\)</span> by letting <span class="math inline">\(f(x)\)</span> be the average of the numbers <span class="math inline">\(d(x , C_i)\)</span>. <span class="math display">\[
+f(x) = \frac{1}{n} \sum_{i=1}^{n} d(x, C_i)
+\]</span> We show that <span class="math inline">\(f(x) &gt; 0\)</span> for all <span class="math inline">\(x\)</span>. Given <span class="math inline">\(x \in X\)</span>, choose <span class="math inline">\(i\)</span> so that <span class="math inline">\(x \in A_i\)</span>. Then choose <span class="math inline">\(\varepsilon\)</span> small enough so that the <span class="math inline">\(\varepsilon\)</span>-neighborhood of <span class="math inline">\(x\)</span> likes in <span class="math inline">\(A_i\)</span>. Then, <span class="math inline">\(d(x, C_i) \ge \varepsilon\)</span>, so that <span class="math inline">\(f(x) \ge \varepsilon / n\)</span>. Since <span class="math inline">\(f\)</span> is continuous, it has a minimum value <span class="math inline">\(\delta\)</span> by the extreme value theorem. We show that <span class="math inline">\(\delta\)</span> is our Lebesgue number. Let <span class="math inline">\(B\)</span> be a subset of <span class="math inline">\(X\)</span> of diameter less than <span class="math inline">\(\delta\)</span>. Choose a point <span class="math inline">\(x_0\)</span> of <span class="math inline">\(B\)</span>, then <span class="math inline">\(B\)</span> lies in the <span class="math inline">\(\delta\)</span>-neighborhood of <span class="math inline">\(x_0\)</span>. Then, <span class="math display">\[
+\delta \le f(x_0) \le d(x_0 , C_m)
+\]</span> where <span class="math inline">\(d(x_0 , C_m)\)</span> is the largest of the numbers <span class="math inline">\(d(x_0 , C_i)\)</span>. Then, the <span class="math inline">\(\delta\)</span>-neighborhood of <span class="math inline">\(x_0\)</span> is contained in the element <span class="math inline">\(A_m = X \setminus C_m\)</span> of the covering <span class="math inline">\(\mathcal{A}\)</span>.</p>
+</div></details>
+<div class="lecture-mark">
+<p>Lecture 12 · 14 Apr 2026 · Uniform continuity, More on compactness</p>
+</div>
+<div id="definition-53" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 53</strong> (Uniform continuity)</span></p>
+<p>A function <span class="math inline">\(f\)</span> from the metric space <span class="math inline">\((X, d_X)\)</span> to the metric space <span class="math inline">\((Y, d_Y)\)</span> is <span id="term-uniformly-continuous" class="term-def"><strong>uniformly continuous</strong></span> if given <span class="math inline">\(\varepsilon &gt; 0\)</span>, there is a <span class="math inline">\(\delta &gt; 0\)</span> such that for every pair of points <span class="math inline">\(x_0 , x_1 \in X\)</span>, <span class="math display">\[
+d_X (x_0 , x_1) &lt; \delta \Rightarrow d_Y (f(x_0) , d(x_1)) &lt; \varepsilon.
+\]</span></p>
+</div>
+<div id="theorem-29" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 29</strong></span></p>
+<p>Let <span class="math inline">\(f : (X , d_X) \to (Y , d_Y)\)</span> be a continuous map. If <span class="math inline">\(X\)</span> is compact, then <span class="math inline">\(f\)</span> is uniformly continuous.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>Let <span class="math inline">\(\varepsilon &gt; 0\)</span>. Consider <span class="math inline">\(\mathcal{A} = \left \{ f^{-1} \left ( B_{d_Y} (y , \varepsilon / 2) \right ) \mid y \in Y \right \}\)</span>. Then, <span class="math inline">\(\mathcal{A}\)</span> is an open covering of <span class="math inline">\(X\)</span>. Let <span class="math inline">\(\delta &gt; 0\)</span> be a Lebesgue number for <span class="math inline">\(\mathcal{A}\)</span>. Say <span class="math inline">\(x,y \in X\)</span> such that <span class="math inline">\(d_X (x,y) &lt; \delta\)</span>. Then, <span class="math inline">\(\{x,y\}\)</span> has diameter less than <span class="math inline">\(\delta\)</span>. So, there exists <span class="math inline">\(z \in Y\)</span> such that <span class="math inline">\(\{x,y\} \subset f^{-1} \left ( B_{d_Y} (z , \varepsilon / 2) \right )\)</span>. Hence, <span class="math inline">\(f(x) , f(y) \in B_{d_Y} (z , \varepsilon / 2)\)</span>, and <span class="math inline">\(d(f(x) , z) , d(f(y) , z) &lt; \varepsilon / 2\)</span>. Therefore, <span class="math display">\[
+d_X (x,y) &lt; \delta \Rightarrow d_Y (f(x) ,f(y)) &lt; \varepsilon.
+\]</span></p>
+</div></details>
+<div id="definition-54" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 54</strong> (Isolated point)</span></p>
+<p>If <span class="math inline">\(X\)</span> is a topological space, a point <span class="math inline">\(x \in X\)</span> is an <span id="term-isolated-point" class="term-def"><strong>isolated point</strong></span> of <span class="math inline">\(X\)</span> if the one-point set <span class="math inline">\(\{x\}\)</span> is open in <span class="math inline">\(X\)</span>.</p>
+</div>
+<div id="theorem-30" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 30</strong></span></p>
+<p>Let <span class="math inline">\(X\)</span> be a nonempty compact Hausdorff space. If <span class="math inline">\(X\)</span> has no isolated points, then <span class="math inline">\(X\)</span> is uncountable.</p>
+</div>
+<p>We first give a corollary of this theorem.</p>
+<div class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Corollary</strong></span></p>
+<p>Any closed interval <span class="math inline">\([a,b] \subset \R\)</span> is uncountable. In particular, <span class="math inline">\(\R\)</span> is uncountable.</p>
+</div>
+<p>Now, we prove <a href="#theorem-30">Theorem 30</a>.</p>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>We divide the proof into two steps.</p>
+<p><strong>Step 1 :</strong> We want to show that for all <span class="math inline">\(x \in X\)</span> and a nonempty open set <span class="math inline">\(U\)</span> in <span class="math inline">\(X\)</span>, there exists a nonempty open set <span class="math inline">\(V\)</span> in <span class="math inline">\(X\)</span>, such that <span class="math inline">\(V \subset U\)</span> but <span class="math inline">\(x \notin \overline{V}\)</span>. Let <span class="math inline">\(y \in U\)</span> such that <span class="math inline">\(y \ne x\)</span>. Then, there exist open neighborhoods <span class="math inline">\(W_1\)</span> and <span class="math inline">\(W_2\)</span> of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> respectively, such that <span class="math inline">\(W_1 \cap W_2 = \emptyset\)</span>. Let <span class="math inline">\(V = W_2 \cap U \subset U\)</span>. Then, since <span class="math inline">\(W_1\)</span> is a neighborhood of <span class="math inline">\(x\)</span> which does not intersect <span class="math inline">\(V\)</span>, <span class="math inline">\(x \notin \overline{V}\)</span>.</p>
+<p><strong>Step 2 :</strong> We show that for any function <span class="math inline">\(f : \Z_+ \to X\)</span>, <span class="math inline">\(f\)</span> cannot be surjective. Apply step 1 with <span class="math inline">\(U=X\)</span>, <span class="math inline">\(x_1 \in X\)</span>. Then, there exists a nonempty open subset <span class="math inline">\(V_1\)</span> such that <span class="math inline">\(x_1 \notin \overline{V_1}\)</span>. Then, apply step 1 with <span class="math inline">\(U = V_1\)</span> and <span class="math inline">\(x_2 \notin U\)</span>. There exists a nonempty open subset <span class="math inline">\(V_2\)</span> such that <span class="math inline">\(x_2 \notin \overline{V_2}\)</span> and <span class="math inline">\(V_2 \subset V_1\)</span>. Inductively, we get <span class="math display">\[
+V_1 \supset V_2 \supset \cdots, \quad \overline{V_1} \supset \overline{V_2} \supset \cdots.
+\]</span> Here, <span class="math inline">\(\overline{V_i}\)</span>s are nonempty closed sets in a compact space <span class="math inline">\(X\)</span>. So, by the finite intersection property <a href="../../../posts/topology/ch-4-compactness/index.html#definition-45">Definition 45</a>, <span class="math display">\[
+C := \bigcap_{i \ge 1} \overline{V_i} \ne \emptyset.
+\]</span> Choose <span class="math inline">\(x \in C\)</span>, but for all <span class="math inline">\(n \in \Z_+\)</span>, <span class="math inline">\(x_n \notin \overline{V_n}\)</span> and <span class="math inline">\(x \in \overline{V_n}\)</span>.</p>
+</div></details>
+</section>
+<section id="sec-5-5-limit-point-and-sequential-compactness" class="level2">
+<h2 class="anchored" data-anchor-id="sec-5-5-limit-point-and-sequential-compactness">5.5 Limit point and Sequential Compactness</h2>
+<p>There are other formulations of the notion of compactness that are frequently useful.</p>
+<div id="definition-55" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 55</strong> (Limit point compact)</span></p>
+<p>A topological space <span class="math inline">\(X\)</span> is <span id="term-limit-point-compact" class="term-def"><strong>limit point compact</strong></span> if every infinite subset has a limit point.</p>
+</div>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p><span class="math inline">\(\Z \subset \R\)</span> is not limit point compact.</p>
+</div>
+<div id="theorem-31" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 31</strong></span></p>
+<p>If <span class="math inline">\(X\)</span> is compact, then it is limit point compact. The converse is not true.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>We prove the contrapositive statement. Suppose that <span class="math inline">\(A \subset X\)</span> has no limit point. Then, <span class="math inline">\(A\)</span> is closed and for all <span class="math inline">\(a \in A\)</span>, there exist a neighborhood <span class="math inline">\(U_a\)</span> of <span class="math inline">\(a\)</span> such that <span class="math inline">\(U_a \cap A = \{a\}\)</span>. Then, <span class="math inline">\(X\)</span> is covered by open sets <span class="math inline">\(\{X \setminus A\} \cup \left \{U_a \mid a \in A \right \}\)</span>. Since <span class="math inline">\(X\)</span> is compact, there exists a finite subcover, which means that <span class="math inline">\(A\)</span> is covered by <span class="math inline">\(\{U_a\}\)</span>, which is finite. Hence, <span class="math inline">\(A\)</span> is finite. Now we prove that the converse does not hold. We just give a counterexample. Take <span class="math inline">\(Y = \{0,1\}\)</span>, <span class="math inline">\(\Top_Y = \{\phi , Y\}\)</span>. Define <span class="math inline">\(X = \Z_+ \times Y\)</span>. Then, <span class="math inline">\(X\)</span> is covered by <span class="math inline">\(\left \{\{n\} \times Y \mid n \in \Z_+ \right \}\)</span>.</p>
+</div></details>
+<div id="definition-56" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 56</strong> (Sequentially compact)</span></p>
+<p>A topological space <span class="math inline">\(X\)</span> is <span id="term-sequentially-compact" class="term-def"><strong>sequentially compact</strong></span> if every sequence in <span class="math inline">\(X\)</span> has a convergent subsequence, i.e., some subsequence converges to some point in <span class="math inline">\(X\)</span>.</p>
+</div>
+<div id="theorem-32" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 32</strong> (Lebesgue number lemma for sequentially compact spaces)</span></p>
+<p>Let <span class="math inline">\((X,d)\)</span> be a metric space, and <span class="math inline">\(X\)</span> be sequentially compact; let <span class="math inline">\(\mathcal{A}\)</span> be an open convering of <span class="math inline">\(X\)</span>. Then, there exists a number <span class="math inline">\(\delta &gt; 0\)</span> such that if <span class="math inline">\(A \subset X\)</span> with <span class="math inline">\(\operatorname{diam} (A) &lt; \delta\)</span>, then there exists <span class="math inline">\(B \in \mathcal{A}\)</span> such that <span class="math inline">\(A \subset B\)</span>.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>Suppose that such <span class="math inline">\(\delta\)</span> doesn’t exist. Then, for all <span class="math inline">\(n \in \Z_+\)</span>, there exists a set <span class="math inline">\(C_n\)</span> with diameter less than <span class="math inline">\(\frac{1}{n}\)</span> such that <span class="math inline">\(C_n\)</span> is not contained in any element of <span class="math inline">\(\mathcal{A}\)</span>. Choose <span class="math inline">\(x_n \in C_n\)</span> for each <span class="math inline">\(n\)</span>. Since <span class="math inline">\(X\)</span> is sequentially compact, there exists a subsequence <span class="math inline">\((x_{n_i}) \to a\)</span>. Since <span class="math inline">\(\mathcal{A}\)</span> is an open covering of <span class="math inline">\(X\)</span>, there exists <span class="math inline">\(A \in \mathcal{A}\)</span> such that <span class="math inline">\(a \in A\)</span>. Furthermore, there exists <span class="math inline">\(\varepsilon &gt; 0\)</span> such that <span class="math inline">\(B_d (a , \varepsilon) \subset A\)</span>. Choose <span class="math inline">\(n_i\)</span> big enough so that <span class="math display">\[
+\frac{1}{n_i} &lt; \frac{\varepsilon}{2} \quad \text{and} \quad d(x_{n_i} , a) &lt; \frac{\varepsilon}{2}.
+\]</span> Therefore, <span class="math display">\[
+C_{n_i} \subset B_d \left ( x_{n_i} , \frac{\varepsilon}{2} \right ) \subset B_d (a, \varepsilon) \subset A.
+\]</span> Then, <span class="math inline">\(C_{n_i} \subset A\)</span> gives a contradiction. Therefore, there exists a Lebesgue number <span class="math inline">\(\delta\)</span>.</p>
+</div></details>
+<div id="theorem-33" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 33</strong></span></p>
+<p>Let <span class="math inline">\((X,d)\)</span> be a metric space. The following are equivalent.</p>
+<ol type="1">
+<li><p><span class="math inline">\(X\)</span> is compact.</p></li>
+<li><p><span class="math inline">\(X\)</span> is limit point compact.</p></li>
+<li><p><span class="math inline">\(X\)</span> is sequentially compact.</p></li>
+</ol>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>We’ve proved (1) <span class="math inline">\(\Rightarrow\)</span> (2) in a more general situation. We first prove (2) <span class="math inline">\(\Rightarrow\)</span> (3). Assume that <span class="math inline">\(X\)</span> is limit point compact. Consider <span class="math inline">\(A = \left \{x_n \mid n \in \Z_+ \right \} \subset X\)</span>. When <span class="math inline">\(A\)</span> is finite, <span class="math inline">\(x_n = x\)</span> for infinitely many <span class="math inline">\(n\)</span>, which ends the proof. We only need to prove when <span class="math inline">\(A\)</span> is infinite. There exists a limit point <span class="math inline">\(x\)</span> of <span class="math inline">\(A\)</span> in <span class="math inline">\(X\)</span> by assumption. Choose <span class="math inline">\(x_{n_1} \in B_d (x,1)\)</span>. Inductively, say we have chosen <span class="math inline">\(x_{n_1} , \cdots , x_{n_{i-1}}\)</span>. Then, there exists <span class="math inline">\(n_i\)</span> such that <span class="math inline">\(\frac{1}{n_i} &lt; d(x_{n_{i-1}} , x )\)</span>. Choose <span class="math inline">\(x_{n_i} \in B_d (x, \frac{1}{n_i})\)</span>. Then, <span class="math inline">\((x_{n_i}) \to x\)</span>. Now we prove (3) <span class="math inline">\(\Rightarrow\)</span> (1). Let <span class="math inline">\(\mathcal{A}\)</span> be an arbitrary open covering of <span class="math inline">\(X\)</span>. Let <span class="math inline">\(\delta &gt; 0\)</span> be a Lebesgue number of <span class="math inline">\(\mathcal{A}\)</span>. We first show that for all <span class="math inline">\(\varepsilon &gt; 0\)</span>, <span class="math inline">\(X\)</span> can be covered by finitely many <span class="math inline">\(\varepsilon\)</span>-balls. Let <span class="math inline">\(x_1 \in X\)</span>. Choose <span class="math inline">\(x_2 \in X \setminus B_d (x_1 , \varepsilon)\)</span>, <span class="math inline">\(x_3 \in X \setminus \left ( B_d (x_1 , \varepsilon) \cup B_d (x_2 , \varepsilon) \right )\)</span>, <span class="math inline">\(\cdots\)</span>. Then, we get a sequence <span class="math inline">\((x_n)\)</span> in <span class="math inline">\(X\)</span>. So, there exists a sequence <span class="math inline">\((x_{n_i}) \to x\)</span> is <span class="math inline">\(X\)</span>. Let <span class="math inline">\(N\)</span> be big enough such that for all <span class="math inline">\(i \ge N\)</span>, <span class="math inline">\(x_{n_i} \in B_d (x, \varepsilon / 2)\)</span>. Then, <span class="math display">\[
+d(x_{n_N} , x_{n_{N+1}}) &lt; \varepsilon
+\]</span> because <span class="math inline">\(x_{n_N} , x_{n_{N+1}} \in B_d (x, \varepsilon / 2)\)</span>, but <span class="math inline">\(x_{n_{N+1}} \notin B_d (x_{n_N} , \varepsilon)\)</span>. This is a contradiction. Now set <span class="math inline">\(\varepsilon = \delta / 3\)</span>. There exists <span class="math inline">\(x_1 , \cdots , x_n \in X\)</span> such that <span class="math inline">\(\bigcup_{i=1}^{n} B_d (x_i , \varepsilon) = X\)</span>. Each open ball <span class="math inline">\(B_d (x_i , \varepsilon = \delta / 3\)</span> has diameter less than <span class="math inline">\(2\delta / 3\)</span>, which is strictly less than <span class="math inline">\(\delta\)</span>. Therefore, <span class="math inline">\(B_d (x_i , \varepsilon) \subset A_i\)</span> for some <span class="math inline">\(A_i \in \mathcal{A}\)</span>. Therefore, <span class="math inline">\(\{A_1 , \cdots , A_n\}\)</span> is a finite subcover, and <span class="math inline">\(X\)</span> is compact.</p>
+</div></details>
+<div class="thm-box tb-remark">
+<p><span class="thm-head"><strong>Remark</strong></span></p>
+<p>A compact metric space <span class="math inline">\(X\)</span> can be covered by finitely many <span class="math inline">\(\varepsilon\)</span>-balls.</p>
+</div>
+<div id="term-backlinks" class="term-backlinks">
+<p><strong>Defined here:</strong> <a href="../../../terms/ball.html" class="term-chip">ball</a>, <a href="../../../terms/bounded.html" class="term-chip">bounded</a>, <a href="../../../terms/first-countable.html" class="term-chip">first countable</a>, <a href="../../../terms/isolated-point.html" class="term-chip">isolated point</a>, <a href="../../../terms/lebesgue-number.html" class="term-chip">Lebesgue number</a>, <a href="../../../terms/limit-point-compact.html" class="term-chip">limit point compact</a>, <a href="../../../terms/metric.html" class="term-chip">metric</a>, <a href="../../../terms/metric-topology.html" class="term-chip">metric topology</a>, <a href="../../../terms/metrizable.html" class="term-chip">metrizable</a>, <a href="../../../terms/sequentially-compact.html" class="term-chip">sequentially compact</a>, <a href="../../../terms/square-metric.html" class="term-chip">square metric</a>, <a href="../../../terms/uniform-convergence.html" class="term-chip">uniform convergence</a>, <a href="../../../terms/uniform-metric.html" class="term-chip">uniform metric</a>, <a href="../../../terms/uniform-topology.html" class="term-chip">uniform topology</a>, <a href="../../../terms/uniformly-continuous.html" class="term-chip">uniformly continuous</a></p>
+<p><strong>Also used:</strong> <a href="../../../terms/closed-set.html" class="term-chip">closed set</a>, <a href="../../../terms/covering-map.html" class="term-chip">covering map</a>, <a href="../../../terms/finite-intersection-property.html" class="term-chip">finite intersection property</a>, <a href="../../../terms/hausdorff-space.html" class="term-chip">Hausdorff space</a>, <a href="../../../terms/limit-point.html" class="term-chip">limit point</a>, <a href="../../../terms/manifold.html" class="term-chip">manifold</a>, <a href="../../../terms/neighborhood.html" class="term-chip">neighborhood</a>, <a href="../../../terms/open-set.html" class="term-chip">open set</a>, <a href="../../../terms/order-topology.html" class="term-chip">order topology</a>, <a href="../../../terms/product-topology.html" class="term-chip">product topology</a>, <a href="../../../terms/topological-property.html" class="term-chip">topological property</a></p>
+<p><a href="../../../graph/index.html">Open the term graph</a></p>
+</div>
+<div class="series-nav">
+<p><a href="../../../posts/topology/ch-4-compactness/index.html">← Chapter 4. Compactness</a></p>
+<p><a href="../../../posts/topology/index.html">Contents</a></p>
+<p><a href="../../../posts/topology/ch-6-manifolds-and-the-poincare-conjecture/index.html">Chapter 6. Manifolds and the Poincaré Conjecture →</a></p>
+</div>
+
+
+</section>
+
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>Why do we only consider countable infinite set? If it’s uncountable, <span class="math inline">\(\Top_{\Bas_3} \ne \Top_D\)</span>?<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Note that <span class="math inline">\(\rho(x,y) \le d(x,y) \le \sqrt{n} \rho(x,y)\)</span>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main> <!-- /main -->
+<!--
+  Term graph: hover links in posts.
+  Loads graph/terms.json (tools/build_term_graph.py) and turns the first
+  occurrence of each term in a post's prose into a link to its term page,
+  with a hover card showing the defining sentence. Math, headings, code,
+  existing links and the defining span itself are never touched.
+-->
+<script>
+(function () {
+  "use strict";
+
+  function siteRoot() {
+    var s = document.querySelector('script[src*="site_libs/"]');
+    if (!s) return null;
+    var src = s.getAttribute("src");
+    return new URL(src.slice(0, src.indexOf("site_libs/")), document.baseURI);
+  }
+
+  var SKIP = "h1,h2,h3,h4,h5,h6,a,code,pre,script,style,.math,mjx-container,summary," +
+             ".term-backlinks,.series-nav,.quarto-title,#title-block-header,.term-def,.callout-title," +
+             "nav,.sidebar,.toc-actions,figcaption,.figure-caption,.keywords";
+
+  function textNodes(root) {
+    var out = [];
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !/\S/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if (!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (walker.nextNode()) out.push(walker.currentNode);
+    return out;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function card(t, data, root) {
+    var page = data.pages.find(function (p) { return p.path === t.defined_in.page; });
+    var subj = data.subjects.find(function (s) { return s.id === t.subject; });
+    var defUrl = new URL(page.url + (t.defined_in.anchor ? "#" + t.defined_in.anchor : ""), root);
+    var h = '<div class="term-card">' +
+      '<div class="term-card-head"><span class="term-card-dot" style="background:' + subj.color + '"></span>' +
+      '<strong>' + escapeHtml(t.name.replace(/\$/g, "")) + '</strong> <span class="term-card-subject">' + escapeHtml(subj.name) + '</span></div>';
+    if (t.definition_html) h += '<div class="term-card-def">' + t.definition_html + '</div>';
+    h += '<div class="term-card-foot">Defined in <a href="' + defUrl + '">' + escapeHtml(page.title) + '</a>' +
+      ' · used in ' + t.uses.length + ' page' + (t.uses.length === 1 ? '' : 's') +
+      (t.bridge ? ' · <span class="term-card-bridge">bridge term</span>' : '') +
+      ' · <a href="' + new URL(t.url, root) + '">term page</a></div></div>';
+    return h;
+  }
+
+  function run(data, root) {
+    var here = new URL(location.href);
+    var rel = decodeURI(here.pathname).slice(decodeURI(root.pathname).length);
+    if (rel === "" || rel.endsWith("/")) rel += "index.html";
+    var page = data.pages.find(function (p) { return p.url === rel; });
+    if (!page || !page.terms.length) return;
+    var main = document.querySelector("main#quarto-document-content") || document.querySelector("main");
+    if (!main) return;
+    var byId = {};
+    data.terms.forEach(function (t) { byId[t.id] = t; });
+
+    page.terms.forEach(function (id) {
+      var t = byId[id];
+      if (!t || !t.patterns.length) return;
+      var rx = new RegExp("(?<![\\w-])(?:" + t.patterns.join("|") + ")(?![\\w-])", t.case_sensitive ? "" : "i");
+      var nodes = textNodes(main);
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        var m = rx.exec(n.nodeValue);
+        if (!m) continue;
+        var after = n.splitText(m.index);
+        after.splitText(m[0].length);
+        var a = document.createElement("a");
+        a.className = "term-link";
+        a.href = new URL(t.url, root);
+        a.dataset.term = t.id;
+        a.textContent = after.nodeValue;
+        after.parentNode.replaceChild(a, after);
+        break;
+      }
+    });
+
+    var links = main.querySelectorAll("a.term-link");
+    if (window.tippy) {
+      window.tippy(links, {
+        content: function (el) { return card(byId[el.dataset.term], data, root); },
+        allowHTML: true, interactive: true, maxWidth: 460, theme: "quarto term",
+        placement: "bottom-start", appendTo: document.body, delay: [250, 0],
+        onShow: function (inst) {
+          if (window.MathJax && MathJax.typesetPromise) {
+            setTimeout(function () { MathJax.typesetPromise([inst.popper]); }, 0);
+          }
+        }
+      });
+    } else {
+      links.forEach(function (el) { el.title = byId[el.dataset.term].name.replace(/\$/g, ""); });
+    }
+  }
+
+  function start() {
+    var root = siteRoot();
+    if (!root) return;
+    fetch(new URL("graph/terms.json", root))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) { if (data) run(data, root); })
+      .catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/rlaxoqls07\.github\.io\/physics-blog\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

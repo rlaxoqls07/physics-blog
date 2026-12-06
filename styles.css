@@ -276,3 +276,51 @@ body.quarto-dark .tippy-box[data-theme~="quarto"] > .tippy-arrow::after { color:
    drawn in them a little so they keep their contrast on the dark canvas. */
 body.quarto-dark .tg-region,
 body.quarto-dark .tg-sector { filter: brightness(1.35); }
+
+/* ------------------------------------------------------------------ */
+/* Topology notes (tools/convert_topology.py): theorem boxes in the    */
+/* colours of the notes' thmtools styles, lecture markers, and figures */
+/* drawn in light colours.                                             */
+/* ------------------------------------------------------------------ */
+:root {
+  --tb-def: #009b55;  --tb-def-head: #00733f;  --tb-def-bg: #f2faf6;   /* ForestGreen */
+  --tb-thm: #974006;  --tb-thm-head: #6f2f04;  --tb-thm-bg: #faf5f2;   /* RawSienna */
+  --tb-exm: #006eb8;  --tb-exm-head: #005189;  --tb-exm-bg: #f2f7fb;   /* NavyBlue */
+}
+body.quarto-dark {
+  --tb-def: #3fbf7f;  --tb-def-head: #6fd8a2;  --tb-def-bg: #19251f;
+  --tb-thm: #d0773a;  --tb-thm-head: #eba06d;  --tb-thm-bg: #281f1a;
+  --tb-exm: #4d9fe0;  --tb-exm-head: #8cc1ee;  --tb-exm-bg: #18212b;
+}
+div.thm-box {
+  border-left: 3px solid var(--tb-thm);
+  background: var(--tb-thm-bg);
+  padding: 0.55em 0.9em 0.3em 0.9em;
+  margin: 1.2em 0;
+}
+div.thm-box > :last-child { margin-bottom: 0.3em; }
+.thm-box .thm-head { font-family: var(--bs-font-sans-serif, sans-serif); color: var(--tb-thm-head); }
+.thm-box .thm-head strong { font-weight: 700; }
+div.thm-box.tb-definition { border-left-color: var(--tb-def); background: var(--tb-def-bg); }
+.tb-definition .thm-head { color: var(--tb-def-head); }
+div.thm-box.tb-example { border-left-color: var(--tb-exm); background: var(--tb-exm-bg); }
+.tb-example .thm-head { color: var(--tb-exm-head); }
+div.thm-box.tb-remark { border-left-color: var(--tb-exm); background: transparent; }
+.tb-remark .thm-head { color: var(--tb-exm-head); }
+.thm-box details.collapsible { background: var(--bs-body-bg); }
+.lecture-mark {
+  font-size: 0.85em;
+  color: var(--pn-muted);
+  border-top: 1px solid var(--pn-border);
+  padding-top: 0.4em;
+  margin: 2.2em 0 1em;
+}
+/* Figures with yellow or pale green strokes are not inverted in dark mode:
+   they keep their colours on a light card instead. */
+body.quarto-dark #quarto-content img.paper,
+body.quarto-dark #quarto-content .paper img {
+  filter: none;
+  background: #f4f4f1;
+  border-radius: 6px;
+  padding: 8px;
+}

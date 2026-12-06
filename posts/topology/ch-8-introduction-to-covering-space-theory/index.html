@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Covering Spaces, Lifting Theorems, and Universal Cover and Classification.">
+
+<title>Introduction to Covering Space Theory – Taebin’s Physics Notes</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-571acde573a3a9828925b70c56ca5ce3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-d71b2ead70a5e20ce98063c7c661c97d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-571acde573a3a9828925b70c56ca5ce3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<!--
+  MathJax 3 configuration, loaded before Quarto's own MathJax script.
+  - `physics` gives \dd, \vb, \qty, \pdv, \dv, \ev, \bra, \ket, ... as in the LaTeX `physics` package.
+  - Site-wide macros go in `tex.macros` below (keep them in sync with tools/tikz-preamble.tex).
+-->
+<script>
+window.MathJax = {
+  loader: { load: ['[tex]/physics', '[tex]/mathtools', '[tex]/cancel'] },
+  tex: {
+    packages: { '[+]': ['physics', 'mathtools', 'cancel'] },
+    tags: 'none',
+    macros: {
+      Ham: '\\mathcal{H}',
+      Lag: '\\mathcal{L}',
+      Mid: '\\,\\middle|\\,',
+      R: '\\mathbb{R}',
+      C: '\\mathbb{C}',
+      Z: '\\mathbb{Z}',
+      ISO: '\\operatorname{ISO}',
+      tr: '\\operatorname{tr}',
+      sgn: '\\operatorname{sgn}',
+      // Thermal and Statistical Physics notes
+      // inexact differential, drawn with MathJax's own fonts like \\mathchar'26\\mkern-12mu d
+      dbar: '{\\,\\rlap{\\raise{0.55ex}{\\mkern3.5mu\\scriptstyle -}}d}',
+      mbf: ['\\mathbf{#1}', 1],
+      bm: ['\\boldsymbol{#1}', 1],
+      Tr: '\\operatorname{Tr}',
+      // Topology notes (macros of their preamble.tex)
+      N: '\\mathbb{N}',
+      Q: '\\mathbb{Q}',
+      O: '\\emptyset',
+      Top: '\\mathcal{T}',
+      Bas: '\\mathcal{B}',
+      Phomo: '\\simeq_p',
+      Homeo: '\\operatorname{Homeo}',
+      MCG: '\\operatorname{MCG}',
+      deck: '\\operatorname{Deck}',
+      Aut: '\\operatorname{Aut}',
+      Inn: '\\operatorname{Inn}',
+      Out: '\\operatorname{Out}',
+      SL: '\\operatorname{SL}',
+      Ker: '\\operatorname{ker}',
+      im: '\\operatorname{Im}',
+      notimplies: '\\nRightarrow'
+    }
+  }
+};
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../../styles.css">
+<meta property="og:title" content="Introduction to Covering Space Theory – Taebin’s Physics Notes">
+<meta property="og:description" content="Covering Spaces, Lifting Theorems, and Universal Cover and Classification.">
+<meta property="og:image" content="https://rlaxoqls07.github.io/physics-blog/posts/topology/ch-8-introduction-to-covering-space-theory/figures/figure-1.svg">
+<meta property="og:site_name" content="Taebin’s Physics Notes">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Taebin’s Physics Notes</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../posts/thermal-statistical/index.html"> 
+<span class="menu-text">Thermal &amp; Statistical Physics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../posts/topology/index.html"> 
+<span class="menu-text">Topology</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../graph/index.html"> 
+<span class="menu-text">Term Graph</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../terms/index.html"> 
+<span class="menu-text">Glossary</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/rlaxoqls07/physics-blog"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../../index.xml"> <i class="bi bi-rss" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#sec-8-1-covering-spaces" id="toc-sec-8-1-covering-spaces" class="nav-link active" data-scroll-target="#sec-8-1-covering-spaces">8.1 Covering Spaces</a></li>
+  <li><a href="#sec-8-2-lifting-theorems" id="toc-sec-8-2-lifting-theorems" class="nav-link" data-scroll-target="#sec-8-2-lifting-theorems">8.2 Lifting Theorems</a></li>
+  <li><a href="#sec-8-3-universal-cover-and-classification" id="toc-sec-8-3-universal-cover-and-classification" class="nav-link" data-scroll-target="#sec-8-3-universal-cover-and-classification">8.3 Universal Cover and Classification</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Introduction to Covering Space Theory</h1>
+<p class="subtitle lead">Topology · Chapter 8</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">Topology</div>
+    <div class="quarto-category">Lecture Notes</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Covering Spaces, Lifting Theorems, and Universal Cover and Classification.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- Generated by tools/convert_topology.py from the LaTeX notes; edit the source and re-run. -->
+<div class="lecture-mark">
+<p>Lecture 16 · 7 May 2026 · Introduction to covering space theory</p>
+</div>
+<p>Recall the Poincaré conjecture: every compact, simply connected <span class="math inline">\(3\)</span>-mainfold is homeomorphic to <span class="math inline">\(S^3\)</span>. Why do topologists care so much about classifying simply connected spaces? One reason is that every nice space has a simply connected space sitting above it, called its <span id="term-universal-covering" class="term-def"><strong>universal cover</strong></span>. This universal cover determines the topology of the original space almost completely, up to the action of the fundamental group. In other words, if we understand simply connected spaces, then through covering space theory, we can understand all spaces of a given type, because every such space is a quotient of its universal cover by a group action. Recall the definition of fundamental groups and simply connected space.</p>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>On the <span class="math inline">\(2\)</span>-sphere <span class="math inline">\(S^2\)</span>, every loop can be continuously contracted to a point. Let’s give a proof. Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be two open sets covering <span class="math inline">\(S^2\)</span>, chosen such that <span class="math inline">\(A\)</span> is a slightly expanded northern hemisphere and <span class="math inline">\(B\)</span> is a slightly expanded southern hemisphere. Both <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are homeomorphic to open 2-dimensional disks, and therefore both are simply connected. Furthermore, their intersection <span class="math inline">\(A \cap B\)</span> is an equatorial band, which is path-connected.</p>
+<p><img src="figures/figure-1.svg" class="img-fluid"></p>
+<p>Choose a basepoint <span class="math inline">\(x_0 \in A \cap B\)</span>, and let <span class="math inline">\(\gamma : [0,1] \to S^2\)</span> be an arbitrary loop based at <span class="math inline">\(x_0\)</span>. We want to show that <span class="math inline">\(\gamma\)</span> is path-homotopic to the constant loop at <span class="math inline">\(x_0\)</span>.</p>
+<p>The preimages <span class="math inline">\(\gamma^{-1}(A)\)</span> and <span class="math inline">\(\gamma^{-1}(B)\)</span> form an open covering of the interval <span class="math inline">\([0,1]\)</span>. Since <span class="math inline">\([0,1]\)</span> is a compact metric space, by the Lebesgue number lemma, there exists a partition of <span class="math inline">\([0,1]\)</span> into <span class="math inline">\(n\)</span> sub-intervals <span class="math display">\[
+[t_0, t_1], [t_1, t_2], \cdots, [t_{n-1}, t_n],
+\]</span> where <span class="math inline">\(t_i = i/n\)</span>, such that for each <span class="math inline">\(i\)</span>, the image <span class="math inline">\(\gamma([t_{i-1}, t_i])\)</span> is entirely contained in either <span class="math inline">\(A\)</span> or <span class="math inline">\(B\)</span>.</p>
+<p>Let <span class="math inline">\(\gamma_i\)</span> denote the restriction of <span class="math inline">\(\gamma\)</span> to the sub-interval <span class="math inline">\([t_{i-1}, t_i]\)</span>. Then, <span class="math display">\[
+\gamma \Phomo \gamma_1 * \gamma_2 * \dots * \gamma_n.
+\]</span></p>
+<p>Let <span class="math inline">\(x_i = \gamma(t_i)\)</span> be the endpoints of these segments. For each <span class="math inline">\(i = 1, \dots, n-1\)</span>, the point <span class="math inline">\(x_i\)</span> lies in either <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, or <span class="math inline">\(A \cap B\)</span>. Because <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, and <span class="math inline">\(A \cap B\)</span> are all path-connected, we can choose a path <span class="math inline">\(\eta_i\)</span> from the basepoint <span class="math inline">\(x_0\)</span> to <span class="math inline">\(x_i\)</span> such that <span class="math inline">\(\eta_i\)</span> lies entirely within the same open set as the adjacent path segments. Let <span class="math inline">\(\eta_0\)</span> and <span class="math inline">\(\eta_n\)</span> be the constant path at <span class="math inline">\(x_0\)</span>.</p>
+<p>By inserting <span class="math inline">\(\bar{\eta}_i * \eta_i\)</span>, <span class="math display">\[
+\gamma \Phomo (\gamma_1 * \bar{\eta}_1) * (\eta_1 * \gamma_2 * \bar{\eta}_2) * (\eta_2 * \gamma_3 * \bar{\eta}_3) * \dots * (\eta_{n-1} * \gamma_n).
+\]</span> Each term is of the form <span class="math inline">\(\eta_{i-1} * \gamma_i * \bar{\eta}_i\)</span>. By construction, this is a closed loop based at <span class="math inline">\(x_0\)</span>. Moreover, each of these loops is contained entirely within <span class="math inline">\(A\)</span> or entirely within <span class="math inline">\(B\)</span>.</p>
+<p>Since <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are both simply connected spaces, any loop contained entirely within <span class="math inline">\(A\)</span> or entirely within <span class="math inline">\(B\)</span> can be continuously contracted. Therefore, each bracketed term is path-homotopic to the constant loop <span class="math inline">\(C_{x_0}\)</span>, yielding <span class="math display">\[
+\gamma \Phomo C_{x_0} * C_{x_0} * \dots * C_{x_0} \Phomo C_{x_0}.
+\]</span> Thus, every loop in <span class="math inline">\(S^2\)</span> is nullhomotopic, meaning <span class="math inline">\(S^2\)</span> is simply connected.</p>
+<p><img src="figures/figure-2.svg" class="img-fluid"></p>
+</div>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>A <span class="math inline">\(2\)</span>-torus <span class="math inline">\(T^2\)</span> is not simply connected. We can take a loop that wraps around the hole. Then, this loop cannot be contracted to a single point.</p>
+</div>
+<p>We give a breif paradigm that covering space theory establishes. Given a path-connected, locally path-connected, semi-locally simply connected space <span class="math inline">\(B\)</span>,</p>
+<ol type="1">
+<li>There exists a universal covering space <span class="math inline">\(\tilde{B} \to B\)</span>, which is simply connected.</li>
+<li>The fundamental group <span class="math inline">\(\pi_1 (B)\)</span> acts on <span class="math inline">\(\tilde{B}\)</span> by deck transformations, freely and properly discontinuously, and <span class="math inline">\(B \cong \tilde{B} / \pi_1 (B)\)</span>.</li>
+<li>Every path-connected covering space of <span class="math inline">\(B\)</span> corresponds to a conjugacy class of subgroups of <span class="math inline">\(\pi_1 (B)\)</span>.</li>
+</ol>
+<p>So, knowing a simply connected space <span class="math inline">\(\tilde{B}\)</span> and the fundamental group <span class="math inline">\(\pi_1 (B)\)</span> completely determines the topology of <span class="math inline">\(B\)</span> and all its coverings. This is why the Poincaré conjecture, a statement about simply connected spaces, has such far-reaching consequences.</p>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>We know a prototypical example. The map <span class="math inline">\(p : \R \to S^1\)</span> given by <span class="math inline">\(p(t) = e^{2\pi i t}\)</span> is the prototypical example. <span class="math inline">\(\R\)</span> is the univeresal cover of <span class="math inline">\(S^1\)</span>; it is simply connected. The fundamental group <span class="math inline">\(\pi_1 (S^1) \cong \Z\)</span> acts on <span class="math inline">\(\R\)</span> by integer translations <span class="math inline">\(n \cdot t = t+n\)</span>. The quotient <span class="math inline">\(\R / \Z\)</span> recovers <span class="math inline">\(S^1\)</span>. The intermediate covers are <span class="math inline">\(S^1 \overset{z \mapsto z^n}{\longrightarrow} S^1\)</span>, corresponding to the subgroups <span class="math inline">\(n\Z \le \Z\)</span>. The larger the subgroup is, the smaller the convering space is.</p>
+</div>
+<div class="lecture-mark">
+<p>Lecture 17 · 12 May 2026 · Covering map, Lifting theorems</p>
+</div>
+<section id="sec-8-1-covering-spaces" class="level2">
+<h2 class="anchored" data-anchor-id="sec-8-1-covering-spaces">8.1 Covering Spaces</h2>
+<div id="definition-66" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 66</strong> (Covering map)</span></p>
+<p>Let <span class="math inline">\(E\)</span> and <span class="math inline">\(B\)</span> be topological spaces. A continuous surjection <span class="math inline">\(p : E \to B\)</span> is a <span id="term-covering-map" class="term-def"><strong>covering map</strong></span> (and <span class="math inline">\(E\)</span> is a <strong>covering space</strong> of <span class="math inline">\(B\)</span>) if every point <span class="math inline">\(b\in B\)</span> has an open neighborhood <span class="math inline">\(U\)</span> such that <span class="math display">\[
+p^{-1} (U) = \bigsqcup _{\alpha \in A} V_\alpha
+\]</span> is a disjoint union of open sets <span class="math inline">\(V_\alpha \subseteq E\)</span>, each mapped homeomorphically onto <span class="math inline">\(U\)</span> by <span class="math inline">\(p\)</span>. Such a <span class="math inline">\(U\)</span> is called <span id="term-evenly-covered" class="term-def"><strong>evenly covered</strong></span>. The sets <span class="math inline">\(V_\alpha\)</span> are called <strong>sheets</strong> over <span class="math inline">\(U\)</span>.</p>
+</div>
+<p><img src="figures/figure-3.svg" class="img-fluid"></p>
+<div class="thm-box tb-remark">
+<p><span class="thm-head"><strong>Remark</strong></span></p>
+<p>We get some immediate properties.</p>
+<ul>
+<li><span class="math inline">\(p\)</span> is a local homeomorphism. Each <span class="math inline">\(V_\alpha \to U\)</span> is a homeomorphism, so around every point <span class="math inline">\(e \in E\)</span>, there is an open set mapped homeomorphically to an open set in <span class="math inline">\(B\)</span>.</li>
+<li><span class="math inline">\(p\)</span> is an open map. If <span class="math inline">\(W \subseteq E\)</span> is open and <span class="math inline">\(e \in W\)</span>, find a sheet <span class="math inline">\(V_\alpha\)</span> containing <span class="math inline">\(e\)</span>; then <span class="math inline">\(p(W \cap V_\alpha) = \left . p \right \vert_{V_\alpha} (W \cap V_\alpha)\)</span> is open in <span class="math inline">\(U\)</span>, hence in <span class="math inline">\(B\)</span>.</li>
+<li>The fiber <span class="math inline">\(p^{-1}(b)\)</span> is discrete. Each sheet <span class="math inline">\(V_\alpha\)</span> contributes exactly one point to <span class="math inline">\(p^{-1}(b)\)</span>, and the <span class="math inline">\(V_\alpha\)</span> are disjoint open sets. If <span class="math inline">\(B\)</span> is connected, the cardinality <span class="math inline">\(\left \vert p^{-1} (b) \right \vert\)</span> is constant; this is the number of sheets of the covering.</li>
+</ul>
+</div>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>For <span class="math inline">\(\R \to S^1\)</span>, take <span class="math inline">\(p(t) = e^{2\pi it}\)</span>. The real line <span class="math inline">\(\R\)</span> wraps around the circle infinitely many times. Every open arc <span class="math inline">\(U \subsetneq S^1\)</span> is evenly covered; <span class="math inline">\(p^{-1}(U)\)</span> is countably infinite union of disjoint open intervals in <span class="math inline">\(\R\)</span>, each mapped homeomorphically onto <span class="math inline">\(U\)</span>. This is an infinite sheeted covering.</p>
+<p><img src="figures/figure-4.svg" class="img-fluid"></p>
+</div>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>For <span class="math inline">\(S^1 \to S^1\)</span>, <span class="math inline">\(z \mapsto z^n\)</span> where <span class="math inline">\(n \ge 1\)</span> is an integer, take <span class="math inline">\(p_n (z) =z^n\)</span> (thinking of <span class="math inline">\(S^1 \subseteq \C\)</span>) is an <span class="math inline">\(n\)</span>-sheeted convering. The fiber over any point <span class="math inline">\(w\)</span> is <span class="math inline">\(p_n ^{-1} (w) = \left \{z \in S^1 \mid z^n = w \right \}\)</span>, which consists of exactly <span class="math inline">\(n\)</span> equally spaced points.</p>
+</div>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>The sphere <span class="math inline">\(S^n\)</span> is a double cover of real projective space <span class="math inline">\(\mathbb{RP}^n\)</span> via the quotient map <span class="math inline">\(p(x) = \left [ x \right ]\)</span> that identifies each <span class="math inline">\(x\)</span> with <span class="math inline">\(-x\)</span>. Every fiber has exactly <span class="math inline">\(2\)</span> points. Since <span class="math inline">\(S^n\)</span> is simply connected for <span class="math inline">\(n \ge 2\)</span>, this is the universal cover of <span class="math inline">\(\mathbb{RP}^n\)</span>, and <span class="math inline">\(\pi_1 (\mathbb{RP}^n) \cong \Z / 2\Z\)</span>.</p>
+</div>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>If <span class="math inline">\(p : E \to B\)</span> and <span class="math inline">\(p' : E' \to B'\)</span> are covering maps, then <span class="math inline">\(p \times p' : E \times E' \to B \times B'\)</span> is a covering map. For instance, <span class="math inline">\(\R^2 \to T^2\)</span> given by <span class="math inline">\((s,t) \mapsto (e^{2\pi is} , e^{2\pi it})\)</span> is the universal cover of the torus.</p>
+</div>
+<div id="definition-67" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 67</strong> (Deck transformation)</span></p>
+<p>Let <span class="math inline">\(p : E \to B\)</span> be a covering map. A <span id="term-deck-transformation" class="term-def"><strong>deck transformation</strong></span> is a homeomorphism <span class="math inline">\(\phi : E \to E\)</span> such that <span class="math inline">\(p \circ \phi = p\)</span>, i.e., <span class="math inline">\(\phi\)</span> permutes the fibers. The set of all deck transformations forms a group under composition, denoted <span class="math inline">\(\deck(E/B)\)</span> or <span class="math inline">\(\Aut(p)\)</span>.</p>
+<p><img src="figures/figure-5.svg" class="img-fluid"></p>
+</div>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>We give some examples of deck groups.</p>
+<ol type="1">
+<li>For <span class="math inline">\(\R \to S^1\)</span>, the deck transformations are the integer translations. So, <span class="math inline">\(\deck(\R / S^1) \cong \Z\)</span>.</li>
+<li>For <span class="math inline">\(S^n \to \mathbb{RP}^n\)</span>, the only nontrivial deck transformation is the antipodal map <span class="math inline">\(x \mapsto -x\)</span>. So, <span class="math inline">\(\deck(S^n / \mathbb{RP}^n) \cong \Z / 2\Z\)</span>.</li>
+<li>For <span class="math inline">\(S^1 \to S^1\)</span>, <span class="math inline">\(z \mapsto z^n\)</span>, the deck transformations are rotations by <span class="math inline">\(2\pi k / n\)</span>. So, <span class="math inline">\(\deck \cong \Z / n\Z\)</span>.</li>
+</ol>
+</div>
+<div id="proposition-9" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Proposition 9</strong></span></p>
+<p>If <span class="math inline">\(E\)</span> is connected, and <span class="math inline">\(p : E \to B\)</span> is a covering map, then a deck transformation <span class="math inline">\(\phi\)</span> is uniquely determined by the image of a single point. That is, if <span class="math inline">\(\phi(e_0) = \psi(e_0)\)</span> for some <span class="math inline">\(e_0 \in E\)</span>, then <span class="math inline">\(\phi = \psi\)</span>.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>Let <span class="math inline">\(S = \{e \in E : \phi(e) = \psi(e)\}\)</span>. We show <span class="math inline">\(S\)</span> is both open and closed in <span class="math inline">\(E\)</span>; since <span class="math inline">\(E\)</span> is connected and <span class="math inline">\(S \ni e_0\)</span> is nonempty, <span class="math inline">\(S = E\)</span>.</p>
+<p><strong><span class="math inline">\(S\)</span> is open.</strong> Let <span class="math inline">\(e \in S\)</span>, so <span class="math inline">\(\phi(e) = \psi(e) = e'\)</span>. Choose an evenly covered neighborhood <span class="math inline">\(U\)</span> of <span class="math inline">\(p(e)\)</span> and let <span class="math inline">\(V\)</span> be the sheet containing <span class="math inline">\(e'\)</span>. Then <span class="math inline">\(\phi^{-1}(V) \cap \psi^{-1}(V)\)</span> is an open neighborhood of <span class="math inline">\(e\)</span> on which <span class="math inline">\(\phi\)</span> and <span class="math inline">\(\psi\)</span> agree (both map into <span class="math inline">\(V\)</span>, and <span class="math inline">\(p \circ \phi = p \circ \psi = p\)</span> forces equality within a single sheet).</p>
+<p><strong><span class="math inline">\(S\)</span> is closed.</strong> We show <span class="math inline">\(E \setminus S\)</span> is open. Let <span class="math inline">\(e \in E \setminus S\)</span>, so <span class="math inline">\(\phi(e) \neq \psi(e)\)</span>. Let <span class="math inline">\(U\)</span> be an evenly covered neighborhood of <span class="math inline">\(p(e) = p(\phi(e)) = p(\psi(e))\)</span>, with <span class="math inline">\(p^{-1}(U) = \bigsqcup V_\alpha\)</span> a disjoint union of sheets. Since <span class="math inline">\(\phi(e) \neq \psi(e)\)</span> but <span class="math inline">\(p(\phi(e)) = p(\psi(e))\)</span>, the two points lie in <em>different</em> sheets: <span class="math inline">\(\phi(e) \in V_\alpha\)</span> and <span class="math inline">\(\psi(e) \in V_\beta\)</span> with <span class="math inline">\(V_\alpha \cap V_\beta = \emptyset\)</span>. By continuity of <span class="math inline">\(\phi\)</span> and <span class="math inline">\(\psi\)</span>, there is an open neighborhood <span class="math inline">\(W\)</span> of <span class="math inline">\(e\)</span> with <span class="math inline">\(\phi(W) \subseteq V_\alpha\)</span> and <span class="math inline">\(\psi(W) \subseteq V_\beta\)</span>. Since <span class="math inline">\(V_\alpha\)</span> and <span class="math inline">\(V_\beta\)</span> are disjoint, <span class="math inline">\(\phi(w) \neq \psi(w)\)</span> for every <span class="math inline">\(w \in W\)</span>. So <span class="math inline">\(W \subseteq E \setminus S\)</span>, proving <span class="math inline">\(E \setminus S\)</span> is open.</p>
+</div></details>
+</section>
+<section id="sec-8-2-lifting-theorems" class="level2">
+<h2 class="anchored" data-anchor-id="sec-8-2-lifting-theorems">8.2 Lifting Theorems</h2>
+<p>Given a covering map <span class="math inline">\(p : E \to B\)</span> and a continuous map <span class="math inline">\(f : Y \to B\)</span>, does there exist a lift <span class="math inline">\(\tilde{f} : Y \to E\)</span> with <span class="math inline">\(p \circ \tilde{f} = f\)</span>?</p>
+<p><img src="figures/figure-6.svg" class="img-fluid"></p>
+<p>The lifting theorems give precise conditions under which such lifts exist and are unique.</p>
+<div id="theorem-41" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 41</strong> (Unique lifting property)</span></p>
+<p>Let <span class="math inline">\(p : E \to B\)</span> be a covering map, <span class="math inline">\(Y\)</span> be a connected space, and <span class="math inline">\(f : Y \to B\)</span> continuous. If <span class="math inline">\(\tilde{f_1} , \tilde{f_2} : Y \to E\)</span> are two lifts of <span class="math inline">\(f\)</span>, i.e., <span class="math inline">\(p \circ \tilde{f_1} = p \circ \tilde{f_2} = f\)</span> that agree at some point <span class="math inline">\(y_0 \in Y\)</span>, then <span class="math inline">\(\tilde{f_1} = \tilde{f_2}\)</span>.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>The argument is identical to the uniqueness proof for deck transformations. Let <span class="math display">\[
+S = \{y \in Y : \tilde{f}_1(y) = \tilde{f}_2(y)\}.
+\]</span></p>
+<p><strong><span class="math inline">\(S\)</span> is open.</strong> For <span class="math inline">\(y \in S\)</span>, let <span class="math inline">\(e = \tilde{f}_1(y) = \tilde{f}_2(y)\)</span>. Choose an evenly covered <span class="math inline">\(U \ni f(y) = p(e)\)</span> and the sheet <span class="math inline">\(V\)</span> containing <span class="math inline">\(e\)</span>. Then <span class="math inline">\(\tilde{f}_1^{-1}(V) \cap \tilde{f}_2^{-1}(V)\)</span> is an open neighborhood of <span class="math inline">\(y\)</span>. On this set, both <span class="math inline">\(\tilde{f}_1\)</span> and <span class="math inline">\(\tilde{f}_2\)</span> map into <span class="math inline">\(V\)</span> and satisfy <span class="math inline">\(p \circ \tilde{f}_i = f\)</span>, so they agree (since <span class="math inline">\(p|_V\)</span> is injective).</p>
+<p><strong><span class="math inline">\(S\)</span> is closed.</strong> For <span class="math inline">\(y \in \overline{S}\)</span>, the same sheet argument shows <span class="math inline">\(\tilde{f}_1(y)\)</span> and <span class="math inline">\(\tilde{f}_2(y)\)</span> must lie in the same sheet, hence are equal.</p>
+<p>So <span class="math inline">\(S\)</span> is clopen, nonempty (contains <span class="math inline">\(y_0\)</span>), and <span class="math inline">\(Y\)</span> is connected, giving <span class="math inline">\(S = Y\)</span>.</p>
+</div></details>
+<p>Consider the following diagram.</p>
+<p><img src="figures/figure-7.svg" class="img-fluid"></p>
+<p>Does there exist <span class="math inline">\(\varphi \in \Aut(p)\)</span> such that <span class="math inline">\(\tilde{f_2} = \varphi \circ \tilde{f_1}\)</span>?</p>
+<div id="theorem-42" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 42</strong> (Path lifting)</span></p>
+<p>Let <span class="math inline">\(p : E \to B\)</span> be a covering map, <span class="math inline">\(\gamma : [0,1] \to B\)</span> a path, and <span class="math inline">\(e_0 \in E\)</span> with <span class="math inline">\(p(e_0) = \gamma(0)\)</span>. Then, there exists a unique lift <span class="math inline">\(\tilde{\gamma} : [0,1] \to E\)</span> with <span class="math inline">\(\tilde{\gamma}(0) = e_0\)</span> and <span class="math inline">\(p \circ \tilde{\gamma} = \gamma\)</span>.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>Look for the figure.</p>
+<p><strong>Uniqueness</strong> The uniqueness immediately follows from the unique lifting property with <span class="math inline">\(Y = [0,1]\)</span>, which is connected.</p>
+<p><strong>Existence</strong> For each <span class="math inline">\(t \in [0,1]\)</span>, choose an evely covered neighborhood <span class="math inline">\(U_t\)</span> of <span class="math inline">\(\gamma(t)\)</span>. Then, the collection <span class="math inline">\(\left \{\gamma^{-1} (U_t) \mid t \in [0,1] \right \}\)</span> is an open cover of the compact space <span class="math inline">\([0,1]\)</span>. By the Lebesgue number lemma, there exists <span class="math inline">\(\delta &gt; 0\)</span> such that every subinterval of <span class="math inline">\([0,1]\)</span> of length less or equal to <span class="math inline">\(\delta\)</span> is mapped by <span class="math inline">\(\gamma\)</span> into some <span class="math inline">\(U_t\)</span>. Choose a partition <span class="math display">\[
+0=t_0 &lt; t_1 &lt; \cdots &lt; t_N = 1\quad \text{with} \quad t_{j+1} - t_j &lt; \delta.
+\]</span> We build the lift inductively. On <span class="math inline">\(\left [ t_0 , t_1 \right ]\)</span>, <span class="math inline">\(\gamma([t_0 , t_1]) \subseteq U\)</span> for some evenly covered <span class="math inline">\(U\)</span>. Let <span class="math inline">\(V\)</span> be the sheet over <span class="math inline">\(U\)</span> containing <span class="math inline">\(e_0\)</span>. Define <span class="math inline">\(\tilde{\gamma} = (\left . p \right \vert_V)^{-1} \circ \gamma\)</span> on <span class="math inline">\([t_0 , t_1]\)</span>. This is continuous, starts at <span class="math inline">\(e_0\)</span>, and satisfies <span class="math inline">\(p \circ \tilde{\gamma} = \gamma\)</span>. At step <span class="math inline">\(j\)</span>, suppose that <span class="math inline">\(\tilde{\gamma}\)</span> is defined on <span class="math inline">\([0,t_j]\)</span>. The point <span class="math inline">\(\tilde{\gamma}(t_j)\)</span> likes in <span class="math inline">\(E\)</span> with <span class="math inline">\(p \left (\tilde{\gamma} \right ) = \gamma(t_j)\)</span>. Choose an evenly covered <span class="math inline">\(U'\)</span> containing <span class="math inline">\(\gamma([t_j , t_{j+1}])\)</span> and the sheet <span class="math inline">\(V'\)</span> containing <span class="math inline">\(\tilde{\gamma}(t_j)\)</span>. Extend <span class="math inline">\(\tilde{\gamma}\)</span> on <span class="math inline">\([t_j , t_{j+1}]\)</span> by <span class="math inline">\(\tilde{\gamma} = (\left . p \right \vert_{V'})^{-1} \circ \gamma\)</span>. The extensions match at <span class="math inline">\(t_j\)</span> by construction. After <span class="math inline">\(N\)</span> steps, <span class="math inline">\(\tilde{\gamma}\)</span> is defined on <span class="math inline">\([0,1]\)</span>.</p>
+</div></details>
+<div id="fig-proof-of-path-lifting-theorem" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-proof-of-path-lifting-theorem-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/proof-of-path-lifting-theorem.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-proof-of-path-lifting-theorem-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Proof of path lifting theorem
+</figcaption>
+</figure>
+</div>
+<p>More generally, we have the homotopy lifting property.</p>
+<div id="theorem-43" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 43</strong> (Homotopy lifting property)</span></p>
+<p>Let <span class="math inline">\(p : E \to B\)</span> be a covering map, and let <span class="math inline">\(H : [0,1] \times [0,1] \to B\)</span> be a continuous map (a homotopy). Given a lift <span class="math inline">\(\tilde{H}_0 : [0,1] \to E\)</span> of <span class="math inline">\(H(\cdot , 0)\)</span>, i.e., <span class="math inline">\(p \circ \tilde{H}_0 = H(\cdot , 0)\)</span>, there exists a unique lift <span class="math display">\[
+\tilde{H} : [0,1] \times [0,1] \to E \; \text{with} \; \tilde{H}(s,0) = \tilde{H}_0 (s) \; \text{for all $s$}
+\]</span> that satisfies <span class="math inline">\(p \circ \tilde{H} = H\)</span>.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>Uniqueness follows from the unique lifting property with <span class="math inline">\(Y = [0, 1] \times [0, 1]\)</span> (connected) and the two lifts agreeing on <span class="math inline">\([0, 1] \times \{0\}\)</span>.</p>
+<p>Existence. The proof extends the path-lifting argument to two dimensions.</p>
+<p><strong>Step 1 (Grid).</strong> For each <span class="math inline">\((s, t) \in [0, 1]^2\)</span>, choose an evenly covered neighborhood <span class="math inline">\(U_{s,t}\)</span> of <span class="math inline">\(H(s, t)\)</span>. The preimages <span class="math inline">\(\{H^{-1}(U_{s,t})\}\)</span> form an open cover of <span class="math inline">\([0, 1]^2\)</span>. By the Lebesgue number lemma (applied to the compact metric space <span class="math inline">\([0, 1]^2\)</span>), there exists <span class="math inline">\(\delta &gt; 0\)</span> so that every square of side <span class="math inline">\(\le \delta\)</span> is mapped by <span class="math inline">\(H\)</span> into some evenly covered set. Choose partitions <span class="math display">\[
+0 = s_0 &lt; s_1 &lt; \dots &lt; s_M = 1, \quad 0 = t_0 &lt; t_1 &lt; \dots &lt; t_N = 1
+\]</span> with mesh <span class="math inline">\(&lt; \delta\)</span>.</p>
+<p><strong>Step 2 (Induction).</strong> We lift <span class="math inline">\(H\)</span> on the subrectangles <span class="math inline">\(R_{ij} = [s_i, s_{i+1}] \times [t_j, t_{j+1}]\)</span> in lexicographic order: first fill row <span class="math inline">\(j = 0\)</span> (using <span class="math inline">\(\tilde{H}_0\)</span>), then row <span class="math inline">\(j = 1\)</span>, etc. For each rectangle <span class="math inline">\(R_{ij}\)</span>: <span class="math inline">\(H(R_{ij})\)</span> lies in some evenly covered <span class="math inline">\(U\)</span>. The lift is already defined on the bottom edge (from the previous row) and the left edge (from the previous column, or the initial condition). Since <span class="math inline">\(R_{ij}\)</span> is connected, the previously lifted boundary forces us into a unique sheet <span class="math inline">\(V\)</span> over <span class="math inline">\(U\)</span>. Define <span class="math inline">\(\tilde{H} = (p|_V)^{-1} \circ H\)</span> on <span class="math inline">\(R_{ij}\)</span>.</p>
+<p><strong>Step 3 (Consistency).</strong> Adjacent rectangles share an edge on which the lift is already defined, and both constructions agree on this edge by the uniqueness of lifts on connected sets. So the piecewise definition glues to a continuous map on all of <span class="math inline">\([0, 1]^2\)</span>. <span class="math inline">\(\square\)</span></p>
+</div></details>
+<div id="fig-proof-of-homotopy-lifting" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-proof-of-homotopy-lifting-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/proof-of-homotopy-lifting.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-proof-of-homotopy-lifting-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Proof of homotopy lifting
+</figcaption>
+</figure>
+</div>
+<div id="fig-diagram-for-homotopy-lifting" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-diagram-for-homotopy-lifting-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/diagram-for-homotopy-lifting.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diagram-for-homotopy-lifting-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Diagram for homotopy lifting
+</figcaption>
+</figure>
+</div>
+<p>As a consequence of the homotopy lifting theorem, we have the following corollary.</p>
+<div class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Corollary</strong></span></p>
+<p>Let <span class="math inline">\(p : E \to B\)</span> be a covering map. If <span class="math inline">\(\gamma_0 , \gamma_1 : [0,1] \to B\)</span> are path-homotopic and <span class="math inline">\(\tilde{\gamma}_0\)</span>, <span class="math inline">\(\tilde{\gamma}_1\)</span> are their lifts starting at the same point <span class="math inline">\(e_0 \in p^{-1} \left ( \gamma_0 (0) \right )\)</span>, then <span class="math inline">\(\tilde{\gamma}_0(1) = \tilde{\gamma}_1(1)\)</span>.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>Let <span class="math inline">\(H\)</span> be a homotopy from <span class="math inline">\(\gamma_0\)</span> to <span class="math inline">\(\gamma_1\)</span>. Lift <span class="math inline">\(H\)</span> to <span class="math inline">\(\tilde{H}\)</span> with <span class="math inline">\(\tilde{H}(s,0) = \tilde{\gamma}_0(s)\)</span>. By uniqueness, <span class="math inline">\(\tilde{H}(\cdot ,1)\)</span> is the unique lift of <span class="math inline">\(\gamma_1\)</span> starting at <span class="math inline">\(\tilde{\gamma}_0(0) = e_0\)</span>, so <span class="math inline">\(\tilde{H}(\cdot , 1) = \tilde{\gamma}_1\)</span>. Now consider the path <span class="math inline">\(t \mapsto \tilde{H}(1,t)\)</span> in <span class="math inline">\(E\)</span>. Applying <span class="math inline">\(p : p (\tilde{H}(1,t)) = H(1,t) = \gamma_0 (1)\)</span> for all <span class="math inline">\(t\)</span>. So this path likes entierly in the fiber <span class="math inline">\(p^{-1} \left ( \gamma_0 (1) \right )\)</span>. But the fiber is discrete and <span class="math inline">\([0,1]\)</span> is connected, so a continuous map from <span class="math inline">\([0,1]\)</span> into a discrete set must be constant. Therefore, <span class="math inline">\(\tilde{\gamma}_1(1) = \tilde{H}(1,1) = \tilde{H}(1,0) = \tilde{\gamma}_0(1)\)</span>.</p>
+</div></details>
+<div id="fig-proof-of-corollary-of-homotopy-lifting" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-proof-of-corollary-of-homotopy-lifting-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/proof-of-corollary-of-homotopy-lifting.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-proof-of-corollary-of-homotopy-lifting-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Proof of corollary of homotopy lifting
+</figcaption>
+</figure>
+</div>
+<div class="lecture-mark">
+<p>Lecture 18 · 14 May 2026 · General lifting criterion</p>
+</div>
+<p>From the homotopy lifting, we have the following.</p>
+<div class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Corollary</strong></span></p>
+<p>If <span class="math inline">\(p : (E,e_0) \to (B,b_0)\)</span> is a covering map, the induced homomorphism <span class="math display">\[
+p_* : \pi_1 (E , e_0) \to \pi_1 (B, b_0)
+\]</span> is injective.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>Suppose <span class="math inline">\(p_*([\tilde{\gamma}]) = [p \circ \tilde{\gamma}] = [c_{b_0}]\)</span> (the constant loop at <span class="math inline">\(b_0\)</span>). Then there is a homotopy <span class="math inline">\(H\)</span> in <span class="math inline">\(B\)</span> from <span class="math inline">\(p \circ \tilde{\gamma}\)</span> to <span class="math inline">\(c_{b_0}\)</span> rel endpoints. Lift <span class="math inline">\(H\)</span> via the Homotopy Lifting Property to <span class="math inline">\(\tilde{H}: [0, 1]^2 \to E\)</span> with <span class="math inline">\(\tilde{H}(\cdot, 0) = \tilde{\gamma}\)</span> (since <span class="math inline">\(\tilde{\gamma}\)</span> is a lift of <span class="math inline">\(p \circ \tilde{\gamma}\)</span> starting at <span class="math inline">\(e_0\)</span>).</p>
+<p>Now <span class="math inline">\(\tilde{H}(\cdot, 1)\)</span> is a lift of <span class="math inline">\(H(\cdot, 1) = c_{b_0}\)</span> starting at <span class="math inline">\(\tilde{H}(0, 1)\)</span>. The path <span class="math inline">\(t \mapsto \tilde{H}(0, t)\)</span> is a continuous map into the fiber <span class="math inline">\(p^{-1}(b_0)\)</span> (since <span class="math inline">\(H(0, t) = b_0\)</span> for all <span class="math inline">\(t\)</span>); the fiber is discrete, so this map is constant, giving <span class="math inline">\(\tilde{H}(0, 1) = \tilde{H}(0, 0) = e_0\)</span>. By the same argument, <span class="math inline">\(\tilde{H}(1, 1) = e_0\)</span>. So <span class="math inline">\(\tilde{H}(\cdot, 1)\)</span> is a lift of the constant loop <span class="math inline">\(c_{b_0}\)</span> starting at <span class="math inline">\(e_0\)</span>; since the constant path <span class="math inline">\(c_{e_0}\)</span> is also such a lift, uniqueness gives <span class="math inline">\(\tilde{H}(\cdot, 1) = c_{e_0}\)</span>.</p>
+<p>Therefore <span class="math inline">\(\tilde{H}\)</span> is a homotopy from <span class="math inline">\(\tilde{\gamma}\)</span> to <span class="math inline">\(c_{e_0}\)</span> in <span class="math inline">\(E\)</span> (rel endpoints, by the same discrete-fiber argument on the boundary), so <span class="math inline">\([\tilde{\gamma}] = [c_{e_0}]\)</span> is trivial.</p>
+</div></details>
+<div class="thm-box tb-remark">
+<p><span class="thm-head"><strong>Remark</strong></span></p>
+<p>The injectivity of <span class="math inline">\(p_*\)</span> means <span class="math inline">\(\pi_1 (E,e_0)\)</span> embeds as a subgroup of <span class="math inline">\(\pi_1 (B,b_0)\)</span>. The image <span class="math inline">\(p_* (\pi_1 (E,e_0)) \le \pi_1 (B,b_0)\)</span> is the subgroup of loops in <span class="math inline">\(B\)</span> whose lifts starting at <span class="math inline">\(e_0\)</span> are again loops.</p>
+</div>
+<div id="theorem-44" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 44</strong> (Lifting criterion)</span></p>
+<p>Let <span class="math inline">\(p : (E, e_0) \to (B,b_0)\)</span> be a covering map, and let <span class="math inline">\(f : (Y,y_0) \to (B,b_0)\)</span> be continuous with <span class="math inline">\(Y\)</span> path-connected and locally path-connected. Then a lift <span class="math inline">\(\tilde{f} : (Y,y_0) \to (E,e_0)\)</span> with <span class="math inline">\(p \circ \tilde{f} = f\)</span> exists if and only if <span class="math display">\[
+f_* (\pi_1 (Y,y_0)) \subseteq p_* (\pi_1 (E,e_0)).
+\]</span> Moreover, if a lift exists, it is unique.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>We proceed by establishing uniqueness, followed by the necessary and sufficient conditions for existence.</p>
+<p><strong>Uniqueness.</strong> This is the Unique Lifting Property: <span class="math inline">\(Y\)</span> is path-connected (hence connected), and any two lifts agree at <span class="math inline">\(y_0\)</span>, so they agree everywhere.</p>
+<p><strong>(<span class="math inline">\(\Rightarrow\)</span>)</strong> If <span class="math inline">\(\tilde{f}\)</span> exists, then <span class="math inline">\(f = p \circ \tilde{f}\)</span>, so <span class="math inline">\(f_* = p_* \circ \tilde{f}_*\)</span>, hence <span class="math inline">\(\text{Im}(f_*) \subseteq \text{Im}(p_*)\)</span>.</p>
+<p><strong>(<span class="math inline">\(\Leftarrow\)</span>, Construction)</strong> For <span class="math inline">\(y \in Y\)</span>, choose a path <span class="math inline">\(\alpha\)</span> in <span class="math inline">\(Y\)</span> from <span class="math inline">\(y_0\)</span> to <span class="math inline">\(y\)</span>. Then <span class="math inline">\(f \circ \alpha\)</span> is a path in <span class="math inline">\(B\)</span> from <span class="math inline">\(b_0\)</span> to <span class="math inline">\(f(y)\)</span>. By the Path Lifting Property, lift it to <span class="math inline">\(\widetilde{f \circ \alpha}\)</span> starting at <span class="math inline">\(e_0\)</span>. Define <span class="math display">\[
+\tilde{f}(y) = \widetilde{f \circ \alpha}(1).
+\]</span></p>
+<p><strong>Well-definedness.</strong> Suppose <span class="math inline">\(\beta\)</span> is another path in <span class="math inline">\(Y\)</span> from <span class="math inline">\(y_0\)</span> to <span class="math inline">\(y\)</span>. We must show the lifts of <span class="math inline">\(f \circ \alpha\)</span> and <span class="math inline">\(f \circ \beta\)</span> end at the same point. Consider the loop <span class="math inline">\(\alpha * \bar{\beta}\)</span> at <span class="math inline">\(y_0\)</span>. Its image <span class="math inline">\(f \circ (\alpha * \bar{\beta})\)</span> is a loop at <span class="math inline">\(b_0\)</span> whose class <span class="math inline">\([f \circ (\alpha * \bar{\beta})]\)</span> lies in <span class="math inline">\(f_*(\pi_1(Y,y_0)) \subseteq p_*(\pi_1(E,e_0))\)</span> by hypothesis. So <span class="math inline">\([f \circ (\alpha * \bar{\beta})] = p_*([\tilde{\gamma}])\)</span> for some loop <span class="math inline">\(\tilde{\gamma}\)</span> in <span class="math inline">\(E\)</span> at <span class="math inline">\(e_0\)</span>. This means the loop <span class="math inline">\(f \circ (\alpha * \bar{\beta})\)</span> lifts to a <em>loop</em> at <span class="math inline">\(e_0\)</span>. But the lift of <span class="math inline">\(f \circ (\alpha * \bar{\beta})\)</span> is the concatenation of the lift of <span class="math inline">\(f \circ \alpha\)</span> (ending at <span class="math inline">\(\widetilde{f \circ \alpha}(1)\)</span>) followed by the lift of <span class="math inline">\(f \circ \bar{\beta}\)</span> (which, run backwards, starts at <span class="math inline">\(\widetilde{f \circ \beta}(1)\)</span>). Since the whole lift is a loop, it returns to <span class="math inline">\(e_0\)</span>, forcing <span class="math inline">\(\widetilde{f \circ \alpha}(1) = \widetilde{f \circ \beta}(1)\)</span>.</p>
+<p><img src="figures/figure-8.svg" class="img-fluid"></p>
+<p><strong>Continuity.</strong> Let <span class="math inline">\(y \in Y\)</span>. Let <span class="math inline">\(U\)</span> be an evenly covered neighborhood of <span class="math inline">\(f(y)\)</span> in <span class="math inline">\(B\)</span>, and let <span class="math inline">\(V\)</span> be the sheet of <span class="math inline">\(p^{-1}(U)\)</span> containing <span class="math inline">\(\tilde{f}(y)\)</span>, so that <span class="math inline">\(p|_V : V \to U\)</span> is a homeomorphism. Since <span class="math inline">\(Y\)</span> is locally path-connected, there exists a path-connected open neighborhood <span class="math inline">\(W\)</span> of <span class="math inline">\(y\)</span> with <span class="math inline">\(f(W) \subseteq U\)</span>.</p>
+<p>For any <span class="math inline">\(y' \in W\)</span>: choose a path <span class="math inline">\(\alpha\)</span> from <span class="math inline">\(y_0\)</span> to <span class="math inline">\(y\)</span> (used to define <span class="math inline">\(\tilde{f}(y)\)</span>), and let <span class="math inline">\(\delta\)</span> be a path from <span class="math inline">\(y\)</span> to <span class="math inline">\(y'\)</span> inside <span class="math inline">\(W\)</span>. Then <span class="math inline">\(\alpha * \delta\)</span> is a path from <span class="math inline">\(y_0\)</span> to <span class="math inline">\(y'\)</span>, and <span class="math display">\[
+\tilde{f}(y') = \widetilde{f \circ (\alpha * \delta)}(1).
+\]</span> The lift of <span class="math inline">\(f \circ (\alpha * \delta)\)</span> is: first the lift of <span class="math inline">\(f \circ \alpha\)</span> (ending at <span class="math inline">\(\tilde{f}(y) \in V\)</span>), then the lift of <span class="math inline">\(f \circ \delta\)</span> starting at <span class="math inline">\(\tilde{f}(y)\)</span>. Since <span class="math inline">\(f(\delta)\)</span> lies entirely in <span class="math inline">\(U\)</span> and the lift starts in the sheet <span class="math inline">\(V\)</span>, the lift of <span class="math inline">\(f \circ \delta\)</span> stays in <span class="math inline">\(V\)</span> (because <span class="math inline">\(p|_V\)</span> is a homeomorphism onto <span class="math inline">\(U\)</span>). Therefore <span class="math inline">\(\tilde{f}(y') \in V\)</span>, and in fact <span class="math display">\[
+\tilde{f}(y') = (p|_V)^{-1}(f(y')) \quad \text{for all } y' \in W.
+\]</span> Thus <span class="math inline">\(\tilde{f}|_W = (p|_V)^{-1} \circ f|_W\)</span>, which is a composition of continuous maps, hence continuous. Since <span class="math inline">\(y\)</span> was arbitrary, <span class="math inline">\(\tilde{f}\)</span> is continuous.</p>
+<p><img src="figures/figure-9.svg" class="img-fluid"></p>
+</div></details>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>We can apply this to <span class="math inline">\(\pi_1 (S^1) \cong \Z\)</span>. We apply the lifting theorems to the covering map <span class="math inline">\(p : \R \to S^1\)</span>, <span class="math inline">\(p(t) = e^{2\pi i t}\)</span>, with basepoints <span class="math inline">\(\tilde{x}_0 = 0\in \R\)</span> and <span class="math inline">\(x_0 = 1 \in S^1\)</span>. The fiber <span class="math inline">\(p^{-1} (x_0) = \Z \subset \R\)</span>. Define a map <span class="math inline">\(\phi : \pi_1 (S^1 , x_0)\)</span> as follows. Given a loop <span class="math inline">\(\gamma\)</span> in <span class="math inline">\(S^1\)</span> at <span class="math inline">\(x_0\)</span>, lift it to a path <span class="math inline">\(\tilde{\gamma}\)</span> in <span class="math inline">\(\R\)</span> starting at <span class="math inline">\(0\)</span>. The endpoint <span class="math inline">\(\tilde{\gamma}(1)\)</span> lies in <span class="math inline">\(p^{-1}(x_0) = \Z\)</span>. Set <span class="math inline">\(\phi([\gamma]) = \tilde{\gamma}(1)\)</span>.</p>
+</div>
+<div id="theorem-45" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 45</strong></span></p>
+<p><span class="math inline">\(\phi : \pi_1 (S^1 , x_0) \to \Z\)</span> is an isomorphism of groups.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p><span class="math inline">\(\;\)</span></p>
+<p><strong>Well-definedness.</strong> If <span class="math inline">\(\gamma \simeq \gamma'\)</span> rel endpoints, the Homotopy Lifting Property lifts the homotopy to a homotopy <span class="math inline">\(\tilde{H}\)</span> in <span class="math inline">\(\mathbb{R}\)</span> with <span class="math inline">\(\tilde{H}(0,t) = 0\)</span> for all <span class="math inline">\(t\)</span>. By the Unique Lifting Property applied to the paths <span class="math inline">\(s \mapsto \tilde{H}(1,s)\)</span> (each a lift of the constant path at <span class="math inline">\(x_0\)</span>, starting at <span class="math inline">\(\tilde{\gamma}(1)\)</span> when <span class="math inline">\(s = 0\)</span> and at <span class="math inline">\(\tilde{\gamma}'(1)\)</span> when <span class="math inline">\(s = 1\)</span>), we get <span class="math inline">\(\tilde{\gamma}(1) = \tilde{\gamma}'(1)\)</span>. Alternatively: <span class="math inline">\(\tilde{H}(\cdot, 0) = \tilde{\gamma}\)</span> and <span class="math inline">\(\tilde{H}(\cdot, 1) = \tilde{\gamma}'\)</span> are both lifts starting at <span class="math inline">\(0\)</span>; the map <span class="math inline">\(t \mapsto \tilde{H}(1,t)\)</span> is a continuous map <span class="math inline">\([0, 1] \to \mathbb{Z}\)</span> (discrete), hence constant, so <span class="math inline">\(\tilde{\gamma}(1) = \tilde{\gamma}'(1)\)</span>.</p>
+<p><strong>Homomorphism.</strong> Let <span class="math inline">\(\gamma, \delta\)</span> be loops at <span class="math inline">\(x_0\)</span>. Lift <span class="math inline">\(\gamma\)</span> to <span class="math inline">\(\tilde{\gamma}\)</span> starting at <span class="math inline">\(0\)</span>, with <span class="math inline">\(\tilde{\gamma}(1) = m\)</span>. Lift <span class="math inline">\(\delta\)</span> to <span class="math inline">\(\tilde{\delta}\)</span> starting at <span class="math inline">\(0\)</span>, with <span class="math inline">\(\tilde{\delta}(1) = n\)</span>. Now consider the concatenation <span class="math inline">\(\gamma * \delta\)</span>: its lift starts at <span class="math inline">\(0\)</span>, follows <span class="math inline">\(\tilde{\gamma}\)</span> to <span class="math inline">\(m\)</span>, then continues with a translate of <span class="math inline">\(\tilde{\delta}\)</span>. Precisely, <span class="math inline">\(t \mapsto \tilde{\delta}(t) + m\)</span> is a lift of <span class="math inline">\(\delta\)</span> starting at <span class="math inline">\(m\)</span> (since <span class="math inline">\(p(s + m) = p(s)\)</span> for any integer <span class="math inline">\(m\)</span>). So the lift of <span class="math inline">\(\gamma * \delta\)</span> ends at <span class="math inline">\(m + n\)</span>. Hence <span class="math inline">\(\phi([\gamma] * [\delta]) = m + n = \phi([\gamma]) + \phi([\delta])\)</span>.</p>
+<p><strong>Surjectivity.</strong> For each <span class="math inline">\(n \in \mathbb{Z}\)</span>, the path <span class="math inline">\(\tilde{\omega}_n(t) = nt\)</span> in <span class="math inline">\(\mathbb{R}\)</span> projects to a loop <span class="math inline">\(\omega_n = p \circ \tilde{\omega}_n\)</span> in <span class="math inline">\(S^1\)</span> at <span class="math inline">\(x_0\)</span>, and <span class="math inline">\(\phi([\omega_n]) = \tilde{\omega}_n(1) = n\)</span>.</p>
+<p><strong>Injectivity.</strong> Suppose <span class="math inline">\(\phi([\gamma]) = 0\)</span>, i.e., the lift <span class="math inline">\(\tilde{\gamma}\)</span> starts and ends at <span class="math inline">\(0\)</span>. Then <span class="math inline">\(\tilde{\gamma}\)</span> is a loop in <span class="math inline">\(\mathbb{R}\)</span> at <span class="math inline">\(0\)</span>. Since <span class="math inline">\(\mathbb{R}\)</span> is simply connected, <span class="math inline">\(\tilde{\gamma} \simeq c_0\)</span> rel endpoints. Composing with <span class="math inline">\(p\)</span> gives <span class="math inline">\(\gamma = p \circ \tilde{\gamma} \simeq p \circ c_0 = c_{x_0}\)</span>, so <span class="math inline">\([\gamma]\)</span> is trivial.</p>
+</div></details>
+<div class="thm-box tb-remark">
+<p><span class="thm-head"><strong>Remark</strong></span></p>
+<p>Thee loop <span class="math inline">\(\omega_1 (t) =e^{2\pi i t}\)</span> generates <span class="math inline">\(\pi_1 (S^1) \cong \Z\)</span>. The loop <span class="math inline">\(\omega_n\)</span> that winds <span class="math inline">\(n\)</span> times represents the class <span class="math inline">\(n \in \Z\)</span>. In particular, <span class="math inline">\(\omega_1\)</span> and <span class="math inline">\(\omega_{-1}\)</span> are not homotopic. The direction of traversal matters.</p>
+</div>
+<p>Consider the following diagram again.</p>
+<p><img src="figures/figure-10.svg" class="img-fluid"></p>
+<p>If <span class="math inline">\(Y\)</span> has a simply connected covering of <span class="math inline">\(B\)</span>, we can consider a map from covering of <span class="math inline">\(Y\)</span> to convering of <span class="math inline">\(E\)</span>. We can prove that covering of <span class="math inline">\(Y\)</span> covers the covering of <span class="math inline">\(E\)</span>. Here, a simply connected covering is called a universal covering.</p>
+<div class="lecture-mark">
+<p>Lecture 19 · 19 May 2026 · Universal cover</p>
+</div>
+</section>
+<section id="sec-8-3-universal-cover-and-classification" class="level2">
+<h2 class="anchored" data-anchor-id="sec-8-3-universal-cover-and-classification">8.3 Universal Cover and Classification</h2>
+<p>Now we introduce the universal cover.</p>
+<div id="definition-68" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 68</strong> (Universal cover)</span></p>
+<p>A covering map <span class="math inline">\(p : \tilde{B} \to B\)</span> is a <strong>universal covering</strong> if <span class="math inline">\(\tilde{B}\)</span> is simply connected. Equivalently (by the lifting criterion), <span class="math inline">\(\tilde{B}\)</span> is universal because it covers every path-connected covering of <span class="math inline">\(B\)</span>: if <span class="math inline">\(q : E \to B\)</span> is any path-connected covering, there exists a convering map <span class="math inline">\(r : \tilde{B} \to E\)</span> with <span class="math inline">\(q \circ r = p\)</span>.</p>
+</div>
+<div id="proposition-10" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Proposition 10</strong></span></p>
+<p>Let <span class="math inline">\(p : (\tilde{B} , \tilde{b}_0) \to (B,b_0)\)</span> be the universal covering, and <span class="math inline">\(q : (E,e_0) \to (B,b_0)\)</span> any path-connected covering. Then there exists a covering map <span class="math inline">\(r : \tilde{B} \to E\)</span> with <span class="math inline">\(q \circ r = p\)</span>. In other words, the universal cover covers every other path-connected covering.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p><span class="math inline">\(\;\)</span></p>
+<p><strong>Step 1 — Existence of <span class="math inline">\(r\)</span>.</strong> Since <span class="math inline">\(\tilde{B}\)</span> is simply connected, <span class="math inline">\(p_*(\pi_1(\tilde{B}, \tilde{b}_0)) = \{e\}\)</span>. This is trivially contained in <span class="math inline">\(q_*(\pi_1(E, e_0))\)</span>. By the Lifting Criterion (with <span class="math inline">\(Y = \tilde{B}\)</span>, <span class="math inline">\(f = p\)</span>, and the covering <span class="math inline">\(q: E \to B\)</span>), there exists a unique continuous map <span class="math inline">\(r: (\tilde{B}, \tilde{b}_0) \to (E, e_0)\)</span> with <span class="math inline">\(q \circ r = p\)</span>.</p>
+<p><strong>Step 2 — <span class="math inline">\(r\)</span> is surjective.</strong> Let <span class="math inline">\(e \in E\)</span>. Since <span class="math inline">\(E\)</span> is path-connected, choose a path <span class="math inline">\(\alpha\)</span> in <span class="math inline">\(E\)</span> from <span class="math inline">\(e_0\)</span> to <span class="math inline">\(e\)</span>. Then <span class="math inline">\(q \circ \alpha\)</span> is a path in <span class="math inline">\(B\)</span> from <span class="math inline">\(b_0\)</span> to <span class="math inline">\(q(e)\)</span>. Lift <span class="math inline">\(q \circ \alpha\)</span> via <span class="math inline">\(p\)</span> to a path <span class="math inline">\(\tilde{\alpha}\)</span> in <span class="math inline">\(\tilde{B}\)</span> starting at <span class="math inline">\(\tilde{b}_0\)</span>. Then <span class="math inline">\(q(r(\tilde{\alpha}(t))) = p(\tilde{\alpha}(t)) = q(\alpha(t))\)</span> for all <span class="math inline">\(t\)</span>, and both <span class="math inline">\(r \circ \tilde{\alpha}\)</span> and <span class="math inline">\(\alpha\)</span> start at <span class="math inline">\(e_0\)</span>, so by the unique lifting property (for the covering <span class="math inline">\(q\)</span>) we get <span class="math inline">\(r \circ \tilde{\alpha} = \alpha\)</span>. In particular <span class="math inline">\(r(\tilde{\alpha}(1)) = \alpha(1) = e\)</span>.</p>
+<p><img src="figures/figure-11.svg" class="img-fluid"></p>
+<p><strong>Step 3 — <span class="math inline">\(r\)</span> is a covering map.</strong> We show that every point of <span class="math inline">\(E\)</span> has a neighborhood evenly covered by <span class="math inline">\(r\)</span>.</p>
+<p><strong>Setup.</strong> Let <span class="math inline">\(e \in E\)</span> and set <span class="math inline">\(b = q(e) \in B\)</span>. Choose a connected open neighborhood <span class="math inline">\(U\)</span> of <span class="math inline">\(b\)</span> that is evenly covered by <em>both</em> <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> (intersect two such neighborhoods). Write <span class="math display">\[
+p^{-1}(U) = \bigsqcup_{\alpha \in A} \tilde{V}_\alpha, \qquad q^{-1}(U) = \bigsqcup_{\beta \in I} W_\beta
+\]</span> where each <span class="math inline">\(p|_{\tilde{V}_\alpha} \colon \tilde{V}_\alpha \xrightarrow{\cong} U\)</span> and each <span class="math inline">\(q|_{W_\beta} \colon W_\beta \xrightarrow{\cong} U\)</span>.</p>
+<p><strong>Each sheet <span class="math inline">\(\tilde{V}_\alpha\)</span> maps homeomorphically onto some <span class="math inline">\(W_\beta\)</span>.</strong> Fix any <span class="math inline">\(\alpha\)</span>. For <span class="math inline">\(\tilde{x} \in \tilde{V}_\alpha\)</span>, we have <span class="math inline">\(q(r(\tilde{x})) = p(\tilde{x}) \in U\)</span>, so <span class="math inline">\(r(\tilde{x}) \in q^{-1}(U) = \bigsqcup W_\beta\)</span>. Since <span class="math inline">\(\tilde{V}_\alpha\)</span> is connected and the <span class="math inline">\(W_\beta\)</span>’s are disjoint open sets, <span class="math inline">\(r(\tilde{V}_\alpha)\)</span> is entirely contained in a single sheet — call it <span class="math inline">\(W_{\beta(\alpha)}\)</span>. On this sheet: <span class="math display">\[
+r|_{\tilde{V}_\alpha} = (q|_{W_{\beta(\alpha)}})^{-1} \circ p|_{\tilde{V}_\alpha} : \tilde{V}_\alpha \xrightarrow{\cong} U \xrightarrow{\cong} W_{\beta(\alpha)}
+\]</span> is a composition of two homeomorphisms, hence a homeomorphism.</p>
+<p><strong><span class="math inline">\(W_\beta\)</span> is evenly covered by <span class="math inline">\(r\)</span>.</strong> Let <span class="math inline">\(W_\beta\)</span> be the sheet containing <span class="math inline">\(e\)</span>. We claim <span class="math display">\[
+r^{-1}(W_\beta) = \bigsqcup_{\{\alpha \in A \,:\, \beta(\alpha) = \beta\}} \tilde{V}_\alpha.
+\]</span> Indeed, if <span class="math inline">\(\tilde{x} \in r^{-1}(W_\beta)\)</span>, then <span class="math inline">\(p(\tilde{x}) = q(r(\tilde{x})) \in U\)</span>, so <span class="math inline">\(\tilde{x} \in p^{-1}(U)\)</span>, hence <span class="math inline">\(\tilde{x}\)</span> lies in some <span class="math inline">\(\tilde{V}_\alpha\)</span>. Since <span class="math inline">\(r\)</span> maps all of <span class="math inline">\(\tilde{V}_\alpha\)</span> into the single sheet <span class="math inline">\(W_{\beta(\alpha)}\)</span> and <span class="math inline">\(r(\tilde{x}) \in W_\beta\)</span>, we get <span class="math inline">\(\beta(\alpha) = \beta\)</span>. Conversely, if <span class="math inline">\(\beta(\alpha) = \beta\)</span> then <span class="math inline">\(r(\tilde{V}_\alpha) \subseteq W_\beta\)</span> by definition.</p>
+<p>Thus <span class="math inline">\(r^{-1}(W_\beta)\)</span> is a disjoint union of the sheets <span class="math inline">\(\tilde{V}_\alpha\)</span> with <span class="math inline">\(\beta(\alpha) = \beta\)</span>, and we showed above that each <span class="math inline">\(r|_{\tilde{V}_\alpha} \colon \tilde{V}_\alpha \to W_\beta\)</span> is a homeomorphism. This is exactly the definition of <span class="math inline">\(W_\beta\)</span> being evenly covered by <span class="math inline">\(r\)</span>, so <span class="math inline">\(r\)</span> is a covering map.</p>
+<p><img src="figures/figure-12.svg" class="img-fluid"></p>
+</div></details>
+<div id="definition-69" class="thm-box tb-definition">
+<p><span class="thm-head"><strong>Definition 69</strong> (Semi-locally simply connected)</span></p>
+<p>A space <span class="math inline">\(B\)</span> is <span id="term-semi-locally-simply-connected" class="term-def"><strong>semi-locally simply connected</strong></span> if for every point <span class="math inline">\(b \in B\)</span> has a neighborhood <span class="math inline">\(U\)</span> such that the inclusion induced map <span class="math inline">\(\pi_1 (U,b) \to \pi_1 (B,b)\)</span> is trivial, i.e., every loop in <span class="math inline">\(U\)</span> is null-homotopic (not necessarily in <span class="math inline">\(U\)</span>).</p>
+</div>
+<p>This is the precise condition needed for the universal cover to exist. All mainfolds and CW complexes satisfy it. But, not every space does.</p>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<p>This is a non-example. The <span id="term-hawaiian-earring" class="term-def"><strong>Hawaiian earring</strong></span> is the subspace of <span class="math inline">\(\mathbb{R}^2\)</span> defined by <span class="math display">\[
+\mathbb{H} = \bigcup_{n=1}^\infty C_n, \qquad C_n = \left\{ (x,y) \in \mathbb{R}^2 : \left(x - \frac{1}{n}\right)^2 + y^2 = \frac{1}{n^2} \right\},
+\]</span> i.e., the union of circles of radius <span class="math inline">\(1/n\)</span> centered at <span class="math inline">\((1/n, 0)\)</span>, all passing through the origin <span class="math inline">\(\mathbf{0}\)</span>.</p>
+<p>This space is not semi-locally simply connected at the origin. Indeed, let <span class="math inline">\(U\)</span> be any neighborhood of <span class="math inline">\(\mathbf{0}\)</span> in <span class="math inline">\(\mathbb{H}\)</span>. Since the circles <span class="math inline">\(C_n\)</span> shrink to <span class="math inline">\(\mathbf{0}\)</span>, for all sufficiently large <span class="math inline">\(n\)</span> the entire circle <span class="math inline">\(C_n\)</span> lies inside <span class="math inline">\(U\)</span>. The loop going once around <span class="math inline">\(C_n\)</span> lies in <span class="math inline">\(U\)</span>, but it is not null-homotopic in <span class="math inline">\(\mathbb{H}\)</span> (intuitively, it “wraps around the <span class="math inline">\(n\)</span>-th circle” and cannot be contracted past it). So <span class="math inline">\(\pi_1(U, \mathbf{0}) \to \pi_1(\mathbb{H}, \mathbf{0})\)</span> is not trivial, no matter how small <span class="math inline">\(U\)</span> is.</p>
+<p>Consequently, the Hawaiian earring has no universal cover. Its fundamental group is an enormously complicated (uncountably generated) group — very different from the free group <span class="math inline">\(F_\infty\)</span> that one might naively expect by analogy with finite wedges of circles.</p>
+</div>
+<div class="thm-box tb-remark">
+<p><span class="thm-head"><strong>Remark</strong></span></p>
+<p>In the construction of the universal cover, we define <span class="math inline">\(\tilde{B}\)</span> as a space of homotopy classes of paths from <span class="math inline">\(b_0\)</span>. To put a topology on <span class="math inline">\(\tilde{B}\)</span> that makes <span class="math inline">\(p\)</span> a covering map, we need the basic open sets <span class="math inline">\(\left &lt; [\gamma] , U \right &gt;\)</span> to depend only on the homotopy class of the path <span class="math inline">\(\eta\)</span> within <span class="math inline">\(U\)</span>. This requires that loops in <span class="math inline">\(U\)</span> that are null-homotopic in <span class="math inline">\(B\)</span> do not create distinct points in <span class="math inline">\(\tilde{B}\)</span>, which is exactly what semi-local simple connectedness guarantees. Without this condition, the fiber over a point would not be discrete, and the covering would fail to be a covering map.</p>
+</div>
+<div id="theorem-46" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 46</strong> (Existence of the universal cover)</span></p>
+<p>Let <span class="math inline">\(B\)</span> be path-connected, locally path connected, and semi-locally simply connected. Then there exists a universal covering <span class="math inline">\(p : \tilde{B} \to B\)</span>, unique up to isomorphism of covering spaces.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>Fix a basepoint <span class="math inline">\(b_0 \in B\)</span>. We construct <span class="math inline">\(\tilde{B}\)</span> in three steps, marking explicitly where each hypothesis is used.</p>
+<p><strong>Step 1 — The set <span class="math inline">\(\tilde{B}\)</span> and the projection <span class="math inline">\(p\)</span>.</strong> Define <span class="math display">\[
+\tilde{B} = \{ [\gamma] : \gamma \text{ is a path in } B \text{ starting at } b_0 \},
+\]</span> where <span class="math inline">\([\gamma]\)</span> denotes the homotopy class of <span class="math inline">\(\gamma\)</span> rel endpoints. Define <span class="math inline">\(p \colon \tilde{B} \to B\)</span> by <span class="math inline">\(p([\gamma]) = \gamma(1)\)</span>. This is well-defined since homotopic paths (rel endpoints) share the same endpoint. Since <span class="math inline">\(B\)</span> is <strong>path-connected</strong>, <span class="math inline">\(p\)</span> is surjective: for any <span class="math inline">\(b \in B\)</span>, there is a path from <span class="math inline">\(b_0\)</span> to <span class="math inline">\(b\)</span>.</p>
+<p><img src="figures/figure-13.svg" class="img-fluid"></p>
+<p><strong>Step 2 — Topology on <span class="math inline">\(\tilde{B}\)</span>.</strong> The points of <span class="math inline">\(\tilde{B}\)</span> are homotopy classes of paths from <span class="math inline">\(b_0\)</span>. When should two such classes <span class="math inline">\([\gamma]\)</span> and <span class="math inline">\([\delta]\)</span> be considered “close”? The intuition is: <em>“<span class="math inline">\([\gamma]\)</span> and <span class="math inline">\([\delta]\)</span> are close if they share the same history and differ only at the tail end, within a small neighborhood <span class="math inline">\(U\)</span>.”</em> More precisely, <span class="math inline">\([\delta]\)</span> is near <span class="math inline">\([\gamma]\)</span> if <span class="math inline">\(\delta\)</span> is obtained by extending (or slightly perturbing the endpoint of) <span class="math inline">\(\gamma\)</span> within <span class="math inline">\(U\)</span> — that is, <span class="math inline">\([\delta] = [\gamma * \eta]\)</span> for some short path <span class="math inline">\(\eta\)</span> inside <span class="math inline">\(U\)</span>. The basic open set <span class="math inline">\(\langle [\gamma], U \rangle\)</span> collects all such nearby classes: those that “agree with <span class="math inline">\([\gamma]\)</span> up to the last step, which stays in <span class="math inline">\(U\)</span>.”</p>
+<p>Formally: call an open set <span class="math inline">\(U \subseteq B\)</span> <em>elementary</em> if <span class="math inline">\(U\)</span> is path-connected and every loop in <span class="math inline">\(U\)</span> is null-homotopic in <span class="math inline">\(B\)</span>. For <span class="math inline">\([\gamma] \in \tilde{B}\)</span> with <span class="math inline">\(\gamma(1) \in U\)</span>, define <span class="math display">\[
+\langle [\gamma], U \rangle = \{ [\gamma * \eta] : \eta \text{ is a path in } U \text{ starting at } \gamma(1) \}.
+\]</span> We claim these sets form a basis for a topology on <span class="math inline">\(\tilde{B}\)</span>.</p>
+<p><em>Covering:</em> every <span class="math inline">\([\gamma] \in \tilde{B}\)</span> belongs to some basis element. Set <span class="math inline">\(b = \gamma(1)\)</span>. By <strong>semi-local simple connectedness</strong>, there is an open <span class="math inline">\(V \ni b\)</span> whose loops are null-homotopic in <span class="math inline">\(B\)</span>. By <strong>local path-connectedness</strong>, shrink <span class="math inline">\(V\)</span> to a path-connected open <span class="math inline">\(U \subseteq V\)</span> containing <span class="math inline">\(b\)</span>. Then <span class="math inline">\(U\)</span> is elementary, and <span class="math inline">\([\gamma] \in \langle [\gamma], U \rangle\)</span> (take <span class="math inline">\(\eta = c_b\)</span>, the constant path).</p>
+<p><em>Intersection:</em> suppose <span class="math inline">\([\delta] \in \langle [\gamma_1], U_1 \rangle \cap \langle [\gamma_2], U_2 \rangle\)</span>. Then <span class="math inline">\(\delta(1) \in U_1 \cap U_2\)</span>, and for each <span class="math inline">\(i\)</span> we have <span class="math inline">\([\delta] = [\gamma_i * \eta_i]\)</span> for some path <span class="math inline">\(\eta_i\)</span> in <span class="math inline">\(U_i\)</span> (by definition of <span class="math inline">\(\langle [\gamma_i], U_i \rangle\)</span>). Choose an elementary open <span class="math inline">\(W \subseteq U_1 \cap U_2\)</span> containing <span class="math inline">\(\delta(1)\)</span>. For any <span class="math inline">\([\delta * \mu] \in \langle [\delta], W \rangle\)</span> (where <span class="math inline">\(\mu\)</span> is a path in <span class="math inline">\(W\)</span>), we have <span class="math inline">\([\delta * \mu] = [\gamma_i * (\eta_i * \mu)]\)</span> and <span class="math inline">\(\eta_i * \mu\)</span> is a path in <span class="math inline">\(U_i\)</span> starting at <span class="math inline">\(\gamma_i(1)\)</span>, so <span class="math inline">\([\delta * \mu] \in \langle [\gamma_i], U_i \rangle\)</span>. This holds for both <span class="math inline">\(i = 1, 2\)</span>, giving <span class="math inline">\(\langle [\delta], W \rangle \subseteq \langle [\gamma_1], U_1 \rangle \cap \langle [\gamma_2], U_2 \rangle\)</span>.</p>
+<p><img src="figures/figure-14.svg" class="img-fluid"></p>
+<p><strong>Step 3 — <span class="math inline">\(p\)</span> is a covering map.</strong> Let <span class="math inline">\(U \subseteq B\)</span> be elementary. We show <span class="math inline">\(U\)</span> is evenly covered by <span class="math inline">\(p\)</span>.</p>
+<p><em>(a) <span class="math inline">\(p\)</span> maps <span class="math inline">\(\langle [\gamma], U \rangle\)</span> onto <span class="math inline">\(U\)</span>:</em> for any <span class="math inline">\(b \in U\)</span>, path-connectedness of <span class="math inline">\(U\)</span> gives a path <span class="math inline">\(\eta\)</span> in <span class="math inline">\(U\)</span> from <span class="math inline">\(\gamma(1)\)</span> to <span class="math inline">\(b\)</span>, so <span class="math inline">\([\gamma * \eta] \in \langle [\gamma], U \rangle\)</span> and <span class="math inline">\(p([\gamma * \eta]) = b\)</span>.</p>
+<p><em>(b) <span class="math inline">\(p\)</span> is injective on each <span class="math inline">\(\langle [\gamma], U \rangle\)</span> — this is where semi-local simple connectedness is essential:</em> suppose <span class="math inline">\([\gamma * \eta_1], [\gamma * \eta_2] \in \langle [\gamma], U \rangle\)</span> satisfy <span class="math inline">\(p([\gamma * \eta_1]) = p([\gamma * \eta_2])\)</span>, i.e., <span class="math inline">\(\eta_1(1) = \eta_2(1)\)</span>. Then <span class="math inline">\(\eta_1 * \bar{\eta}_2\)</span> is a loop in <span class="math inline">\(U\)</span>. Since <span class="math inline">\(U\)</span> is elementary, this loop is null-homotopic in <span class="math inline">\(B\)</span>, so <span class="math inline">\([\eta_1] = [\eta_2]\)</span> as paths (rel endpoints), hence <span class="math inline">\([\gamma * \eta_1] = [\gamma * \eta_2]\)</span>.</p>
+<p><em>Without semi-local simple connectedness, this step fails:</em> if <span class="math inline">\(U\)</span> contained a loop <span class="math inline">\(\ell\)</span> based at <span class="math inline">\(\gamma(1)\)</span> that is non-trivial in <span class="math inline">\(\pi_1(B, \gamma(1))\)</span>, then <span class="math inline">\([\gamma * \eta]\)</span> and <span class="math inline">\([\gamma * (\ell * \eta)]\)</span> would be distinct points in <span class="math inline">\(\tilde{B}\)</span> (since <span class="math inline">\([\eta] \neq [\ell * \eta]\)</span> in <span class="math inline">\(B\)</span>) but <span class="math inline">\(p([\gamma * \eta]) = \eta(1) = p([\gamma * (\ell * \eta)])\)</span>, so <span class="math inline">\(p\)</span> would not be injective on <span class="math inline">\(\langle [\gamma], U \rangle\)</span>.</p>
+<p><em>(c) Different sheets over <span class="math inline">\(U\)</span> are disjoint:</em> suppose <span class="math inline">\(\langle [\gamma_1], U \rangle \cap \langle [\gamma_2], U \rangle \neq \emptyset\)</span>, say <span class="math inline">\([\gamma_1 * \eta_1] = [\gamma_2 * \eta_2]\)</span> where <span class="math inline">\(\eta_i\)</span> is a path in <span class="math inline">\(U\)</span> from <span class="math inline">\(\gamma_i(1)\)</span>. From <span class="math inline">\(\gamma_1 * \eta_1 \simeq \gamma_2 * \eta_2\)</span> (rel endpoints), concatenating with <span class="math inline">\(\bar{\eta}_1\)</span> on the right gives <span class="math inline">\(\gamma_1 \simeq \gamma_2 * \eta_2 * \bar{\eta}_1\)</span> (rel endpoints). Now for any <span class="math inline">\([\gamma_1 * \mu] \in \langle [\gamma_1], U \rangle\)</span>: <span class="math display">\[
+[\gamma_1 * \mu] = [\gamma_2 * \eta_2 * \bar{\eta}_1 * \mu].
+\]</span> The path <span class="math inline">\(\eta_2 * \bar{\eta}_1 * \mu\)</span> lies entirely in <span class="math inline">\(U\)</span> and starts at <span class="math inline">\(\gamma_2(1)\)</span>, so <span class="math inline">\([\gamma_1 * \mu] \in \langle [\gamma_2], U \rangle\)</span>. By symmetry <span class="math inline">\(\langle [\gamma_1], U \rangle = \langle [\gamma_2], U \rangle\)</span>. Thus any two sheets over <span class="math inline">\(U\)</span> are either identical or disjoint.</p>
+<p><em>(d) Putting it together:</em> every <span class="math inline">\([\delta] \in p^{-1}(U)\)</span> belongs to <span class="math inline">\(\langle [\delta], U \rangle\)</span> (take <span class="math inline">\(\eta = c_{\delta(1)}\)</span>), so <span class="math inline">\(p^{-1}(U)\)</span> is the union of all sheets over <span class="math inline">\(U\)</span>. By (c) this union is disjoint, and by (a)–(b) each sheet maps bijectively onto <span class="math inline">\(U\)</span> via <span class="math inline">\(p\)</span>. This bijection is a homeomorphism: it is continuous (the preimage of any open <span class="math inline">\(V \subseteq U\)</span> under <span class="math inline">\(p|_{\langle [\gamma], U \rangle}\)</span> is <span class="math inline">\(\langle [\gamma], V \rangle\)</span>, which is open in <span class="math inline">\(\tilde{B}\)</span>), and it is an open map (it sends the basis element <span class="math inline">\(\langle [\delta], V \rangle\)</span> to <span class="math inline">\(V\)</span>). So <span class="math inline">\(p\)</span> is a covering map.</p>
+<p><img src="figures/figure-15.svg" class="img-fluid"></p>
+<p><strong>Step 4 — <span class="math inline">\(\tilde{B}\)</span> is simply connected.</strong> Let <span class="math inline">\(\tilde{\alpha} \colon [0, 1] \to \tilde{B}\)</span> be a loop based at <span class="math inline">\(\tilde{b}_0 := [c_{b_0}]\)</span> (the constant path at <span class="math inline">\(b_0\)</span>). Set <span class="math inline">\(\alpha = p \circ \tilde{\alpha}\)</span>, a loop in <span class="math inline">\(B\)</span> based at <span class="math inline">\(b_0\)</span>.</p>
+<p><em>Key observation:</em> define <span class="math inline">\(\varphi \colon [0, 1] \to \tilde{B}\)</span> by <span class="math inline">\(\varphi(t) = [\alpha|_{[0, t]}]\)</span> (the homotopy class of <span class="math inline">\(\alpha\)</span> restricted to <span class="math inline">\([0, t]\)</span>, reparametrized to <span class="math inline">\([0, 1]\)</span>). One checks: <span class="math inline">\(\varphi(0) = [c_{b_0}] = \tilde{b}_0\)</span>, and <span class="math inline">\(p(\varphi(t)) = \alpha(t)\)</span>, so <span class="math inline">\(\varphi\)</span> is a lift of <span class="math inline">\(\alpha\)</span> starting at <span class="math inline">\(\tilde{b}_0\)</span>. By the Unique Lifting Property, <span class="math inline">\(\varphi = \tilde{\alpha}\)</span>. In particular, <span class="math display">\[
+\tilde{\alpha}(1) = \varphi(1) = [\alpha|_{[0, 1]}] = [\alpha].
+\]</span></p>
+<p>The loop condition <span class="math inline">\(\tilde{\alpha}(1) = \tilde{b}_0 = [c_{b_0}]\)</span> therefore gives <span class="math inline">\([\alpha] = [c_{b_0}]\)</span>, i.e., <span class="math inline">\(\alpha\)</span> is null-homotopic in <span class="math inline">\(B\)</span>. Now lift this null-homotopy to <span class="math inline">\(\tilde{B}\)</span> via the homotopy lifting property: the lifted homotopy shows <span class="math inline">\(\tilde{\alpha}\)</span> is null-homotopic in <span class="math inline">\(\tilde{B}\)</span>. Hence <span class="math inline">\(\pi_1(\tilde{B}, \tilde{b}_0) = 0\)</span>.</p>
+</div></details>
+<p>Now we let the fundamental group act on the universal cover.</p>
+<div id="theorem-47" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 47</strong></span></p>
+<p>Let <span class="math inline">\(p : \tilde{B} \to B\)</span> be the unversal covering. The deck transformation group <span class="math inline">\(\deck(\tilde{B} / B)\)</span> is isomorphic to <span class="math inline">\(\pi_1 (B,b_0)\)</span>.</p>
+</div>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<p>Look for <a href="#fig-deck-transformation-group-is-isomorphic-to-the-fun" class="quarto-xref">Figure&nbsp;5</a>. Fix a basepoint <span class="math inline">\(\tilde{b}_0 \in p^{-1}(b_0)\)</span>. For each <span class="math inline">\([\alpha] \in \pi_1(B, b_0)\)</span>, define <span class="math inline">\(\phi_{[\alpha]} \colon \tilde{B} \to \tilde{B}\)</span> as follows: for <span class="math inline">\(\tilde{b} \in \tilde{B}\)</span>, let <span class="math inline">\(\tilde{\sigma}\)</span> be a path from <span class="math inline">\(\tilde{b}_0\)</span> to <span class="math inline">\(\tilde{b}\)</span> in <span class="math inline">\(\tilde{B}\)</span>. Set <span class="math inline">\(\sigma = p \circ \tilde{\sigma}\)</span> (a path in <span class="math inline">\(B\)</span> from <span class="math inline">\(b_0\)</span> to <span class="math inline">\(p(\tilde{b})\)</span>). Then define <span class="math inline">\(\phi_{[\alpha]}(\tilde{b})\)</span> to be the endpoint of the lift of <span class="math inline">\(\alpha * \sigma\)</span> starting at <span class="math inline">\(\tilde{b}_0\)</span>.</p>
+<p><strong>Well-defined:</strong> since <span class="math inline">\(\tilde{B}\)</span> is simply connected, <span class="math inline">\(\tilde{\sigma}\)</span> is unique up to homotopy rel endpoints, so <span class="math inline">\([\sigma]\)</span> depends only on <span class="math inline">\(\tilde{b}\)</span>, and the construction depends only on the homotopy class <span class="math inline">\([\alpha]\)</span> (by the homotopy lifting corollary).</p>
+<p><strong>Deck transformation:</strong> <span class="math inline">\(p \circ \phi_{[\alpha]}(\tilde{b}) = (p \circ \text{lift of } \alpha * \sigma)(1) = (\alpha * \sigma)(1) = \sigma(1) = p(\tilde{b})\)</span>, so <span class="math inline">\(p \circ \phi_{[\alpha]} = p\)</span>.</p>
+<p><strong>Homomorphism:</strong> <span class="math inline">\(\phi_{[\alpha]} \circ \phi_{[\beta]}(\tilde{b})\)</span> corresponds to prepending <span class="math inline">\(\alpha\)</span> then <span class="math inline">\(\beta\)</span>, which is the lift of <span class="math inline">\(\alpha * \beta * \sigma\)</span>, so <span class="math inline">\(\phi_{[\alpha]} \circ \phi_{[\beta]} = \phi_{[\alpha * \beta]} = \phi_{[\alpha] \cdot [\beta]}\)</span>.</p>
+<p><strong>Bijective:</strong> <span class="math inline">\(\phi_{[\alpha]}(\tilde{b}_0)\)</span> is the endpoint of the lift of <span class="math inline">\(\alpha\)</span> starting at <span class="math inline">\(\tilde{b}_0\)</span>. Different <span class="math inline">\([\alpha]\)</span> give different endpoints (by the homotopy lifting corollary), so <span class="math inline">\([\alpha] \mapsto \phi_{[\alpha]}\)</span> is injective. It is surjective because every deck transformation is determined by where it sends <span class="math inline">\(\tilde{b}_0\)</span> (uniqueness), and every point in <span class="math inline">\(p^{-1}(b_0)\)</span> is the endpoint of some lifted loop.</p>
+</div></details>
+<div id="fig-deck-transformation-group-is-isomorphic-to-the-fun" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-deck-transformation-group-is-isomorphic-to-the-fun-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/deck-transformation-group-is-isomorphic-to-the-fun.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-deck-transformation-group-is-isomorphic-to-the-fun-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Deck transformation group is isomorphic to the fundamental group.
+</figcaption>
+</figure>
+</div>
+<div class="thm-box tb-remark">
+<p><span class="thm-head"><strong>Remark</strong></span></p>
+<p>The action of <span class="math inline">\(\pi_1 (B,b_0)\)</span> on <span class="math inline">\(\tilde{B}\)</span> is free (no fixed points) and properly discontinuous. It follows that <span class="math display">\[
+B \cong \tilde{B} / \pi_1 (B,b_0).
+\]</span> This is the precise sense in which <span class="math inline">\(B\)</span> is determined by its universal cover and its fundamental group.</p>
+</div>
+<div id="theorem-48" class="thm-box tb-theorem">
+<p><span class="thm-head"><strong>Theorem 48</strong> (Classification of Coverings)</span></p>
+<p>Let <span class="math inline">\(B\)</span> be path-connected, locally path-connected, and semi-locally simply connected, with basepoint <span class="math inline">\(b_0\)</span>. There is a bijection <span class="math display">\[
+\left \{\begin{matrix}
+  \text{Path-connected covering spaces}\\
+  p : (E,e_0) \to (B,b_0)\\
+  \text{(up to isomorphism)}
+\end{matrix} \right \} \leftrightarrow \left \{ \begin{matrix}
+\text{Subgroups}\\
+H \le \pi_1 (B,b_0)
+\end{matrix}\right \}
+\]</span> given by <span class="math inline">\(p \mapsto p_* (\pi_1 (E,e_0))\)</span>. The correspondence reverses inclusions: a larger subgroup <span class="math inline">\(H\)</span> corresponds to a smaller (fewer sheets) covering. This correspondence is called the <strong>Galois correspondence</strong>.</p>
+</div>
+<div class="thm-box tb-example">
+<p><span class="thm-head"><strong>Example</strong></span></p>
+<ol type="1">
+<li><span class="math inline">\(H = \{e\}\)</span> corresponds to the universal cover <span class="math inline">\(\tilde{B} \to B\)</span>. This has the most sheets equal to <span class="math inline">\(|\pi_1 (B,b_0)|\)</span> when finite.</li>
+<li><span class="math inline">\(H = \pi_1 (B,b_0)\)</span> corresponds to the trivial covering <span class="math inline">\(\mathrm{id} : B \to B\)</span>. This has one sheet.</li>
+<li><span class="math inline">\(H = n\Z \le \Z \cong \pi_1 (S^1)\)</span> corresponds to the covering <span class="math inline">\(S^1 \overset{z \mapsto z^n}{\longrightarrow} S^1\)</span>.</li>
+</ol>
+</div>
+<div class="thm-box tb-remark">
+<p><span class="thm-head"><strong>Remark</strong></span></p>
+<p>We can now see why the Poincaré conjecture is so powerful. Let <span class="math inline">\(M\)</span> be any compact <span class="math inline">\(3\)</span>-mainfold. By covering space theory, <span class="math inline">\(M\)</span> has a universal cover <span class="math inline">\(\widetilde{M}\)</span>, which is simply connected, and <span class="math inline">\(M \cong \widetilde{M} / \pi_1 (M)\)</span>. If <span class="math inline">\(\widetilde{M}\)</span> is compact (which happens when <span class="math inline">\(\pi_1 (M)\)</span> is finite), then <span class="math inline">\(\widetilde{M}\)</span> is compact, simply connected <span class="math inline">\(3\)</span>-mainfold, and the Poincaré conjecture tells us that <span class="math inline">\(\widetilde{M}\cong S^3\)</span>. Therefore, every compact <span class="math inline">\(3\)</span>-mainfold with finite fundamental group is a quotient <span class="math inline">\(S^3 / \Gamma\)</span> for some finite group <span class="math inline">\(\Gamma\)</span> acting freely on <span class="math inline">\(S^3\)</span>. The classification of such mainfolds reduces to the classification of finite subgroups of <span class="math inline">\(\operatorname{SO}(4)\)</span> acting freely on <span class="math inline">\(S^3\)</span>, which is an algebraic problem. More broadly, covering space theory tells us that topology (at the level of converings) is equivalent to algebra (subgroups of fundamental group).</p>
+</div>
+<div id="term-backlinks" class="term-backlinks">
+<p><strong>Defined here:</strong> <a href="../../../terms/covering-map.html" class="term-chip">covering map</a>, <a href="../../../terms/deck-transformation.html" class="term-chip">deck transformation</a>, <a href="../../../terms/evenly-covered.html" class="term-chip">evenly covered</a>, <a href="../../../terms/hawaiian-earring.html" class="term-chip">Hawaiian earring</a>, <a href="../../../terms/semi-locally-simply-connected.html" class="term-chip">semi-locally simply connected</a>, <a href="../../../terms/universal-covering.html" class="term-chip">universal covering</a></p>
+<p><strong>Also used:</strong> <a href="../../../terms/concatenation.html" class="term-chip">concatenation</a>, <a href="../../../terms/fundamental-group.html" class="term-chip">fundamental group</a>, <a href="../../../terms/homeomorphism.html" class="term-chip">homeomorphism</a>, <a href="../../../terms/homotopic.html" class="term-chip">homotopic</a>, <a href="../../../terms/lebesgue-number.html" class="term-chip">Lebesgue number</a>, <a href="../../../terms/manifold.html" class="term-chip">manifold</a>, <a href="../../../terms/neighborhood.html" class="term-chip">neighborhood</a>, <a href="../../../terms/open-set.html" class="term-chip">open set</a>, <a href="../../../terms/path-connected.html" class="term-chip">path-connected</a>, <a href="../../../terms/path-homotopic.html" class="term-chip">path-homotopic</a>, <a href="../../../terms/quotient-map.html" class="term-chip">quotient map</a>, <a href="../../../terms/simply-connected.html" class="term-chip">simply connected</a></p>
+<p><a href="../../../graph/index.html">Open the term graph</a></p>
+</div>
+<div class="series-nav">
+<p><a href="../../../posts/topology/ch-7-separation-axioms/index.html">← Chapter 7. Separation Axioms</a></p>
+<p><a href="../../../posts/topology/index.html">Contents</a></p>
+<p><a href="../../../posts/topology/ch-9-more-topics-on-topology/index.html">Chapter 9. More Topics on Topology →</a></p>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<!--
+  Term graph: hover links in posts.
+  Loads graph/terms.json (tools/build_term_graph.py) and turns the first
+  occurrence of each term in a post's prose into a link to its term page,
+  with a hover card showing the defining sentence. Math, headings, code,
+  existing links and the defining span itself are never touched.
+-->
+<script>
+(function () {
+  "use strict";
+
+  function siteRoot() {
+    var s = document.querySelector('script[src*="site_libs/"]');
+    if (!s) return null;
+    var src = s.getAttribute("src");
+    return new URL(src.slice(0, src.indexOf("site_libs/")), document.baseURI);
+  }
+
+  var SKIP = "h1,h2,h3,h4,h5,h6,a,code,pre,script,style,.math,mjx-container,summary," +
+             ".term-backlinks,.series-nav,.quarto-title,#title-block-header,.term-def,.callout-title," +
+             "nav,.sidebar,.toc-actions,figcaption,.figure-caption,.keywords";
+
+  function textNodes(root) {
+    var out = [];
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !/\S/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if (!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (walker.nextNode()) out.push(walker.currentNode);
+    return out;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function card(t, data, root) {
+    var page = data.pages.find(function (p) { return p.path === t.defined_in.page; });
+    var subj = data.subjects.find(function (s) { return s.id === t.subject; });
+    var defUrl = new URL(page.url + (t.defined_in.anchor ? "#" + t.defined_in.anchor : ""), root);
+    var h = '<div class="term-card">' +
+      '<div class="term-card-head"><span class="term-card-dot" style="background:' + subj.color + '"></span>' +
+      '<strong>' + escapeHtml(t.name.replace(/\$/g, "")) + '</strong> <span class="term-card-subject">' + escapeHtml(subj.name) + '</span></div>';
+    if (t.definition_html) h += '<div class="term-card-def">' + t.definition_html + '</div>';
+    h += '<div class="term-card-foot">Defined in <a href="' + defUrl + '">' + escapeHtml(page.title) + '</a>' +
+      ' · used in ' + t.uses.length + ' page' + (t.uses.length === 1 ? '' : 's') +
+      (t.bridge ? ' · <span class="term-card-bridge">bridge term</span>' : '') +
+      ' · <a href="' + new URL(t.url, root) + '">term page</a></div></div>';
+    return h;
+  }
+
+  function run(data, root) {
+    var here = new URL(location.href);
+    var rel = decodeURI(here.pathname).slice(decodeURI(root.pathname).length);
+    if (rel === "" || rel.endsWith("/")) rel += "index.html";
+    var page = data.pages.find(function (p) { return p.url === rel; });
+    if (!page || !page.terms.length) return;
+    var main = document.querySelector("main#quarto-document-content") || document.querySelector("main");
+    if (!main) return;
+    var byId = {};
+    data.terms.forEach(function (t) { byId[t.id] = t; });
+
+    page.terms.forEach(function (id) {
+      var t = byId[id];
+      if (!t || !t.patterns.length) return;
+      var rx = new RegExp("(?<![\\w-])(?:" + t.patterns.join("|") + ")(?![\\w-])", t.case_sensitive ? "" : "i");
+      var nodes = textNodes(main);
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        var m = rx.exec(n.nodeValue);
+        if (!m) continue;
+        var after = n.splitText(m.index);
+        after.splitText(m[0].length);
+        var a = document.createElement("a");
+        a.className = "term-link";
+        a.href = new URL(t.url, root);
+        a.dataset.term = t.id;
+        a.textContent = after.nodeValue;
+        after.parentNode.replaceChild(a, after);
+        break;
+      }
+    });
+
+    var links = main.querySelectorAll("a.term-link");
+    if (window.tippy) {
+      window.tippy(links, {
+        content: function (el) { return card(byId[el.dataset.term], data, root); },
+        allowHTML: true, interactive: true, maxWidth: 460, theme: "quarto term",
+        placement: "bottom-start", appendTo: document.body, delay: [250, 0],
+        onShow: function (inst) {
+          if (window.MathJax && MathJax.typesetPromise) {
+            setTimeout(function () { MathJax.typesetPromise([inst.popper]); }, 0);
+          }
+        }
+      });
+    } else {
+      links.forEach(function (el) { el.title = byId[el.dataset.term].name.replace(/\$/g, ""); });
+    }
+  }
+
+  function start() {
+    var root = siteRoot();
+    if (!root) return;
+    fetch(new URL("graph/terms.json", root))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) { if (data) run(data, root); })
+      .catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/rlaxoqls07\.github\.io\/physics-blog\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
