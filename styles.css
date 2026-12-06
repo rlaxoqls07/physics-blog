@@ -324,3 +324,58 @@ body.quarto-dark #quarto-content .paper img {
   border-radius: 6px;
   padding: 8px;
 }
+
+/* ------------------------------------------------------------------ */
+/* Courses page (courses.qmd, _listings/courses.ejs): one card per      */
+/* series, generated from each posts/<slug>/index.qmd.             */
+/* ------------------------------------------------------------------ */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0 2rem;
+}
+a.course-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.2rem 1.3rem 1rem;
+  border: 1px solid var(--pn-border);
+  border-top: 3px solid var(--pn-rule);
+  border-radius: 6px;
+  background: var(--pn-surface);
+  color: var(--pn-text-1);
+  text-decoration: none;
+  transition: box-shadow .15s ease, transform .15s ease, border-color .15s ease;
+}
+a.course-card:hover, a.course-card:focus-visible {
+  box-shadow: 0 4px 14px var(--pn-shadow);
+  border-color: var(--pn-border-strong);
+  transform: translateY(-2px);
+  color: var(--pn-text-1);
+}
+.course-card-subject {
+  font-size: .75rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--pn-muted);
+}
+.course-card-title {
+  margin: .35rem 0 .2rem;
+  font-size: 1.3rem;
+  color: var(--pn-ink);
+}
+.course-card-subtitle {
+  font-size: .85rem;
+  color: var(--pn-text-2);
+  margin-bottom: .6rem;
+}
+.course-card-desc {
+  font-size: .9rem;
+  color: var(--pn-text-2);
+  flex-grow: 1;
+  margin-bottom: .8rem;
+}
+.course-card-open {
+  font-size: .85rem;
+  color: var(--pn-blue);
+}
