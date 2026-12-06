@@ -91,7 +91,7 @@ $$
 ::: {#theorem-35 .thm-box .tb-theorem}
 [**Theorem 35** (Poincaré conjecture)]{.thm-head}
 
- If $X$ is a compact $3$-dimensional orientable mainfold with $\pi_1 (X) = \{1\}$, then $X$ is homeomorphic to the $3$-sphere $S^3$.
+ If $X$ is a closed (compact, without boundary), connected $3$-dimensional orientable manifold with $\pi_1 (X) = \{1\}$, then $X$ is homeomorphic to the $3$-sphere $S^3$.
 :::
 
  Actually, we do not require the orientable condition. Every simply connected mainfold is automatically orientable.
