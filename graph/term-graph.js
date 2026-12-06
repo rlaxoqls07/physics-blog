@@ -158,7 +158,7 @@ export function termGraph(d3, data, root) {
         const col = subj.get(d.subject).color;
         if (d.kind === "page") {
           s.append("rect").attr("x", -9).attr("y", -9).attr("width", 18).attr("height", 18).attr("rx", 4)
-            .attr("fill", "#fff").attr("stroke", col).attr("stroke-width", 3);
+            .style("fill", "var(--pn-canvas)").attr("stroke", col).attr("stroke-width", 3);
         } else {
           if (d.term.bridge) s.append("circle").attr("r", radius(d) + 3).attr("class", "tg-ring").attr("stroke", col);
           s.append("circle").attr("r", radius(d)).attr("fill", col);

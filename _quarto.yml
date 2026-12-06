@@ -31,7 +31,11 @@ website:
 
 format:
   html:
-    theme: cosmo
+    theme:
+      light: [cosmo, theme-light.scss]
+      dark: [cosmo, theme-dark.scss]
+    # Start in the reader's OS colour scheme; the navbar toggle overrides it and is remembered.
+    respect-user-color-scheme: true
     css: styles.css
     toc: true
     toc-depth: 3
