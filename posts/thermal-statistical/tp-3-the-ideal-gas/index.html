@@ -169,6 +169,14 @@ window.Quarto = {
 <span class="menu-text">Thermal &amp; Statistical Physics</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../../../graph/index.html"> 
+<span class="menu-text">Term Graph</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../terms/index.html"> 
+<span class="menu-text">Glossary</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../../../about.html"> 
 <span class="menu-text">About</span></a>
   </li>  
@@ -252,7 +260,7 @@ window.Quarto = {
 <li>At constant <span class="math inline">\(V\)</span>, we have <span class="math inline">\(p \propto T\)</span>.</li>
 <li>At constant <span class="math inline">\(p\)</span>, we have <span class="math inline">\(V \propto T\)</span>,</li>
 <li>At constant <span class="math inline">\(V\)</span>, <span class="math inline">\(T\)</span>, we have <span class="math inline">\(p \propto N\)</span>.</li>
-<li>Combining these, we get <span class="math inline">\(pV = N k_B T\)</span>, called the <span class="c-red">ideal gas law</span>.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></li>
+<li>Combining these, we get <span class="math inline">\(pV = N k_B T\)</span>, called the <span id="term-ideal-gas-law" class="c-red term-def">ideal gas law</span>.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></li>
 </ul>
 </section>
 <section id="ideal-gas" class="level4">
@@ -324,7 +332,7 @@ P \left ( v_x ^2 \right ) = \sqrt{\frac{a}{\pi}} e^{-a v_x ^ 2}.
 P \left ( v_x ^2 \right ) = \sqrt{\frac{m}{2\pi k_B T}} e^{- \frac{m v_x ^2 }{2k_B T}} = \sqrt{\frac{m}{2\pi k_B T}} e^{- \frac{1}{k_B} \left ( \frac{1}{2} m v_x ^2 \right )}
 \]</span> Then, <span class="math display">\[
 P \left ( v^2 \right ) = P \left ( v_x ^2 \right ) P \left ( v_y ^2 \right ) P \left ( v_z ^2 \right ) = \left ( \frac{m}{2\pi k_B T} \right )^{3/2} e^{-\frac{1}{k_B T} \left ( \frac{1}{2} mv^2 \right )}.
-\]</span> This is the <span class="c-red">Maxwell’s velocity distribution</span>.</li>
+\]</span> This is the <span id="term-maxwells-velocity-distribution" class="c-red term-def">Maxwell’s velocity distribution</span>.</li>
 <li>Since <span class="math inline">\(P(v^2 )\propto \exp \left (- \frac{E}{k_B T} \right )\)</span>, it is a class of Boltzmann distribution.</li>
 </ul>
 </section>
@@ -345,7 +353,7 @@ P \left ( v^2 \right ) = P \left ( v_x ^2 \right ) P \left ( v_y ^2 \right ) P \
 \left &lt; \mathcal{E}_i \right &gt; = - \frac{\partial}{\partial \beta} \left [ \ln \int_{-\infty}^\infty dx \, e^{-\beta ax^2} \right ] = - \frac{\partial}{\partial \beta} \left ( \ln \sqrt{\frac{\pi}{\beta a}} \right ) = \frac{1}{2\beta}.
 \]</span> Thus, <span class="math display">\[
 \left &lt; \mathcal{E}_i \right &gt; = \frac{1}{2} k_B T.
-\]</span> This is called the <span class="c-red">equipartition theorem</span>. Then, <span class="math display">\[
+\]</span> This is called the <span id="term-equipartition-theorem" class="c-red term-def">equipartition theorem</span>. Then, <span class="math display">\[
 E = \frac{1}{2} m \left ( \left &lt; v_x ^2 \right &gt; + \left &lt; v_y ^2 \right &gt; + \left &lt; v_z ^2 \right &gt; \right ) = 3 \cdot \frac{1}{2} k_B T.
 \]</span></li>
 </ul>
@@ -371,9 +379,9 @@ E = \frac{1}{2} m \left ( \left &lt; v_x ^2 \right &gt; + \left &lt; v_y ^2 \rig
 <li>Since <span class="math inline">\(\dbar Q = dE - \dbar W = dE + p\cancelto{0}{dV} = dE\)</span>, we have <span class="math display">\[
 C_V = \left ( \frac{\partial E}{\partial T} \right )_V = \frac{3}{2} Nk_B.
 \]</span></li>
-<li>We also define the <span class="c-red">specific heat capacity at constant volume</span> as <span class="math inline">\(c_V = \frac{C_V}{N} = \frac{3}{2} k_B\)</span>.</li>
+<li>We also define the <span id="term-specific-heat-capacity-at-constant-volume" class="c-red term-def">specific heat capacity at constant volume</span> as <span class="math inline">\(c_V = \frac{C_V}{N} = \frac{3}{2} k_B\)</span>.</li>
 </ul></li>
-<li>We can also define <span class="c-red">specific heat capacity at constant pressure</span> <span class="math inline">\(c_p\)</span> similarly. <span class="math display">\[
+<li>We can also define <span id="term-specific-heat-capacity-at-constant-pressure" class="c-red term-def">specific heat capacity at constant pressure</span> <span class="math inline">\(c_p\)</span> similarly. <span class="math display">\[
 c_p = \frac{1}{N} \left ( \frac{\dbar Q}{dT} \right )_p
 \]</span>
 <ul>
@@ -386,7 +394,7 @@ c_p = \frac{1}{N} \left [ \left ( \frac{\partial E}{\partial T} \right )_V + p \
 c_p = \frac{1}{N} \left [ N \cdot \frac{3}{2} k_B + N k_B \right ] = \frac{5}{2} k_B &gt; c_V.
 \]</span></li>
 </ul></li>
-<li>We define the <span class="c-red">adiabatic exponent</span> <span class="math inline">\(\gamma\)</span> as the ratio between <span class="math inline">\(c_p\)</span> and <span class="math inline">\(c_V\)</span>. For ideal gas, <span class="math display">\[
+<li>We define the <span id="term-adiabatic-exponent" class="c-red term-def">adiabatic exponent</span> <span class="math inline">\(\gamma\)</span> as the ratio between <span class="math inline">\(c_p\)</span> and <span class="math inline">\(c_V\)</span>. For ideal gas, <span class="math display">\[
 \gamma = \frac{c_p}{c_V} = \frac{5}{3}.
 \]</span></li>
 </ul>
@@ -401,7 +409,7 @@ dE = \left ( \frac{\partial E}{\partial V} \right )_T dV + \left ( \frac{\partia
 <ul>
 <li>For quasistatic process, we have <span class="math inline">\(\dbar W = - pdV\)</span> and <span class="math inline">\(\dbar Q = T dS\)</span>. So, <span id="eq-fundamental-thermodynamic-relation"><span class="math display">\[
 TdS = dE + pdV,
-\tag{2}\]</span></span> which is the <span class="c-red">fundamental thermodynamic relation</span>.</li>
+\tag{2}\]</span></span> which is the <span id="term-fundamental-thermodynamic-relation" class="c-red term-def">fundamental thermodynamic relation</span>.</li>
 </ul>
 <p>Inserting <a href="#eq-if-e-is-a-function-of-v-and-t" class="quarto-xref">Eq.&nbsp;1</a>, <span class="math display">\[
 \begin{aligned}
@@ -421,6 +429,11 @@ dS (V, T) = \left ( \frac{\partial S}{\partial T} \right )_V dT + \left (\frac{\
 \]</span> The last term is because we are taking <span class="math inline">\(\left ( \frac{\partial}{\partial T} \right )_V\)</span>, i.e., at a constant volume.</p></li>
 <li><p>So, we get <span class="math inline">\(\left ( \frac{\partial E}{\partial V} \right )_T = 0\)</span>, which means that the internal energy is only a function of <span class="math inline">\(T\)</span>.</p></li>
 </ul>
+<div id="term-backlinks" class="term-backlinks">
+<p><strong>Defined here:</strong> <a href="../../../terms/adiabatic-exponent.html" class="term-chip">adiabatic exponent</a>, <a href="../../../terms/equipartition-theorem.html" class="term-chip">equipartition theorem</a>, <a href="../../../terms/fundamental-thermodynamic-relation.html" class="term-chip">fundamental thermodynamic relation</a>, <a href="../../../terms/ideal-gas.html" class="term-chip">ideal gas</a>, <a href="../../../terms/ideal-gas-law.html" class="term-chip">ideal gas law</a>, <a href="../../../terms/isothermal-expansion.html" class="term-chip">isothermal expansion</a>, <a href="../../../terms/maxwells-velocity-distribution.html" class="term-chip">Maxwell’s velocity distribution</a>, <a href="../../../terms/specific-heat-capacity-at-constant-pressure.html" class="term-chip">specific heat capacity at constant pressure</a>, <a href="../../../terms/specific-heat-capacity-at-constant-volume.html" class="term-chip">specific heat capacity at constant volume</a></p>
+<p><strong>Also used:</strong> <a href="../../../terms/boltzmann-distribution.html" class="term-chip">Boltzmann distribution</a>, <a href="../../../terms/canonical-ensemble.html" class="term-chip">canonical ensemble</a>, <a href="../../../terms/entropy.html" class="term-chip">entropy</a>, <a href="../../../terms/first-law-of-thermodynamics.html" class="term-chip">first law of thermodynamics</a>, <a href="../../../terms/grand-canonical-ensemble.html" class="term-chip">grand canonical ensemble</a>, <a href="../../../terms/constant-volume-heat-capacity.html" class="term-chip">heat capacity at constant volume</a>, <a href="../../../terms/microcanonical-ensemble.html" class="term-chip">microcanonical ensemble</a>, <a href="../../../terms/quasi-static-process.html" class="term-chip">quasi-static process</a>, <a href="../../../terms/reversible-process.html" class="term-chip">reversible process</a>, <a href="../../../terms/temperature.html" class="term-chip">temperature</a></p>
+<p><a href="../../../graph/index.html">Open the term graph</a></p>
+</div>
 <div class="series-nav">
 <p><a href="../../../posts/thermal-statistical/tp-2-thermodynamic-laws/index.html">← Part I, Chapter 2. Thermodynamic Laws</a></p>
 <p><a href="../../../posts/thermal-statistical/index.html">Contents</a></p>
@@ -439,6 +452,124 @@ dS (V, T) = \left ( \frac{\partial S}{\partial T} \right )_V dT + \left (\frac{\
 <li id="fn2"><p>The canonical ensemble is constructed in <a href="../../../posts/thermal-statistical/sp-3-canonical-ensemble/index.html">chapter 3</a> of Part II, and the equipartition theorem is proved for general canonical coordinates in <a href="../../../posts/thermal-statistical/sp-3-canonical-ensemble/index.html#sec-sp-equipartition">section 3.VII</a> of Part II.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section></div></main> <!-- /main -->
+<!--
+  Term graph: hover links in posts.
+  Loads graph/terms.json (tools/build_term_graph.py) and turns the first
+  occurrence of each term in a post's prose into a link to its term page,
+  with a hover card showing the defining sentence. Math, headings, code,
+  existing links and the defining span itself are never touched.
+-->
+<script>
+(function () {
+  "use strict";
+
+  function siteRoot() {
+    var s = document.querySelector('script[src*="site_libs/"]');
+    if (!s) return null;
+    var src = s.getAttribute("src");
+    return new URL(src.slice(0, src.indexOf("site_libs/")), document.baseURI);
+  }
+
+  var SKIP = "h1,h2,h3,h4,h5,h6,a,code,pre,script,style,.math,mjx-container,summary," +
+             ".term-backlinks,.series-nav,.quarto-title,#title-block-header,.term-def,.callout-title," +
+             "nav,.sidebar,.toc-actions,figcaption,.figure-caption,.keywords";
+
+  function textNodes(root) {
+    var out = [];
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !/\S/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if (!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (walker.nextNode()) out.push(walker.currentNode);
+    return out;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function card(t, data, root) {
+    var page = data.pages.find(function (p) { return p.path === t.defined_in.page; });
+    var subj = data.subjects.find(function (s) { return s.id === t.subject; });
+    var defUrl = new URL(page.url + (t.defined_in.anchor ? "#" + t.defined_in.anchor : ""), root);
+    var h = '<div class="term-card">' +
+      '<div class="term-card-head"><span class="term-card-dot" style="background:' + subj.color + '"></span>' +
+      '<strong>' + escapeHtml(t.name.replace(/\$/g, "")) + '</strong> <span class="term-card-subject">' + escapeHtml(subj.name) + '</span></div>';
+    if (t.definition_html) h += '<div class="term-card-def">' + t.definition_html + '</div>';
+    h += '<div class="term-card-foot">Defined in <a href="' + defUrl + '">' + escapeHtml(page.title) + '</a>' +
+      ' · used in ' + t.uses.length + ' page' + (t.uses.length === 1 ? '' : 's') +
+      (t.bridge ? ' · <span class="term-card-bridge">bridge term</span>' : '') +
+      ' · <a href="' + new URL(t.url, root) + '">term page</a></div></div>';
+    return h;
+  }
+
+  function run(data, root) {
+    var here = new URL(location.href);
+    var rel = decodeURI(here.pathname).slice(decodeURI(root.pathname).length);
+    if (rel === "" || rel.endsWith("/")) rel += "index.html";
+    var page = data.pages.find(function (p) { return p.url === rel; });
+    if (!page || !page.terms.length) return;
+    var main = document.querySelector("main#quarto-document-content") || document.querySelector("main");
+    if (!main) return;
+    var byId = {};
+    data.terms.forEach(function (t) { byId[t.id] = t; });
+
+    page.terms.forEach(function (id) {
+      var t = byId[id];
+      if (!t || !t.patterns.length) return;
+      var rx = new RegExp("(?<![\\w-])(?:" + t.patterns.join("|") + ")(?![\\w-])", t.case_sensitive ? "" : "i");
+      var nodes = textNodes(main);
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        var m = rx.exec(n.nodeValue);
+        if (!m) continue;
+        var after = n.splitText(m.index);
+        after.splitText(m[0].length);
+        var a = document.createElement("a");
+        a.className = "term-link";
+        a.href = new URL(t.url, root);
+        a.dataset.term = t.id;
+        a.textContent = after.nodeValue;
+        after.parentNode.replaceChild(a, after);
+        break;
+      }
+    });
+
+    var links = main.querySelectorAll("a.term-link");
+    if (window.tippy) {
+      window.tippy(links, {
+        content: function (el) { return card(byId[el.dataset.term], data, root); },
+        allowHTML: true, interactive: true, maxWidth: 460, theme: "quarto term",
+        placement: "bottom-start", appendTo: document.body, delay: [250, 0],
+        onShow: function (inst) {
+          if (window.MathJax && MathJax.typesetPromise) {
+            setTimeout(function () { MathJax.typesetPromise([inst.popper]); }, 0);
+          }
+        }
+      });
+    } else {
+      links.forEach(function (el) { el.title = byId[el.dataset.term].name.replace(/\$/g, ""); });
+    }
+  }
+
+  function start() {
+    var root = siteRoot();
+    if (!root) return;
+    fetch(new URL("graph/terms.json", root))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) { if (data) run(data, root); })
+      .catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

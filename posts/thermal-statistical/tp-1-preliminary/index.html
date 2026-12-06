@@ -169,6 +169,14 @@ window.Quarto = {
 <span class="menu-text">Thermal &amp; Statistical Physics</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../../../graph/index.html"> 
+<span class="menu-text">Term Graph</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../terms/index.html"> 
+<span class="menu-text">Glossary</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../../../about.html"> 
 <span class="menu-text">About</span></a>
   </li>  
@@ -282,31 +290,31 @@ dE = \dbar Q + \dbar W , \quad \Delta S \ge 0.
 <section id="different-types-of-probability" class="level4">
 <h4 class="anchored" data-anchor-id="different-types-of-probability">Different types of probability</h4>
 <ul>
-<li><span class="c-red">Experimental probability</span> is a relative frequency of an outcome out of <span class="math inline">\(N\)</span> trials so that <span class="math display">\[
+<li><span id="term-experimental-probability" class="c-red term-def">Experimental probability</span> is a relative frequency of an outcome out of <span class="math inline">\(N\)</span> trials so that <span class="math display">\[
 P_A = \lim_{N \to \infty} \frac{N_A}{N}.
 \]</span></li>
-<li><span class="c-red">Theoretical probability</span> is a theoretical estimate of probability based on uncertainty.</li>
+<li><span id="term-theoretical-probability" class="c-red term-def">Theoretical probability</span> is a theoretical estimate of probability based on uncertainty.</li>
 </ul>
 </section>
 <section id="theoretical-probability" class="level4">
 <h4 class="anchored" data-anchor-id="theoretical-probability">Theoretical Probability</h4>
 <ul>
-<li><span class="c-red">Discrete probability distribution</span>
+<li><span id="term-discrete-probability-distribution" class="c-red term-def">Discrete probability distribution</span>
 <ul>
 <li><span class="c-red">Normalization</span>: <span class="math display">\[
 \sum_i p_i = 1
 \]</span></li>
-<li><span class="c-red">Mean value</span> (expectation value, average): <span class="math display">\[
+<li><span id="term-mean-value" class="c-red term-def">Mean value</span> (expectation value, average): <span class="math display">\[
 \left &lt; x \right &gt; = \sum_i x_i p_i.
 \]</span></li>
-<li><span class="c-red">Squared mean</span>: <span class="math display">\[
+<li><span id="term-squared-mean" class="c-red term-def">Squared mean</span>: <span class="math display">\[
 \left &lt; x^2 \right &gt; = \sum_i x_i ^2 p_i
 \]</span></li>
 <li>Any observable: <span class="math display">\[
 \left &lt; f \right &gt; = \sum_i f(x_i) p_i
 \]</span></li>
 </ul></li>
-<li><span class="c-red">Continuous probability distribution</span>
+<li><span id="term-continuous-probability-distribution" class="c-red term-def">Continuous probability distribution</span>
 <ul>
 <li>We denote the probability at continuous distribution as <span class="math display">\[
 p(x) dx = \text{prob} \left [ E \in [x , \, x+dx] \right ].
@@ -324,7 +332,7 @@ p(x) dx = \text{prob} \left [ E \in [x , \, x+dx] \right ].
 \left &lt;f \right &gt; = \int f(x) p(x)dx
 \]</span></li>
 </ul></li>
-<li><span class="c-red">Variance, Standard deviation</span>
+<li><span id="term-variance" class="c-red term-def">Variance, Standard deviation</span>
 <ul>
 <li>We can easily get that <span class="math inline">\(\left &lt; x - \left &lt;x \right &gt; \right &gt; = 0\)</span>. So, we need another way to determine how much the data is scattered.</li>
 <li>We define the variance as <span class="math inline">\(\sigma_x ^2 := \left &lt; \left ( x - \left &lt;x \right &gt; \right )^2 \right &gt; = \left &lt; x^2 \right &gt; - \left &lt; x \right &gt;^2\)</span>.</li>
@@ -351,7 +359,7 @@ p(x) dx = \text{prob} \left [ E \in [x , \, x+dx] \right ].
 <ul>
 <li>Suppose that we have <span class="math inline">\(N\)</span> Bernoulli trials<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, and end up with <span class="math inline">\(k\)</span> heads, <span class="math inline">\((N-k)\)</span> tails. <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> are the probability of having head and tail, respectively. The probability of having <span class="math inline">\(k\)</span> heads out of <span class="math inline">\(N\)</span> trials is given by <span id="eq-binomial-distribution"><span class="math display">\[
 P_N (k) = \binom{N}{k} p^k q^{N-k}.
-\tag{1}\]</span></span> This is called the <span class="c-red">binomial distribution</span>.</li>
+\tag{1}\]</span></span> This is called the <span id="term-binomial-distribution" class="c-red term-def">binomial distribution</span>.</li>
 <li>Sum of <span class="math inline">\(P_N (k)\)</span> over all <span class="math inline">\(k\)</span> should be <span class="math inline">\(1\)</span>. <span class="math display">\[
 \sum_{k=0}^{N} P_N (k) = \sum_{k=0}^{N} \binom{N}{k} p^k q^{N-k} \underset{\begin{smallmatrix}
     \text{Binomial}\\
@@ -403,7 +411,7 @@ P_N (k) = \binom{N}{k} p^k q^{N-k}.
 \tag{2}\]</span></span></li>
 <li>Taking natural logarithm to <a href="#eq-binomial-distribution" class="quarto-xref">Eq.&nbsp;1</a>, <span class="math display">\[
 \ln P_N (k) = \ln N! - \ln k! - \ln (N-k)! +k\ln p + (N-k) \ln q.
-\]</span> Here is where we need <span class="c-red">Stirling approximation</span> to take derivative of <span class="math inline">\(\ln k!\)</span>.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></li>
+\]</span> Here is where we need <span id="term-stirling-approximation" class="c-red term-def">Stirling approximation</span> to take derivative of <span class="math inline">\(\ln k!\)</span>.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></li>
 <li>Stirling approximation
 <ul>
 <li>Using gamma function, <span id="eq-n-factorial"><span class="math display">\[
@@ -467,7 +475,7 @@ P_N (k) = \frac{1}{\sqrt{2\pi \sigma^2}} e^{- \frac{(k - \bar{k})^2}{2\sigma^2}}
 <li><p>Moment is the expectation value of powers of random variable: <span class="math display">\[
 \mu_n = \left &lt; x^n \right &gt; = \int dx \, x^n p(x).
 \]</span></p></li>
-<li><p>The <span class="c-red">moment generating function</span> is defined as the following. <span class="math display">\[
+<li><p>The <span id="term-moment-generating-function" class="c-red term-def">moment generating function</span> is defined as the following. <span class="math display">\[
 \tilde{p}(k) = \left &lt; e^{-ikx} \right &gt; = \int dx \, e^{-ikx} p(x).
 \]</span></p></li>
 <li><p>It’s natural to think of the inverse calculation: <span class="math display">\[
@@ -484,8 +492,8 @@ p(x) = \frac{1}{2\pi} \int dk \, e^{ikx} \tilde{p}(k).
 <section id="cumulant" class="level4">
 <h4 class="anchored" data-anchor-id="cumulant">Cumulant</h4>
 <ul>
-<li><span class="c-red">Cumulant</span> of a probability distribution is a quantity that provide an alternative to the moment of the distribution.</li>
-<li>Cumulant of a random variable is defined using the <span class="c-red">cumulant generating function</span>, which is the natural logarithm of the moment generating function: <span class="math display">\[
+<li><span id="term-cumulant" class="c-red term-def">Cumulant</span> of a probability distribution is a quantity that provide an alternative to the moment of the distribution.</li>
+<li>Cumulant of a random variable is defined using the <span id="term-cumulant-generating-function" class="c-red term-def">cumulant generating function</span>, which is the natural logarithm of the moment generating function: <span class="math display">\[
 \ln \tilde{p}(k) = \ln \left &lt; e^{-ikx} \right &gt; = \sum_{n=0}^{\infty} \frac{(-ik)^n}{n!} \left &lt;x^n \right &gt;_c.
 \]</span></li>
 <li>Similar to <span class="math inline">\(\left &lt; x^n \right &gt;\)</span>, we can get the <span class="math inline">\(n\)</span>th cumulant as <span class="math display">\[
@@ -562,13 +570,13 @@ p(\mbf{x}) = \text{prob} \left [ E \in [\mbf{x} , \, \mbf{x} + d \mbf{x} ] \righ
   &amp;= \left . \frac{\left ( \partial_{-ik_1} \partial_{-ik_2} \, \tilde{p}(\mbf{k}) \right )}{\tilde{p}(\mbf{k})} - \frac{\left ( \partial_{-ik_1} \tilde{p}(\mbf{k}) \right ) \left ( \partial_{-ik_2} \tilde{p}(\mbf{k}) \right )}{\tilde{p}(\mbf{k})^2} \right \vert _{\mbf{k}=0}\\
   &amp;= \left &lt; x_1 x_2 \right &gt; - \left &lt; x_1 \right &gt;\left &lt; x_2 \right &gt;
 \end{aligned}
-\]</span> This is the <span class="c-red">covariance</span>.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></li>
+\]</span> This is the <span id="term-covariance" class="c-red term-def">covariance</span>.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></li>
 </ul>
 </section>
 <section id="statistical-independence" class="level4">
 <h4 class="anchored" data-anchor-id="statistical-independence">Statistical independence</h4>
 <ul>
-<li>Suppose that we have <span class="math inline">\(N\)</span> random variables <span class="math inline">\((x_1 , \, \cdots , \, x_N)\)</span>. Suppose that we can divide these variables into two groups: <span class="math inline">\(A = (x_1 , \, \cdots , \, x_s)\)</span> and <span class="math inline">\(B = (x_{s+1} , \, \cdots , \, x_N)\)</span>. Considering <span class="c-red">statistical independency</span> of these two groups, we get the conditional probability as <span class="math display">\[
+<li>Suppose that we have <span class="math inline">\(N\)</span> random variables <span class="math inline">\((x_1 , \, \cdots , \, x_N)\)</span>. Suppose that we can divide these variables into two groups: <span class="math inline">\(A = (x_1 , \, \cdots , \, x_s)\)</span> and <span class="math inline">\(B = (x_{s+1} , \, \cdots , \, x_N)\)</span>. Considering <span id="term-statistical-independency" class="c-red term-def">statistical independency</span> of these two groups, we get the conditional probability as <span class="math display">\[
 p(x_1 , \, \cdots , \, x_s | x_{s+1} , \, \cdots , \, x_N) \underset{\begin{smallmatrix}
     \text{Bayes'}\\
     \text{theorem}
@@ -621,7 +629,7 @@ p(x_1 , \, \cdots , \, x_N) = p_1 (x_1) p_2 (x_2) \cdots p_N (x_N) = \prod_{\alp
   \text{identically}\\
   \text{distributed}
 \end{smallmatrix}}{=} p(x_1) \cdots p(x_N).
-\]</span> We call these two conditions as <span class="c-red">i.i.d</span>, meaning independent, identically distributed.</li>
+\]</span> We call these two conditions as <span id="term-iid" class="c-red term-def">i.i.d</span>, meaning independent, identically distributed.</li>
 <li>Consider another random variable <span class="math inline">\(X = \sum_{i=1}^{N} x_i\)</span>. Can we find the probability distribution function of <span class="math inline">\(X\)</span>, i.e., <span class="math inline">\(p(X)\)</span>?</li>
 <li>By definition, the moment generating function is <span class="math display">\[
 \tilde{p}(k) = \left &lt; e^{-ikX} \right &gt; = \left &lt; e^{-ik \sum_{\alpha=1}^N x_\alpha} \right &gt; = \tilde{p} (k_1 = k , \, k_2 = k , \, \cdots , \, k_N = k).
@@ -654,9 +662,14 @@ p(x_1 , \, \cdots , \, x_N) = p_1 (x_1) p_2 (x_2) \cdots p_N (x_N) = \prod_{\alp
 <li>Thus, we have <span class="math inline">\(\left &lt; y \right &gt;_c = 0\)</span>, <span class="math inline">\(\left &lt; y^2 \right &gt;_c = \left &lt; x^2 \right &gt;_c\)</span>, and <span class="math inline">\(\left &lt; y^m \right &gt;_c = 0\)</span> for <span class="math inline">\(m&gt;2\)</span>. This is interestingly the characteristics of Gaussian distribution.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> Thus, we can say that <span class="math display">\[
 p(y) = \frac{1}{\sqrt{2\pi \sigma_y ^2}} e^{- \frac{y^2}{2\sigma_y ^2}}\quad \text{with $\sigma_y ^2 = \left &lt; x^2 \right &gt;_c$.}
 \]</span></li>
-<li>Even without prior knowledge of the underlying distribution <span class="math inline">\(p(x_1 , \, \cdots , \, x_N)\)</span>, the i.i.d condition ensures that the distribution becomes Gaussian in the large <span class="math inline">\(N\)</span> limit (<span class="math inline">\(N \gg 1\)</span>). This is called the <span class="c-red">central limit theorem</span>.</li>
+<li>Even without prior knowledge of the underlying distribution <span class="math inline">\(p(x_1 , \, \cdots , \, x_N)\)</span>, the i.i.d condition ensures that the distribution becomes Gaussian in the large <span class="math inline">\(N\)</span> limit (<span class="math inline">\(N \gg 1\)</span>). This is called the <span id="term-central-limit-theorem" class="c-red term-def">central limit theorem</span>.</li>
 <li><span class="c-green">Weak independence</span> in variables is also allowed, i.e., covariance decay fast enough, but we do not learn about this in this course.</li>
 </ul>
+<div id="term-backlinks" class="term-backlinks">
+<p><strong>Defined here:</strong> <a href="../../../terms/binomial-distribution.html" class="term-chip">binomial distribution</a>, <a href="../../../terms/central-limit-theorem.html" class="term-chip">central limit theorem</a>, <a href="../../../terms/continuous-probability-distribution.html" class="term-chip">continuous probability distribution</a>, <a href="../../../terms/covariance.html" class="term-chip">covariance</a>, <a href="../../../terms/cumulant.html" class="term-chip">cumulant</a>, <a href="../../../terms/cumulant-generating-function.html" class="term-chip">cumulant generating function</a>, <a href="../../../terms/discrete-probability-distribution.html" class="term-chip">discrete probability distribution</a>, <a href="../../../terms/experimental-probability.html" class="term-chip">experimental probability</a>, <a href="../../../terms/iid.html" class="term-chip">i.i.d.</a>, <a href="../../../terms/mean-value.html" class="term-chip">mean value</a>, <a href="../../../terms/moment-generating-function.html" class="term-chip">moment generating function</a>, <a href="../../../terms/squared-mean.html" class="term-chip">squared mean</a>, <a href="../../../terms/standard-deviation.html" class="term-chip">standard deviation</a>, <a href="../../../terms/statistical-independency.html" class="term-chip">statistical independency</a>, <a href="../../../terms/stirling-approximation.html" class="term-chip">Stirling approximation</a>, <a href="../../../terms/theoretical-probability.html" class="term-chip">theoretical probability</a>, <a href="../../../terms/variance.html" class="term-chip">variance</a></p>
+<p><strong>Also used:</strong> <a href="../../../terms/kinetic-theory.html" class="term-chip">kinetic theory</a></p>
+<p><a href="../../../graph/index.html">Open the term graph</a></p>
+</div>
 <div class="series-nav">
 <p><a href="../../../posts/thermal-statistical/index.html">Contents</a></p>
 <p><a href="../../../posts/thermal-statistical/tp-2-thermodynamic-laws/index.html">Part I, Chapter 2. Thermodynamic Laws →</a></p>
@@ -682,6 +695,124 @@ p(y) = \frac{1}{\sqrt{2\pi \sigma_y ^2}} e^{- \frac{y^2}{2\sigma_y ^2}}\quad \te
 <li id="fn6"><p>This is not rigorous enough because there might be some other distribution whose cumulant over second order vanish. However, the Marcinkiewicz’s theorem or Pawula’s theorem guarantees that the Gaussian distribution is the unique distribution whose cumulant vanishes for degree strictly bigger than <span class="math inline">\(2\)</span>.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section></div></main> <!-- /main -->
+<!--
+  Term graph: hover links in posts.
+  Loads graph/terms.json (tools/build_term_graph.py) and turns the first
+  occurrence of each term in a post's prose into a link to its term page,
+  with a hover card showing the defining sentence. Math, headings, code,
+  existing links and the defining span itself are never touched.
+-->
+<script>
+(function () {
+  "use strict";
+
+  function siteRoot() {
+    var s = document.querySelector('script[src*="site_libs/"]');
+    if (!s) return null;
+    var src = s.getAttribute("src");
+    return new URL(src.slice(0, src.indexOf("site_libs/")), document.baseURI);
+  }
+
+  var SKIP = "h1,h2,h3,h4,h5,h6,a,code,pre,script,style,.math,mjx-container,summary," +
+             ".term-backlinks,.series-nav,.quarto-title,#title-block-header,.term-def,.callout-title," +
+             "nav,.sidebar,.toc-actions,figcaption,.figure-caption,.keywords";
+
+  function textNodes(root) {
+    var out = [];
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !/\S/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if (!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (walker.nextNode()) out.push(walker.currentNode);
+    return out;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function card(t, data, root) {
+    var page = data.pages.find(function (p) { return p.path === t.defined_in.page; });
+    var subj = data.subjects.find(function (s) { return s.id === t.subject; });
+    var defUrl = new URL(page.url + (t.defined_in.anchor ? "#" + t.defined_in.anchor : ""), root);
+    var h = '<div class="term-card">' +
+      '<div class="term-card-head"><span class="term-card-dot" style="background:' + subj.color + '"></span>' +
+      '<strong>' + escapeHtml(t.name.replace(/\$/g, "")) + '</strong> <span class="term-card-subject">' + escapeHtml(subj.name) + '</span></div>';
+    if (t.definition_html) h += '<div class="term-card-def">' + t.definition_html + '</div>';
+    h += '<div class="term-card-foot">Defined in <a href="' + defUrl + '">' + escapeHtml(page.title) + '</a>' +
+      ' · used in ' + t.uses.length + ' page' + (t.uses.length === 1 ? '' : 's') +
+      (t.bridge ? ' · <span class="term-card-bridge">bridge term</span>' : '') +
+      ' · <a href="' + new URL(t.url, root) + '">term page</a></div></div>';
+    return h;
+  }
+
+  function run(data, root) {
+    var here = new URL(location.href);
+    var rel = decodeURI(here.pathname).slice(decodeURI(root.pathname).length);
+    if (rel === "" || rel.endsWith("/")) rel += "index.html";
+    var page = data.pages.find(function (p) { return p.url === rel; });
+    if (!page || !page.terms.length) return;
+    var main = document.querySelector("main#quarto-document-content") || document.querySelector("main");
+    if (!main) return;
+    var byId = {};
+    data.terms.forEach(function (t) { byId[t.id] = t; });
+
+    page.terms.forEach(function (id) {
+      var t = byId[id];
+      if (!t || !t.patterns.length) return;
+      var rx = new RegExp("(?<![\\w-])(?:" + t.patterns.join("|") + ")(?![\\w-])", t.case_sensitive ? "" : "i");
+      var nodes = textNodes(main);
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        var m = rx.exec(n.nodeValue);
+        if (!m) continue;
+        var after = n.splitText(m.index);
+        after.splitText(m[0].length);
+        var a = document.createElement("a");
+        a.className = "term-link";
+        a.href = new URL(t.url, root);
+        a.dataset.term = t.id;
+        a.textContent = after.nodeValue;
+        after.parentNode.replaceChild(a, after);
+        break;
+      }
+    });
+
+    var links = main.querySelectorAll("a.term-link");
+    if (window.tippy) {
+      window.tippy(links, {
+        content: function (el) { return card(byId[el.dataset.term], data, root); },
+        allowHTML: true, interactive: true, maxWidth: 460, theme: "quarto term",
+        placement: "bottom-start", appendTo: document.body, delay: [250, 0],
+        onShow: function (inst) {
+          if (window.MathJax && MathJax.typesetPromise) {
+            setTimeout(function () { MathJax.typesetPromise([inst.popper]); }, 0);
+          }
+        }
+      });
+    } else {
+      links.forEach(function (el) { el.title = byId[el.dataset.term].name.replace(/\$/g, ""); });
+    }
+  }
+
+  function start() {
+    var root = siteRoot();
+    if (!root) return;
+    fetch(new URL("graph/terms.json", root))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) { if (data) run(data, root); })
+      .catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

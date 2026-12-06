@@ -76,3 +76,92 @@ h4 { color: #1f3fbf; margin-top: 1.4em; }   /* \paragraph headings are blue in t
 }
 .series-nav p { margin: 0; }
 .display-text { text-align: center; font-style: italic; margin: 1em 2em; }
+
+/* ------------------------------------------------------------------ */
+/* Term graph (tools/build_term_graph.py, _filters/terms.lua,          */
+/* _includes/term-links.html, graph/term-graph.js)                     */
+/* ------------------------------------------------------------------ */
+
+/* Hover links in posts: a dotted underline, so they read as glossary links, not citations. */
+a.term-link {
+  color: inherit;
+  text-decoration: underline dotted #8a8f98;
+  text-underline-offset: 3px;
+}
+a.term-link:hover { color: #1f3fbf; text-decoration-color: #1f3fbf; }
+.tippy-box[data-theme~="term"] { text-align: left; }
+.term-card { font-size: 0.9rem; line-height: 1.45; padding: 0.2rem 0.1rem; }
+.term-card-head { margin-bottom: 0.35rem; }
+.term-card-subject { color: #6c757d; font-size: 0.8rem; margin-left: 0.25rem; }
+.term-card-dot, .tg-swatch {
+  display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%;
+  margin-right: 0.4em; vertical-align: baseline;
+}
+.term-card-def { max-height: 16rem; overflow: auto; margin-bottom: 0.4rem; }
+.term-card-def mjx-container[display="true"] { margin: 0.4em 0 !important; }
+.term-card-foot { color: #6c757d; font-size: 0.8rem; border-top: 1px solid #dee2e6; padding-top: 0.3rem; }
+.term-card-bridge { color: #b5179e; font-weight: 600; }
+.term-def { scroll-margin-top: 5rem; }
+.term-def:target { background: #fff3bf; border-radius: 3px; }
+
+/* "Terms in this post" box at the end of each post */
+.term-backlinks {
+  font-size: 0.9em;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  background: #f8f9fb;
+  padding: 0.7em 1em 0.1em;
+  margin: 2.5em 0 1em;
+}
+.term-backlinks p { margin-bottom: 0.6em; }
+.term-backlinks a.term-chip { white-space: nowrap; }
+
+/* Term pages */
+.term-definition {
+  border-left: 3px solid #d10000;
+  background: #fbf8f8;
+  padding: 0.5em 1em;
+  margin: 1em 0 0.6em;
+}
+.term-bridge {
+  display: inline-block;
+  font-size: 0.85em;
+  color: #b5179e;
+  border: 1px solid #f0c2e3;
+  border-radius: 3px;
+  padding: 0.1em 0.6em;
+}
+
+/* Graph page */
+.tg-controls { display: flex; flex-wrap: wrap; gap: 0.4em 1.2em; align-items: center; font-size: 0.9rem; margin-bottom: 0.5em; }
+.tg-controls label { margin: 0; cursor: pointer; white-space: nowrap; }
+.tg-controls input[type="checkbox"] { margin-right: 0.3em; }
+.tg-subjects { display: inline-flex; flex-wrap: wrap; gap: 0.2em 1em; }
+.tg-path input[list] { width: 12em; padding: 0.15em 0.4em; border: 1px solid #ced4da; border-radius: 3px; }
+.tg-sep { color: #6c757d; }
+.tg-body { display: flex; gap: 1em; align-items: stretch; }
+.tg-canvas { flex: 1 1 auto; min-width: 0; border: 1px solid #dee2e6; border-radius: 4px; background: #fff; }
+.tg-svg { width: 100%; height: auto; display: block; cursor: grab; }
+.tg-panel { flex: 0 0 22rem; max-height: 640px; overflow: auto; font-size: 0.9rem; border: 1px solid #dee2e6; border-radius: 4px; padding: 0.8em 1em; }
+.tg-panel h3 { font-size: 1.15rem; margin-top: 0.2em; }
+.tg-panel h4 { font-size: 0.95rem; margin: 1em 0 0.3em; color: #495057; }
+.tg-panel ul { padding-left: 1.1em; margin-bottom: 0.4em; }
+.tg-def { margin: 0.5em 0; }
+.tg-meta, .tg-hint, .tg-count { color: #6c757d; }
+.tg-swatch-page { border-radius: 2px; border: 3px solid; background: #fff; }
+.tg-pathout { margin-top: 0.6em; font-size: 0.95rem; min-height: 1.5em; }
+@media (max-width: 991px) {
+  .tg-body { flex-direction: column; }
+  .tg-panel { flex: none; max-height: none; }
+}
+.tg-link { stroke: #adb5bd; stroke-opacity: 0.45; stroke-width: 1; }
+.tg-link-depends { stroke: #495057; stroke-opacity: 0.75; stroke-width: 1.3; }
+.tg-arrowhead { fill: #495057; }
+.tg-link.tg-onpath { stroke: #f59f00; stroke-opacity: 1; stroke-width: 3; }
+.tg-node { cursor: pointer; }
+.tg-node .tg-ring { fill: none; stroke-width: 1.5; stroke-dasharray: 2 2; }
+.tg-node.tg-selected circle:not(.tg-ring), .tg-node.tg-selected rect { stroke: #212529; stroke-width: 2.5; }
+.tg-node.tg-onpath circle:not(.tg-ring), .tg-node.tg-onpath rect { stroke: #f59f00; stroke-width: 3; }
+.tg-dim { opacity: 0.12; }
+.tg-label { font-size: 10px; text-anchor: middle; pointer-events: none; fill: #343a40; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.tg-label-page { font-size: 11px; font-weight: 600; }

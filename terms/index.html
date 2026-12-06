@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Every term in the notes, where it is defined, and where it is used.">
+
+<title>Glossary – Taebin’s Physics Notes</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-571acde573a3a9828925b70c56ca5ce3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<!--
+  MathJax 3 configuration, loaded before Quarto's own MathJax script.
+  - `physics` gives \dd, \vb, \qty, \pdv, \dv, \ev, \bra, \ket, ... as in the LaTeX `physics` package.
+  - Site-wide macros go in `tex.macros` below (keep them in sync with tools/tikz-preamble.tex).
+-->
+<script>
+window.MathJax = {
+  loader: { load: ['[tex]/physics', '[tex]/mathtools', '[tex]/cancel'] },
+  tex: {
+    packages: { '[+]': ['physics', 'mathtools', 'cancel'] },
+    tags: 'none',
+    macros: {
+      Ham: '\\mathcal{H}',
+      Lag: '\\mathcal{L}',
+      Mid: '\\,\\middle|\\,',
+      R: '\\mathbb{R}',
+      C: '\\mathbb{C}',
+      Z: '\\mathbb{Z}',
+      ISO: '\\operatorname{ISO}',
+      tr: '\\operatorname{tr}',
+      sgn: '\\operatorname{sgn}',
+      // Thermal and Statistical Physics notes
+      // inexact differential, drawn with MathJax's own fonts like \\mathchar'26\\mkern-12mu d
+      dbar: '{\\,\\rlap{\\raise{0.55ex}{\\mkern3.5mu\\scriptstyle -}}d}',
+      mbf: ['\\mathbf{#1}', 1],
+      bm: ['\\boldsymbol{#1}', 1],
+      Tr: '\\operatorname{Tr}'
+    }
+  }
+};
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Glossary – Taebin’s Physics Notes">
+<meta property="og:description" content="Every term in the notes, where it is defined, and where it is used.">
+<meta property="og:site_name" content="Taebin’s Physics Notes">
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Taebin’s Physics Notes</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../posts/thermal-statistical/index.html"> 
+<span class="menu-text">Thermal &amp; Statistical Physics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../graph/index.html"> 
+<span class="menu-text">Term Graph</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../terms/index.html" aria-current="page"> 
+<span class="menu-text">Glossary</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/rlaxoqls07/physics-blog"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../index.xml"> <i class="bi bi-rss" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Glossary</h1>
+</div>
+
+<div>
+  <div class="description">
+    Every term in the notes, where it is defined, and where it is used.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- Generated by tools/build_term_graph.py from _terms/terms.yml; edit that file and re-run. -->
+<p>Every term below links to its own page with the defining sentence and the list of posts that use it. Terms marked ◆ are <em>bridge terms</em>, used in more than one subject. The same data drives the <a href="../graph/index.html">term graph</a>.</p>
+<section id="a" class="level2">
+<h2 class="anchored" data-anchor-id="a">A</h2>
+<ul>
+<li><a href="../terms/adiabatic-expansion.html">adiabatic expansion</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/adiabatic-exponent.html">adiabatic exponent</a> ◆ · Thermodynamics · 2 pages</li>
+<li><a href="../terms/angular-momentum-quantum-number.html">angular momentum quantum number</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/average-occupation-number.html">average occupation number</a> · Statistical Mechanics · 1 page</li>
+</ul>
+</section>
+<section id="b" class="level2">
+<h2 class="anchored" data-anchor-id="b">B</h2>
+<ul>
+<li><a href="../terms/bbgky-equation.html">BBGKY equation</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/bbgky-hierarchy.html">BBGKY hierarchy</a> ◆ · Thermodynamics · 2 pages</li>
+<li><a href="../terms/binodal-line.html">binodal line</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/binomial-distribution.html">binomial distribution</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/bit.html">bit</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/black-hole.html">black hole</a> ◆ · Statistical Mechanics · 2 pages</li>
+<li><a href="../terms/blackbody-radiation.html">blackbody radiation</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/boltzmann-distribution.html">Boltzmann distribution</a> ◆ · Statistical Mechanics · 2 pages</li>
+<li><a href="../terms/boltzmann-factor.html">Boltzmann factor</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/boost.html">boost</a> · General Relativity · 1 page</li>
+<li><a href="../terms/bose-einstein-condensation.html">Bose–Einstein condensation</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/bose-einstein-distribution.html">Bose–Einstein distribution</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/bose-einstein-function.html">Bose-Einstein function</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/bose-einstein-statistics.html">Bose–Einstein statistics</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/boson.html">boson</a> · Statistical Mechanics · 2 pages</li>
+</ul>
+</section>
+<section id="c" class="level2">
+<h2 class="anchored" data-anchor-id="c">C</h2>
+<ul>
+<li><a href="../terms/canonical-ensemble.html">canonical ensemble</a> ◆ · Statistical Mechanics · 5 pages</li>
+<li><a href="../terms/carnot-cycle.html">Carnot cycle</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/carnot-engine.html">Carnot engine</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/casimir-effect.html">Casimir effect</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/central-limit-theorem.html">central limit theorem</a> ◆ · Thermodynamics · 2 pages</li>
+<li><a href="../terms/chandrasekhar-limit.html">Chandrasekhar limit</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/clausius-entropy.html">Clausius entropy</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/clausius-theorem.html">Clausius’ theorem</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/clausius-clapeyron-equation.html">Clausius-Clapeyron equation</a> ◆ · Thermodynamics · 3 pages</li>
+<li><a href="../terms/coding-scheme.html">coding scheme</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/continuous-probability-distribution.html">continuous probability distribution</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/coordination-number.html">coordination number</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/covariance.html">covariance</a> ◆ · Thermodynamics · 2 pages</li>
+<li><a href="../terms/critical-point.html">critical point</a> · Thermodynamics · 2 pages</li>
+<li><a href="../terms/critical-point-opalescence.html">critical point opalescence</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/critical-temperature.html">critical temperature</a> ◆ · Statistical Mechanics · 2 pages</li>
+<li><a href="../terms/cumulant.html">cumulant</a> ◆ · Thermodynamics · 4 pages</li>
+<li><a href="../terms/cumulant-generating-function.html">cumulant generating function</a> · Thermodynamics · 1 page</li>
+</ul>
+</section>
+<section id="d" class="level2">
+<h2 class="anchored" data-anchor-id="d">D</h2>
+<ul>
+<li><a href="../terms/de-broglie-thermal-wavelength.html">de Broglie thermal wavelength</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/debye-length.html">Debye length</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/degenerate-bose-gas.html">degenerate Bose gas</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/degenerate-fermi-gas.html">degenerate Fermi gas</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/density-of-states.html">density of states</a> ◆ · Statistical Mechanics · 4 pages</li>
+<li><a href="../terms/density-operator.html">density operator</a> · Statistical Mechanics · 2 pages</li>
+<li><a href="../terms/discrete-probability-distribution.html">discrete probability distribution</a> ◆ · Thermodynamics · 2 pages</li>
+</ul>
+</section>
+<section id="e" class="level2">
+<h2 class="anchored" data-anchor-id="e">E</h2>
+<ul>
+<li><a href="../terms/effective-potential.html">effective potential</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/einstein-summation-convention.html">Einstein summation convention</a> · General Relativity · 1 page</li>
+<li><a href="../terms/einstein-synchronization.html">Einstein synchronization</a> · General Relativity · 1 page</li>
+<li><a href="../terms/engine.html">engine</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/ensemble-average.html">ensemble average</a> ◆ · Statistical Mechanics · 4 pages</li>
+<li><a href="../terms/ensemble-equivalence.html">ensemble equivalence</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/enthalpy.html">enthalpy</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/entropy.html">entropy</a> ◆ · Thermodynamics · 14 pages</li>
+<li><a href="../terms/equipartition-theorem.html">equipartition theorem</a> ◆ · Thermodynamics · 3 pages</li>
+<li><a href="../terms/ergodic-hypothesis.html">ergodic hypothesis</a> ◆ · Thermodynamics · 2 pages</li>
+<li><a href="../terms/eulers-equation.html">Euler’s equation</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/exact-differential.html">exact differential</a> · Thermodynamics · 2 pages</li>
+<li><a href="../terms/exchange-operator.html">exchange operator</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/expansion-coefficient-at-constant-f.html">expansion coefficient at constant <span class="math inline">\(f\)</span></a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/experimental-probability.html">experimental probability</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/external-parameter.html">external parameter</a> ◆ · Thermodynamics · 2 pages</li>
+</ul>
+</section>
+<section id="f" class="level2">
+<h2 class="anchored" data-anchor-id="f">F</h2>
+<ul>
+<li><a href="../terms/fermi-energy.html">Fermi energy</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/fermi-momentum.html">Fermi momentum</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/fermi-temperature.html">Fermi temperature</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/fermi-wavenumber.html">Fermi wavenumber</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/fermi-dirac-distribution.html">Fermi–Dirac distribution</a> · Statistical Mechanics · 2 pages</li>
+<li><a href="../terms/fermi-dirac-function.html">Fermi-Dirac function</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/fermi-dirac-statistics.html">Fermi–Dirac statistics</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/fermion.html">fermion</a> · Statistical Mechanics · 2 pages</li>
+<li><a href="../terms/first-law-of-thermodynamics.html">first law of thermodynamics</a> ◆ · Thermodynamics · 7 pages</li>
+<li><a href="../terms/flory-huggins-interaction-parameter.html">Flory-Huggins interaction parameter</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/fugacity.html">fugacity</a> · Statistical Mechanics · 3 pages</li>
+<li><a href="../terms/fundamental-definition-of-temperature.html">fundamental definition of temperature</a> ◆ · Thermodynamics · 2 pages</li>
+<li><a href="../terms/fundamental-thermodynamic-relation.html">fundamental thermodynamic relation</a> · Thermodynamics · 2 pages</li>
+</ul>
+</section>
+<section id="g" class="level2">
+<h2 class="anchored" data-anchor-id="g">G</h2>
+<ul>
+<li><a href="../terms/generalized-equipartition-theorem.html">generalized equipartition theorem</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/generalized-solid-angle.html">generalized solid angle</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/gibbs-canonical-ensemble.html">Gibbs canonical ensemble</a> ◆ · Statistical Mechanics · 2 pages</li>
+<li><a href="../terms/gibbs-entropy.html">Gibbs entropy</a> ◆ · Statistical Mechanics · 2 pages</li>
+<li><a href="../terms/gibbs-free-energy.html">Gibbs free energy</a> ◆ · Thermodynamics · 3 pages</li>
+<li><a href="../terms/gibbs-paradox.html">Gibbs paradox</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/gibbs-partition-function.html">Gibbs partition function</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/gibbs-phase-law.html">Gibbs phase law</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/gibbs-duhem-relation.html">Gibbs-Duhem relation</a> ◆ · Thermodynamics · 2 pages</li>
+<li><a href="../terms/grand-canonical-ensemble.html">grand canonical ensemble</a> ◆ · Statistical Mechanics · 3 pages</li>
+<li><a href="../terms/grand-partition-function.html">grand partition function</a> · Statistical Mechanics · 3 pages</li>
+<li><a href="../terms/grand-potential.html">grand potential</a> ◆ · Thermodynamics · 2 pages</li>
+</ul>
+</section>
+<section id="h" class="level2">
+<h2 class="anchored" data-anchor-id="h">H</h2>
+<ul>
+<li><a href="../terms/heat-capacity.html">heat capacity</a> ◆ · Thermodynamics · 5 pages</li>
+<li><a href="../terms/constant-pressure-heat-capacity.html">heat capacity at constant pressure</a> ◆ · Thermodynamics · 2 pages</li>
+<li><a href="../terms/constant-volume-heat-capacity.html">heat capacity at constant volume</a> ◆ · Thermodynamics · 3 pages</li>
+<li><a href="../terms/heat-reservoir.html">heat reservoir</a> · Thermodynamics · 2 pages</li>
+<li><a href="../terms/helmholtz-free-energy.html">Helmholtz free energy</a> ◆ · Thermodynamics · 5 pages</li>
+<li><a href="../terms/hilbert-space.html">Hilbert space</a> ◆ · Statistical Mechanics · 2 pages</li>
+<li><a href="../terms/hydrodynamic-density-field.html">hydrodynamic density field</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/hydrodynamic-kinetic-energy.html">hydrodynamic kinetic energy</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/hydrodynamic-temperature-field.html">hydrodynamic temperature field</a> · Thermodynamics · 1 page</li>
+</ul>
+</section>
+<section id="i" class="level2">
+<h2 class="anchored" data-anchor-id="i">I</h2>
+<ul>
+<li><a href="../terms/iid.html">i.i.d.</a> ◆ · Thermodynamics · 2 pages</li>
+<li><a href="../terms/ideal-fermi-gas.html">ideal Fermi gas</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/ideal-gas.html">ideal gas</a> ◆ · Thermodynamics · 12 pages</li>
+<li><a href="../terms/ideal-gas-law.html">ideal gas law</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/inertial-frame.html">inertial frame</a> · General Relativity · 1 page</li>
+<li><a href="../terms/inexact-differential.html">inexact differential</a> · Thermodynamics · 2 pages</li>
+<li><a href="../terms/information-content.html">information content</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/information-theory.html">information theory</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/integrating-factor.html">integrating factor</a> · Thermodynamics · 2 pages</li>
+<li><a href="../terms/isobaric-thermal-expansion-coefficient.html">isobaric thermal expansion coefficient</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/isothermal-compressibility.html">isothermal compressibility</a> ◆ · Thermodynamics · 2 pages</li>
+<li><a href="../terms/isothermal-expansion.html">isothermal expansion</a> · Thermodynamics · 3 pages</li>
+</ul>
+</section>
+<section id="k" class="level2">
+<h2 class="anchored" data-anchor-id="k">K</h2>
+<ul>
+<li><a href="../terms/kinetic-theory.html">kinetic theory</a> ◆ · Thermodynamics · 5 pages</li>
+</ul>
+</section>
+<section id="l" class="level2">
+<h2 class="anchored" data-anchor-id="l">L</h2>
+<ul>
+<li><a href="../terms/latent-heat.html">latent heat</a> ◆ · Thermodynamics · 2 pages</li>
+<li><a href="../terms/le-chateliers-principle.html">Le Chatelier’s principle</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/legendre-transformation.html">Legendre transformation</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/light-cone.html">light cone</a> · General Relativity · 1 page</li>
+<li><a href="../terms/line-element.html">line element</a> · General Relativity · 1 page</li>
+<li><a href="../terms/liouville-operator.html">Liouville operator</a> ◆ · Thermodynamics · 2 pages</li>
+<li><a href="../terms/liouville-von-neumann-equation.html">Liouville von-Neumann equation</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/liouvilles-theorem.html">Liouville’s theorem</a> ◆ · Thermodynamics · 4 pages</li>
+<li><a href="../terms/lorentz-group.html">Lorentz group</a> · General Relativity · 1 page</li>
+<li><a href="../terms/lorentz-transformation.html">Lorentz transformation</a> · General Relativity · 1 page</li>
+<li><a href="../terms/lorentzian-metric.html">Lorentzian metric</a> · General Relativity · 1 page</li>
+</ul>
+</section>
+<section id="m" class="level2">
+<h2 class="anchored" data-anchor-id="m">M</h2>
+<ul>
+<li><a href="../terms/mu-state.html"><span class="math inline">\(\mu\)</span>-state</a> ◆ · Statistical Mechanics · 7 pages</li>
+<li><a href="../terms/m-state.html"><span class="math inline">\(M\)</span>-state</a> ◆ · Statistical Mechanics · 3 pages</li>
+<li><a href="../terms/magnetic-susceptibility.html">magnetic susceptibility</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/main-sequence.html">main sequence</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/maxwells-relations.html">Maxwell’s relations</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/maxwells-velocity-distribution.html">Maxwell’s velocity distribution</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/mean-value.html">mean value</a> ◆ · Thermodynamics · 7 pages</li>
+<li><a href="../terms/metastable-region.html">metastable region</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/microcanonical-ensemble.html">microcanonical ensemble</a> ◆ · Statistical Mechanics · 4 pages</li>
+<li><a href="../terms/minkowski-interval.html">Minkowski interval</a> · General Relativity · 1 page</li>
+<li><a href="../terms/minkowski-metric.html">Minkowski metric</a> · General Relativity · 1 page</li>
+<li><a href="../terms/minkowski-spacetime.html">Minkowski spacetime</a> · General Relativity · 1 page</li>
+<li><a href="../terms/miscibility-gap.html">miscibility gap</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/mixed-state.html">mixed state</a> ◆ · Statistical Mechanics · 2 pages</li>
+<li><a href="../terms/moment-generating-function.html">moment generating function</a> ◆ · Thermodynamics · 2 pages</li>
+<li><a href="../terms/multiplicity.html">multiplicity</a> ◆ · Thermodynamics · 2 pages</li>
+</ul>
+</section>
+<section id="n" class="level2">
+<h2 class="anchored" data-anchor-id="n">N</h2>
+<ul>
+<li><a href="../terms/neutron-star.html">neutron star</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/normal-ordering.html">normal ordering</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/nucleus-spin-degree-of-freedom.html">nucleus spin degree of freedom</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/null.html">null</a> · General Relativity · 1 page</li>
+</ul>
+</section>
+<section id="p" class="level2">
+<h2 class="anchored" data-anchor-id="p">P</h2>
+<ul>
+<li><a href="../terms/partition-function.html">partition function</a> · Statistical Mechanics · 4 pages</li>
+<li><a href="../terms/pauli-exclusion-principle.html">Pauli exclusion principle</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/permutation-operator.html">permutation operator</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/phase-space-probability-density.html">phase space probability density</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/plasma.html">plasma</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/plasma-frequency.html">plasma frequency</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/plasmon.html">plasmon</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/poincare-group.html">Poincaré group</a> · General Relativity · 1 page</li>
+<li><a href="../terms/poincare-recurrence-theorem.html">Poincaré recurrence theorem</a> ◆ · Thermodynamics · 2 pages</li>
+<li><a href="../terms/poincare-transformation.html">Poincaré transformation</a> · General Relativity · 1 page</li>
+<li><a href="../terms/poisson-bracket.html">Poisson bracket</a> ◆ · Thermodynamics · 2 pages</li>
+<li><a href="../terms/proper-length.html">proper length</a> · General Relativity · 1 page</li>
+<li><a href="../terms/proper-time.html">proper time</a> · General Relativity · 1 page</li>
+<li><a href="../terms/pure-state.html">pure state</a> · Statistical Mechanics · 1 page</li>
+</ul>
+</section>
+<section id="q" class="level2">
+<h2 class="anchored" data-anchor-id="q">Q</h2>
+<ul>
+<li><a href="../terms/quasi-ergodic-hypothesis.html">quasi-ergodic hypothesis</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/quasi-static-process.html">quasi-static process</a> · Thermodynamics · 3 pages</li>
+</ul>
+</section>
+<section id="r" class="level2">
+<h2 class="anchored" data-anchor-id="r">R</h2>
+<ul>
+<li><a href="../terms/random-phase-approximation.html">random phase approximation</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/rapidity.html">rapidity</a> · General Relativity · 1 page</li>
+<li><a href="../terms/red-giant.html">red giant</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/reduced-distribution-function.html">reduced distribution function</a> ◆ · Thermodynamics · 2 pages</li>
+<li><a href="../terms/response-function.html">response function</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/reversible-process.html">reversible process</a> ◆ · Thermodynamics · 4 pages</li>
+<li><a href="../terms/riemannian-metric.html">Riemannian metric</a> · General Relativity · 1 page</li>
+</ul>
+</section>
+<section id="s" class="level2">
+<h2 class="anchored" data-anchor-id="s">S</h2>
+<ul>
+<li><a href="../terms/shannons-entropy.html">Shannon’s entropy</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/shannons-source-coding-theorem.html">Shannon’s source coding theorem</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/shock-wave.html">shock wave</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/sommerfeld-expansion.html">Sommerfeld expansion</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/spacelike.html">spacelike</a> · General Relativity · 1 page</li>
+<li><a href="../terms/specific-heat-capacity-at-constant-pressure.html">specific heat capacity at constant pressure</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/specific-heat-capacity-at-constant-volume.html">specific heat capacity at constant volume</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/spectral-radiation-density.html">spectral radiation density</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/spin-degeneracy-factor.html">spin degeneracy factor</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/spinodal-decomposition.html">spinodal decomposition</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/spinodal-line.html">spinodal line</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/squared-mean.html">squared mean</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/standard-deviation.html">standard deviation</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/state-variables.html">state variables</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/statistical-ensemble.html">statistical ensemble</a> ◆ · Thermodynamics · 5 pages</li>
+<li><a href="../terms/statistical-independency.html">statistical independency</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/statistical-postulate.html">statistical postulate</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/statistical-potential.html">statistical potential</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/statistical-weight.html">statistical weight</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/stefan-boltzmann-relation.html">Stefan–Boltzmann relation</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/stirling-approximation.html">Stirling approximation</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/supercooled-gas.html">supercooled gas</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/supercritical-fluid.html">supercritical fluid</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/supernova.html">supernova</a> · Statistical Mechanics · 1 page</li>
+</ul>
+</section>
+<section id="t" class="level2">
+<h2 class="anchored" data-anchor-id="t">T</h2>
+<ul>
+<li><a href="../terms/temperature.html">temperature</a> ◆ · Thermodynamics · 11 pages</li>
+<li><a href="../terms/theoretical-probability.html">theoretical probability</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/thermal-contact.html">thermal contact</a> ◆ · Thermodynamics · 4 pages</li>
+<li><a href="../terms/thermal-equilibrium.html">thermal equilibrium</a> ◆ · Thermodynamics · 5 pages</li>
+<li><a href="../terms/thermodynamic-potential.html">thermodynamic potential</a> · Thermodynamics · 4 pages</li>
+<li><a href="../terms/thermodynamic-process.html">thermodynamic process</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/third-law-of-thermodynamics.html">third law of thermodynamics</a> ◆ · Thermodynamics · 2 pages</li>
+<li><a href="../terms/timelike.html">timelike</a> · General Relativity · 1 page</li>
+<li><a href="../terms/total-magnetic-moment.html">total magnetic moment</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/triple-point.html">triple point</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/twin-paradox.html">twin paradox</a> · General Relativity · 1 page</li>
+</ul>
+</section>
+<section id="u" class="level2">
+<h2 class="anchored" data-anchor-id="u">U</h2>
+<ul>
+<li><a href="../terms/unitary-time-evolution-operator.html">unitary time evolution operator</a> · Statistical Mechanics · 1 page</li>
+</ul>
+</section>
+<section id="v" class="level2">
+<h2 class="anchored" data-anchor-id="v">V</h2>
+<ul>
+<li><a href="../terms/variance.html">variance</a> ◆ · Thermodynamics · 3 pages</li>
+<li><a href="../terms/virial-expansion.html">virial expansion</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/virial-theorem.html">virial theorem</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/vlasov-approximation.html">Vlasov approximation</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/vlasov-equation.html">Vlasov equation</a> · Thermodynamics · 1 page</li>
+<li><a href="../terms/volume-of-d-dimensional-unit-sphere.html">volume of <span class="math inline">\(d\)</span>-dimensional unit sphere</a> · Statistical Mechanics · 1 page</li>
+</ul>
+</section>
+<section id="w" class="level2">
+<h2 class="anchored" data-anchor-id="w">W</h2>
+<ul>
+<li><a href="../terms/white-dwarf.html">white dwarf</a> · Statistical Mechanics · 1 page</li>
+<li><a href="../terms/worldline.html">worldline</a> · General Relativity · 1 page</li>
+</ul>
+</section>
+<section id="y" class="level2">
+<h2 class="anchored" data-anchor-id="y">Y</h2>
+<ul>
+<li><a href="../terms/youngs-modulus.html">Young’s modulus</a> · Thermodynamics · 1 page</li>
+</ul>
+</section>
+<section id="z" class="level2">
+<h2 class="anchored" data-anchor-id="z">Z</h2>
+<ul>
+<li><a href="../terms/zeroth-law-of-thermodynamics.html">zeroth law of thermodynamics</a> · Statistical Mechanics · 1 page</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<!--
+  Term graph: hover links in posts.
+  Loads graph/terms.json (tools/build_term_graph.py) and turns the first
+  occurrence of each term in a post's prose into a link to its term page,
+  with a hover card showing the defining sentence. Math, headings, code,
+  existing links and the defining span itself are never touched.
+-->
+<script>
+(function () {
+  "use strict";
+
+  function siteRoot() {
+    var s = document.querySelector('script[src*="site_libs/"]');
+    if (!s) return null;
+    var src = s.getAttribute("src");
+    return new URL(src.slice(0, src.indexOf("site_libs/")), document.baseURI);
+  }
+
+  var SKIP = "h1,h2,h3,h4,h5,h6,a,code,pre,script,style,.math,mjx-container,summary," +
+             ".term-backlinks,.series-nav,.quarto-title,#title-block-header,.term-def,.callout-title," +
+             "nav,.sidebar,.toc-actions,figcaption,.figure-caption,.keywords";
+
+  function textNodes(root) {
+    var out = [];
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !/\S/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if (!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (walker.nextNode()) out.push(walker.currentNode);
+    return out;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function card(t, data, root) {
+    var page = data.pages.find(function (p) { return p.path === t.defined_in.page; });
+    var subj = data.subjects.find(function (s) { return s.id === t.subject; });
+    var defUrl = new URL(page.url + (t.defined_in.anchor ? "#" + t.defined_in.anchor : ""), root);
+    var h = '<div class="term-card">' +
+      '<div class="term-card-head"><span class="term-card-dot" style="background:' + subj.color + '"></span>' +
+      '<strong>' + escapeHtml(t.name.replace(/\$/g, "")) + '</strong> <span class="term-card-subject">' + escapeHtml(subj.name) + '</span></div>';
+    if (t.definition_html) h += '<div class="term-card-def">' + t.definition_html + '</div>';
+    h += '<div class="term-card-foot">Defined in <a href="' + defUrl + '">' + escapeHtml(page.title) + '</a>' +
+      ' · used in ' + t.uses.length + ' page' + (t.uses.length === 1 ? '' : 's') +
+      (t.bridge ? ' · <span class="term-card-bridge">bridge term</span>' : '') +
+      ' · <a href="' + new URL(t.url, root) + '">term page</a></div></div>';
+    return h;
+  }
+
+  function run(data, root) {
+    var here = new URL(location.href);
+    var rel = decodeURI(here.pathname).slice(decodeURI(root.pathname).length);
+    if (rel === "" || rel.endsWith("/")) rel += "index.html";
+    var page = data.pages.find(function (p) { return p.url === rel; });
+    if (!page || !page.terms.length) return;
+    var main = document.querySelector("main#quarto-document-content") || document.querySelector("main");
+    if (!main) return;
+    var byId = {};
+    data.terms.forEach(function (t) { byId[t.id] = t; });
+
+    page.terms.forEach(function (id) {
+      var t = byId[id];
+      if (!t || !t.patterns.length) return;
+      var rx = new RegExp("(?<![\\w-])(?:" + t.patterns.join("|") + ")(?![\\w-])", t.case_sensitive ? "" : "i");
+      var nodes = textNodes(main);
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        var m = rx.exec(n.nodeValue);
+        if (!m) continue;
+        var after = n.splitText(m.index);
+        after.splitText(m[0].length);
+        var a = document.createElement("a");
+        a.className = "term-link";
+        a.href = new URL(t.url, root);
+        a.dataset.term = t.id;
+        a.textContent = after.nodeValue;
+        after.parentNode.replaceChild(a, after);
+        break;
+      }
+    });
+
+    var links = main.querySelectorAll("a.term-link");
+    if (window.tippy) {
+      window.tippy(links, {
+        content: function (el) { return card(byId[el.dataset.term], data, root); },
+        allowHTML: true, interactive: true, maxWidth: 460, theme: "quarto term",
+        placement: "bottom-start", appendTo: document.body, delay: [250, 0],
+        onShow: function (inst) {
+          if (window.MathJax && MathJax.typesetPromise) {
+            setTimeout(function () { MathJax.typesetPromise([inst.popper]); }, 0);
+          }
+        }
+      });
+    } else {
+      links.forEach(function (el) { el.title = byId[el.dataset.term].name.replace(/\$/g, ""); });
+    }
+  }
+
+  function start() {
+    var root = siteRoot();
+    if (!root) return;
+    fetch(new URL("graph/terms.json", root))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) { if (data) run(data, root); })
+      .catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/rlaxoqls07\.github\.io\/physics-blog\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

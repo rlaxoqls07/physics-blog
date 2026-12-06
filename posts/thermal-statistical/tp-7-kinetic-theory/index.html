@@ -170,6 +170,14 @@ window.Quarto = {
 <span class="menu-text">Thermal &amp; Statistical Physics</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../../../graph/index.html"> 
+<span class="menu-text">Term Graph</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../terms/index.html"> 
+<span class="menu-text">Glossary</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../../../about.html"> 
 <span class="menu-text">About</span></a>
   </li>  
@@ -259,13 +267,13 @@ Figure&nbsp;1: <span class="math inline">\(6N\)</span>-dimensional phase space
 </figcaption>
 </figure>
 </div></li>
-<li><p>As mentioned earlier, there are only few variables for the classical thermodynamic approach, and <span class="math inline">\((6N)\)</span> degree of freedom for classical mechanics approach. By considering a mapping between two approaches, a lot of different microstates are mapped to a single macroscopic state. These microstates are called the <span class="c-red">statistical ensemble</span> on the <span class="c-red">Gibbs ensemble</span>. We might like to say that points in <span class="math inline">\(6N\)</span>-dimensional phase space makes a distribution function <span class="math inline">\(f(\mbf{q}, \mbf{p},t)d\mbf{q}\,d\mbf{p}\)</span>.</p></li>
+<li><p>As mentioned earlier, there are only few variables for the classical thermodynamic approach, and <span class="math inline">\((6N)\)</span> degree of freedom for classical mechanics approach. By considering a mapping between two approaches, a lot of different microstates are mapped to a single macroscopic state. These microstates are called the <span id="term-statistical-ensemble" class="c-red term-def">statistical ensemble</span> on the <span class="c-red">Gibbs ensemble</span>. We might like to say that points in <span class="math inline">\(6N\)</span>-dimensional phase space makes a distribution function <span class="math inline">\(f(\mbf{q}, \mbf{p},t)d\mbf{q}\,d\mbf{p}\)</span>.</p></li>
 <li><p>Consider a variable <span class="math inline">\(A(\mbf{q}(t) , \mbf{p}(t))\)</span>. Then, <span class="math display">\[
 \overline{A} = \lim_{T\to \infty} \frac{1}{T} \int_0 ^T A(\mbf{q}(t) , \mbf{p}(t))dt
 \]</span> is the time-average of <span class="math inline">\(A\)</span>. However, tracking <span class="math inline">\(10^{23}\)</span> particles to compute this integral is practically impossible. So, we can also consider the ensemble average of <span class="math inline">\(A\)</span> using <span class="math inline">\(f(\mbf{q}, \mbf{p},t)d\mbf{q}\,d\mbf{p}\)</span> as the weight function. <span class="math display">\[
 \left &lt; A \right &gt; = \int A(\mbf{q}(t) , \mbf{p}(t)) f(\mbf{q}, \mbf{p},t)d\mbf{q}\,d\mbf{p}
 \]</span></p></li>
-<li><p>To bridge the gap between experimental measurement and theoretical calculation, we invoke the <span class="c-red">Ergodic hypothesis</span><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. It postulates that over a long period, a system will visit all accessible microstates in the phase space with equal probability. Under this assumption, the time-average and the ensemble average are fundamentally identical (<span class="math inline">\(\overline{A} = \left &lt;A \right &gt;\)</span>). This powerful hypothesis makes macroscopic physical quantities theoretically calculable.</p></li>
+<li><p>To bridge the gap between experimental measurement and theoretical calculation, we invoke the <span id="term-ergodic-hypothesis" class="c-red term-def">Ergodic hypothesis</span><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. It postulates that over a long period, a system will visit all accessible microstates in the phase space with equal probability. Under this assumption, the time-average and the ensemble average are fundamentally identical (<span class="math inline">\(\overline{A} = \left &lt;A \right &gt;\)</span>). This powerful hypothesis makes macroscopic physical quantities theoretically calculable.</p></li>
 <li><p>Therefore, classical thermodynamics is not merely a direct scaling-up of classical mechanics. It is the statistical emergence of macroscopic laws from microscopic reversible dynamics. By applying statistical methods to classical mechanics, we establish a profound theoretical framework that gives rigorous microscopic definitions to phenomenological concepts like temperature, heat, and entropy.</p></li>
 </ul>
 </section>
@@ -305,10 +313,10 @@ Figure&nbsp;1: <span class="math inline">\(6N\)</span>-dimensional phase space
   \nabla \cdot (f \mbf{u}) &amp;= \sum_{i=1}^{3N} \cancelto{0}{\left ( f \frac{\partial ^2 \Ham}{\partial q_i \partial p_i} - f \frac{\partial^2 \Ham}{\partial p_i \partial q_i} \right )} + \sum_{i=1}^{3N} \left ( \frac{\partial f}{\partial q_i} \cdot \frac{\partial \Ham}{\partial p_i} - \frac{\partial f}{\partial p_i} \cdot \frac{\partial \Ham}{\partial q_i} \right )\\
   &amp;= \left \{f , \Ham \right \} = i \mathfrak{L} f.
 \end{aligned}
-\]</span> Here, we’ve introduced some operators. <span class="math inline">\(\{- , -\}\)</span> is the <span class="c-red">Poisson bracket</span>, and <span class="math inline">\(\mathfrak{L}\)</span> is the <span class="c-red">Liouville operator</span>.</p></li>
+\]</span> Here, we’ve introduced some operators. <span class="math inline">\(\{- , -\}\)</span> is the <span id="term-poisson-bracket" class="c-red term-def">Poisson bracket</span>, and <span class="math inline">\(\mathfrak{L}\)</span> is the <span id="term-liouville-operator" class="c-red term-def">Liouville operator</span>.</p></li>
 <li><p>Therefore, we get <span class="math display">\[
 \frac{\partial f}{\partial t} + i \mathfrak{L} f = 0,
-\]</span> which is the <span class="c-red">Liouville equation</span> or the <span class="c-red">Liouville’s theorem</span>.</p></li>
+\]</span> which is the <span id="term-liouvilles-theorem" class="c-red term-def">Liouville equation</span> or the <span class="c-red">Liouville’s theorem</span>.</p></li>
 </ul>
 </section>
 <section id="incompressibility-of-distribution-function" class="level4">
@@ -337,7 +345,7 @@ f(\mbf{q} , \mbf{p} , t) = e^{-i \mathfrak{L}t} f(\mbf{q} , \mbf{p} , 0).
   &amp;= \sum_{\alpha} c_\alpha e^{-i\lambda_\alpha t} f_\alpha (\mbf{q} , \mbf{p} , 0).
 \end{aligned}
 \]</span></li>
-<li>Because <span class="math inline">\(\lambda_\alpha\)</span> is real, the time-dependence <span class="math inline">\(e^{-i\lambda_\alpha t}\)</span> is purely oscillatory. This implies that the physical system will eventually exhibit quasi-periodic behavior, a mathematical inevitability formalized by the <span class="c-red">Poincaré recurrence theorem</span>. Consequently, an isolated finite system governed solely by exact Hamiltonian dynamics will eventually return arbitrarily close to its initial non-equilibrium state, rather than relaxing permanently into equilibrium.</li>
+<li>Because <span class="math inline">\(\lambda_\alpha\)</span> is real, the time-dependence <span class="math inline">\(e^{-i\lambda_\alpha t}\)</span> is purely oscillatory. This implies that the physical system will eventually exhibit quasi-periodic behavior, a mathematical inevitability formalized by the <span id="term-poincare-recurrence-theorem" class="c-red term-def">Poincaré recurrence theorem</span>. Consequently, an isolated finite system governed solely by exact Hamiltonian dynamics will eventually return arbitrarily close to its initial non-equilibrium state, rather than relaxing permanently into equilibrium.</li>
 <li>Furthermore, because the Liouville equation is strictly deterministic and preserves time-reversal symmetry (<span class="math inline">\(t \to -t\)</span>), it dictates that the fine-grained Gibbs entropy of the system remains perfectly constant over time. Therefore, the exact Liouville equation alone cannot explain macroscopic irreversible processes. To bridge this gap and explain how a system truly relaxes, we must introduce additional statistical concepts.</li>
 </ul>
 </section>
@@ -363,7 +371,7 @@ f(\mbf{q} , \mbf{p} , t) = e^{-i \mathfrak{L}t} f(\mbf{q} , \mbf{p} , 0).
   &amp;\qquad \times \underbrace{N \int d\mbf{q}_2 \cdots d\mbf{q}_N\,d\mbf{p}_2 \cdots d\mbf{p}_N\, f_N (\mbf{q}_1 , \cdots , \mbf{q}_N , \mbf{p}_1 , \cdots , \mbf{p}_N ; t)}_{:= f_1 (\mbf{q}_1 ,\mbf{p}_1 ; t)}\\
   &amp;= \int d\mbf{q}\,d\mbf{p} A_1 (\mbf{q} , \mbf{p}) f_1 (\mbf{q} , \mbf{p} ; t).
 \end{aligned}
-\]</span> Here, the underbraced part is called the <span class="c-red">reduced distribution function</span>, which we define as <span class="math inline">\(f_1 (\mbf{q}_1 , \mbf{p}_1 ; t)\)</span>.</li>
+\]</span> Here, the underbraced part is called the <span id="term-reduced-distribution-function" class="c-red term-def">reduced distribution function</span>, which we define as <span class="math inline">\(f_1 (\mbf{q}_1 , \mbf{p}_1 ; t)\)</span>.</li>
 <li>In order to simplify the notation, define <span class="math inline">\(d\mbf{z}_1 = d\mbf{q}_1\,d\mbf{p}_1\)</span>.</li>
 </ul>
 </section>
@@ -405,7 +413,7 @@ U = \frac{1}{2} \sum_{i \ne j} u(q_i , q_j) =  \sum_{i &lt; j} u(q_i , q_j).
 \]</span> is the (particle) number density.</li>
 <li>Integrating the single particle kinetic energy only with <span class="math inline">\(d\mbf{p}\)</span>, <span class="math display">\[
 \int d\mbf{p} \left ( \frac{\mbf{p}^2}{2m} \right ) f_1 (\mbf{q} , \mbf{p} ; t) = \frac{3}{2} n(\mbf{q} , t) T(\mbf{q} , t)
-\]</span> we get the <span class="c-red">hydrodynamic kinetic energy</span>. Here, <span class="math inline">\(n(\mbf{q} , t)\)</span> is the <span class="c-red">hydrodynamic density field</span>, and <span class="math inline">\(T(\mbf{q} , t)\)</span> is the <span class="c-red">hydrodynamic temperature field</span>. The factor <span class="math inline">\(3/2\)</span> is a convention.</li>
+\]</span> we get the <span id="term-hydrodynamic-kinetic-energy" class="c-red term-def">hydrodynamic kinetic energy</span>. Here, <span class="math inline">\(n(\mbf{q} , t)\)</span> is the <span id="term-hydrodynamic-density-field" class="c-red term-def">hydrodynamic density field</span>, and <span class="math inline">\(T(\mbf{q} , t)\)</span> is the <span id="term-hydrodynamic-temperature-field" class="c-red term-def">hydrodynamic temperature field</span>. The factor <span class="math inline">\(3/2\)</span> is a convention.</li>
 <li>Similarly, <span class="math display">\[
 \int d\mbf{p} \, \mbf{p} f_1 (\mbf{q} , \mbf{p} ; t) = mn(\mbf{q} , t) u(\mbf{q} , t)
 \]</span></li>
@@ -476,8 +484,8 @@ U = \frac{1}{2} \sum_{i \ne j} u(q_i , q_j) =  \sum_{i &lt; j} u(q_i , q_j).
 \]</span> Here, we used <span class="math inline">\(F_{ij} = - \left ( \frac{\partial v_{ij}}{\partial q_i} \right )\)</span>.</p></li>
 <li><p>Then, we get <span class="math display">\[
 \left ( \frac{\partial}{\partial t} + i \mathfrak{L}_s \right ) f_s (z_1 , \cdots , z_s ; t)= - \sum_{i=1}^{s} \int dz_{s+1} F_{i , s+1} \frac{\partial}{\partial p_i} f_{s+1} (z_1 , \cdots , z_{s+1} ; t),
-\]</span> which is the <span class="c-red">BBGKY equation</span>, where BBGKY stands for five physicists Bogoliubov-Born-Green-Kirkwood-Yvon.</p></li>
-<li><p>The left side represents how a group of <span class="math inline">\(s\)</span> particles would evolve if they were completely isolated from the rest of the universe. The right side is the collision integral. This states that to know how <span class="math inline">\(s\)</span> particles evolve, we only need to know how they interact with one extra particle (<span class="math inline">\(s+1\)</span>)th, and then we integrate over all possible states of that one extra particle. This concept is called the <span class="c-red">BBGKY hierarchy</span>.</p></li>
+\]</span> which is the <span id="term-bbgky-equation" class="c-red term-def">BBGKY equation</span>, where BBGKY stands for five physicists Bogoliubov-Born-Green-Kirkwood-Yvon.</p></li>
+<li><p>The left side represents how a group of <span class="math inline">\(s\)</span> particles would evolve if they were completely isolated from the rest of the universe. The right side is the collision integral. This states that to know how <span class="math inline">\(s\)</span> particles evolve, we only need to know how they interact with one extra particle (<span class="math inline">\(s+1\)</span>)th, and then we integrate over all possible states of that one extra particle. This concept is called the <span id="term-bbgky-hierarchy" class="c-red term-def">BBGKY hierarchy</span>.</p></li>
 <li><p>We can easily check that the BBGKY equation is invariant under time reversal symmetry.</p></li>
 </ul>
 </section>
@@ -521,9 +529,9 @@ f_2 (z_1 , z_2 ; t) = f_1 (z_1 ;t) f_1 (z_2 ; t).
 <li>Therefore, <span class="math display">\[
 \left ( \frac{\partial}{\partial t} + \frac{p_1}{m} \frac{\partial}{\partial q_1} + F_1 ^\text{ext} \frac{\partial}{\partial p_1} + \underbrace{\int dq_2 \left ( F_{12} \right ) n(q_2 , t)}_{\text{$=$ mean field force $\overline{F}$}} \frac{\partial}{\partial p_1} \right ) f_1 (q_1 , p_1 ; t) = 0.
 \]</span></li>
-<li>So, by adopting the <span class="c-red">Vlasov approximation</span> <span class="math inline">\(f_2 (z_1 , z_2 ; t) = f_1 (z_1 ;t) f_1 (z_2 ; t)\)</span>, we can derive <span class="math display">\[
+<li>So, by adopting the <span id="term-vlasov-approximation" class="c-red term-def">Vlasov approximation</span> <span class="math inline">\(f_2 (z_1 , z_2 ; t) = f_1 (z_1 ;t) f_1 (z_2 ; t)\)</span>, we can derive <span class="math display">\[
 \left ( \frac{\partial}{\partial t} + \frac{p}{m} \frac{\partial}{\partial q} + \left ( F^\text{ext} + \overline{F} \right ) \frac{\partial}{\partial p} \right ) f_1 (q,p;t) = 0
-\]</span> which is the <span class="c-red">Vlasov equation</span>.</li>
+\]</span> which is the <span id="term-vlasov-equation" class="c-red term-def">Vlasov equation</span>.</li>
 <li>Note that the Vlasov equation obeys the time-reversal symmetry. <span class="math display">\[
 \left ( \frac{\partial}{\partial(-t)} + \frac{(-\mbf{p})}{m} \frac{\partial}{\partial \mbf{q}} + \left ( \mbf{F}^\text{ext} + \overline{F} \right ) \frac{\partial}{\partial(-\mbf{p})} \right ) f_1 \left ( \mbf{q} , - \mbf{p} ; -t \right ) = 0
 \]</span></li>
@@ -555,7 +563,7 @@ Figure&nbsp;2: Application of Vlasov equation into plasma system
 <ul>
 <li>We introduce a dimensionless plasma parameter <span class="math display">\[
 \rho_p = \frac{e^2 / d}{k_B T} \sim \frac{d^2}{\lambda_D ^2} \ll 1 \quad \text{Weakly coupled system}
-\]</span> where <span class="math inline">\(\lambda_D\)</span> is the <span class="c-red">Debye length</span>.</li>
+\]</span> where <span class="math inline">\(\lambda_D\)</span> is the <span id="term-debye-length" class="c-red term-def">Debye length</span>.</li>
 <li>Considering the classical non-relativistic plasma system, <span class="math display">\[
 \left ( \frac{\partial}{\partial t} + \frac{p}{m} \frac{\partial}{\partial \mbf{r}} + \frac{e}{m} \left ( \mbf{E} + \frac{1}{c} \, \mbf{v} \times \mbf{H} \right ) \frac{\partial}{\partial \mbf{v}} \right ) f_1 = 0.
 \]</span> Since <span class="math inline">\(v \ll c\)</span>, <span class="math display">\[
@@ -631,7 +639,7 @@ f_0 (p) = n \left ( \frac{\beta}{2\pi m} \right )^{3/2} e^{- \frac{\beta p^2}{2m
   &amp;= \left( \frac{16\pi^2 e^2 \beta}{3\omega^2 m^2} \right) \left( \frac{3nm}{4\pi\beta} \right) = \frac{4\pi n e^2}{m\omega^2}
 \end{aligned}
 \]</span></p></li>
-<li><p>We define the <span class="c-red">plasma frequency</span> <span class="math inline">\(\omega_p\)</span> as <span class="math display">\[
+<li><p>We define the <span id="term-plasma-frequency" class="c-red term-def">plasma frequency</span> <span class="math inline">\(\omega_p\)</span> as <span class="math display">\[
 \omega_p ^2 = \frac{4\pi ne^2}{m}.
 \]</span> So, the leading term of RHS of <a href="#eq-fourier-transformed-vlasov-equation" class="quarto-xref">Eq.&nbsp;4</a> is <span class="math inline">\(\frac{\omega_p^2}{\omega^2}\)</span>.</p></li>
 <li><p>Similarly, the next term is <span class="math inline">\(\left ( \frac{\mbf{k} \cdot \mbf{v}}{\omega} \right )^4\)</span> because all the odd order terms are cancelled out. After calculation, we get <span class="math display">\[
@@ -639,7 +647,7 @@ f_0 (p) = n \left ( \frac{\beta}{2\pi m} \right )^{3/2} e^{- \frac{\beta p^2}{2m
 \]</span> We can get <span class="math inline">\(\left &lt; v^2 \right &gt;\)</span> by the equipartition theorem, which is <span class="math inline">\(\left &lt; v^2 \right &gt; = \frac{3 k_B T}{m}\)</span>. <span class="math display">\[
 1 = \frac{\omega_p^2}{\omega^2} \left ( 1 + \frac{k^2}{\omega^2} \frac{3k_B T}{m} \right ) \implies \omega^2 \approx \omega_p ^2 + k^2 \cdot \frac{3k_B T}{m}
 \]</span></p></li>
-<li><p>Even with the longest wavelength, i.e., <span class="math inline">\(k \to 0\)</span>, the system maintains a finite oscillation energy <span class="math inline">\(\omega_p^2\)</span> due to the collective restoring force of the uniform background. The quantum of this collective plasma oscillation is called a <span class="c-red">plasmon</span>.</p>
+<li><p>Even with the longest wavelength, i.e., <span class="math inline">\(k \to 0\)</span>, the system maintains a finite oscillation energy <span class="math inline">\(\omega_p^2\)</span> due to the collective restoring force of the uniform background. The quantum of this collective plasma oscillation is called a <span id="term-plasmon" class="c-red term-def">plasmon</span>.</p>
 <div id="fig-plasmon-gap-at-3d-dispersion-relation" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-plasmon-gap-at-3d-dispersion-relation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -690,7 +698,7 @@ Figure&nbsp;4: 2D plasma dispersion relation
 <li>Stochastic process</li>
 <li>Linear response theory</li>
 </ul></li>
-<li>The <span class="c-red">response function</span> often expressed as the dielectric function <span class="math inline">\(\varepsilon (k,w)\)</span> is important to understand macroscopic many body system, because it tells us how the system’s density or current responds to a perturbation.</li>
+<li>The <span id="term-response-function" class="c-red term-def">response function</span> often expressed as the dielectric function <span class="math inline">\(\varepsilon (k,w)\)</span> is important to understand macroscopic many body system, because it tells us how the system’s density or current responds to a perturbation.</li>
 <li>Using this, we can link the microscopic Vlasov equation to macroscopic electrodynamics.</li>
 </ul>
 </section>
@@ -759,6 +767,11 @@ Figure&nbsp;5: Wave particle resonance and Maxwellian slope in Landau damping
 <li>Considering the net kinetic energy exchange, the particles gain energy, which is exactly the energy loss of the wave, validating that the wave decays in the absolute absence of particle collisions.</li>
 </ul></li>
 </ul>
+<div id="term-backlinks" class="term-backlinks">
+<p><strong>Defined here:</strong> <a href="../../../terms/bbgky-equation.html" class="term-chip">BBGKY equation</a>, <a href="../../../terms/bbgky-hierarchy.html" class="term-chip">BBGKY hierarchy</a>, <a href="../../../terms/debye-length.html" class="term-chip">Debye length</a>, <a href="../../../terms/ergodic-hypothesis.html" class="term-chip">ergodic hypothesis</a>, <a href="../../../terms/hydrodynamic-density-field.html" class="term-chip">hydrodynamic density field</a>, <a href="../../../terms/hydrodynamic-kinetic-energy.html" class="term-chip">hydrodynamic kinetic energy</a>, <a href="../../../terms/hydrodynamic-temperature-field.html" class="term-chip">hydrodynamic temperature field</a>, <a href="../../../terms/kinetic-theory.html" class="term-chip">kinetic theory</a>, <a href="../../../terms/liouville-operator.html" class="term-chip">Liouville operator</a>, <a href="../../../terms/liouvilles-theorem.html" class="term-chip">Liouville’s theorem</a>, <a href="../../../terms/plasma.html" class="term-chip">plasma</a>, <a href="../../../terms/plasma-frequency.html" class="term-chip">plasma frequency</a>, <a href="../../../terms/plasmon.html" class="term-chip">plasmon</a>, <a href="../../../terms/poincare-recurrence-theorem.html" class="term-chip">Poincaré recurrence theorem</a>, <a href="../../../terms/poisson-bracket.html" class="term-chip">Poisson bracket</a>, <a href="../../../terms/reduced-distribution-function.html" class="term-chip">reduced distribution function</a>, <a href="../../../terms/response-function.html" class="term-chip">response function</a>, <a href="../../../terms/statistical-ensemble.html" class="term-chip">statistical ensemble</a>, <a href="../../../terms/vlasov-approximation.html" class="term-chip">Vlasov approximation</a>, <a href="../../../terms/vlasov-equation.html" class="term-chip">Vlasov equation</a></p>
+<p><strong>Also used:</strong> <a href="../../../terms/mu-state.html" class="term-chip"><span class="math inline">\(\mu\)</span>-state</a>, <a href="../../../terms/m-state.html" class="term-chip"><span class="math inline">\(M\)</span>-state</a>, <a href="../../../terms/ensemble-average.html" class="term-chip">ensemble average</a>, <a href="../../../terms/entropy.html" class="term-chip">entropy</a>, <a href="../../../terms/equipartition-theorem.html" class="term-chip">equipartition theorem</a>, <a href="../../../terms/gibbs-entropy.html" class="term-chip">Gibbs entropy</a>, <a href="../../../terms/hilbert-space.html" class="term-chip">Hilbert space</a>, <a href="../../../terms/temperature.html" class="term-chip">temperature</a>, <a href="../../../terms/thermodynamic-potential.html" class="term-chip">thermodynamic potential</a></p>
+<p><a href="../../../graph/index.html">Open the term graph</a></p>
+</div>
 <div class="series-nav">
 <p><a href="../../../posts/thermal-statistical/tp-6-phase-transitions/index.html">← Part I, Chapter 6. Phase Transitions</a></p>
 <p><a href="../../../posts/thermal-statistical/index.html">Contents</a></p>
@@ -777,6 +790,124 @@ Figure&nbsp;5: Wave particle resonance and Maxwellian slope in Landau damping
 <li id="fn2"><p>The same theorem is derived for the probability density <span class="math inline">\(\rho\)</span> of a statistical ensemble in <a href="../../../posts/thermal-statistical/sp-2-ensemble-theory/index.html#sec-sp-liouville">section 2.II</a> of Part II.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section></div></main> <!-- /main -->
+<!--
+  Term graph: hover links in posts.
+  Loads graph/terms.json (tools/build_term_graph.py) and turns the first
+  occurrence of each term in a post's prose into a link to its term page,
+  with a hover card showing the defining sentence. Math, headings, code,
+  existing links and the defining span itself are never touched.
+-->
+<script>
+(function () {
+  "use strict";
+
+  function siteRoot() {
+    var s = document.querySelector('script[src*="site_libs/"]');
+    if (!s) return null;
+    var src = s.getAttribute("src");
+    return new URL(src.slice(0, src.indexOf("site_libs/")), document.baseURI);
+  }
+
+  var SKIP = "h1,h2,h3,h4,h5,h6,a,code,pre,script,style,.math,mjx-container,summary," +
+             ".term-backlinks,.series-nav,.quarto-title,#title-block-header,.term-def,.callout-title," +
+             "nav,.sidebar,.toc-actions,figcaption,.figure-caption,.keywords";
+
+  function textNodes(root) {
+    var out = [];
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !/\S/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if (!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (walker.nextNode()) out.push(walker.currentNode);
+    return out;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function card(t, data, root) {
+    var page = data.pages.find(function (p) { return p.path === t.defined_in.page; });
+    var subj = data.subjects.find(function (s) { return s.id === t.subject; });
+    var defUrl = new URL(page.url + (t.defined_in.anchor ? "#" + t.defined_in.anchor : ""), root);
+    var h = '<div class="term-card">' +
+      '<div class="term-card-head"><span class="term-card-dot" style="background:' + subj.color + '"></span>' +
+      '<strong>' + escapeHtml(t.name.replace(/\$/g, "")) + '</strong> <span class="term-card-subject">' + escapeHtml(subj.name) + '</span></div>';
+    if (t.definition_html) h += '<div class="term-card-def">' + t.definition_html + '</div>';
+    h += '<div class="term-card-foot">Defined in <a href="' + defUrl + '">' + escapeHtml(page.title) + '</a>' +
+      ' · used in ' + t.uses.length + ' page' + (t.uses.length === 1 ? '' : 's') +
+      (t.bridge ? ' · <span class="term-card-bridge">bridge term</span>' : '') +
+      ' · <a href="' + new URL(t.url, root) + '">term page</a></div></div>';
+    return h;
+  }
+
+  function run(data, root) {
+    var here = new URL(location.href);
+    var rel = decodeURI(here.pathname).slice(decodeURI(root.pathname).length);
+    if (rel === "" || rel.endsWith("/")) rel += "index.html";
+    var page = data.pages.find(function (p) { return p.url === rel; });
+    if (!page || !page.terms.length) return;
+    var main = document.querySelector("main#quarto-document-content") || document.querySelector("main");
+    if (!main) return;
+    var byId = {};
+    data.terms.forEach(function (t) { byId[t.id] = t; });
+
+    page.terms.forEach(function (id) {
+      var t = byId[id];
+      if (!t || !t.patterns.length) return;
+      var rx = new RegExp("(?<![\\w-])(?:" + t.patterns.join("|") + ")(?![\\w-])", t.case_sensitive ? "" : "i");
+      var nodes = textNodes(main);
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        var m = rx.exec(n.nodeValue);
+        if (!m) continue;
+        var after = n.splitText(m.index);
+        after.splitText(m[0].length);
+        var a = document.createElement("a");
+        a.className = "term-link";
+        a.href = new URL(t.url, root);
+        a.dataset.term = t.id;
+        a.textContent = after.nodeValue;
+        after.parentNode.replaceChild(a, after);
+        break;
+      }
+    });
+
+    var links = main.querySelectorAll("a.term-link");
+    if (window.tippy) {
+      window.tippy(links, {
+        content: function (el) { return card(byId[el.dataset.term], data, root); },
+        allowHTML: true, interactive: true, maxWidth: 460, theme: "quarto term",
+        placement: "bottom-start", appendTo: document.body, delay: [250, 0],
+        onShow: function (inst) {
+          if (window.MathJax && MathJax.typesetPromise) {
+            setTimeout(function () { MathJax.typesetPromise([inst.popper]); }, 0);
+          }
+        }
+      });
+    } else {
+      links.forEach(function (el) { el.title = byId[el.dataset.term].name.replace(/\$/g, ""); });
+    }
+  }
+
+  function start() {
+    var root = siteRoot();
+    if (!root) return;
+    fetch(new URL("graph/terms.json", root))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) { if (data) run(data, root); })
+      .catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

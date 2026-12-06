@@ -170,6 +170,14 @@ window.Quarto = {
 <span class="menu-text">Thermal &amp; Statistical Physics</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../../../graph/index.html"> 
+<span class="menu-text">Term Graph</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../terms/index.html"> 
+<span class="menu-text">Glossary</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../../../about.html"> 
 <span class="menu-text">About</span></a>
   </li>  
@@ -263,8 +271,8 @@ window.Quarto = {
 <section id="microscopic-and-macroscopic-states" class="level4">
 <h4 class="anchored" data-anchor-id="microscopic-and-macroscopic-states">Microscopic and macroscopic states</h4>
 <ul>
-<li>Consider a classical macroscopic system of <span class="math inline">\(N\)</span> particles contained in a volume <span class="math inline">\(V\)</span>. If we know <span class="math inline">\((\mathbf{q}, \mathbf{p}) = \left \{q_1 , \cdots , q_{3N} , p_1 , \cdots , p_{3N} \right \}\)</span>, we get to know the microscopic state of the system. From now on, we use <span class="c-red"><span class="math inline">\(\mu\)</span>-state</span> for the shorthand of microscopic state.</li>
-<li>There are many different <span class="math inline">\(\mu\)</span>-states. However, some <span class="math inline">\(\mu\)</span>-states can be described with the same macroscopic state, which we will denote as <span class="math inline">\(M\)</span>-state from now on. We can think of a subset of all possible <span class="math inline">\(\mu\)</span>-states, belonging to the same <span class="c-red"><span class="math inline">\(M\)</span>-state</span>.</li>
+<li>Consider a classical macroscopic system of <span class="math inline">\(N\)</span> particles contained in a volume <span class="math inline">\(V\)</span>. If we know <span class="math inline">\((\mathbf{q}, \mathbf{p}) = \left \{q_1 , \cdots , q_{3N} , p_1 , \cdots , p_{3N} \right \}\)</span>, we get to know the microscopic state of the system. From now on, we use <span id="term-mu-state" class="c-red term-def"><span class="math inline">\(\mu\)</span>-state</span> for the shorthand of microscopic state.</li>
+<li>There are many different <span class="math inline">\(\mu\)</span>-states. However, some <span class="math inline">\(\mu\)</span>-states can be described with the same macroscopic state, which we will denote as <span class="math inline">\(M\)</span>-state from now on. We can think of a subset of all possible <span class="math inline">\(\mu\)</span>-states, belonging to the same <span id="term-m-state" class="c-red term-def"><span class="math inline">\(M\)</span>-state</span>.</li>
 <li>Now consider a <span class="math inline">\(6N\)</span>-dimensional phase space <span class="math inline">\(\Gamma\)</span> as in <a href="../../../posts/thermal-statistical/sp-1-introduction/index.html#fig-6n-dimensional-phase-space">Figure 1 of chapter 1</a>. We can think of a hypersurface of the phase space <span class="math inline">\(\Gamma\)</span> consisting of different <span class="math inline">\(\mu\)</span>-states <span class="math inline">\(\mu_1 (t)\)</span>, <span class="math inline">\(\mu_2 (t)\)</span>, <span class="math inline">\(\cdots\)</span> that belongs to the same <span class="math inline">\(M\)</span>-state <span class="math inline">\(M = (E,V,N)\)</span>.</li>
 </ul>
 </section>
@@ -272,7 +280,7 @@ window.Quarto = {
 <h4 class="anchored" data-anchor-id="statistical-ensemble">Statistical ensemble</h4>
 <ul>
 <li>A <span class="c-red">statistical ensemble</span> or a <span class="c-red">Gibbs ensemble</span> is a collection of a large number of copies of a system, each of which represents a possible <span class="math inline">\(\mu\)</span>-state constructed to have the given <span class="math inline">\(M\)</span>-state.</li>
-<li>This statistical ensemble can be described by a continuous distribution in the phase space. We introduce the <span class="c-red">phase space probability density</span> <span class="math display">\[
+<li>This statistical ensemble can be described by a continuous distribution in the phase space. We introduce the <span id="term-phase-space-probability-density" class="c-red term-def">phase space probability density</span> <span class="math display">\[
 \rho (\mathbf{q} , \mathbf{p}, t) d \mathbf{q} d\mathbf{p},
 \]</span> which represents the number of representative points contained in a volume element <span class="math inline">\(d \mathbf{q} d \mathbf{p}\)</span> around <span class="math inline">\((\mathbf{q} , \mathbf{p})\)</span>. Mathematically speaking, <span class="math display">\[
 \rho(\mbf{q} , \mbf{p}) = \lim_{N \to \infty} \frac{dN(\mbf{q} , \mbf{p})}{N}.
@@ -285,7 +293,7 @@ window.Quarto = {
 <section id="ensemble-average" class="level4">
 <h4 class="anchored" data-anchor-id="ensemble-average">Ensemble average</h4>
 <ul>
-<li>The <span class="c-red">ensemble average</span> is the average of a physical observable <span class="math inline">\(\mathcal{O}\)</span> in a given <span class="math inline">\(M\)</span>-state over the Gibbs ensemble. <span id="eq-ensemble-average"><span class="math display">\[
+<li>The <span id="term-ensemble-average" class="c-red term-def">ensemble average</span> is the average of a physical observable <span class="math inline">\(\mathcal{O}\)</span> in a given <span class="math inline">\(M\)</span>-state over the Gibbs ensemble. <span id="eq-ensemble-average"><span class="math display">\[
 \left &lt; \mathcal{O}(\mbf{q} , \mbf{p} ) \right &gt; = \int d \mbf{q} d \mbf{p} \, \rho(\mbf{q} , \mbf{p} , t ) \mathcal{O} (\mbf{q} , \mbf{p}).
 \tag{1}\]</span></span> Note that the ensemble average <span class="math inline">\(\left &lt; \mathcal{O} \right &gt;\)</span> depends on time <span class="math inline">\(t\)</span>, since the probability density depends on time. That is, we need to evaluate <span class="math inline">\(\rho (\mbf{q} , \mbf{p} , t)\)</span> in order to get the information about the ensemble average.</li>
 <li>But, how can we evaluate the time evolution of the probability density <span class="math inline">\(\rho (\mbf{q} , \mbf{p} , t)\)</span>?</li>
@@ -648,7 +656,7 @@ Figure&nbsp;2: Schematic relaxation of a macroscopic or coarse-grained density t
 <h4 class="anchored" data-anchor-id="definition-of-the-microcanonical-ensemble-and-energy-shell">Definition of the microcanonical ensemble and energy shell</h4>
 <ul>
 <li>Consider an isolated system of <span class="math inline">\(N\)</span> particles with fixed <span class="math inline">\((E,V,N)\)</span>.</li>
-<li>The <span class="c-red">microcanonical ensemble</span> is the statistical ensemble consisting of all accessible <span class="math inline">\(\mu\)</span>-states compatible with the fixed macroscopic variables <span class="math inline">\((E,V,N)\)</span>. According to the postulate of equal a priori probability, all such accessible <span class="math inline">\(\mu\)</span>-states are assigned equal probability.</li>
+<li>The <span id="term-microcanonical-ensemble" class="c-red term-def">microcanonical ensemble</span> is the statistical ensemble consisting of all accessible <span class="math inline">\(\mu\)</span>-states compatible with the fixed macroscopic variables <span class="math inline">\((E,V,N)\)</span>. According to the postulate of equal a priori probability, all such accessible <span class="math inline">\(\mu\)</span>-states are assigned equal probability.</li>
 <li>In practice, we consider a sufficiently narrow energy shell <span class="math display">\[
 E \leq \Ham(\mbf{q},\mbf{p}) \leq E+\Delta,
 \]</span> where <span class="math inline">\(\Delta\)</span> represents the finite energy resolution. It is assumed to be macroscopically small but sufficiently large to contain many microscopic states.</li>
@@ -680,7 +688,7 @@ d\mbf{q} d\mbf{p}.
   &amp;= \left(  \frac{\partial\Sigma}{\partial E} \right)\Delta + \mathcal{O}(\Delta^2).
 \end{aligned}
 \]</span></li>
-<li>We define the <span class="c-red">density of states</span> by <span class="math display">\[
+<li>We define the <span id="term-density-of-states" class="c-red term-def">density of states</span> by <span class="math display">\[
 g(E) \equiv \frac{\partial\Sigma(E)}{\partial E} = \int d\mbf{q} d\mbf{p}\, \delta\left( E-\Ham(\mbf{q},\mbf{p}) \right).
 \]</span> The properties of the delta function used here are collected in <a href="../../../posts/thermal-statistical/app-f-the-dirac-delta-function/index.html">appendix F</a>. Hence, <span class="math display">\[
 \Gamma(E) = g(E)\Delta+\mathcal{O}(\Delta^2).
@@ -761,7 +769,7 @@ P_r=\frac{1}{\Omega(E)}.
 <section id="gibbs-entropy" class="level4">
 <h4 class="anchored" data-anchor-id="gibbs-entropy">Gibbs entropy</h4>
 <ul>
-<li>For a discrete probability distribution <span class="math inline">\(p(\mu)\)</span> satisfying <span class="math inline">\(p(\mu)\geq 0\)</span> and <span class="math inline">\(\sum_\mu p(\mu)=1\)</span>, we define the <span class="c-red">Gibbs entropy</span> by <span class="math display">\[
+<li>For a discrete probability distribution <span class="math inline">\(p(\mu)\)</span> satisfying <span class="math inline">\(p(\mu)\geq 0\)</span> and <span class="math inline">\(\sum_\mu p(\mu)=1\)</span>, we define the <span id="term-gibbs-entropy" class="c-red term-def">Gibbs entropy</span> by <span class="math display">\[
 S=-k_B\left&lt;\ln p(\mu)\right&gt;=-k_B\sum_\mu p(\mu)\ln p(\mu).
 \]</span></li>
 </ul>
@@ -847,7 +855,7 @@ S_{\mathrm{tot}}(E_1) = S_{\mathrm{tot}}(E_1^*) + \frac{1}{2} S_{\mathrm{tot}}''
 \]</span> With this definition, the equality of the entropy derivatives becomes <span class="math display">\[
 \frac{1}{T_1}=\frac{1}{T_2}.
 \]</span> and therefore the condition for thermal equilibrium is <span class="math inline">\(T_1=T_2\)</span>.</li>
-<li>The <span class="c-red">zeroth law of thermodynamics</span> (<a href="../../../posts/thermal-statistical/tp-2-thermodynamic-laws/index.html#sec-tp-0th-law">section 2.I</a> of Part I) states that if two systems are each in thermal equilibrium with a third system, then they are in thermal equilibrium with each other. This transitivity permits thermal equilibrium states to be labeled by a scalar quantity called temperature. The statistical condition derived above is precisely the equality of this temperature between the two subsystems.</li>
+<li>The <span id="term-zeroth-law-of-thermodynamics" class="c-red term-def">zeroth law of thermodynamics</span> (<a href="../../../posts/thermal-statistical/tp-2-thermodynamic-laws/index.html#sec-tp-0th-law">section 2.I</a> of Part I) states that if two systems are each in thermal equilibrium with a third system, then they are in thermal equilibrium with each other. This transitivity permits thermal equilibrium states to be labeled by a scalar quantity called temperature. The statistical condition derived above is precisely the equality of this temperature between the two subsystems.</li>
 </ul>
 </section>
 <section id="macroscopic-time-evolution-toward-equilibrium" class="level4">
@@ -950,7 +958,7 @@ S_1 (E_1 ^\ast) + S_2 (E_2 ^\ast) - S_1 (E_1) - S_2 (E_2) = \delta S_\text{tot} 
 \]</span></li>
 <li>In a different point of view, <span class="math display">\[
 I_d = \int d V_d (R) e^{-R^2}
-\]</span> where <span class="math inline">\(V_d (R) = C_d R^d\)</span> for the <span class="c-red">volume of <span class="math inline">\(d\)</span>-dimensional unit sphere</span> <span class="math inline">\(C_d\)</span>. Also, introduce <span class="math inline">\(A_d (R) = S_d R^{d-1}\)</span> where, <span class="math inline">\(S_d\)</span> is the <span class="c-red">generalized solid angle</span>. Then, <span class="math display">\[
+\]</span> where <span class="math inline">\(V_d (R) = C_d R^d\)</span> for the <span id="term-volume-of-d-dimensional-unit-sphere" class="c-red term-def">volume of <span class="math inline">\(d\)</span>-dimensional unit sphere</span> <span class="math inline">\(C_d\)</span>. Also, introduce <span class="math inline">\(A_d (R) = S_d R^{d-1}\)</span> where, <span class="math inline">\(S_d\)</span> is the <span id="term-generalized-solid-angle" class="c-red term-def">generalized solid angle</span>. Then, <span class="math display">\[
 \begin{aligned}
   dV_d (R) &amp;= d C_d R^{d-1} dR\\
   &amp;= A_d (R) dR = S_d R^{d-1} dR.
@@ -1027,7 +1035,7 @@ E = \frac{3}{2} Nk_B T.
   S &amp;= Nk_B \left [ \ln V + \frac{3}{2} \ln \left ( \frac{2\pi m k_B T}{h^2} \right ) + \frac{3}{2} \right ]\\
   &amp;= Nk_B \left [ \ln V + \underbrace{\frac{3}{2} \left \{ \ln \left ( \frac{1}{ \lambda_{\text{th}} ^2} \right ) + 1 \right \}}_{:= \sigma_\text{th} (T)} \right ]
 \end{aligned}
-\tag{12}\]</span></span> where <span class="math inline">\(\lambda_{\text{th}} (T)\)</span> is the <span class="c-red">de Broglie thermal wavelength</span> defined by <span id="eq-de-broglie-thermal-wavelength"><span class="math display">\[
+\tag{12}\]</span></span> where <span class="math inline">\(\lambda_{\text{th}} (T)\)</span> is the <span id="term-de-broglie-thermal-wavelength" class="c-red term-def">de Broglie thermal wavelength</span> defined by <span id="eq-de-broglie-thermal-wavelength"><span class="math display">\[
 \frac{1}{\lambda_{\text{th}}^2} = \frac{2\pi m k_B T}{h^2}.
 \tag{13}\]</span></span></li>
 </ul></li>
@@ -1110,7 +1118,7 @@ S_f = N_1 k_B \ln V + N_1 k_B \sigma + N_2 k_B \ln V + N_2 k_B \sigma
 <li>Now consider a mixing of two <em>identical</em> gas. Since two gases are identical and the density is same, removal and insertion of the partition should be a reversible process. So, we require <span class="math display">\[
 \Delta S = 0.
 \]</span></li>
-<li>But following the previous argument, <span class="math inline">\(\Delta S &gt; 0\)</span>. This is called <span class="c-red">the Gibbs paradox</span>. How can we resolve this paradox?</li>
+<li>But following the previous argument, <span class="math inline">\(\Delta S &gt; 0\)</span>. This is called <span id="term-gibbs-paradox" class="c-red term-def">the Gibbs paradox</span>. How can we resolve this paradox?</li>
 <li>Relabeling particles should give no effect on the system. So, we have to divide the multiplicity <span class="math inline">\(\Omega(E)\)</span> by <span class="math inline">\(N!\)</span>. Then, <span id="eq-entropy-for-identical-ideal-gas-after-gibbs-correc"><span class="math display">\[
 S = N k_B \left [ \ln \frac{V}{N} + \left \{ \frac{5}{2} + \frac{3}{2} \ln \left ( \frac{1}{ \lambda_{\text{th}}^2} \right ) \right \} \right ]
 \tag{15}\]</span></span> Then, <span class="math display">\[
@@ -1187,6 +1195,11 @@ E = Nk_B T.
 \frac{p}{T} = \left ( \frac{\partial S}{\partial V} \right ) = 0.
 \]</span></p></li>
 </ul>
+<div id="term-backlinks" class="term-backlinks">
+<p><strong>Defined here:</strong> <a href="../../../terms/mu-state.html" class="term-chip"><span class="math inline">\(\mu\)</span>-state</a>, <a href="../../../terms/m-state.html" class="term-chip"><span class="math inline">\(M\)</span>-state</a>, <a href="../../../terms/de-broglie-thermal-wavelength.html" class="term-chip">de Broglie thermal wavelength</a>, <a href="../../../terms/density-of-states.html" class="term-chip">density of states</a>, <a href="../../../terms/ensemble-average.html" class="term-chip">ensemble average</a>, <a href="../../../terms/generalized-solid-angle.html" class="term-chip">generalized solid angle</a>, <a href="../../../terms/gibbs-entropy.html" class="term-chip">Gibbs entropy</a>, <a href="../../../terms/gibbs-paradox.html" class="term-chip">Gibbs paradox</a>, <a href="../../../terms/microcanonical-ensemble.html" class="term-chip">microcanonical ensemble</a>, <a href="../../../terms/phase-space-probability-density.html" class="term-chip">phase space probability density</a>, <a href="../../../terms/quasi-ergodic-hypothesis.html" class="term-chip">quasi-ergodic hypothesis</a>, <a href="../../../terms/statistical-postulate.html" class="term-chip">statistical postulate</a>, <a href="../../../terms/volume-of-d-dimensional-unit-sphere.html" class="term-chip">volume of <span class="math inline">\(d\)</span>-dimensional unit sphere</a>, <a href="../../../terms/zeroth-law-of-thermodynamics.html" class="term-chip">zeroth law of thermodynamics</a></p>
+<p><strong>Also used:</strong> <a href="../../../terms/adiabatic-exponent.html" class="term-chip">adiabatic exponent</a>, <a href="../../../terms/canonical-ensemble.html" class="term-chip">canonical ensemble</a>, <a href="../../../terms/density-operator.html" class="term-chip">density operator</a>, <a href="../../../terms/discrete-probability-distribution.html" class="term-chip">discrete probability distribution</a>, <a href="../../../terms/entropy.html" class="term-chip">entropy</a>, <a href="../../../terms/ergodic-hypothesis.html" class="term-chip">ergodic hypothesis</a>, <a href="../../../terms/first-law-of-thermodynamics.html" class="term-chip">first law of thermodynamics</a>, <a href="../../../terms/fundamental-definition-of-temperature.html" class="term-chip">fundamental definition of temperature</a>, <a href="../../../terms/heat-capacity.html" class="term-chip">heat capacity</a>, <a href="../../../terms/constant-pressure-heat-capacity.html" class="term-chip">heat capacity at constant pressure</a>, <a href="../../../terms/constant-volume-heat-capacity.html" class="term-chip">heat capacity at constant volume</a>, <a href="../../../terms/ideal-gas.html" class="term-chip">ideal gas</a>, <a href="../../../terms/kinetic-theory.html" class="term-chip">kinetic theory</a>, <a href="../../../terms/liouville-operator.html" class="term-chip">Liouville operator</a>, <a href="../../../terms/liouvilles-theorem.html" class="term-chip">Liouville’s theorem</a>, <a href="../../../terms/mean-value.html" class="term-chip">mean value</a>, <a href="../../../terms/multiplicity.html" class="term-chip">multiplicity</a>, <a href="../../../terms/poincare-recurrence-theorem.html" class="term-chip">Poincaré recurrence theorem</a>, <a href="../../../terms/poisson-bracket.html" class="term-chip">Poisson bracket</a>, <a href="../../../terms/reversible-process.html" class="term-chip">reversible process</a>, <a href="../../../terms/statistical-ensemble.html" class="term-chip">statistical ensemble</a>, <a href="../../../terms/temperature.html" class="term-chip">temperature</a>, <a href="../../../terms/thermal-contact.html" class="term-chip">thermal contact</a>, <a href="../../../terms/thermal-equilibrium.html" class="term-chip">thermal equilibrium</a></p>
+<p><a href="../../../graph/index.html">Open the term graph</a></p>
+</div>
 <div class="series-nav">
 <p><a href="../../../posts/thermal-statistical/sp-1-introduction/index.html">← Part II, Chapter 1. Introduction</a></p>
 <p><a href="../../../posts/thermal-statistical/index.html">Contents</a></p>
@@ -1205,6 +1218,124 @@ E = Nk_B T.
 <li id="fn2"><p>Gaussian integrals are treated in <a href="../../../posts/thermal-statistical/app-a-gaussian-integrals/index.html">appendix A</a>, and the behaviour of <span class="math inline">\(C_d\)</span> for large <span class="math inline">\(d\)</span> in <a href="../../../posts/thermal-statistical/app-c-geometry-of-high-dimensional-phase-space/index.html">appendix C</a>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section></div></main> <!-- /main -->
+<!--
+  Term graph: hover links in posts.
+  Loads graph/terms.json (tools/build_term_graph.py) and turns the first
+  occurrence of each term in a post's prose into a link to its term page,
+  with a hover card showing the defining sentence. Math, headings, code,
+  existing links and the defining span itself are never touched.
+-->
+<script>
+(function () {
+  "use strict";
+
+  function siteRoot() {
+    var s = document.querySelector('script[src*="site_libs/"]');
+    if (!s) return null;
+    var src = s.getAttribute("src");
+    return new URL(src.slice(0, src.indexOf("site_libs/")), document.baseURI);
+  }
+
+  var SKIP = "h1,h2,h3,h4,h5,h6,a,code,pre,script,style,.math,mjx-container,summary," +
+             ".term-backlinks,.series-nav,.quarto-title,#title-block-header,.term-def,.callout-title," +
+             "nav,.sidebar,.toc-actions,figcaption,.figure-caption,.keywords";
+
+  function textNodes(root) {
+    var out = [];
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !/\S/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if (!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (walker.nextNode()) out.push(walker.currentNode);
+    return out;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function card(t, data, root) {
+    var page = data.pages.find(function (p) { return p.path === t.defined_in.page; });
+    var subj = data.subjects.find(function (s) { return s.id === t.subject; });
+    var defUrl = new URL(page.url + (t.defined_in.anchor ? "#" + t.defined_in.anchor : ""), root);
+    var h = '<div class="term-card">' +
+      '<div class="term-card-head"><span class="term-card-dot" style="background:' + subj.color + '"></span>' +
+      '<strong>' + escapeHtml(t.name.replace(/\$/g, "")) + '</strong> <span class="term-card-subject">' + escapeHtml(subj.name) + '</span></div>';
+    if (t.definition_html) h += '<div class="term-card-def">' + t.definition_html + '</div>';
+    h += '<div class="term-card-foot">Defined in <a href="' + defUrl + '">' + escapeHtml(page.title) + '</a>' +
+      ' · used in ' + t.uses.length + ' page' + (t.uses.length === 1 ? '' : 's') +
+      (t.bridge ? ' · <span class="term-card-bridge">bridge term</span>' : '') +
+      ' · <a href="' + new URL(t.url, root) + '">term page</a></div></div>';
+    return h;
+  }
+
+  function run(data, root) {
+    var here = new URL(location.href);
+    var rel = decodeURI(here.pathname).slice(decodeURI(root.pathname).length);
+    if (rel === "" || rel.endsWith("/")) rel += "index.html";
+    var page = data.pages.find(function (p) { return p.url === rel; });
+    if (!page || !page.terms.length) return;
+    var main = document.querySelector("main#quarto-document-content") || document.querySelector("main");
+    if (!main) return;
+    var byId = {};
+    data.terms.forEach(function (t) { byId[t.id] = t; });
+
+    page.terms.forEach(function (id) {
+      var t = byId[id];
+      if (!t || !t.patterns.length) return;
+      var rx = new RegExp("(?<![\\w-])(?:" + t.patterns.join("|") + ")(?![\\w-])", t.case_sensitive ? "" : "i");
+      var nodes = textNodes(main);
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        var m = rx.exec(n.nodeValue);
+        if (!m) continue;
+        var after = n.splitText(m.index);
+        after.splitText(m[0].length);
+        var a = document.createElement("a");
+        a.className = "term-link";
+        a.href = new URL(t.url, root);
+        a.dataset.term = t.id;
+        a.textContent = after.nodeValue;
+        after.parentNode.replaceChild(a, after);
+        break;
+      }
+    });
+
+    var links = main.querySelectorAll("a.term-link");
+    if (window.tippy) {
+      window.tippy(links, {
+        content: function (el) { return card(byId[el.dataset.term], data, root); },
+        allowHTML: true, interactive: true, maxWidth: 460, theme: "quarto term",
+        placement: "bottom-start", appendTo: document.body, delay: [250, 0],
+        onShow: function (inst) {
+          if (window.MathJax && MathJax.typesetPromise) {
+            setTimeout(function () { MathJax.typesetPromise([inst.popper]); }, 0);
+          }
+        }
+      });
+    } else {
+      links.forEach(function (el) { el.title = byId[el.dataset.term].name.replace(/\$/g, ""); });
+    }
+  }
+
+  function start() {
+    var root = siteRoot();
+    if (!root) return;
+    fetch(new URL("graph/terms.json", root))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) { if (data) run(data, root); })
+      .catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

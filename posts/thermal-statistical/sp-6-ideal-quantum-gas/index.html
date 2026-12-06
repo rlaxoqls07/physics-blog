@@ -170,6 +170,14 @@ window.Quarto = {
 <span class="menu-text">Thermal &amp; Statistical Physics</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../../../graph/index.html"> 
+<span class="menu-text">Term Graph</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../terms/index.html"> 
+<span class="menu-text">Glossary</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../../../about.html"> 
 <span class="menu-text">About</span></a>
   </li>  
@@ -260,7 +268,7 @@ window.Quarto = {
 <ul>
 <li>The density is given by the following. <span class="math display">\[
 n = \frac{N}{V} = \frac{1}{V} \sum_\mbf{k} \left &lt; n_\mbf{k} \right &gt; = \frac{g}{V} \cdot V \int \frac{d^3 \mbf{k}}{(2\pi)^3} \frac{1}{z^{-1} e^{\beta \varepsilon_\mbf{k}} - \eta}
-\]</span> Here, <span class="math inline">\(g\)</span> is the <span class="c-red">spin degeneracy factor</span> <span class="math inline">\(g = 2s+1\)</span>.</li>
+\]</span> Here, <span class="math inline">\(g\)</span> is the <span id="term-spin-degeneracy-factor" class="c-red term-def">spin degeneracy factor</span> <span class="math inline">\(g = 2s+1\)</span>.</li>
 <li>For convenience, let <span class="math display">\[
 \beta \varepsilon_{\mbf{k}} = \beta \frac{\hbar^2 \mbf{k}^2}{2m} = x \quad \Rightarrow \quad k = \sqrt{\frac{2mk_B T (2\pi)^2}{h^2}x} = \frac{2\sqrt{\pi}}{\lambda} x^{1/2}.
 \]</span> Then, the density becomes <span class="math display">\[
@@ -272,7 +280,7 @@ n = \frac{N}{V} = \frac{1}{V} \sum_\mbf{k} \left &lt; n_\mbf{k} \right &gt; = \f
 \]</span></li>
 <li>Introduce <span class="math display">\[
 f_m ^\eta (z) = \frac{1}{(m-1)!} \int _0 ^\infty dx\, \frac{x^{m-1}}{z^{-1} e^x - \eta}.
-\]</span> Here, <span class="math inline">\(f^-\)</span> is called the <span class="c-red">Fermi-Dirac function</span>, and <span class="math inline">\(f^+\)</span> is called the <span class="c-red">Bose-Einstein function</span>. Then, <span class="math display">\[
+\]</span> Here, <span class="math inline">\(f^-\)</span> is called the <span id="term-fermi-dirac-function" class="c-red term-def">Fermi-Dirac function</span>, and <span class="math inline">\(f^+\)</span> is called the <span id="term-bose-einstein-function" class="c-red term-def">Bose-Einstein function</span>. Then, <span class="math display">\[
 n = \frac{g}{\lambda^3} f_{3/2}^\eta (z).
 \]</span></li>
 </ul>
@@ -402,9 +410,9 @@ Figure&nbsp;2: Fermi–Dirac distribution <span class="math inline">\(\left &lt;
 </figcaption>
 </figure>
 </div></li>
-<li><p>We define the <span class="c-red">Fermi energy</span> as <span class="math display">\[
+<li><p>We define the <span id="term-fermi-energy" class="c-red term-def">Fermi energy</span> as <span class="math display">\[
 \varepsilon_F = \lim_{T\to 0} \mu = \frac{\hbar^2 k_F ^2}{2m},
-\]</span> where <span class="math inline">\(k_F\)</span> is the <span class="c-red">Fermi wavenumber</span>.</p></li>
+\]</span> where <span class="math inline">\(k_F\)</span> is the <span id="term-fermi-wavenumber" class="c-red term-def">Fermi wavenumber</span>.</p></li>
 <li><p>Then, the total number of particles can be counted by filling up every energy state up to the Fermi energy. <span class="math display">\[
 N =  g \sum_{|\mbf{k}| &lt; |\mbf{k}_F|} 1 = g V \int_{|\mbf{k}| &lt; |\mbf{k}_F|} \frac{d^3 \mbf{k}}{(2\pi)^3} = gV \frac{1}{8\pi^3} \frac{4}{3} \pi k_F^3 = \frac{gV k_F ^3}{6\pi^2}
 \]</span> So, the Fermi wavenumber is <span class="math display">\[
@@ -521,7 +529,7 @@ Figure&nbsp;4: Chemical potential of the ideal Fermi gas. At low temperature, <s
   &amp;\simeq \frac{3}{5} N k_B T \, \frac{\varepsilon_F}{k_B T} \left [ 1 + \frac{5 \pi^2}{12} \left ( \frac{k_B T}{\varepsilon_F} \right )^2 \right ]\\
   &amp;= \frac{3}{5} N k_B T_F \left [ 1 + \frac{5 \pi^2}{12} \left ( \frac{T}{T_F} \right )^2 + \cdots \right ].
 \end{aligned}
-\]</span> Here, <span class="math inline">\(T_F\)</span> is the <span class="c-red">Fermi temperature</span> defined by <span class="math inline">\(\varepsilon_F = k_B T_F\)</span>.</p></li>
+\]</span> Here, <span class="math inline">\(T_F\)</span> is the <span id="term-fermi-temperature" class="c-red term-def">Fermi temperature</span> defined by <span class="math inline">\(\varepsilon_F = k_B T_F\)</span>.</p></li>
 <li><p>Taking derivative, <span class="math display">\[
 C_v = \left ( \frac{\partial E}{\partial T} \right )_V = \frac{3}{5} N k_B T_F \cdot \frac{5 \pi^2}{12} \cdot \frac{2T}{T_F^2} = \frac{\pi^2}{2} N k_B \frac{T}{T_F} \propto T.
 \]</span></p>
@@ -607,7 +615,7 @@ Figure&nbsp;6: The functions <span class="math inline">\(g_m (z)\)</span> for <s
 <li>Now we take the thermodynamic limit <span class="math inline">\(N, V \to \infty\)</span> with <span class="math inline">\(n = N/V\)</span> fixed. If <span class="math inline">\(n \lambda^3 / g &lt; \zeta_{3/2}\)</span>, the equation is solved by some fixed <span class="math inline">\(z &lt; 1\)</span>, and then <span class="math inline">\(n_0 = \frac{g}{V} \frac{z}{1-z} \to 0\)</span>.</li>
 <li>If <span class="math inline">\(n \lambda^3 / g &gt; \zeta_{3/2}\)</span>, then <span class="math inline">\(g_{3/2}(z) \le \zeta_{3/2}\)</span> cannot supply the whole density, so <span class="math inline">\(n_0\)</span> must remain finite. This requires <span class="math inline">\(\frac{z}{1-z} \sim \mathcal{O}(V)\)</span>, that is, <span class="math inline">\(z = 1 - \mathcal{O}(1/V) \to 1\)</span>, and <span class="math inline">\(g_{3/2}(z) \to \zeta_{3/2}\)</span>. Then, <span class="math display">\[
 \frac{n\lambda^3}{g} = \zeta_{3/2} + \frac{\lambda^3}{g} n_0 \quad \leadsto \quad n_0 = n - \frac{g}{\lambda^3} \zeta_{3/2} &gt; 0.
-\]</span> A single state <span class="math inline">\(\mbf{k} = 0\)</span> thus holds a finite density even in the continuum limit. This macroscopic occupation of the ground state is called the <span class="c-red">Bose–Einstein condensation</span>.</li>
+\]</span> A single state <span class="math inline">\(\mbf{k} = 0\)</span> thus holds a finite density even in the continuum limit. This macroscopic occupation of the ground state is called the <span id="term-bose-einstein-condensation" class="c-red term-def">Bose–Einstein condensation</span>.</li>
 </ul>
 </section>
 <section id="boseeinstein-condensation" class="level4">
@@ -623,7 +631,7 @@ n_0 = \frac{N_{\mbf{k} = 0}}{V} = \begin{cases}
 \frac{n h^3}{g (2\pi m k_B T)^{3/2}} &gt; \zeta_{3/2},
 \]</span> or <span class="math display">\[
 T &lt; T_c = \frac{h^2}{2\pi m k_B} \left ( \frac{n}{g \zeta_{3/2}} \right )^{2/3},
-\]</span> where <span class="math inline">\(T_c\)</span> is the <span class="c-red">critical temperature</span>.</p></li>
+\]</span> where <span class="math inline">\(T_c\)</span> is the <span id="term-critical-temperature" class="c-red term-def">critical temperature</span>.</p></li>
 <li><p>At <span class="math inline">\(T = T_c\)</span>, we have <span class="math inline">\(n \lambda_c^3 / g = \zeta_{3/2}\)</span> with <span class="math inline">\(\lambda_c = \lambda (T_c)\)</span>. Since <span class="math inline">\(\lambda^3 \propto T^{-3/2}\)</span>, the fraction of particles in the ground state is <span class="math display">\[
 \frac{N_{\mbf{k} = 0}}{N} = \frac{n_0}{n} = 1 - \frac{g \zeta_{3/2}}{n \lambda^3} = 1 - \left ( \frac{\lambda_c}{\lambda} \right )^3 = 1 - \left ( \frac{T}{T_c} \right )^{3/2}
 \]</span> for <span class="math inline">\(T &lt; T_c\)</span>. That is, <span class="math display">\[
@@ -707,7 +715,7 @@ L = T v_c \frac{d p_c}{dT} = \frac{5}{2} \frac{\zeta_{5/2}}{\zeta_{3/2}} k_B T,
 <section id="introduction-1" class="level4">
 <h4 class="anchored" data-anchor-id="introduction-1">Introduction</h4>
 <ul>
-<li><p>We know a simple relation between brightness and color of stars, which is known as <span class="c-red">main sequence</span>. But there are two exceptions <span class="c-red">red giants</span> and <span class="c-red">white dwarfs</span>.</p>
+<li><p>We know a simple relation between brightness and color of stars, which is known as <span id="term-main-sequence" class="c-red term-def">main sequence</span>. But there are two exceptions <span id="term-red-giant" class="c-red term-def">red giants</span> and <span id="term-white-dwarf" class="c-red term-def">white dwarfs</span>.</p>
 <div id="fig-hr-diagram" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-hr-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -729,7 +737,7 @@ M \sim 10^{33} \, \mathrm{g} \sim M_\odot,\quad \rho \sim 10^7 \, \mathrm{g/cm^3
 M = N(m_e + 2m_p) \approx 2N m_p.
 \]</span> The number density is <span class="math display">\[
 n = \frac{N}{V} = \frac{M/2m_p}{M/\rho} = \frac{\rho}{2m_p} \sim 3 \times 10^{30} \, \mathrm{electrons / cm^3}.
-\]</span> We define the <span class="c-red">Fermi momentum</span> as <span class="math display">\[
+\]</span> We define the <span id="term-fermi-momentum" class="c-red term-def">Fermi momentum</span> as <span class="math display">\[
 p_F = \left ( \frac{3n}{4\pi g} \right )^{1/3} h.
 \]</span> Then, <span class="math inline">\(\varepsilon_F \sim \text{MeV} \sim \mathcal{O}(mc^2)\)</span>, so this is a relativistic problem.</p></li>
 <li><p>The Fermi temperature is <span class="math display">\[
@@ -793,7 +801,7 @@ x_F = \frac{p_F}{mc} \propto \frac{M^{1/3}}{R}.
 \left ( \frac{M^{1/3}}{R} \right )^5 \sim \frac{M^2}{R^4} \quad \implies \quad R \sim M^{-1/3}.
 \]</span> For <span class="math inline">\(x_F \gg 1\)</span>, <span class="math inline">\(\propto x_F^4 - x_F^2 + \cdots\)</span>, so with some positive constants <span class="math inline">\(a, b, c\)</span>, <span class="math display">\[
 a \left ( \frac{M^{1/3}}{R} \right )^4 - b \left ( \frac{M^{1/3}}{R} \right )^2 = c \, \frac{M^2}{R^4} \quad \implies \quad R \propto M^{1/3} \sqrt{1 - \left ( \frac{M}{M_0} \right )^{2/3}},
-\]</span> where <span class="math inline">\(M_0 = (a/c)^{3/2}\)</span> is the <span class="c-red">Chandrasekhar limit</span>.</p>
+\]</span> where <span class="math inline">\(M_0 = (a/c)^{3/2}\)</span> is the <span id="term-chandrasekhar-limit" class="c-red term-def">Chandrasekhar limit</span>.</p>
 <div id="fig-chandrasekhar" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-chandrasekhar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -810,10 +818,10 @@ Figure&nbsp;10: Mass–radius relation of a white dwarf. For small mass, the ele
 <h4 class="anchored" data-anchor-id="chandrasekhar-limit-and-beyond">Chandrasekhar limit and beyond</h4>
 <ul>
 <li>The mass <span class="math inline">\(M_0 \approx 1.4 \, M_\odot\)</span> is the <span class="c-red">Chandrasekhar limit</span>, the maximum mass that the electron degeneracy pressure can support. In the ultrarelativistic limit <span class="math inline">\(x_F \gg 1\)</span>, the Fermi pressure scales as <span class="math inline">\((M^{1/3}/R)^4 \propto R^{-4}\)</span>, which is the same <span class="math inline">\(R\)</span>-dependence as the gravitational pressure <span class="math inline">\(M^2/R^4\)</span>. So shrinking the star no longer increases the Fermi pressure faster than gravity, and for <span class="math inline">\(M &gt; M_0\)</span> there is no equilibrium radius. The star collapses.</li>
-<li>When the core of a massive star exceeds <span class="math inline">\(M_0\)</span>, it collapses until it reaches nuclear density, where the matter becomes extremely stiff and the collapse suddenly stops. The infalling outer part bounces off this stiff core, which generates an outward <span class="c-red">shock wave</span>. The shock blows off the outer layers of the star, which is observed as a <span class="c-red">supernova</span>.</li>
+<li>When the core of a massive star exceeds <span class="math inline">\(M_0\)</span>, it collapses until it reaches nuclear density, where the matter becomes extremely stiff and the collapse suddenly stops. The infalling outer part bounces off this stiff core, which generates an outward <span id="term-shock-wave" class="c-red term-def">shock wave</span>. The shock blows off the outer layers of the star, which is observed as a <span id="term-supernova" class="c-red term-def">supernova</span>.</li>
 <li>In the inner part, electrons are captured by protons through the inverse beta decay <span class="math display">\[
 p + e^- \longrightarrow n + \nu_e,
-\]</span> so the core turns into neutrons. Since neutrons are also fermions, the core can be supported by the neutron degeneracy pressure, which gives a <span class="c-red">neutron star</span>. However, the neutron degeneracy pressure also has a maximum mass, about <span class="math inline">\(2\)</span>–<span class="math inline">\(3 \, M_\odot\)</span>. If the core is heavier than this, nothing can stop the collapse, and the core becomes a <span class="c-red">black hole</span>.</li>
+\]</span> so the core turns into neutrons. Since neutrons are also fermions, the core can be supported by the neutron degeneracy pressure, which gives a <span id="term-neutron-star" class="c-red term-def">neutron star</span>. However, the neutron degeneracy pressure also has a maximum mass, about <span class="math inline">\(2\)</span>–<span class="math inline">\(3 \, M_\odot\)</span>. If the core is heavier than this, nothing can stop the collapse, and the core becomes a <span id="term-black-hole" class="c-red term-def">black hole</span>.</li>
 </ul>
 <div class="keywords">
 <p><em>Keywords:</em> Blackbody radiation</p>
@@ -900,8 +908,8 @@ Z = \prod_{\mbf{k} , \, \alpha} Z_1,
 <li>The term we drop is <span class="math display">\[
 E_0 = \frac{V\hbar c}{2\pi^2}\int_0^{k_{\max}} dk\, k^3 = \frac{V\hbar c\, k_{\max}^4}{8\pi^2},
 \]</span> which diverges as the cutoff <span class="math inline">\(k_{\max} \to \infty\)</span>. It is the zero-point energy of every mode of the field. It does not depend on <span class="math inline">\(T\)</span>, so it contributes nothing to <span class="math inline">\(C_V = \partial E / \partial T\)</span>, to the entropy, or to the spectrum of the emitted radiation. Every thermodynamic quantity we derive from it involves a derivative with respect to <span class="math inline">\(T\)</span>, or a difference of energies.</li>
-<li>Outside gravity, only energy differences are measurable, so we can redefine the zero of energy and drop <span class="math inline">\(E_0\)</span>. In field theory this redefinition is called <span class="c-red">normal ordering</span>.</li>
-<li>The term is proportional to <span class="math inline">\(V\)</span>, though, so it is not entirely harmless. It acts like a constant energy density, and that gives a pressure. For a cavity, this cancels because the vacuum fills the space both inside and outside the walls, and only the thermal part produces a net pressure. When boundaries change the allowed modes in a region, the difference in zero-point energy is measurable. That is the <span class="c-red">Casimir effect</span>, so the <span class="math inline">\(\frac{1}{2}\)</span> is physically real even though it drops out here.</li>
+<li>Outside gravity, only energy differences are measurable, so we can redefine the zero of energy and drop <span class="math inline">\(E_0\)</span>. In field theory this redefinition is called <span id="term-normal-ordering" class="c-red term-def">normal ordering</span>.</li>
+<li>The term is proportional to <span class="math inline">\(V\)</span>, though, so it is not entirely harmless. It acts like a constant energy density, and that gives a pressure. For a cavity, this cancels because the vacuum fills the space both inside and outside the walls, and only the thermal part produces a net pressure. When boundaries change the allowed modes in a region, the difference in zero-point energy is measurable. That is the <span id="term-casimir-effect" class="c-red term-def">Casimir effect</span>, so the <span class="math inline">\(\frac{1}{2}\)</span> is physically real even though it drops out here.</li>
 <li>Gravity is exception to “only energy differences matter”. In general relativity, the source of curvature is the full stress-energy tensor, including any constant vacuum energy, so we can no longer shift the zero freely. A Lorentz-invariant vacuum energy density <span class="math inline">\(\rho_\text{vac}\)</span> must have the stress tensor <span class="math display">\[
 T_{\mu\nu}^\text{vac} = - \rho_\text{vac} g_{\mu\nu} , \qquad p_\text{vac} = - \rho_\text{vac},
 \]</span> which has exactly the same form as the cosmological constant term in Einstein’s equation <span class="math display">\[
@@ -914,7 +922,7 @@ G_{\mu\nu} + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4} T_{\mu\nu} \quad \Rightarro
 <section id="spectral-radiation-density" class="level4">
 <h4 class="anchored" data-anchor-id="spectral-radiation-density">Spectral radiation density</h4>
 <ul>
-<li><p><span class="c-red">Spectral radiation density</span> is the energy flux emitting from cavity per unit time, per unit area, per unit frequency interval. <span class="math display">\[
+<li><p><span id="term-spectral-radiation-density" class="c-red term-def">Spectral radiation density</span> is the energy flux emitting from cavity per unit time, per unit area, per unit frequency interval. <span class="math display">\[
 u(\omega) d \omega = \left &lt; v_\perp \right &gt; \varepsilon_\mbf{k} \left &lt; n_\mbf{k} \right &gt; g(\omega) d \omega
 \]</span> Here, <span class="math display">\[
 \begin{aligned}
@@ -953,7 +961,7 @@ Figure&nbsp;12: Planck distribution <span class="math inline">\(u(x) \propto x^3
 \]</span></li>
 <li>Here, <span class="math display">\[
 \sigma = \frac{\pi^2 k_B ^4}{60 c^2 \hbar^3},
-\]</span> and <span class="math inline">\(\Phi = \sigma T^4\)</span> is the <span class="c-red">Stefan–Boltzmann relation</span>.</li>
+\]</span> and <span class="math inline">\(\Phi = \sigma T^4\)</span> is the <span id="term-stefan-boltzmann-relation" class="c-red term-def">Stefan–Boltzmann relation</span>.</li>
 </ul>
 </section>
 <section id="boseeinstein-picture" class="level4">
@@ -975,6 +983,11 @@ E = - \frac{\partial}{\partial \beta } \ln Q,
 p = \frac{1}{3} \frac{E}{V}
 \]</span> as in <a href="#eq-p-e-3v" class="quarto-xref">Eq.&nbsp;1</a>.</li>
 </ul>
+<div id="term-backlinks" class="term-backlinks">
+<p><strong>Defined here:</strong> <a href="../../../terms/black-hole.html" class="term-chip">black hole</a>, <a href="../../../terms/blackbody-radiation.html" class="term-chip">blackbody radiation</a>, <a href="../../../terms/bose-einstein-condensation.html" class="term-chip">Bose–Einstein condensation</a>, <a href="../../../terms/bose-einstein-function.html" class="term-chip">Bose-Einstein function</a>, <a href="../../../terms/casimir-effect.html" class="term-chip">Casimir effect</a>, <a href="../../../terms/chandrasekhar-limit.html" class="term-chip">Chandrasekhar limit</a>, <a href="../../../terms/critical-temperature.html" class="term-chip">critical temperature</a>, <a href="../../../terms/degenerate-bose-gas.html" class="term-chip">degenerate Bose gas</a>, <a href="../../../terms/degenerate-fermi-gas.html" class="term-chip">degenerate Fermi gas</a>, <a href="../../../terms/fermi-energy.html" class="term-chip">Fermi energy</a>, <a href="../../../terms/fermi-momentum.html" class="term-chip">Fermi momentum</a>, <a href="../../../terms/fermi-temperature.html" class="term-chip">Fermi temperature</a>, <a href="../../../terms/fermi-wavenumber.html" class="term-chip">Fermi wavenumber</a>, <a href="../../../terms/fermi-dirac-function.html" class="term-chip">Fermi-Dirac function</a>, <a href="../../../terms/ideal-fermi-gas.html" class="term-chip">ideal Fermi gas</a>, <a href="../../../terms/main-sequence.html" class="term-chip">main sequence</a>, <a href="../../../terms/neutron-star.html" class="term-chip">neutron star</a>, <a href="../../../terms/normal-ordering.html" class="term-chip">normal ordering</a>, <a href="../../../terms/red-giant.html" class="term-chip">red giant</a>, <a href="../../../terms/shock-wave.html" class="term-chip">shock wave</a>, <a href="../../../terms/sommerfeld-expansion.html" class="term-chip">Sommerfeld expansion</a>, <a href="../../../terms/spectral-radiation-density.html" class="term-chip">spectral radiation density</a>, <a href="../../../terms/spin-degeneracy-factor.html" class="term-chip">spin degeneracy factor</a>, <a href="../../../terms/stefan-boltzmann-relation.html" class="term-chip">Stefan–Boltzmann relation</a>, <a href="../../../terms/supernova.html" class="term-chip">supernova</a>, <a href="../../../terms/white-dwarf.html" class="term-chip">white dwarf</a></p>
+<p><strong>Also used:</strong> <a href="../../../terms/boson.html" class="term-chip">boson</a>, <a href="../../../terms/clausius-clapeyron-equation.html" class="term-chip">Clausius-Clapeyron equation</a>, <a href="../../../terms/density-of-states.html" class="term-chip">density of states</a>, <a href="../../../terms/entropy.html" class="term-chip">entropy</a>, <a href="../../../terms/fermi-dirac-distribution.html" class="term-chip">Fermi–Dirac distribution</a>, <a href="../../../terms/fermion.html" class="term-chip">fermion</a>, <a href="../../../terms/fugacity.html" class="term-chip">fugacity</a>, <a href="../../../terms/grand-partition-function.html" class="term-chip">grand partition function</a>, <a href="../../../terms/heat-capacity.html" class="term-chip">heat capacity</a>, <a href="../../../terms/helmholtz-free-energy.html" class="term-chip">Helmholtz free energy</a>, <a href="../../../terms/ideal-gas.html" class="term-chip">ideal gas</a>, <a href="../../../terms/isothermal-compressibility.html" class="term-chip">isothermal compressibility</a>, <a href="../../../terms/latent-heat.html" class="term-chip">latent heat</a>, <a href="../../../terms/partition-function.html" class="term-chip">partition function</a>, <a href="../../../terms/temperature.html" class="term-chip">temperature</a></p>
+<p><a href="../../../graph/index.html">Open the term graph</a></p>
+</div>
 <div class="series-nav">
 <p><a href="../../../posts/thermal-statistical/sp-5-quantum-statistical-mechanics/index.html">← Part II, Chapter 5. Quantum Statistical Mechanics</a></p>
 <p><a href="../../../posts/thermal-statistical/index.html">Contents</a></p>
@@ -986,6 +999,124 @@ p = \frac{1}{3} \frac{E}{V}
 </section>
 
 </main> <!-- /main -->
+<!--
+  Term graph: hover links in posts.
+  Loads graph/terms.json (tools/build_term_graph.py) and turns the first
+  occurrence of each term in a post's prose into a link to its term page,
+  with a hover card showing the defining sentence. Math, headings, code,
+  existing links and the defining span itself are never touched.
+-->
+<script>
+(function () {
+  "use strict";
+
+  function siteRoot() {
+    var s = document.querySelector('script[src*="site_libs/"]');
+    if (!s) return null;
+    var src = s.getAttribute("src");
+    return new URL(src.slice(0, src.indexOf("site_libs/")), document.baseURI);
+  }
+
+  var SKIP = "h1,h2,h3,h4,h5,h6,a,code,pre,script,style,.math,mjx-container,summary," +
+             ".term-backlinks,.series-nav,.quarto-title,#title-block-header,.term-def,.callout-title," +
+             "nav,.sidebar,.toc-actions,figcaption,.figure-caption,.keywords";
+
+  function textNodes(root) {
+    var out = [];
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !/\S/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if (!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (walker.nextNode()) out.push(walker.currentNode);
+    return out;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function card(t, data, root) {
+    var page = data.pages.find(function (p) { return p.path === t.defined_in.page; });
+    var subj = data.subjects.find(function (s) { return s.id === t.subject; });
+    var defUrl = new URL(page.url + (t.defined_in.anchor ? "#" + t.defined_in.anchor : ""), root);
+    var h = '<div class="term-card">' +
+      '<div class="term-card-head"><span class="term-card-dot" style="background:' + subj.color + '"></span>' +
+      '<strong>' + escapeHtml(t.name.replace(/\$/g, "")) + '</strong> <span class="term-card-subject">' + escapeHtml(subj.name) + '</span></div>';
+    if (t.definition_html) h += '<div class="term-card-def">' + t.definition_html + '</div>';
+    h += '<div class="term-card-foot">Defined in <a href="' + defUrl + '">' + escapeHtml(page.title) + '</a>' +
+      ' · used in ' + t.uses.length + ' page' + (t.uses.length === 1 ? '' : 's') +
+      (t.bridge ? ' · <span class="term-card-bridge">bridge term</span>' : '') +
+      ' · <a href="' + new URL(t.url, root) + '">term page</a></div></div>';
+    return h;
+  }
+
+  function run(data, root) {
+    var here = new URL(location.href);
+    var rel = decodeURI(here.pathname).slice(decodeURI(root.pathname).length);
+    if (rel === "" || rel.endsWith("/")) rel += "index.html";
+    var page = data.pages.find(function (p) { return p.url === rel; });
+    if (!page || !page.terms.length) return;
+    var main = document.querySelector("main#quarto-document-content") || document.querySelector("main");
+    if (!main) return;
+    var byId = {};
+    data.terms.forEach(function (t) { byId[t.id] = t; });
+
+    page.terms.forEach(function (id) {
+      var t = byId[id];
+      if (!t || !t.patterns.length) return;
+      var rx = new RegExp("(?<![\\w-])(?:" + t.patterns.join("|") + ")(?![\\w-])", t.case_sensitive ? "" : "i");
+      var nodes = textNodes(main);
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        var m = rx.exec(n.nodeValue);
+        if (!m) continue;
+        var after = n.splitText(m.index);
+        after.splitText(m[0].length);
+        var a = document.createElement("a");
+        a.className = "term-link";
+        a.href = new URL(t.url, root);
+        a.dataset.term = t.id;
+        a.textContent = after.nodeValue;
+        after.parentNode.replaceChild(a, after);
+        break;
+      }
+    });
+
+    var links = main.querySelectorAll("a.term-link");
+    if (window.tippy) {
+      window.tippy(links, {
+        content: function (el) { return card(byId[el.dataset.term], data, root); },
+        allowHTML: true, interactive: true, maxWidth: 460, theme: "quarto term",
+        placement: "bottom-start", appendTo: document.body, delay: [250, 0],
+        onShow: function (inst) {
+          if (window.MathJax && MathJax.typesetPromise) {
+            setTimeout(function () { MathJax.typesetPromise([inst.popper]); }, 0);
+          }
+        }
+      });
+    } else {
+      links.forEach(function (el) { el.title = byId[el.dataset.term].name.replace(/\$/g, ""); });
+    }
+  }
+
+  function start() {
+    var root = siteRoot();
+    if (!root) return;
+    fetch(new URL("graph/terms.json", root))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) { if (data) run(data, root); })
+      .catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

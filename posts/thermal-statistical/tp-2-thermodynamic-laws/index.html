@@ -170,6 +170,14 @@ window.Quarto = {
 <span class="menu-text">Thermal &amp; Statistical Physics</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../../../graph/index.html"> 
+<span class="menu-text">Term Graph</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../terms/index.html"> 
+<span class="menu-text">Glossary</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../../../about.html"> 
 <span class="menu-text">About</span></a>
   </li>  
@@ -256,9 +264,9 @@ window.Quarto = {
 <section id="what-is-thermal-equilibrium" class="level4">
 <h4 class="anchored" data-anchor-id="what-is-thermal-equilibrium">What is thermal equilibrium?</h4>
 <ul>
-<li><span class="c-red">Thermal contact</span>: Two systems are able to exchange energy while keeping external parameters fixed.</li>
-<li>As the two systems have been in thermal contact for a sufficiently long time, then there is no net heat (energy) flow. This is called the <span class="c-red">thermal equilibrium</span>.</li>
-<li>There might be some physical quantity that is equal when two systems are in thermal equilibrium. This quantity is the <span class="c-red">temperature</span>.</li>
+<li><span id="term-thermal-contact" class="c-red term-def">Thermal contact</span>: Two systems are able to exchange energy while keeping external parameters fixed.</li>
+<li>As the two systems have been in thermal contact for a sufficiently long time, then there is no net heat (energy) flow. This is called the <span id="term-thermal-equilibrium" class="c-red term-def">thermal equilibrium</span>.</li>
+<li>There might be some physical quantity that is equal when two systems are in thermal equilibrium. This quantity is the <span id="term-temperature" class="c-red term-def">temperature</span>.</li>
 </ul>
 </section>
 </section>
@@ -285,7 +293,7 @@ P_N (k) = \binom{N}{k} p^k (1-p)^k
 </ul></li>
 <li>The probability of observing the macrostate of <span class="math inline">\(k\)</span> heads is the probability of a single microstate multiplied by the number of microstates that give you <span class="math inline">\(k\)</span> heads. <span class="math display">\[
 P(\text{$k$ heads}) = \Omega_N (k) \times P(\text{microstate}) = \binom{N}{k} \left ( \frac{1}{2} \right )^N
-\]</span> Here, <span class="math inline">\(\Omega_N (k)\)</span> is called the <span class="c-red">multiplicity</span>.</li>
+\]</span> Here, <span class="math inline">\(\Omega_N (k)\)</span> is called the <span id="term-multiplicity" class="c-red term-def">multiplicity</span>.</li>
 </ul>
 </section>
 <section id="postulate" class="level4">
@@ -335,7 +343,7 @@ d \Omega_{\text{tot}} = \Omega_2 (E_2) \left ( \frac{\partial \Omega_1 (E_1)}{\p
 <ul>
 <li>We might think that temperature is related to <span class="math inline">\(\frac{\partial}{\partial E} \ln \Omega(E)\)</span>. One suggestion might be <span class="math display">\[
 \frac{1}{k_B T} = \frac{\partial}{\partial E}\ln \Omega(E).
-\]</span> This is the <span class="c-red">fundamental definition of temperature</span>. Then, we see that <span class="math inline">\(T_1 = T_2\)</span> for thermal equilibrium systems.</li>
+\]</span> This is the <span id="term-fundamental-definition-of-temperature" class="c-red term-def">fundamental definition of temperature</span>. Then, we see that <span class="math inline">\(T_1 = T_2\)</span> for thermal equilibrium systems.</li>
 </ul>
 </section>
 <section id="directions-of-heat-flows" class="level4">
@@ -344,7 +352,7 @@ d \Omega_{\text{tot}} = \Omega_2 (E_2) \left ( \frac{\partial \Omega_1 (E_1)}{\p
 <li>We can determine the direction of heat flow when there is a thermal contact between two systems. We have that <span id="eq-product-of-multiplicity-ineq"><span class="math display">\[
 \Omega_1 (E_1 ^* , \, N_1) \Omega_2 (E_2 ^* , \, N_2) \ge \Omega_1 (E_1 ^0 , \, N_1 ) \Omega_2 (E_2 ^0 , \, N_2).
 \tag{2}\]</span></span></li>
-<li>From the fundamental definition of temperature, we can define what the <span class="c-red">entropy</span> is. <span class="math display">\[
+<li>From the fundamental definition of temperature, we can define what the <span id="term-entropy" class="c-red term-def">entropy</span> is. <span class="math display">\[
 \frac{1}{T} = \frac{\partial }{\partial E} \underbrace{ \left (k_B \ln \Omega (E) \right )}_{:= S(E)} = \frac{\partial S}{\partial E}
 \]</span></li>
 <li>Taking <span class="math inline">\(k_B \ln\)</span> on <a href="#eq-product-of-multiplicity-ineq" class="quarto-xref">Eq.&nbsp;2</a>, we get <span id="eq-entropy-difference"><span class="math display">\[
@@ -380,7 +388,7 @@ E_1 ^* = E_1 ^0 + \delta E_1 , \quad E_2 ^* = E_2 ^0 + \delta E_2
 <section id="sec-tp-first-law" class="level2">
 <h2 class="anchored" data-anchor-id="sec-tp-first-law">III. The First Law</h2>
 <ul>
-<li>In thermal equilibrium, properties of a macroscopic system specified by a set of <span class="c-red">state variables</span> such as <span class="math inline">\(E, V, T, p\)</span> is independent of history of system.</li>
+<li>In thermal equilibrium, properties of a macroscopic system specified by a set of <span id="term-state-variables" class="c-red term-def">state variables</span> such as <span class="math inline">\(E, V, T, p\)</span> is independent of history of system.</li>
 <li>The task of thermodynamics is to
 <ol type="1">
 <li>find the appropriate state variables,</li>
@@ -390,7 +398,7 @@ E_1 ^* = E_1 ^0 + \delta E_1 , \quad E_2 ^* = E_2 ^0 + \delta E_2
 <section id="two-forms-of-energy-exchange" class="level4">
 <h4 class="anchored" data-anchor-id="two-forms-of-energy-exchange">Two forms of energy exchange</h4>
 <ul>
-<li><span class="math inline">\(\Delta E = W\)</span>: This is associated with energy level changes due to change of <span class="c-red">external parameter</span>.
+<li><span class="math inline">\(\Delta E = W\)</span>: This is associated with energy level changes due to change of <span id="term-external-parameter" class="c-red term-def">external parameter</span>.
 <ul>
 <li>Consider a 1D particle in a box with a length <span class="math inline">\(L\)</span>. The energy levels are given by <span class="math display">\[
 E_n = \frac{\pi^2 \hbar^2}{2mL^2} n^2.
@@ -426,9 +434,9 @@ E_n = \frac{\pi^2 \hbar^2}{2mL^2} n^2.
 \int_{\text{path A}} dF + \int_{\text{path -B}} dF = \int_{\text{path A}} dF - \int_{\text{path B}} dF = 0.
 \]</span> Thus, we get <span class="math display">\[
 \int_{\text{path A}} dF = \int_{\text{path B}} dF.
-\]</span> Here, <span class="math inline">\(dF\)</span> is called the <span class="c-red">exact differential</span>.</li>
-<li>If <span class="math inline">\(dF\)</span> is not exact, we write an <span class="c-red">inexact differential</span> <span class="math inline">\(\dbar F\)</span>. For example, consider <span class="math inline">\(\dbar F = xydx + x^2 dy = A(x,y) dx + B(x,y) dy\)</span>. <span class="math inline">\(dF\)</span> is exact if <span class="math inline">\(\frac{\partial}{\partial y}A = \frac{\partial}{\partial x}B\)</span>. For the previous example, <span class="math inline">\(x \ne 2x\)</span>, so it is not exact.</li>
-<li>We can construct an exact differential from an inexact differrential, e.g., <span class="math inline">\(dG = \frac{\dbar F}{x} = y dx + x dy\)</span>. Here, <span class="math inline">\(\frac{1}{x}\)</span> is called an <span class="c-red">integrating factor</span>.</li>
+\]</span> Here, <span class="math inline">\(dF\)</span> is called the <span id="term-exact-differential" class="c-red term-def">exact differential</span>.</li>
+<li>If <span class="math inline">\(dF\)</span> is not exact, we write an <span id="term-inexact-differential" class="c-red term-def">inexact differential</span> <span class="math inline">\(\dbar F\)</span>. For example, consider <span class="math inline">\(\dbar F = xydx + x^2 dy = A(x,y) dx + B(x,y) dy\)</span>. <span class="math inline">\(dF\)</span> is exact if <span class="math inline">\(\frac{\partial}{\partial y}A = \frac{\partial}{\partial x}B\)</span>. For the previous example, <span class="math inline">\(x \ne 2x\)</span>, so it is not exact.</li>
+<li>We can construct an exact differential from an inexact differrential, e.g., <span class="math inline">\(dG = \frac{\dbar F}{x} = y dx + x dy\)</span>. Here, <span class="math inline">\(\frac{1}{x}\)</span> is called an <span id="term-integrating-factor" class="c-red term-def">integrating factor</span>.</li>
 </ul>
 </section>
 </section>
@@ -447,7 +455,7 @@ dE = \left ( \frac{\partial E}{\partial T} \right )_V dT + \left ( \frac{\partia
 \dbar Q = \left (\frac{\partial E}{\partial T} \right )_V dT + \left [ \left ( \frac{\partial E}{\partial V} \right )_T + p \right ]dV.
 \]</span></li>
 </ul></li>
-<li>We can define a <span class="c-red">constant volume heat capacity</span> as <span class="math inline">\(C_V = \left ( \frac{\dbar Q}{dT} \right )_V\)</span>. Since we consider constant volume, <span class="math inline">\(dV = 0\)</span>, which leads <span class="math display">\[
+<li>We can define a <span id="term-constant-volume-heat-capacity" class="c-red term-def">constant volume heat capacity</span> as <span class="math inline">\(C_V = \left ( \frac{\dbar Q}{dT} \right )_V\)</span>. Since we consider constant volume, <span class="math inline">\(dV = 0\)</span>, which leads <span class="math display">\[
 C_V = \left ( \frac{\dbar Q}{dT} \right )_V = \left ( \frac{\partial E}{\partial T} \right )_V.
 \]</span></li>
 </ul>
@@ -468,7 +476,7 @@ dV = \left ( \frac{\partial V}{\partial p} \right )_T dp + \left ( \frac{\partia
 \dbar Q = \left [ \left ( \frac{\partial E}{\partial T} \right )_p + p \left ( \frac{\partial V}{\partial T} \right )_p \right ] dT + \left [ \left ( \frac{\partial E}{\partial p} \right )_T + p \left ( \frac{\partial V}{\partial p} \right )_T \right ]  dp
 \]</span></li>
 </ul></li>
-<li>We can define a <span class="c-red">constant pressure heat capacity</span> as <span class="math inline">\(C_p = \left ( \frac{\partial E}{\partial T} \right )_p + p \left ( \frac{\partial V}{\partial T} \right )_p\)</span>.</li>
+<li>We can define a <span id="term-constant-pressure-heat-capacity" class="c-red term-def">constant pressure heat capacity</span> as <span class="math inline">\(C_p = \left ( \frac{\partial E}{\partial T} \right )_p + p \left ( \frac{\partial V}{\partial T} \right )_p\)</span>.</li>
 </ul>
 </section>
 <section id="difference-between-c_v-and-c_p" class="level4">
@@ -488,6 +496,11 @@ C_p = \left \{ \left ( \frac{\partial E}{\partial T} \right )_V + \left [ p+ \le
 C_p - C_V = \left [p+ \left ( \frac{\partial E}{\partial V} \right )_T \right ] \left ( \frac{\partial V}{\partial T} \right )_p &gt; 0.
 \]</span> So, we get <span class="math inline">\(C_p &gt; C_V\)</span>.</li>
 </ul>
+<div id="term-backlinks" class="term-backlinks">
+<p><strong>Defined here:</strong> <a href="../../../terms/entropy.html" class="term-chip">entropy</a>, <a href="../../../terms/exact-differential.html" class="term-chip">exact differential</a>, <a href="../../../terms/external-parameter.html" class="term-chip">external parameter</a>, <a href="../../../terms/first-law-of-thermodynamics.html" class="term-chip">first law of thermodynamics</a>, <a href="../../../terms/fundamental-definition-of-temperature.html" class="term-chip">fundamental definition of temperature</a>, <a href="../../../terms/heat-capacity.html" class="term-chip">heat capacity</a>, <a href="../../../terms/constant-pressure-heat-capacity.html" class="term-chip">heat capacity at constant pressure</a>, <a href="../../../terms/constant-volume-heat-capacity.html" class="term-chip">heat capacity at constant volume</a>, <a href="../../../terms/inexact-differential.html" class="term-chip">inexact differential</a>, <a href="../../../terms/integrating-factor.html" class="term-chip">integrating factor</a>, <a href="../../../terms/multiplicity.html" class="term-chip">multiplicity</a>, <a href="../../../terms/state-variables.html" class="term-chip">state variables</a>, <a href="../../../terms/temperature.html" class="term-chip">temperature</a>, <a href="../../../terms/thermal-contact.html" class="term-chip">thermal contact</a>, <a href="../../../terms/thermal-equilibrium.html" class="term-chip">thermal equilibrium</a></p>
+<p><strong>Also used:</strong> <a href="../../../terms/mu-state.html" class="term-chip"><span class="math inline">\(\mu\)</span>-state</a>, <a href="../../../terms/m-state.html" class="term-chip"><span class="math inline">\(M\)</span>-state</a>, <a href="../../../terms/ideal-gas.html" class="term-chip">ideal gas</a>, <a href="../../../terms/quasi-static-process.html" class="term-chip">quasi-static process</a></p>
+<p><a href="../../../graph/index.html">Open the term graph</a></p>
+</div>
 <div class="series-nav">
 <p><a href="../../../posts/thermal-statistical/tp-1-preliminary/index.html">← Part I, Chapter 1. Preliminary</a></p>
 <p><a href="../../../posts/thermal-statistical/index.html">Contents</a></p>
@@ -506,6 +519,124 @@ C_p - C_V = \left [p+ \left ( \frac{\partial E}{\partial V} \right )_T \right ] 
 <li id="fn2"><p>Many textbooks, including Blundell and Blundell, write <span class="math inline">\(U\)</span> for the internal energy. We write <span class="math inline">\(E\)</span> throughout.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section></div></main> <!-- /main -->
+<!--
+  Term graph: hover links in posts.
+  Loads graph/terms.json (tools/build_term_graph.py) and turns the first
+  occurrence of each term in a post's prose into a link to its term page,
+  with a hover card showing the defining sentence. Math, headings, code,
+  existing links and the defining span itself are never touched.
+-->
+<script>
+(function () {
+  "use strict";
+
+  function siteRoot() {
+    var s = document.querySelector('script[src*="site_libs/"]');
+    if (!s) return null;
+    var src = s.getAttribute("src");
+    return new URL(src.slice(0, src.indexOf("site_libs/")), document.baseURI);
+  }
+
+  var SKIP = "h1,h2,h3,h4,h5,h6,a,code,pre,script,style,.math,mjx-container,summary," +
+             ".term-backlinks,.series-nav,.quarto-title,#title-block-header,.term-def,.callout-title," +
+             "nav,.sidebar,.toc-actions,figcaption,.figure-caption,.keywords";
+
+  function textNodes(root) {
+    var out = [];
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !/\S/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if (!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (walker.nextNode()) out.push(walker.currentNode);
+    return out;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function card(t, data, root) {
+    var page = data.pages.find(function (p) { return p.path === t.defined_in.page; });
+    var subj = data.subjects.find(function (s) { return s.id === t.subject; });
+    var defUrl = new URL(page.url + (t.defined_in.anchor ? "#" + t.defined_in.anchor : ""), root);
+    var h = '<div class="term-card">' +
+      '<div class="term-card-head"><span class="term-card-dot" style="background:' + subj.color + '"></span>' +
+      '<strong>' + escapeHtml(t.name.replace(/\$/g, "")) + '</strong> <span class="term-card-subject">' + escapeHtml(subj.name) + '</span></div>';
+    if (t.definition_html) h += '<div class="term-card-def">' + t.definition_html + '</div>';
+    h += '<div class="term-card-foot">Defined in <a href="' + defUrl + '">' + escapeHtml(page.title) + '</a>' +
+      ' · used in ' + t.uses.length + ' page' + (t.uses.length === 1 ? '' : 's') +
+      (t.bridge ? ' · <span class="term-card-bridge">bridge term</span>' : '') +
+      ' · <a href="' + new URL(t.url, root) + '">term page</a></div></div>';
+    return h;
+  }
+
+  function run(data, root) {
+    var here = new URL(location.href);
+    var rel = decodeURI(here.pathname).slice(decodeURI(root.pathname).length);
+    if (rel === "" || rel.endsWith("/")) rel += "index.html";
+    var page = data.pages.find(function (p) { return p.url === rel; });
+    if (!page || !page.terms.length) return;
+    var main = document.querySelector("main#quarto-document-content") || document.querySelector("main");
+    if (!main) return;
+    var byId = {};
+    data.terms.forEach(function (t) { byId[t.id] = t; });
+
+    page.terms.forEach(function (id) {
+      var t = byId[id];
+      if (!t || !t.patterns.length) return;
+      var rx = new RegExp("(?<![\\w-])(?:" + t.patterns.join("|") + ")(?![\\w-])", t.case_sensitive ? "" : "i");
+      var nodes = textNodes(main);
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        var m = rx.exec(n.nodeValue);
+        if (!m) continue;
+        var after = n.splitText(m.index);
+        after.splitText(m[0].length);
+        var a = document.createElement("a");
+        a.className = "term-link";
+        a.href = new URL(t.url, root);
+        a.dataset.term = t.id;
+        a.textContent = after.nodeValue;
+        after.parentNode.replaceChild(a, after);
+        break;
+      }
+    });
+
+    var links = main.querySelectorAll("a.term-link");
+    if (window.tippy) {
+      window.tippy(links, {
+        content: function (el) { return card(byId[el.dataset.term], data, root); },
+        allowHTML: true, interactive: true, maxWidth: 460, theme: "quarto term",
+        placement: "bottom-start", appendTo: document.body, delay: [250, 0],
+        onShow: function (inst) {
+          if (window.MathJax && MathJax.typesetPromise) {
+            setTimeout(function () { MathJax.typesetPromise([inst.popper]); }, 0);
+          }
+        }
+      });
+    } else {
+      links.forEach(function (el) { el.title = byId[el.dataset.term].name.replace(/\$/g, ""); });
+    }
+  }
+
+  function start() {
+    var root = siteRoot();
+    if (!root) return;
+    fetch(new URL("graph/terms.json", root))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) { if (data) run(data, root); })
+      .catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

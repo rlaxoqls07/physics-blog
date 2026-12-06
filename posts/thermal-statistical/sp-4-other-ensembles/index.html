@@ -170,6 +170,14 @@ window.Quarto = {
 <span class="menu-text">Thermal &amp; Statistical Physics</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../../../graph/index.html"> 
+<span class="menu-text">Term Graph</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../terms/index.html"> 
+<span class="menu-text">Glossary</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../../../about.html"> 
 <span class="menu-text">About</span></a>
   </li>  
@@ -251,7 +259,7 @@ window.Quarto = {
 <h4 class="anchored" data-anchor-id="setup">Setup</h4>
 <ul>
 <li>Promoting from microcanonical to canonical ensemble, we have allowed fluctuations of energy between the system and the reservoir. But, as a result of energy exchange, it is easy for the number of particles to also fluctuate.</li>
-<li>Thus, we only constrain <span class="math inline">\(V\)</span> to be fixed. This is called the <span class="c-red">grand canonical ensemble</span>.</li>
+<li>Thus, we only constrain <span class="math inline">\(V\)</span> to be fixed. This is called the <span id="term-grand-canonical-ensemble" class="c-red term-def">grand canonical ensemble</span>.</li>
 </ul>
 </section>
 <section id="probability-of-mu-state" class="level4">
@@ -278,9 +286,9 @@ P \propto e^{-\beta \Ham_s} e^{\beta \mu N} = e^{-\beta(\Ham - \mu N)}
 P(\vec{x}) = \frac{1}{Q} e^{-\beta (\Ham - \mu N)}
 \]</span> where <span class="math display">\[
 Q = \sum_{\vec{x}} e^{-\beta \Ham + \beta \mu N}
-\]</span> is the <span class="c-red">grand partition function</span>. <span class="math display">\[
+\]</span> is the <span id="term-grand-partition-function" class="c-red term-def">grand partition function</span>. <span class="math display">\[
 Q = \sum_{N=0}^\infty e^{\beta \mu N} \sum e^{-\beta \Ham_N} = \sum_{N=0}^\infty z^N Z_N (T,V)
-\]</span> where <span class="math inline">\(z = e^{\beta \mu}\)</span> is the <span class="c-red">fugacity</span> and <span class="math inline">\(Z_N\)</span> is the partition function for fixed <span class="math inline">\(N\)</span>.</li>
+\]</span> where <span class="math inline">\(z = e^{\beta \mu}\)</span> is the <span id="term-fugacity" class="c-red term-def">fugacity</span> and <span class="math inline">\(Z_N\)</span> is the partition function for fixed <span class="math inline">\(N\)</span>.</li>
 </ul>
 </section>
 <section id="thermodynamics" class="level4">
@@ -373,7 +381,7 @@ d\mu = vdp - sdT
 <section id="set-up" class="level4">
 <h4 class="anchored" data-anchor-id="set-up">Set up</h4>
 <ul>
-<li><p>Now we allow volume fluctuation for our system. This is called the <span class="c-red">Gibbs canonical ensemble</span>. The role of reservoir is to fix <span class="math inline">\(p\)</span> and <span class="math inline">\(T\)</span>. Here, the number of particles should be fixed, unlike grad canonical ensemble.</p></li>
+<li><p>Now we allow volume fluctuation for our system. This is called the <span id="term-gibbs-canonical-ensemble" class="c-red term-def">Gibbs canonical ensemble</span>. The role of reservoir is to fix <span class="math inline">\(p\)</span> and <span class="math inline">\(T\)</span>. Here, the number of particles should be fixed, unlike grad canonical ensemble.</p></li>
 <li><p>The Gibbs ensemble is described with <span class="math inline">\((T,p,N)\)</span>.</p>
 <div id="fig-gibbs-setup" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -407,7 +415,7 @@ P(\vec{x}_r , \vec{x}_s) = \frac{1}{\Omega_\text{tot}} \delta (\Ham_s (\vec{x}_s
 \]</span></li>
 <li>Then we get the probability distribution as <span class="math display">\[
 P(\vec{x}_s) = \frac{1}{\Xi} e^{-\beta \Ham(\vec{x}_s) - \beta pV (\vec{x}_s)}
-\]</span> where the normalization constant <span class="math inline">\(\Xi\)</span> is called <span class="c-red">Gibbs partition function</span>, defined by <span class="math display">\[
+\]</span> where the normalization constant <span class="math inline">\(\Xi\)</span> is called <span id="term-gibbs-partition-function" class="c-red term-def">Gibbs partition function</span>, defined by <span class="math display">\[
 \Xi = \sum_{\vec{x}_s} e^{-\beta \Ham_s (\vec{x}_s) - \beta pV(\vec{x}_s)}.
 \]</span></li>
 <li>Then, we can rewrite <span class="math inline">\(\Xi\)</span> as <span class="math display">\[
@@ -502,6 +510,11 @@ P(\vec{x}_s) = \frac{1}{Q} \, \exp \left [ -\beta (\Ham - \mu N) \right ].
 \left &lt;N^m \right &gt;_c = \left . \frac{\partial ^m}{\partial (\beta \mu)^m} \ln Q \right \vert_{T,V} = \frac{V}{\lambda_\text{th}^3} e^{\beta \mu} = N.
 \]</span> That is, the <span class="math inline">\(n\)</span>th cumulant of <span class="math inline">\(N\)</span> is equal to <span class="math inline">\(N\)</span>. This is a characteristic of Poisson distribution.</li>
 </ul>
+<div id="term-backlinks" class="term-backlinks">
+<p><strong>Defined here:</strong> <a href="../../../terms/fugacity.html" class="term-chip">fugacity</a>, <a href="../../../terms/gibbs-canonical-ensemble.html" class="term-chip">Gibbs canonical ensemble</a>, <a href="../../../terms/gibbs-partition-function.html" class="term-chip">Gibbs partition function</a>, <a href="../../../terms/grand-canonical-ensemble.html" class="term-chip">grand canonical ensemble</a>, <a href="../../../terms/grand-partition-function.html" class="term-chip">grand partition function</a></p>
+<p><strong>Also used:</strong> <a href="../../../terms/mu-state.html" class="term-chip"><span class="math inline">\(\mu\)</span>-state</a>, <a href="../../../terms/canonical-ensemble.html" class="term-chip">canonical ensemble</a>, <a href="../../../terms/cumulant.html" class="term-chip">cumulant</a>, <a href="../../../terms/entropy.html" class="term-chip">entropy</a>, <a href="../../../terms/gibbs-free-energy.html" class="term-chip">Gibbs free energy</a>, <a href="../../../terms/gibbs-duhem-relation.html" class="term-chip">Gibbs-Duhem relation</a>, <a href="../../../terms/grand-potential.html" class="term-chip">grand potential</a>, <a href="../../../terms/ideal-gas.html" class="term-chip">ideal gas</a>, <a href="../../../terms/mean-value.html" class="term-chip">mean value</a>, <a href="../../../terms/partition-function.html" class="term-chip">partition function</a>, <a href="../../../terms/statistical-ensemble.html" class="term-chip">statistical ensemble</a>, <a href="../../../terms/temperature.html" class="term-chip">temperature</a></p>
+<p><a href="../../../graph/index.html">Open the term graph</a></p>
+</div>
 <div class="series-nav">
 <p><a href="../../../posts/thermal-statistical/sp-3-canonical-ensemble/index.html">← Part II, Chapter 3. Canonical Ensemble</a></p>
 <p><a href="../../../posts/thermal-statistical/index.html">Contents</a></p>
@@ -513,6 +526,124 @@ P(\vec{x}_s) = \frac{1}{Q} \, \exp \left [ -\beta (\Ham - \mu N) \right ].
 </section>
 
 </main> <!-- /main -->
+<!--
+  Term graph: hover links in posts.
+  Loads graph/terms.json (tools/build_term_graph.py) and turns the first
+  occurrence of each term in a post's prose into a link to its term page,
+  with a hover card showing the defining sentence. Math, headings, code,
+  existing links and the defining span itself are never touched.
+-->
+<script>
+(function () {
+  "use strict";
+
+  function siteRoot() {
+    var s = document.querySelector('script[src*="site_libs/"]');
+    if (!s) return null;
+    var src = s.getAttribute("src");
+    return new URL(src.slice(0, src.indexOf("site_libs/")), document.baseURI);
+  }
+
+  var SKIP = "h1,h2,h3,h4,h5,h6,a,code,pre,script,style,.math,mjx-container,summary," +
+             ".term-backlinks,.series-nav,.quarto-title,#title-block-header,.term-def,.callout-title," +
+             "nav,.sidebar,.toc-actions,figcaption,.figure-caption,.keywords";
+
+  function textNodes(root) {
+    var out = [];
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !/\S/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if (!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (walker.nextNode()) out.push(walker.currentNode);
+    return out;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function card(t, data, root) {
+    var page = data.pages.find(function (p) { return p.path === t.defined_in.page; });
+    var subj = data.subjects.find(function (s) { return s.id === t.subject; });
+    var defUrl = new URL(page.url + (t.defined_in.anchor ? "#" + t.defined_in.anchor : ""), root);
+    var h = '<div class="term-card">' +
+      '<div class="term-card-head"><span class="term-card-dot" style="background:' + subj.color + '"></span>' +
+      '<strong>' + escapeHtml(t.name.replace(/\$/g, "")) + '</strong> <span class="term-card-subject">' + escapeHtml(subj.name) + '</span></div>';
+    if (t.definition_html) h += '<div class="term-card-def">' + t.definition_html + '</div>';
+    h += '<div class="term-card-foot">Defined in <a href="' + defUrl + '">' + escapeHtml(page.title) + '</a>' +
+      ' · used in ' + t.uses.length + ' page' + (t.uses.length === 1 ? '' : 's') +
+      (t.bridge ? ' · <span class="term-card-bridge">bridge term</span>' : '') +
+      ' · <a href="' + new URL(t.url, root) + '">term page</a></div></div>';
+    return h;
+  }
+
+  function run(data, root) {
+    var here = new URL(location.href);
+    var rel = decodeURI(here.pathname).slice(decodeURI(root.pathname).length);
+    if (rel === "" || rel.endsWith("/")) rel += "index.html";
+    var page = data.pages.find(function (p) { return p.url === rel; });
+    if (!page || !page.terms.length) return;
+    var main = document.querySelector("main#quarto-document-content") || document.querySelector("main");
+    if (!main) return;
+    var byId = {};
+    data.terms.forEach(function (t) { byId[t.id] = t; });
+
+    page.terms.forEach(function (id) {
+      var t = byId[id];
+      if (!t || !t.patterns.length) return;
+      var rx = new RegExp("(?<![\\w-])(?:" + t.patterns.join("|") + ")(?![\\w-])", t.case_sensitive ? "" : "i");
+      var nodes = textNodes(main);
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        var m = rx.exec(n.nodeValue);
+        if (!m) continue;
+        var after = n.splitText(m.index);
+        after.splitText(m[0].length);
+        var a = document.createElement("a");
+        a.className = "term-link";
+        a.href = new URL(t.url, root);
+        a.dataset.term = t.id;
+        a.textContent = after.nodeValue;
+        after.parentNode.replaceChild(a, after);
+        break;
+      }
+    });
+
+    var links = main.querySelectorAll("a.term-link");
+    if (window.tippy) {
+      window.tippy(links, {
+        content: function (el) { return card(byId[el.dataset.term], data, root); },
+        allowHTML: true, interactive: true, maxWidth: 460, theme: "quarto term",
+        placement: "bottom-start", appendTo: document.body, delay: [250, 0],
+        onShow: function (inst) {
+          if (window.MathJax && MathJax.typesetPromise) {
+            setTimeout(function () { MathJax.typesetPromise([inst.popper]); }, 0);
+          }
+        }
+      });
+    } else {
+      links.forEach(function (el) { el.title = byId[el.dataset.term].name.replace(/\$/g, ""); });
+    }
+  }
+
+  function start() {
+    var root = siteRoot();
+    if (!root) return;
+    fetch(new URL("graph/terms.json", root))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) { if (data) run(data, root); })
+      .catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

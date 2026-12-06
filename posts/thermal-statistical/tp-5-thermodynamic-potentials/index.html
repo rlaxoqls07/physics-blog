@@ -170,6 +170,14 @@ window.Quarto = {
 <span class="menu-text">Thermal &amp; Statistical Physics</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../../../graph/index.html"> 
+<span class="menu-text">Term Graph</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../terms/index.html"> 
+<span class="menu-text">Glossary</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../../../about.html"> 
 <span class="menu-text">About</span></a>
   </li>  
@@ -274,7 +282,7 @@ dE - T dS \le \cancelto{0}{\dbar W}
 \]</span> because we have constant volume. So, we get <span class="math display">\[
 d(E - TS) \le 0.
 \]</span></p></li>
-<li><p>We define <span class="math inline">\(F:= E - TS\)</span> as the <span class="c-red">Helmholtz free energy</span>. <span class="math display">\[
+<li><p>We define <span class="math inline">\(F:= E - TS\)</span> as the <span id="term-helmholtz-free-energy" class="c-red term-def">Helmholtz free energy</span>. <span class="math display">\[
 dF \le 0
 \]</span></p></li>
 </ul>
@@ -296,7 +304,7 @@ dE - T dS + p dV \le 0.
 \]</span> So, we get <span class="math display">\[
 d(E - TS + pV) \le 0.
 \]</span></p></li>
-<li><p>We define <span class="math inline">\(G:= E - TS + pV\)</span> as the <span class="c-red">Gibbs free energy</span>. <span class="math display">\[
+<li><p>We define <span class="math inline">\(G:= E - TS + pV\)</span> as the <span id="term-gibbs-free-energy" class="c-red term-def">Gibbs free energy</span>. <span class="math display">\[
 dG \le 0
 \]</span></p></li>
 </ul>
@@ -318,7 +326,7 @@ dE - T dS - \mu dN \le 0.
 \]</span> So, we get <span class="math display">\[
 d(E - TS - \mu N) \le 0.
 \]</span></p></li>
-<li><p>We define <span class="math inline">\(\Phi := E - TS - \mu N\)</span> as the <span class="c-red">grand potential</span>. <span class="math display">\[
+<li><p>We define <span class="math inline">\(\Phi := E - TS - \mu N\)</span> as the <span id="term-grand-potential" class="c-red term-def">grand potential</span>. <span class="math display">\[
 d \Phi \le 0.
 \]</span></p></li>
 </ul>
@@ -330,7 +338,7 @@ d \Phi \le 0.
 <li>Starting from the first law, the internal energy <span class="math inline">\(E(S, V, N)\)</span> is physically fundamental, but entropy <span class="math inline">\(S\)</span> is difficult to control in a laboratory, or represent in a many-body Hamiltonian. So, we might like to construct new potentials whose natural variables match the boundary conditions of the system. These are <span class="math inline">\(F\)</span>, <span class="math inline">\(G\)</span>, and <span class="math inline">\(\Phi\)</span>. Then, how can we transform our thermodynamic variables into these variables?</li>
 <li>For example, if we know the function <span class="math inline">\(E(S, V, N)\)</span> completely, we know everything about the thermodynamic state of the system. However, as mentioned previously, entropy <span class="math inline">\(S\)</span> is abstract and difficult to control or hold constant. We would rather use temperature <span class="math inline">\(T\)</span>, which is the thermodynamic conjugate to <span class="math inline">\(S\)</span>: <span class="math display">\[
 T = \left ( \frac{\partial E}{\partial S} \right )_{V,N}.
-\]</span> To explain this process rigorously, we use a transformation called the <span class="c-red">Legendre transformation</span>.</li>
+\]</span> To explain this process rigorously, we use a transformation called the <span id="term-legendre-transformation" class="c-red term-def">Legendre transformation</span>.</li>
 </ul>
 </section>
 <section id="legendre-transformation" class="level4">
@@ -425,7 +433,7 @@ T = \left ( \frac{\partial E}{\partial S} \right )_V \; \text{ and } \; p = - \l
 <section id="enthalpy" class="level4">
 <h4 class="anchored" data-anchor-id="enthalpy">Enthalpy</h4>
 <ul>
-<li>We would like to use an intensive quantity <span class="math inline">\(p\)</span> rather than <span class="math inline">\(V\)</span> as a variable of some form of energy. We define the <span class="c-red">enthalpy</span> as <span class="math display">\[
+<li>We would like to use an intensive quantity <span class="math inline">\(p\)</span> rather than <span class="math inline">\(V\)</span> as a variable of some form of energy. We define the <span id="term-enthalpy" class="c-red term-def">enthalpy</span> as <span class="math display">\[
 H = E + pV.
 \]</span></li>
 <li>Notice that this is a form of Legendre transformation. The conjugate variable for the volume is the negative pressure. So, <span class="math inline">\(H = E - (-p)\cdot V\)</span> according to footnote of <a href="#eq-legendre-transformation-as-conjugate-variables" class="quarto-xref">Eq.&nbsp;1</a>.</li>
@@ -543,7 +551,7 @@ dE = T dS - p dV = \left ( \frac{\partial E}{\partial S} \right )_V dS + \left (
 \left ( \frac{\partial S}{\partial p} \right )_T = - \left ( \frac{\partial V}{\partial T} \right )_p = - \frac{\partial ^2 G}{\partial T \partial p}.
 \]</span></li>
 </ul></li>
-<li>These four results are called the <span class="c-red">Maxwell’s relations</span>.</li>
+<li>These four results are called the <span id="term-maxwells-relations" class="c-red term-def">Maxwell’s relations</span>.</li>
 <li>Consider two pairs of conjugate variables <span class="math inline">\((T, S)\)</span> and <span class="math inline">\((p, V)\)</span>. For example, take <span class="math inline">\(T\)</span> from the first pair and <span class="math inline">\(p\)</span> from the second pair. This means that we’re considering <span class="math inline">\(\left (\frac{\partial T}{\partial p} \right )_S\)</span>. Then, this is equal to taking <span class="math inline">\(V\)</span> from the second pair, and <span class="math inline">\(S\)</span> from the first pair. This is <span class="math inline">\(\left ( \frac{\partial V}{\partial S} \right )_p\)</span>. So, we get <span class="math inline">\(\left (\frac{\partial T}{\partial p} \right )_S = \left ( \frac{\partial V}{\partial S} \right )_p\)</span>. But note that this is up to sign.</li>
 </ul>
 <section id="relation-between-c_v-and-c_p" class="level4">
@@ -603,7 +611,7 @@ dp(T,V) = \left ( \frac{\partial p}{\partial T} \right )_V dT + \left ( \frac{\p
 C_V = C_p - T \left ( \frac{\partial V}{\partial T} \right )_p \left ( \frac{\partial p}{\partial T} \right )_V.
 \]</span> Define <span class="math display">\[
 \alpha = \frac{1}{V} \left ( \frac{\partial V}{\partial T} \right )_p
-\]</span><a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> as the <span class="c-red">isobaric thermal expansion coefficient</span>. Then, <span id="eq-partial-s-partial-p"><span class="math display">\[
+\]</span><a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> as the <span id="term-isobaric-thermal-expansion-coefficient" class="c-red term-def">isobaric thermal expansion coefficient</span>. Then, <span id="eq-partial-s-partial-p"><span class="math display">\[
   \left ( \frac{\partial S}{\partial p} \right )_T \underset{\begin{smallmatrix}
       \text{Maxwell's}\\
       \text{relation}
@@ -615,7 +623,7 @@ C_V = C_p - T \left ( \frac{\partial V}{\partial T} \right )_p \left ( \frac{\pa
 dV(T, p ) = \left ( \frac{\partial V}{\partial T} \right )_p dT + \left ( \frac{\partial V}{\partial p} \right )_T dp = 0.
 \]</span> So, <span class="math display">\[
 \left ( \frac{\partial p}{\partial T} \right )_V = - \frac{\left ( \frac{\partial V}{\partial T} \right )_p}{\left ( \frac{\partial V}{\partial p} \right )_T} = \frac{\alpha}{\kappa_T}
-\]</span> by defining <span class="c-red">isothermal compressibility</span> as <span class="math display">\[
+\]</span> by defining <span id="term-isothermal-compressibility" class="c-red term-def">isothermal compressibility</span> as <span class="math display">\[
 \kappa_T = - \frac{1}{V} \left ( \frac{\partial V}{\partial p} \right )_T.
 \]</span><a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> Then, <span id="eq-partial-p-partial-t"><span class="math display">\[
 \left ( \frac{\partial p}{\partial T} \right )_V = \frac{\alpha}{\kappa_T}.
@@ -643,7 +651,7 @@ C_p - C_V = TV \frac{\alpha^2}{\kappa_T}
 \]</span></p>
 <p><span class="math display">\[
 \implies E = TS - pV + \mu N
-\]</span> This is the <span class="c-red">Euler’s equation</span> for thermodynamics.</p></li>
+\]</span> This is the <span id="term-eulers-equation" class="c-red term-def">Euler’s equation</span> for thermodynamics.</p></li>
 <li><p>Differentiaing the Euler’s equation, <span class="math display">\[
 \begin{aligned}
   dE &amp;= d(TS - pV + \mu N)\\
@@ -651,7 +659,7 @@ C_p - C_V = TV \frac{\alpha^2}{\kappa_T}
 \end{aligned}
 \]</span> We also have <span class="math inline">\(dE = T dS - p dV + \mu dN\)</span>. So, we get <span class="math display">\[
 S dT - V dp + N d\mu = 0
-\]</span> which is the <span class="c-red">Gibbs-Duhem relation</span>.</p></li>
+\]</span> which is the <span id="term-gibbs-duhem-relation" class="c-red term-def">Gibbs-Duhem relation</span>.</p></li>
 <li><p>Here, <span class="math inline">\(T\)</span>, <span class="math inline">\(p\)</span>, <span class="math inline">\(\mu\)</span> are independent variables, which are all intensive quantities. By the Gibbs-Duhem relation, intensive quantities must be related to each other. So, we need at least one extensive variable to express a thermodynamic potential.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a><a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p></li>
 </ul>
 <div class="keywords">
@@ -771,7 +779,7 @@ Figure&nbsp;2: Elastic rod
 </figure>
 </div>
 <ul>
-<li>Consider an isothermal expansion of an elastic rod, where <span class="math inline">\(A\)</span> is the cross-sectional area of the object. Then, the <span class="c-red">Young’s modulus</span> is defined as <span class="math display">\[
+<li>Consider an isothermal expansion of an elastic rod, where <span class="math inline">\(A\)</span> is the cross-sectional area of the object. Then, the <span id="term-youngs-modulus" class="c-red term-def">Young’s modulus</span> is defined as <span class="math display">\[
 Y_T = \frac{\text{$\sigma$ (stress)}}{\text{$\varepsilon$ (strain)}} = \frac{\left ( \frac{df}{A} \right )_T}{\left ( \frac{dL}{L} \right )_T} = \frac{L}{A} \left ( \frac{df}{dL} \right )_T.
 \]</span> Since the temperature is fixed, we use the Helmholtz free energy <span class="math inline">\(F\)</span> as a free energy. <span class="math display">\[
 \begin{aligned}
@@ -790,7 +798,7 @@ Y_T = \frac{\text{$\sigma$ (stress)}}{\text{$\varepsilon$ (strain)}} = \frac{\le
 \]</span></li>
 <li>Since <span class="math inline">\(\left (\partial_L f \right )_T = \frac{A}{L} Y_T\)</span>, we get <span class="math display">\[
 \left ( \frac{\partial S}{\partial L} \right )_T = AY_T \frac{1}{L} \left ( \frac{\partial L}{\partial T} \right )_f = AY_T \alpha_f
-\]</span> where <span class="math inline">\(\alpha_f &gt; 0\)</span> is the <span class="c-red">expansion coefficient at constant <span class="math inline">\(f\)</span></span>.</li>
+\]</span> where <span class="math inline">\(\alpha_f &gt; 0\)</span> is the <span id="term-expansion-coefficient-at-constant-f" class="c-red term-def">expansion coefficient at constant <span class="math inline">\(f\)</span></span>.</li>
 <li>Then, <span class="math inline">\(\Delta Q = TdS = T \left ( \frac{\partial S}{\partial L} \right )_T dL = TAY_T \alpha_f \Delta L &gt; 0\)</span> for all <span class="math inline">\(\Delta L &gt; 0\)</span>. That means, if we extend our elastic rod, the system will absorb <span class="math inline">\(\Delta Q\)</span> amount of heat.</li>
 <li>In contrast, materials like rubber or polymer has <span class="math inline">\(\alpha_f &lt; 0\)</span>. So, <span class="math inline">\(\Delta Q &lt; 0\)</span> when <span class="math inline">\(\Delta L &gt; 0\)</span>, <span class="math inline">\(\Delta Q &gt; 0\)</span> when <span class="math inline">\(\Delta L &lt; 0\)</span>.</li>
 </ul>
@@ -800,13 +808,13 @@ Y_T = \frac{\text{$\sigma$ (stress)}}{\text{$\varepsilon$ (strain)}} = \frac{\le
 <ul>
 <li>Consider a lattice with magnetic moments at constant temperature <span class="math inline">\(T\)</span>. Considering mutual interaction, we have to introduce the Ising model. So, we ignore mutual interaction. <span class="math display">\[
 dF = \underbrace{\frac{1}{C} I dy dx}_{=M} \frac{\partial H}{\partial x}
-\]</span> Here, <span class="math inline">\(M\)</span> is the <span class="c-red">total magnetic moment</span>.</li>
+\]</span> Here, <span class="math inline">\(M\)</span> is the <span id="term-total-magnetic-moment" class="c-red term-def">total magnetic moment</span>.</li>
 </ul>
 </section>
 <section id="isothermal-magnetization" class="level4">
 <h4 class="anchored" data-anchor-id="isothermal-magnetization">Isothermal magnetization</h4>
 <ul>
-<li>Define <span class="math inline">\(m = \frac{M}{V}\)</span> as the magnetic moment per unit volume. Also, define <span class="math inline">\(\chi = \lim_{H \to 0} \frac{M}{VH}\)</span> as the <span class="c-red">magnetic susceptibility</span>.</li>
+<li>Define <span class="math inline">\(m = \frac{M}{V}\)</span> as the magnetic moment per unit volume. Also, define <span class="math inline">\(\chi = \lim_{H \to 0} \frac{M}{VH}\)</span> as the <span id="term-magnetic-susceptibility" class="c-red term-def">magnetic susceptibility</span>.</li>
 <li>We have <span class="math inline">\(dE\)</span> as <span class="math display">\[
 dE = TdS - MdH
 \]</span> where <span class="math inline">\(-M dH\)</span> corresponds to the work term. We use the Helmholtz free energy <span class="math inline">\(dF\)</span>. <span class="math display">\[
@@ -886,7 +894,7 @@ Figure&nbsp;4: Cooling a paramagnetic system to <span class="math inline">\(T=0\
 <li>We have <span class="math inline">\(C_p = T \left ( \frac{\partial S}{\partial T} \right )_p\)</span>. Then, <span class="math display">\[
 S(T) - S(T_0) = \int_{T_0}^T \frac{C_p (T')}{T'}dT'.
 \]</span> Entropy can be determined up to constant. But, by introducing statistical point of view, we can adopt <span class="math inline">\(S = k_B \ln \Omega\)</span>.</li>
-<li><span class="c-red">The third law</span> states that as <span class="math inline">\(T \to 0\)</span>, <span class="math inline">\(\Omega \to 1\)</span>, then <span class="math inline">\(S \to 0\)</span> for all systems in thermal equilibrium.</li>
+<li><span id="term-third-law-of-thermodynamics" class="c-red term-def">The third law</span> states that as <span class="math inline">\(T \to 0\)</span>, <span class="math inline">\(\Omega \to 1\)</span>, then <span class="math inline">\(S \to 0\)</span> for all systems in thermal equilibrium.</li>
 </ul>
 </section>
 <section id="entropy-for-f-degenerate-ground-state" class="level4">
@@ -898,7 +906,7 @@ S(T) - S(T_0) = \int_{T_0}^T \frac{C_p (T')}{T'}dT'.
 <section id="entropy-of-a-system-with-spin" class="level4">
 <h4 class="anchored" data-anchor-id="entropy-of-a-system-with-spin">Entropy of a system with spin</h4>
 <ul>
-<li>If <span class="math inline">\(T&lt;T_0\)</span>, the <span class="c-red">nucleus spin degree of freedom</span> <span class="math inline">\(\Omega_S = (2I+1)^N\)</span> where <span class="math inline">\(I\)</span> is the <span class="c-red">angular momentum quantum number</span>, and <span class="math inline">\(N\)</span> is the number of spins.</li>
+<li>If <span class="math inline">\(T&lt;T_0\)</span>, the <span id="term-nucleus-spin-degree-of-freedom" class="c-red term-def">nucleus spin degree of freedom</span> <span class="math inline">\(\Omega_S = (2I+1)^N\)</span> where <span class="math inline">\(I\)</span> is the <span id="term-angular-momentum-quantum-number" class="c-red term-def">angular momentum quantum number</span>, and <span class="math inline">\(N\)</span> is the number of spins.</li>
 <li>Then, <span class="math inline">\(S_0 = Nk_B \ln (2I+1)\)</span>, which is quite large. This contradicts to what we’ve discussed above. For example, if <span class="math inline">\(I = 1/2\)</span>, we get <span class="math inline">\(S_0 = Nk_B \ln 2\)</span>.</li>
 <li>We usually consider that there is no spin-spin interaction. But, this is true at high-temperature. Also, it is a very short-range interaction. Thus, in a usual temperature, we ignore this effect. However, in a very low temperature, we need to consider the spin-spin interaction.</li>
 <li>So, theoretically in zero temperature, we only have the following spin configurations. <span class="math display">\[
@@ -1020,7 +1028,7 @@ G \approx G_0 + \cancelto{0}{\left ( \frac{\partial G}{\partial V} \right )_T} (
 <h4 class="anchored" data-anchor-id="le-chateliers-principle">Le Chatelier’s principle</h4>
 <ul>
 <li>If a system experiences a spontaneous fluctuation that increases its volume, its internal pressure must decrease relative to the equilibrium pressure. Consequently, the external environment will exert a net inward pressure, driving the system back to its original equilibrium volume.</li>
-<li>This stabilizing behavior is an example of <span class="c-red">Le Chatelier’s principle</span>.
+<li>This stabilizing behavior is an example of <span id="term-le-chateliers-principle" class="c-red term-def">Le Chatelier’s principle</span>.
 <ul>
 <li>In general, if a system is in a stable equilibrium, any spontaneous fluctuation of a macroscopic parameter must induce a process that tends to restore the system to that equilibrium state.</li>
 </ul></li>
@@ -1054,8 +1062,13 @@ P(V) dV \propto \exp \left ( - \frac{(V-\tilde{V})^2}{2k_B T \kappa_T \tilde{V}}
 \]</span></li>
 <li>But, <span class="math inline">\(\kappa_T\)</span> is related to gradient of volume with respect to pressure. At a critical point <span class="math inline">\(\left ( \frac{\partial p}{\partial V} \right )_T = 0\)</span>, which means <span class="math inline">\(\kappa_T \to \infty\)</span>. So, our density fluctuation <span class="math display">\[
 \left &lt; \left ( \Delta n \right )^2 \right &gt; = \frac{\tilde{n}^2 k_B T \kappa_T}{\tilde{V}} \to \infty.
-\]</span> Using this, we can explain the <span class="c-red">critical point opalescence</span>.</li>
+\]</span> Using this, we can explain the <span id="term-critical-point-opalescence" class="c-red term-def">critical point opalescence</span>.</li>
 </ul>
+<div id="term-backlinks" class="term-backlinks">
+<p><strong>Defined here:</strong> <a href="../../../terms/angular-momentum-quantum-number.html" class="term-chip">angular momentum quantum number</a>, <a href="../../../terms/critical-point-opalescence.html" class="term-chip">critical point opalescence</a>, <a href="../../../terms/enthalpy.html" class="term-chip">enthalpy</a>, <a href="../../../terms/eulers-equation.html" class="term-chip">Euler’s equation</a>, <a href="../../../terms/expansion-coefficient-at-constant-f.html" class="term-chip">expansion coefficient at constant <span class="math inline">\(f\)</span></a>, <a href="../../../terms/gibbs-free-energy.html" class="term-chip">Gibbs free energy</a>, <a href="../../../terms/gibbs-duhem-relation.html" class="term-chip">Gibbs-Duhem relation</a>, <a href="../../../terms/grand-potential.html" class="term-chip">grand potential</a>, <a href="../../../terms/helmholtz-free-energy.html" class="term-chip">Helmholtz free energy</a>, <a href="../../../terms/isobaric-thermal-expansion-coefficient.html" class="term-chip">isobaric thermal expansion coefficient</a>, <a href="../../../terms/isothermal-compressibility.html" class="term-chip">isothermal compressibility</a>, <a href="../../../terms/le-chateliers-principle.html" class="term-chip">Le Chatelier’s principle</a>, <a href="../../../terms/legendre-transformation.html" class="term-chip">Legendre transformation</a>, <a href="../../../terms/magnetic-susceptibility.html" class="term-chip">magnetic susceptibility</a>, <a href="../../../terms/maxwells-relations.html" class="term-chip">Maxwell’s relations</a>, <a href="../../../terms/nucleus-spin-degree-of-freedom.html" class="term-chip">nucleus spin degree of freedom</a>, <a href="../../../terms/thermodynamic-potential.html" class="term-chip">thermodynamic potential</a>, <a href="../../../terms/third-law-of-thermodynamics.html" class="term-chip">third law of thermodynamics</a>, <a href="../../../terms/total-magnetic-moment.html" class="term-chip">total magnetic moment</a>, <a href="../../../terms/youngs-modulus.html" class="term-chip">Young’s modulus</a></p>
+<p><strong>Also used:</strong> <a href="../../../terms/clausius-clapeyron-equation.html" class="term-chip">Clausius-Clapeyron equation</a>, <a href="../../../terms/critical-point.html" class="term-chip">critical point</a>, <a href="../../../terms/entropy.html" class="term-chip">entropy</a>, <a href="../../../terms/first-law-of-thermodynamics.html" class="term-chip">first law of thermodynamics</a>, <a href="../../../terms/gibbs-canonical-ensemble.html" class="term-chip">Gibbs canonical ensemble</a>, <a href="../../../terms/heat-reservoir.html" class="term-chip">heat reservoir</a>, <a href="../../../terms/ideal-gas.html" class="term-chip">ideal gas</a>, <a href="../../../terms/isothermal-expansion.html" class="term-chip">isothermal expansion</a>, <a href="../../../terms/mean-value.html" class="term-chip">mean value</a>, <a href="../../../terms/statistical-ensemble.html" class="term-chip">statistical ensemble</a>, <a href="../../../terms/temperature.html" class="term-chip">temperature</a>, <a href="../../../terms/thermal-contact.html" class="term-chip">thermal contact</a>, <a href="../../../terms/thermal-equilibrium.html" class="term-chip">thermal equilibrium</a></p>
+<p><a href="../../../graph/index.html">Open the term graph</a></p>
+</div>
 <div class="series-nav">
 <p><a href="../../../posts/thermal-statistical/tp-4-entropy-and-the-second-law/index.html">← Part I, Chapter 4. Entropy and the Second Law</a></p>
 <p><a href="../../../posts/thermal-statistical/index.html">Contents</a></p>
@@ -1087,6 +1100,124 @@ K = G - \mu N = 0.
 <li id="fn7"><p>This is the probability distribution of the volume in the Gibbs canonical ensemble; see <a href="../../../posts/thermal-statistical/sp-4-other-ensembles/index.html#sec-sp-gibbs-canonical">section 4.III</a> of Part II.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section></div></main> <!-- /main -->
+<!--
+  Term graph: hover links in posts.
+  Loads graph/terms.json (tools/build_term_graph.py) and turns the first
+  occurrence of each term in a post's prose into a link to its term page,
+  with a hover card showing the defining sentence. Math, headings, code,
+  existing links and the defining span itself are never touched.
+-->
+<script>
+(function () {
+  "use strict";
+
+  function siteRoot() {
+    var s = document.querySelector('script[src*="site_libs/"]');
+    if (!s) return null;
+    var src = s.getAttribute("src");
+    return new URL(src.slice(0, src.indexOf("site_libs/")), document.baseURI);
+  }
+
+  var SKIP = "h1,h2,h3,h4,h5,h6,a,code,pre,script,style,.math,mjx-container,summary," +
+             ".term-backlinks,.series-nav,.quarto-title,#title-block-header,.term-def,.callout-title," +
+             "nav,.sidebar,.toc-actions,figcaption,.figure-caption,.keywords";
+
+  function textNodes(root) {
+    var out = [];
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !/\S/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if (!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (walker.nextNode()) out.push(walker.currentNode);
+    return out;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function card(t, data, root) {
+    var page = data.pages.find(function (p) { return p.path === t.defined_in.page; });
+    var subj = data.subjects.find(function (s) { return s.id === t.subject; });
+    var defUrl = new URL(page.url + (t.defined_in.anchor ? "#" + t.defined_in.anchor : ""), root);
+    var h = '<div class="term-card">' +
+      '<div class="term-card-head"><span class="term-card-dot" style="background:' + subj.color + '"></span>' +
+      '<strong>' + escapeHtml(t.name.replace(/\$/g, "")) + '</strong> <span class="term-card-subject">' + escapeHtml(subj.name) + '</span></div>';
+    if (t.definition_html) h += '<div class="term-card-def">' + t.definition_html + '</div>';
+    h += '<div class="term-card-foot">Defined in <a href="' + defUrl + '">' + escapeHtml(page.title) + '</a>' +
+      ' · used in ' + t.uses.length + ' page' + (t.uses.length === 1 ? '' : 's') +
+      (t.bridge ? ' · <span class="term-card-bridge">bridge term</span>' : '') +
+      ' · <a href="' + new URL(t.url, root) + '">term page</a></div></div>';
+    return h;
+  }
+
+  function run(data, root) {
+    var here = new URL(location.href);
+    var rel = decodeURI(here.pathname).slice(decodeURI(root.pathname).length);
+    if (rel === "" || rel.endsWith("/")) rel += "index.html";
+    var page = data.pages.find(function (p) { return p.url === rel; });
+    if (!page || !page.terms.length) return;
+    var main = document.querySelector("main#quarto-document-content") || document.querySelector("main");
+    if (!main) return;
+    var byId = {};
+    data.terms.forEach(function (t) { byId[t.id] = t; });
+
+    page.terms.forEach(function (id) {
+      var t = byId[id];
+      if (!t || !t.patterns.length) return;
+      var rx = new RegExp("(?<![\\w-])(?:" + t.patterns.join("|") + ")(?![\\w-])", t.case_sensitive ? "" : "i");
+      var nodes = textNodes(main);
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        var m = rx.exec(n.nodeValue);
+        if (!m) continue;
+        var after = n.splitText(m.index);
+        after.splitText(m[0].length);
+        var a = document.createElement("a");
+        a.className = "term-link";
+        a.href = new URL(t.url, root);
+        a.dataset.term = t.id;
+        a.textContent = after.nodeValue;
+        after.parentNode.replaceChild(a, after);
+        break;
+      }
+    });
+
+    var links = main.querySelectorAll("a.term-link");
+    if (window.tippy) {
+      window.tippy(links, {
+        content: function (el) { return card(byId[el.dataset.term], data, root); },
+        allowHTML: true, interactive: true, maxWidth: 460, theme: "quarto term",
+        placement: "bottom-start", appendTo: document.body, delay: [250, 0],
+        onShow: function (inst) {
+          if (window.MathJax && MathJax.typesetPromise) {
+            setTimeout(function () { MathJax.typesetPromise([inst.popper]); }, 0);
+          }
+        }
+      });
+    } else {
+      links.forEach(function (el) { el.title = byId[el.dataset.term].name.replace(/\$/g, ""); });
+    }
+  }
+
+  function start() {
+    var root = siteRoot();
+    if (!root) return;
+    fetch(new URL("graph/terms.json", root))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) { if (data) run(data, root); })
+      .catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

@@ -170,6 +170,14 @@ window.Quarto = {
 <span class="menu-text">Thermal &amp; Statistical Physics</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../../../graph/index.html"> 
+<span class="menu-text">Term Graph</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../terms/index.html"> 
+<span class="menu-text">Glossary</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../../../about.html"> 
 <span class="menu-text">About</span></a>
   </li>  
@@ -249,9 +257,9 @@ window.Quarto = {
 <section id="some-definitions" class="level4">
 <h4 class="anchored" data-anchor-id="some-definitions">Some definitions</h4>
 <ul>
-<li><span class="c-red">Thermodynamic process</span> is a change of thernodynamic states induced by changes of external condition or thermodynamic parameters.</li>
-<li><span class="c-red">Quasi-static process</span> is a process that transforms sufficiently slowly so that it maintains at equilibrium at every moment.</li>
-<li><span class="c-red">Reversible process</span> is an idealized process that can be reversed, restoring both the system and its surroundings to their exact initial states without any net change.
+<li><span id="term-thermodynamic-process" class="c-red term-def">Thermodynamic process</span> is a change of thernodynamic states induced by changes of external condition or thermodynamic parameters.</li>
+<li><span id="term-quasi-static-process" class="c-red term-def">Quasi-static process</span> is a process that transforms sufficiently slowly so that it maintains at equilibrium at every moment.</li>
+<li><span id="term-reversible-process" class="c-red term-def">Reversible process</span> is an idealized process that can be reversed, restoring both the system and its surroundings to their exact initial states without any net change.
 <ul>
 <li>The backward process may not be always possible. For example, consider a cylinder with friction on the wall of it. Then, moving the piston will make some energy loss, which is not reversible.</li>
 </ul></li>
@@ -262,7 +270,7 @@ window.Quarto = {
 <section id="heat-reservoir" class="level4">
 <h4 class="anchored" data-anchor-id="heat-reservoir">Heat reservoir</h4>
 <ul>
-<li>A <span class="c-red">heat reservoir</span> is an idealized large scale system with infinite heat capacity that can absorb or release unlimited amount of heat without any temperature change. In other words, the heat capacity of a heat reservoir is infinite, so that its temperature does not change. Thus, we can always maintain <span class="math inline">\(T_{\text{res}} = T_{\text{sys}}\)</span>.</li>
+<li>A <span id="term-heat-reservoir" class="c-red term-def">heat reservoir</span> is an idealized large scale system with infinite heat capacity that can absorb or release unlimited amount of heat without any temperature change. In other words, the heat capacity of a heat reservoir is infinite, so that its temperature does not change. Thus, we can always maintain <span class="math inline">\(T_{\text{res}} = T_{\text{sys}}\)</span>.</li>
 </ul>
 </section>
 <section id="free-expansion-case" class="level4">
@@ -347,7 +355,7 @@ Figure&nbsp;1: Heat reservoir and isothermal free expansion
 <section id="adiabatic-expansion" class="level4">
 <h4 class="anchored" data-anchor-id="adiabatic-expansion">Adiabatic expansion</h4>
 <ul>
-<li><p>An <span class="c-red">adiabatic expansion</span> is a thermodynamic process where a system expands in volume without exchanging heat with its surroundings. Using the first law of thermodynamics, <span class="math display">\[
+<li><p>An <span id="term-adiabatic-expansion" class="c-red term-def">adiabatic expansion</span> is a thermodynamic process where a system expands in volume without exchanging heat with its surroundings. Using the first law of thermodynamics, <span class="math display">\[
 \Delta U = \cancelto{0}{\Delta Q} + \Delta W.
 \]</span> Infinitesimally, <span class="math display">\[
 \dbar Q  = dE - \dbar W , \quad \Leftrightarrow \quad 0 = C_V dT + p dV.
@@ -417,7 +425,7 @@ Figure&nbsp;2: Red line describes the adiabatic expansion between two different 
 <section id="engine" class="level4">
 <h4 class="anchored" data-anchor-id="engine">Engine</h4>
 <ul>
-<li><p><span class="c-red">Engine</span> is a system operating a ‘cyclic’ process that converts heat into work. We use the following diagram to express an engine.</p>
+<li><p><span id="term-engine" class="c-red term-def">Engine</span> is a system operating a ‘cyclic’ process that converts heat into work. We use the following diagram to express an engine.</p>
 <div id="fig-heat-engine" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-heat-engine-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -496,7 +504,7 @@ Figure&nbsp;6: A Clausius violator <span class="math inline">\(\bar{C}\)</span>.
 <section id="carnot-engine" class="level4">
 <h4 class="anchored" data-anchor-id="carnot-engine">Carnot engine</h4>
 <ul>
-<li><span class="c-red">Carnot engine</span> is any engine that operates in a reversible way between two given temperatures <span class="math inline">\(T_h\)</span> and <span class="math inline">\(T_c\)</span>.</li>
+<li><span id="term-carnot-engine" class="c-red term-def">Carnot engine</span> is any engine that operates in a reversible way between two given temperatures <span class="math inline">\(T_h\)</span> and <span class="math inline">\(T_c\)</span>.</li>
 <li>If <span class="math inline">\(W&gt;0\)</span>, then <span class="math inline">\(Q_h &gt; 0\)</span> and <span class="math inline">\(Q_c &gt; 0\)</span>.
 <ul>
 <li><p>Suppose that <span class="math inline">\(Q_c &lt; 0\)</span>. Combining with a refrigerator, we can consider <a href="#fig-carnot-engine-with-refrigerator" class="quarto-xref">Figure&nbsp;7</a>.</p>
@@ -577,7 +585,7 @@ W = Q_h - Q_c ,\quad Q_h ^\prime = W + Q_c ^\prime = (Q_h - Q_c) + Q_c^\prime.
 <section id="carnot-cycle" class="level4">
 <h4 class="anchored" data-anchor-id="carnot-cycle">Carnot cycle</h4>
 <ul>
-<li><p><span class="c-red">Carnot cycle</span> is a reversible cycle with 2 isothermal and 2 adiabatic process with an ideal gas.</p>
+<li><p><span id="term-carnot-cycle" class="c-red term-def">Carnot cycle</span> is a reversible cycle with 2 isothermal and 2 adiabatic process with an ideal gas.</p>
 <div id="fig-carnot-cycle" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-carnot-cycle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -755,7 +763,7 @@ Q_0 = \sum_{i=1}^{n} \dbar Q_i ^\circ = T_0 \sum_{i=1}^{n} \frac{\dbar Q_i}{T_i}
 \]</span></li>
 <li>So, we introduce a state function <span class="math inline">\(S\)</span> so that <span class="math display">\[
 \int_{\text{A}}^{\text{B}} \frac{\dbar Q_{\text{rev}}}{T} = S(\text{B}) - S(\text{A})
-\]</span> called as the <span class="c-red">Clausius entropy</span> or <span class="c-red">thermodynamic entropy</span>.</li>
+\]</span> called as the <span id="term-clausius-entropy" class="c-red term-def">Clausius entropy</span> or <span class="c-red">thermodynamic entropy</span>.</li>
 <li>Taking the path small enough so that <span class="math inline">\(\text{B}\)</span> is a neighborhood of <span class="math inline">\(\text{A}\)</span>, we can define the infinitesimal quantity of entropy. So, for infinitesimal process, <span class="math display">\[
 \frac{\dbar Q_{\text{rev}}}{T} = dS.
 \]</span> Note that LHS has inexact differential, where RHS has exact differential. Here, <span class="math inline">\(1/T\)</span> acts as an integrating factor.</li>
@@ -882,6 +890,11 @@ Figure&nbsp;14: <span class="math inline">\(\Delta S_\text{tot}\)</span> of ther
 </div></li>
 </ul></li>
 </ul>
+<div id="term-backlinks" class="term-backlinks">
+<p><strong>Defined here:</strong> <a href="../../../terms/adiabatic-expansion.html" class="term-chip">adiabatic expansion</a>, <a href="../../../terms/carnot-cycle.html" class="term-chip">Carnot cycle</a>, <a href="../../../terms/carnot-engine.html" class="term-chip">Carnot engine</a>, <a href="../../../terms/clausius-entropy.html" class="term-chip">Clausius entropy</a>, <a href="../../../terms/clausius-theorem.html" class="term-chip">Clausius’ theorem</a>, <a href="../../../terms/engine.html" class="term-chip">engine</a>, <a href="../../../terms/heat-reservoir.html" class="term-chip">heat reservoir</a>, <a href="../../../terms/quasi-static-process.html" class="term-chip">quasi-static process</a>, <a href="../../../terms/reversible-process.html" class="term-chip">reversible process</a>, <a href="../../../terms/thermodynamic-process.html" class="term-chip">thermodynamic process</a></p>
+<p><strong>Also used:</strong> <a href="../../../terms/entropy.html" class="term-chip">entropy</a>, <a href="../../../terms/exact-differential.html" class="term-chip">exact differential</a>, <a href="../../../terms/first-law-of-thermodynamics.html" class="term-chip">first law of thermodynamics</a>, <a href="../../../terms/fundamental-thermodynamic-relation.html" class="term-chip">fundamental thermodynamic relation</a>, <a href="../../../terms/heat-capacity.html" class="term-chip">heat capacity</a>, <a href="../../../terms/ideal-gas.html" class="term-chip">ideal gas</a>, <a href="../../../terms/inexact-differential.html" class="term-chip">inexact differential</a>, <a href="../../../terms/integrating-factor.html" class="term-chip">integrating factor</a>, <a href="../../../terms/isothermal-expansion.html" class="term-chip">isothermal expansion</a>, <a href="../../../terms/temperature.html" class="term-chip">temperature</a>, <a href="../../../terms/thermal-equilibrium.html" class="term-chip">thermal equilibrium</a>, <a href="../../../terms/thermodynamic-potential.html" class="term-chip">thermodynamic potential</a></p>
+<p><a href="../../../graph/index.html">Open the term graph</a></p>
+</div>
 <div class="series-nav">
 <p><a href="../../../posts/thermal-statistical/tp-3-the-ideal-gas/index.html">← Part I, Chapter 3. The Ideal Gas</a></p>
 <p><a href="../../../posts/thermal-statistical/index.html">Contents</a></p>
@@ -893,6 +906,124 @@ Figure&nbsp;14: <span class="math inline">\(\Delta S_\text{tot}\)</span> of ther
 </section>
 
 </main> <!-- /main -->
+<!--
+  Term graph: hover links in posts.
+  Loads graph/terms.json (tools/build_term_graph.py) and turns the first
+  occurrence of each term in a post's prose into a link to its term page,
+  with a hover card showing the defining sentence. Math, headings, code,
+  existing links and the defining span itself are never touched.
+-->
+<script>
+(function () {
+  "use strict";
+
+  function siteRoot() {
+    var s = document.querySelector('script[src*="site_libs/"]');
+    if (!s) return null;
+    var src = s.getAttribute("src");
+    return new URL(src.slice(0, src.indexOf("site_libs/")), document.baseURI);
+  }
+
+  var SKIP = "h1,h2,h3,h4,h5,h6,a,code,pre,script,style,.math,mjx-container,summary," +
+             ".term-backlinks,.series-nav,.quarto-title,#title-block-header,.term-def,.callout-title," +
+             "nav,.sidebar,.toc-actions,figcaption,.figure-caption,.keywords";
+
+  function textNodes(root) {
+    var out = [];
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !/\S/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if (!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (walker.nextNode()) out.push(walker.currentNode);
+    return out;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function card(t, data, root) {
+    var page = data.pages.find(function (p) { return p.path === t.defined_in.page; });
+    var subj = data.subjects.find(function (s) { return s.id === t.subject; });
+    var defUrl = new URL(page.url + (t.defined_in.anchor ? "#" + t.defined_in.anchor : ""), root);
+    var h = '<div class="term-card">' +
+      '<div class="term-card-head"><span class="term-card-dot" style="background:' + subj.color + '"></span>' +
+      '<strong>' + escapeHtml(t.name.replace(/\$/g, "")) + '</strong> <span class="term-card-subject">' + escapeHtml(subj.name) + '</span></div>';
+    if (t.definition_html) h += '<div class="term-card-def">' + t.definition_html + '</div>';
+    h += '<div class="term-card-foot">Defined in <a href="' + defUrl + '">' + escapeHtml(page.title) + '</a>' +
+      ' · used in ' + t.uses.length + ' page' + (t.uses.length === 1 ? '' : 's') +
+      (t.bridge ? ' · <span class="term-card-bridge">bridge term</span>' : '') +
+      ' · <a href="' + new URL(t.url, root) + '">term page</a></div></div>';
+    return h;
+  }
+
+  function run(data, root) {
+    var here = new URL(location.href);
+    var rel = decodeURI(here.pathname).slice(decodeURI(root.pathname).length);
+    if (rel === "" || rel.endsWith("/")) rel += "index.html";
+    var page = data.pages.find(function (p) { return p.url === rel; });
+    if (!page || !page.terms.length) return;
+    var main = document.querySelector("main#quarto-document-content") || document.querySelector("main");
+    if (!main) return;
+    var byId = {};
+    data.terms.forEach(function (t) { byId[t.id] = t; });
+
+    page.terms.forEach(function (id) {
+      var t = byId[id];
+      if (!t || !t.patterns.length) return;
+      var rx = new RegExp("(?<![\\w-])(?:" + t.patterns.join("|") + ")(?![\\w-])", t.case_sensitive ? "" : "i");
+      var nodes = textNodes(main);
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        var m = rx.exec(n.nodeValue);
+        if (!m) continue;
+        var after = n.splitText(m.index);
+        after.splitText(m[0].length);
+        var a = document.createElement("a");
+        a.className = "term-link";
+        a.href = new URL(t.url, root);
+        a.dataset.term = t.id;
+        a.textContent = after.nodeValue;
+        after.parentNode.replaceChild(a, after);
+        break;
+      }
+    });
+
+    var links = main.querySelectorAll("a.term-link");
+    if (window.tippy) {
+      window.tippy(links, {
+        content: function (el) { return card(byId[el.dataset.term], data, root); },
+        allowHTML: true, interactive: true, maxWidth: 460, theme: "quarto term",
+        placement: "bottom-start", appendTo: document.body, delay: [250, 0],
+        onShow: function (inst) {
+          if (window.MathJax && MathJax.typesetPromise) {
+            setTimeout(function () { MathJax.typesetPromise([inst.popper]); }, 0);
+          }
+        }
+      });
+    } else {
+      links.forEach(function (el) { el.title = byId[el.dataset.term].name.replace(/\$/g, ""); });
+    }
+  }
+
+  function start() {
+    var root = siteRoot();
+    if (!root) return;
+    fetch(new URL("graph/terms.json", root))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) { if (data) run(data, root); })
+      .catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

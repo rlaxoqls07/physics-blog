@@ -208,6 +208,14 @@ window.Quarto = {
 <span class="menu-text">Thermal &amp; Statistical Physics</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../../graph/index.html"> 
+<span class="menu-text">Term Graph</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../terms/index.html"> 
+<span class="menu-text">Glossary</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../../about.html"> 
 <span class="menu-text">About</span></a>
   </li>  
@@ -305,7 +313,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="special-relativity-and-flat-spacetime">Special Relativity and Flat Spacetime</h2>
 <section id="inertial-coordinates-and-clock-synchronization" class="level3">
 <h3 class="anchored" data-anchor-id="inertial-coordinates-and-clock-synchronization">Inertial Coordinates and Clock Synchronization</h3>
-<p>An <em>inertial frame</em> is a coordinate system in which every freely moving particle travels with constant velocity. In three spatial dimensions, an inertial coordinate system assigns coordinates <span class="math display">\[
+<p>An <span id="term-inertial-frame" class="term-def"><em>inertial frame</em></span> is a coordinate system in which every freely moving particle travels with constant velocity. In three spatial dimensions, an inertial coordinate system assigns coordinates <span class="math display">\[
 x^\mu=(t,x,y,z),
 \qquad \mu=0,1,2,3,
 \]</span> to each spacetime event. We use units in which the speed of light is <span class="math inline">\(c=1\)</span>, unless <span class="math inline">\(c\)</span> is displayed explicitly.</p>
@@ -331,9 +339,9 @@ Figure&nbsp;1: A freely floating spatial lattice equipped with clocks. The two-w
 =-(c\Delta t)^2+(\Delta x)^2+(\Delta y)^2+(\Delta z)^2.
 \tag{2}\]</span></span> The value of <span class="math inline">\(\Delta s^2\)</span> is invariant under a change of inertial coordinates. After setting <span class="math inline">\(c=1\)</span>, the causal character of the separation is classified as follows:</p>
 <ul>
-<li>The separation is <em>timelike</em> if <span class="math inline">\(\Delta s^2&lt;0\)</span>. A massive observer can travel from one event to the other.</li>
-<li>The separation is <em>null</em>, or <em>lightlike</em>, if <span class="math inline">\(\Delta s^2=0\)</span>. The events can be connected by a light ray.</li>
-<li>The separation is <em>spacelike</em> if <span class="math inline">\(\Delta s^2&gt;0\)</span>. No causal signal can connect the events.</li>
+<li>The separation is <span id="term-timelike" class="term-def"><em>timelike</em></span> if <span class="math inline">\(\Delta s^2&lt;0\)</span>. A massive observer can travel from one event to the other.</li>
+<li>The separation is <span id="term-null" class="term-def"><em>null</em></span>, or <em>lightlike</em>, if <span class="math inline">\(\Delta s^2=0\)</span>. The events can be connected by a light ray.</li>
+<li>The separation is <span id="term-spacelike" class="term-def"><em>spacelike</em></span> if <span class="math inline">\(\Delta s^2&gt;0\)</span>. No causal signal can connect the events.</li>
 </ul>
 <div id="fig-minkowski-light-cone" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -374,7 +382,7 @@ v=\frac{\Delta x}{\Delta t/2}=\frac{2\Delta x}{\Delta t}.
   &lt;\Delta t
   =\Delta\tau_A,
 \end{aligned}
-\tag{4}\]</span></span> provided <span class="math inline">\(0&lt;|v|&lt;1\)</span>. Thus the observer <span class="math inline">\(B\)</span> records less proper time. This difference is sometimes called the <em>twin paradox</em>; the apparent paradox disappears because <span class="math inline">\(B\)</span> changes inertial frames at the turnaround, whereas <span class="math inline">\(A\)</span> follows a single inertial worldline throughout.</p>
+\tag{4}\]</span></span> provided <span class="math inline">\(0&lt;|v|&lt;1\)</span>. Thus the observer <span class="math inline">\(B\)</span> records less proper time. This difference is sometimes called the <span id="term-twin-paradox" class="term-def"><em>twin paradox</em></span>; the apparent paradox disappears because <span class="math inline">\(B\)</span> changes inertial frames at the turnaround, whereas <span class="math inline">\(A\)</span> follows a single inertial worldline throughout.</p>
 <div id="rem-inertial-worldline-maximizes-proper-time" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em>. </span>Among all future-directed timelike curves joining two fixed timelike-separated events in Minkowski spacetime, the straight inertial worldline locally maximizes, rather than minimizes, the elapsed proper time.</p>
 </div>
@@ -392,11 +400,11 @@ Proof
 <h3 class="anchored" data-anchor-id="the-minkowski-metric">The Minkowski Metric</h3>
 <p>For infinitesimally separated events, the line element is <span id="eq-minkowski-line-element-components"><span class="math display">\[
 \dd{s}^2=-\dd{t}^2+\dd{x}^2+\dd{y}^2+\dd{z}^2.
-\tag{5}\]</span></span> Using <span class="math inline">\(x^\mu=(t,x,y,z)\)</span> and the <em>Einstein summation convention</em>, according to which every index repeated once up and once down is summed over <span class="math inline">\(0,1,2,3\)</span>, we may write <span id="eq-minkowski-metric"><span class="math display">\[
+\tag{5}\]</span></span> Using <span class="math inline">\(x^\mu=(t,x,y,z)\)</span> and the <span id="term-einstein-summation-convention" class="term-def"><em>Einstein summation convention</em></span>, according to which every index repeated once up and once down is summed over <span class="math inline">\(0,1,2,3\)</span>, we may write <span id="eq-minkowski-metric"><span class="math display">\[
 \dd{s}^2=\eta_{\mu\nu}\,\dd{x}^\mu\dd{x}^\nu,
 \qquad
 \eta_{\mu\nu}=\operatorname{diag}(-1,1,1,1).
-\tag{6}\]</span></span> The matrix <span class="math inline">\(\eta_{\mu\nu}\)</span> is the Minkowski metric in inertial Cartesian coordinates. With the sign convention in <a href="#eq-minkowski-metric" class="quarto-xref">Eq.&nbsp;6</a>, it has one negative and three positive eigenvalues, so it is a <em>Lorentzian metric</em>. A positive-definite metric, by contrast, is Riemannian; the standard metric on Euclidean space is the basic example.</p>
+\tag{6}\]</span></span> The matrix <span class="math inline">\(\eta_{\mu\nu}\)</span> is the Minkowski metric in inertial Cartesian coordinates. With the sign convention in <a href="#eq-minkowski-metric" class="quarto-xref">Eq.&nbsp;6</a>, it has one negative and three positive eigenvalues, so it is a <span id="term-lorentzian-metric" class="term-def"><em>Lorentzian metric</em></span>. A positive-definite metric, by contrast, is Riemannian; the standard metric on Euclidean space is the basic example.</p>
 <p>Let a parametrized curve be <span class="math inline">\(\gamma\colon\lambda\mapsto x^\mu(\lambda)\)</span>. If <span class="math inline">\(\gamma\)</span> is timelike, the proper time measured along it is <span id="eq-proper-time-functional"><span class="math display">\[
 \Delta\tau[\gamma]
 =\int_{\lambda_1}^{\lambda_2}
@@ -440,7 +448,7 @@ S_{\mu\nu}\xi^\mu\zeta^\nu
 \qquad\forall\,\xi,\zeta,
 \]</span> so <span class="math inline">\(S_{\mu\nu}=0\)</span>, which is the index form of <a href="#eq-lorentz-condition" class="quarto-xref">Eq.&nbsp;10</a>. In matrix notation, with <span class="math inline">\(\Lambda\)</span> the matrix whose <span class="math inline">\((\alpha,\mu)\)</span> entry is <span class="math inline">\(\Lambda^\alpha{}_{\mu}\)</span>, one has <span class="math inline">\(\eta_{\alpha\beta}\Lambda^\alpha{}_{\mu}\Lambda^\beta{}_{\nu}=(\Lambda^{\mathsf T})_{\mu}{}^{\alpha}\eta_{\alpha\beta}\Lambda^\beta{}_{\nu}=(\Lambda^{\mathsf T}\eta\Lambda)_{\mu\nu}\)</span>.</p>
 </div></details>
-<p>Matrices satisfying <a href="#eq-lorentz-condition" class="quarto-xref">Eq.&nbsp;10</a> are called <em>Lorentz transformations</em>. The continuous proper orthochronous Lorentz group has six independent generators: three spatial rotations and three boosts. A boost relates inertial frames moving at a constant relative velocity; a spatial translation is not a Lorentz transformation.</p>
+<p>Matrices satisfying <a href="#eq-lorentz-condition" class="quarto-xref">Eq.&nbsp;10</a> are called <span id="term-lorentz-transformation" class="term-def"><em>Lorentz transformations</em></span>. The continuous proper orthochronous Lorentz group has six independent generators: three spatial rotations and three boosts. A boost relates inertial frames moving at a constant relative velocity; a spatial translation is not a Lorentz transformation.</p>
 <p>For example, a boost with velocity <span class="math inline">\(v\)</span> along the <span class="math inline">\(x\)</span>-axis (<span class="math inline">\(|v|&lt;1\)</span>) acts on the <span class="math inline">\((t,x)\)</span> plane as <span id="eq-x-boost"><span class="math display">\[
 \begin{pmatrix} t' \\ x' \end{pmatrix}
 =\begin{pmatrix} \gamma &amp; -\gamma v \\ -\gamma v &amp; \gamma \end{pmatrix}
@@ -526,16 +534,139 @@ Figure&nbsp;4: A Minkowski diagram of the boost <a href="#eq-x-boost" class="qua
 </div>
 <p>Including spacetime translations gives the affine transformations <span id="eq-poincare-transformation"><span class="math display">\[
 x'^\mu=\Lambda^\mu{}_{\nu}x^\nu+a^\mu,
-\tag{12}\]</span></span> which form the <em>Poincaré group</em> <span class="math display">\[
+\tag{12}\]</span></span> which form the <span id="term-poincare-group" class="term-def"><em>Poincaré group</em></span> <span class="math display">\[
 \operatorname{ISO}(1,3)
 =\mathbb{R}^{1,3}\rtimes O(1,3).
 \]</span> The Poincaré group is the full group of affine isometries of Minkowski spacetime. Its transformations are precisely the changes between standard inertial coordinates, up to choices of spatial orientation and time orientation.</p>
 
 
+<div id="term-backlinks" class="term-backlinks">
+<p><strong>Defined here:</strong> <a href="../../terms/boost.html" class="term-chip">boost</a>, <a href="../../terms/einstein-summation-convention.html" class="term-chip">Einstein summation convention</a>, <a href="../../terms/einstein-synchronization.html" class="term-chip">Einstein synchronization</a>, <a href="../../terms/inertial-frame.html" class="term-chip">inertial frame</a>, <a href="../../terms/light-cone.html" class="term-chip">light cone</a>, <a href="../../terms/line-element.html" class="term-chip">line element</a>, <a href="../../terms/lorentz-group.html" class="term-chip">Lorentz group</a>, <a href="../../terms/lorentz-transformation.html" class="term-chip">Lorentz transformation</a>, <a href="../../terms/lorentzian-metric.html" class="term-chip">Lorentzian metric</a>, <a href="../../terms/minkowski-interval.html" class="term-chip">Minkowski interval</a>, <a href="../../terms/minkowski-metric.html" class="term-chip">Minkowski metric</a>, <a href="../../terms/minkowski-spacetime.html" class="term-chip">Minkowski spacetime</a>, <a href="../../terms/null.html" class="term-chip">null</a>, <a href="../../terms/poincare-group.html" class="term-chip">Poincaré group</a>, <a href="../../terms/poincare-transformation.html" class="term-chip">Poincaré transformation</a>, <a href="../../terms/proper-length.html" class="term-chip">proper length</a>, <a href="../../terms/proper-time.html" class="term-chip">proper time</a>, <a href="../../terms/rapidity.html" class="term-chip">rapidity</a>, <a href="../../terms/riemannian-metric.html" class="term-chip">Riemannian metric</a>, <a href="../../terms/spacelike.html" class="term-chip">spacelike</a>, <a href="../../terms/timelike.html" class="term-chip">timelike</a>, <a href="../../terms/twin-paradox.html" class="term-chip">twin paradox</a>, <a href="../../terms/worldline.html" class="term-chip">worldline</a></p>
+<p><strong>Also used:</strong> <a href="../../terms/black-hole.html" class="term-chip">black hole</a></p>
+<p><a href="../../graph/index.html">Open the term graph</a></p>
+</div>
 </section>
 </section>
 
 </main> <!-- /main -->
+<!--
+  Term graph: hover links in posts.
+  Loads graph/terms.json (tools/build_term_graph.py) and turns the first
+  occurrence of each term in a post's prose into a link to its term page,
+  with a hover card showing the defining sentence. Math, headings, code,
+  existing links and the defining span itself are never touched.
+-->
+<script>
+(function () {
+  "use strict";
+
+  function siteRoot() {
+    var s = document.querySelector('script[src*="site_libs/"]');
+    if (!s) return null;
+    var src = s.getAttribute("src");
+    return new URL(src.slice(0, src.indexOf("site_libs/")), document.baseURI);
+  }
+
+  var SKIP = "h1,h2,h3,h4,h5,h6,a,code,pre,script,style,.math,mjx-container,summary," +
+             ".term-backlinks,.series-nav,.quarto-title,#title-block-header,.term-def,.callout-title," +
+             "nav,.sidebar,.toc-actions,figcaption,.figure-caption,.keywords";
+
+  function textNodes(root) {
+    var out = [];
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !/\S/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if (!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (walker.nextNode()) out.push(walker.currentNode);
+    return out;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function card(t, data, root) {
+    var page = data.pages.find(function (p) { return p.path === t.defined_in.page; });
+    var subj = data.subjects.find(function (s) { return s.id === t.subject; });
+    var defUrl = new URL(page.url + (t.defined_in.anchor ? "#" + t.defined_in.anchor : ""), root);
+    var h = '<div class="term-card">' +
+      '<div class="term-card-head"><span class="term-card-dot" style="background:' + subj.color + '"></span>' +
+      '<strong>' + escapeHtml(t.name.replace(/\$/g, "")) + '</strong> <span class="term-card-subject">' + escapeHtml(subj.name) + '</span></div>';
+    if (t.definition_html) h += '<div class="term-card-def">' + t.definition_html + '</div>';
+    h += '<div class="term-card-foot">Defined in <a href="' + defUrl + '">' + escapeHtml(page.title) + '</a>' +
+      ' · used in ' + t.uses.length + ' page' + (t.uses.length === 1 ? '' : 's') +
+      (t.bridge ? ' · <span class="term-card-bridge">bridge term</span>' : '') +
+      ' · <a href="' + new URL(t.url, root) + '">term page</a></div></div>';
+    return h;
+  }
+
+  function run(data, root) {
+    var here = new URL(location.href);
+    var rel = decodeURI(here.pathname).slice(decodeURI(root.pathname).length);
+    if (rel === "" || rel.endsWith("/")) rel += "index.html";
+    var page = data.pages.find(function (p) { return p.url === rel; });
+    if (!page || !page.terms.length) return;
+    var main = document.querySelector("main#quarto-document-content") || document.querySelector("main");
+    if (!main) return;
+    var byId = {};
+    data.terms.forEach(function (t) { byId[t.id] = t; });
+
+    page.terms.forEach(function (id) {
+      var t = byId[id];
+      if (!t || !t.patterns.length) return;
+      var rx = new RegExp("(?<![\\w-])(?:" + t.patterns.join("|") + ")(?![\\w-])", t.case_sensitive ? "" : "i");
+      var nodes = textNodes(main);
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        var m = rx.exec(n.nodeValue);
+        if (!m) continue;
+        var after = n.splitText(m.index);
+        after.splitText(m[0].length);
+        var a = document.createElement("a");
+        a.className = "term-link";
+        a.href = new URL(t.url, root);
+        a.dataset.term = t.id;
+        a.textContent = after.nodeValue;
+        after.parentNode.replaceChild(a, after);
+        break;
+      }
+    });
+
+    var links = main.querySelectorAll("a.term-link");
+    if (window.tippy) {
+      window.tippy(links, {
+        content: function (el) { return card(byId[el.dataset.term], data, root); },
+        allowHTML: true, interactive: true, maxWidth: 460, theme: "quarto term",
+        placement: "bottom-start", appendTo: document.body, delay: [250, 0],
+        onShow: function (inst) {
+          if (window.MathJax && MathJax.typesetPromise) {
+            setTimeout(function () { MathJax.typesetPromise([inst.popper]); }, 0);
+          }
+        }
+      });
+    } else {
+      links.forEach(function (el) { el.title = byId[el.dataset.term].name.replace(/\$/g, ""); });
+    }
+  }
+
+  function start() {
+    var root = siteRoot();
+    if (!root) return;
+    fetch(new URL("graph/terms.json", root))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) { if (data) run(data, root); })
+      .catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
 <script type="ojs-module-contents">
 eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiB2ID0gSW5wdXRzLnJhbmdlKFstMC45LCAwLjldLCB7dmFsdWU6IDAuNSwgc3RlcDogMC4wMSwgbGFiZWw6IFwiQm9vc3QgdmVsb2NpdHkgdlwifSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImdhbW1hID0gMSAvIE1hdGguc3FydCgxIC0gdiAqIHYpXG5odG1sYDxwIGNsYXNzPVwiaW50ZXJhY3RpdmUtcmVhZG91dFwiPs6zID0gJHtnYW1tYS50b0ZpeGVkKDMpfSAmbmJzcDvCtyZuYnNwOyByYXBpZGl0eSDPhiA9ICR7TWF0aC5hdGFuaCh2KS50b0ZpeGVkKDMpfSAmbmJzcDvCtyZuYnNwOyB1bml0IGV2ZW50IHTigLIgPSAxIGF0ICh4LCB0KSA9ICgkeyhnYW1tYSAqIHYpLnRvRml4ZWQoMyl9LCAke2dhbW1hLnRvRml4ZWQoMyl9KTwvcD5gXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ7XG4gIGNvbnN0IEwgPSAyLjY7XG4gIGNvbnN0IHMgPSBkMy5yYW5nZSgtTCwgTCArIDFlLTksIDAuMDIpO1xuICBjb25zdCBoeXAgPSBkMy5yYW5nZSgtMS43LCAxLjcwMDEsIDAuMDIpO1xuICBjb25zdCBrcyA9IFstMywgLTIsIC0xLCAxLCAyLCAzXTtcbiAgY29uc3QgcHJpbWVkID0gKGssIHdoaWNoKSA9PlxuICAgIHdoaWNoID09PSBcInRcIiA/IHMubWFwKHggPT4gW3gsIHYgKiB4ICsgayAvIGdhbW1hXSkgICAgICAvLyB0JyA9IGtcbiAgICAgICAgICAgICAgICAgIDogcy5tYXAodCA9PiBbdiAqIHQgKyBrIC8gZ2FtbWEsIHRdKTsgICAgIC8vIHgnID0ga1xuICByZXR1cm4gUGxvdC5wbG90KHtcbiAgICB3aWR0aDogNTYwLCBoZWlnaHQ6IDU2MCwgYXNwZWN0UmF0aW86IDEsXG4gICAgeDoge2RvbWFpbjogWy1MLCBMXSwgbGFiZWw6IFwieFwifSxcbiAgICB5OiB7ZG9tYWluOiBbLUwsIExdLCBsYWJlbDogXCJ0XCJ9LFxuICAgIGNsaXA6IHRydWUsXG4gICAgbWFya3M6IFtcbiAgICAgIC4uLmtzLmZsYXRNYXAoayA9PiBbXG4gICAgICAgIFBsb3QubGluZShwcmltZWQoaywgXCJ0XCIpLCB7c3Ryb2tlOiBcIiNjMDM5MmJcIiwgc3Ryb2tlT3BhY2l0eTogMC4xOH0pLFxuICAgICAgICBQbG90LmxpbmUocHJpbWVkKGssIFwieFwiKSwge3N0cm9rZTogXCIjYzAzOTJiXCIsIHN0cm9rZU9wYWNpdHk6IDAuMTh9KVxuICAgICAgXSksXG4gICAgICBQbG90LnJ1bGVYKFswXSwge3N0cm9rZTogXCIjODg4XCJ9KSxcbiAgICAgIFBsb3QucnVsZVkoWzBdLCB7c3Ryb2tlOiBcIiM4ODhcIn0pLFxuICAgICAgUGxvdC5saW5lKFtbLUwsIC1MXSwgW0wsIExdXSwge3N0cm9rZURhc2hhcnJheTogXCI1LDRcIn0pLFxuICAgICAgUGxvdC5saW5lKFtbLUwsIExdLCBbTCwgLUxdXSwge3N0cm9rZURhc2hhcnJheTogXCI1LDRcIn0pLFxuICAgICAgLi4uW1sxLCAxXSwgWzEsIC0xXV0ubWFwKChbYSwgYl0pID0+IFBsb3QubGluZShoeXAubWFwKHUgPT4gW01hdGguc2luaCh1KSwgYiAqIE1hdGguY29zaCh1KV0pLCB7c3Ryb2tlOiBcIiMyYzZmYmJcIiwgc3Ryb2tlT3BhY2l0eTogMC43fSkpLFxuICAgICAgLi4uW1sxXSwgWy0xXV0ubWFwKChbYl0pID0+IFBsb3QubGluZShoeXAubWFwKHUgPT4gW2IgKiBNYXRoLmNvc2godSksIE1hdGguc2luaCh1KV0pLCB7c3Ryb2tlOiBcIiMyYzZmYmJcIiwgc3Ryb2tlT3BhY2l0eTogMC43fSkpLFxuICAgICAgUGxvdC5saW5lKHMubWFwKHQgPT4gW3YgKiB0LCB0XSksIHtzdHJva2U6IFwiI2MwMzkyYlwiLCBzdHJva2VXaWR0aDogMi41fSksXG4gICAgICBQbG90LmxpbmUocy5tYXAoeCA9PiBbeCwgdiAqIHhdKSwge3N0cm9rZTogXCIjYzAzOTJiXCIsIHN0cm9rZVdpZHRoOiAyLjV9KSxcbiAgICAgIFBsb3QuZG90KFtbZ2FtbWEgKiB2LCBnYW1tYV0sIFtnYW1tYSwgZ2FtbWEgKiB2XV0sIHtmaWxsOiBcIiNjMDM5MmJcIiwgcjogNH0pLFxuICAgICAgUGxvdC50ZXh0KFtbZ2FtbWEgKiB2LCBnYW1tYSwgXCJ04oCyID0gMVwiXV0sXG4gICAgICAgICAgICAgICAge3g6IGQgPT4gZFswXSwgeTogZCA9PiBkWzFdLCB0ZXh0OiBkID0+IGRbMl0sIGR4OiAtOCwgZHk6IC04LCB0ZXh0QW5jaG9yOiBcImVuZFwiLCBmb250U2l6ZTogMTMsIHN0cm9rZTogXCJ3aGl0ZVwiLCBzdHJva2VXaWR0aDogNCwgZmlsbDogXCJibGFja1wifSksXG4gICAgICBQbG90LnRleHQoW1tnYW1tYSwgZ2FtbWEgKiB2LCBcInjigLIgPSAxXCJdXSxcbiAgICAgICAgICAgICAgICB7eDogZCA9PiBkWzBdLCB5OiBkID0+IGRbMV0sIHRleHQ6IGQgPT4gZFsyXSwgZHg6IC02LCBkeTogMTQsIHRleHRBbmNob3I6IFwiZW5kXCIsIGZvbnRTaXplOiAxMywgc3Ryb2tlOiBcIndoaXRlXCIsIHN0cm9rZVdpZHRoOiA0LCBmaWxsOiBcImJsYWNrXCJ9KVxuICAgIF1cbiAgfSk7XG59XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3YnKSJ9XX0=
 </script>

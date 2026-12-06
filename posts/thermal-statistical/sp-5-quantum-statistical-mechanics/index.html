@@ -170,6 +170,14 @@ window.Quarto = {
 <span class="menu-text">Thermal &amp; Statistical Physics</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../../../graph/index.html"> 
+<span class="menu-text">Term Graph</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../terms/index.html"> 
+<span class="menu-text">Glossary</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../../../about.html"> 
 <span class="menu-text">About</span></a>
   </li>  
@@ -259,7 +267,7 @@ window.Quarto = {
 \frac{\partial \rho}{\partial t} = \left \{\Ham , \rho \right \}_\text{PB}.
 \]</span></li>
 <li>In equilibrium, we require <span class="math inline">\(\partial_t \rho = 0\)</span>, which is equivalent to <span class="math inline">\(\left \{\Ham , \rho \right \}_\text{PB} = 0\)</span>. But this is generally hard to solve. So we make an assumption that <span class="math inline">\(\rho = \rho_\text{eq} (\Ham)\)</span>.</li>
-<li>We would like to apply this same logical flow directly to a quantum mechanical system. But this cannot be done because we cannot define the phase space properly due to the uncertainty principle. Instead, we use <span class="c-red">Hilbert space</span>. Then we need to define all the corresponding quantities define from the Hilbert space.</li>
+<li>We would like to apply this same logical flow directly to a quantum mechanical system. But this cannot be done because we cannot define the phase space properly due to the uncertainty principle. Instead, we use <span id="term-hilbert-space" class="c-red term-def">Hilbert space</span>. Then we need to define all the corresponding quantities define from the Hilbert space.</li>
 </ul>
 </section>
 <section id="sec-density-operator" class="level2">
@@ -295,7 +303,7 @@ Figure&nbsp;1: Schematic of a quantum microstate. The state ket <span class="mat
   &amp;= \Tr \left ( \hat{\mathcal{O}} \hat{\rho} \right )
 \end{aligned}
 \]</span></li>
-<li>Here, we defined <span class="math inline">\(\hat{\rho} = \ket{\psi} \bra{\psi}\)</span>, which is called the <span class="c-red">density operator</span>.</li>
+<li>Here, we defined <span class="math inline">\(\hat{\rho} = \ket{\psi} \bra{\psi}\)</span>, which is called the <span id="term-density-operator" class="c-red term-def">density operator</span>.</li>
 </ul>
 </section>
 <section id="time-evolution-of-density-operator" class="level4">
@@ -309,7 +317,7 @@ i \hbar \frac{\partial \ket{\psi}}{\partial t} = \hat{\Ham} \ket{\psi}
   &amp;= \hat{\Ham} \ket{\psi} \bra{\psi} - \ket{\psi}\bra{\psi} \hat{\Ham}\\
   &amp;= \left [ \hat{\Ham} , \hat{\rho} \right ].
 \end{aligned}
-\]</span> This is the <span class="c-red">Liouville von-Neumann equation</span>, briefly introduced in <a href="../../../posts/thermal-statistical/sp-2-ensemble-theory/index.html#eq-quantum-liouville-von-neumann-equation">Eq. (7) of chapter 2</a>.</li>
+\]</span> This is the <span id="term-liouville-von-neumann-equation" class="c-red term-def">Liouville von-Neumann equation</span>, briefly introduced in <a href="../../../posts/thermal-statistical/sp-2-ensemble-theory/index.html#eq-quantum-liouville-von-neumann-equation">Eq. (7) of chapter 2</a>.</li>
 </ul>
 </section>
 <section id="heisenberg-picture" class="level4">
@@ -319,7 +327,7 @@ i \hbar \frac{\partial \ket{\psi}}{\partial t} = \hat{\Ham} \ket{\psi}
 i \hbar \frac{\partial U}{\partial t} = \hat{\Ham} U
 \tag{2}\]</span></span> where <span class="math inline">\(U\)</span> satisfies <span class="math display">\[
 \ket{\psi(t)} = U(t,0) \ket{\psi(0)}
-\]</span> This <span class="math inline">\(U\)</span> is the <span class="c-red">unitary time evolution operator</span>.</li>
+\]</span> This <span class="math inline">\(U\)</span> is the <span id="term-unitary-time-evolution-operator" class="c-red term-def">unitary time evolution operator</span>.</li>
 <li>Then the average of observable <span class="math inline">\(A\)</span> is, <span class="math display">\[
 \begin{aligned}
   \left &lt; \hat{A} \right &gt; (t) &amp;= \left &lt; \psi(t) \mid \hat{A}_S \mid \psi(t) \right &gt;\\
@@ -359,8 +367,8 @@ i \hbar \frac{\partial \hat{\rho}}{\partial t} = \left [\ket{\psi}\bra{\psi} , \
 <li>Consider <span class="math inline">\(n_i\)</span> systems described by a single state vector <span class="math inline">\(\ket{\psi}_i\)</span> as in <a href="#fig-statistical-mixture" class="quarto-xref">Figure&nbsp;2</a>.</li>
 <li>Pure and mixed state
 <ul>
-<li>If a physical system is described by a single state, we call this a <span class="c-red">pure state</span>, or a <span class="c-red">pure ensemble</span>.</li>
-<li>If a physical system is described by a several states, we call this a <span class="c-red">mixed state</span>, or a <span class="c-red">mixed ensemble</span>.</li>
+<li>If a physical system is described by a single state, we call this a <span id="term-pure-state" class="c-red term-def">pure state</span>, or a <span class="c-red">pure ensemble</span>.</li>
+<li>If a physical system is described by a several states, we call this a <span id="term-mixed-state" class="c-red term-def">mixed state</span>, or a <span class="c-red">mixed ensemble</span>.</li>
 </ul></li>
 </ul>
 <div id="fig-statistical-mixture" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -472,7 +480,7 @@ Figure&nbsp;2: A statistical ensemble (mixed ensemble) of <span class="math inli
 <ul>
 <li>Here, we can adopt <span class="math display">\[
 \overline{e^{i (\phi_n - \phi_m)}} = \delta_{nm},
-\]</span> which is called the <span class="c-red">postulate of random phase</span>, or the <span class="c-red">random phase approximation</span>, i.e., <span class="c-red">RPA</span>. This means that two systems are de-phased. Using this, we can approximate <span class="math display">\[
+\]</span> which is called the <span id="term-random-phase-approximation" class="c-red term-def">postulate of random phase</span>, or the <span class="c-red">random phase approximation</span>, i.e., <span class="c-red">RPA</span>. This means that two systems are de-phased. Using this, we can approximate <span class="math display">\[
 \sum a_m a_n ^* e^{i (\phi_m - \phi_n)} \approx \sum a_m a_n \delta_{mn}.
 \]</span></li>
 <li>Now we can look only for the diagonal components. <span class="math display">\[
@@ -612,7 +620,7 @@ Figure&nbsp;3: Identical particles in classical and quantum mechanics. (a) Class
 <section id="exchange-operator" class="level4">
 <h4 class="anchored" data-anchor-id="exchange-operator">Exchange operator</h4>
 <ul>
-<li>We define the <span class="c-red">exchange operator</span> <span class="math inline">\(P_{ij}\)</span> so that <span class="math display">\[
+<li>We define the <span id="term-exchange-operator" class="c-red term-def">exchange operator</span> <span class="math inline">\(P_{ij}\)</span> so that <span class="math display">\[
 P_{ij} \ket{\psi (x_1 , \cdots , x_i , \cdots , x_j , \cdots ,x_N)} = \ket{\psi(x_1 , \cdots , x_j , \cdots , x_i , \cdots , x_N)}.
 \]</span> In order to shorten the notation, we write as <span class="math inline">\(\ket{\psi(x_i , x_j)}\)</span> suppressing all the irrelevent indices.</li>
 <li>Suppose that <span class="math inline">\(P_{ij}\)</span> have eigenvalue <span class="math inline">\(\lambda\)</span> so that <span class="math display">\[
@@ -634,7 +642,7 @@ P_{ij}^2 \ket{\psi(x_i , x_j)} = \lambda^2 \ket{\psi(x_i , x_j)} = \ket{\psi(x_i
 <section id="permutation-operator" class="level4">
 <h4 class="anchored" data-anchor-id="permutation-operator">Permutation operator</h4>
 <ul>
-<li>A <span class="c-red">permutation operator</span> <span class="math inline">\(\hat{P}\)</span> is a generalization of the exchange operator. This describes all <span class="math inline">\(N!\)</span> permutations of <span class="math inline">\(N\)</span> particles. For identical particles, physical states are required to satisfy <span class="math display">\[
+<li>A <span id="term-permutation-operator" class="c-red term-def">permutation operator</span> <span class="math inline">\(\hat{P}\)</span> is a generalization of the exchange operator. This describes all <span class="math inline">\(N!\)</span> permutations of <span class="math inline">\(N\)</span> particles. For identical particles, physical states are required to satisfy <span class="math display">\[
 \begin{aligned}
   \hat{P} \ket{\psi (x_1 , \cdots , x_N)} &amp;= \ket{\psi (x_{\sigma_1} , \cdots , x_{\sigma_N})}\\
     &amp;= \eta^{|\sigma|} \ket{\psi(x_1 , \cdots , x_N)}
@@ -649,8 +657,8 @@ P_{ij}^2 \ket{\psi(x_i , x_j)} = \lambda^2 \ket{\psi(x_i , x_j)} = \ket{\psi(x_i
 <ul>
 <li>There are two cases in spin-statistics connection.
 <ul>
-<li>Totally symmetric under exchange operations of any pair : <span class="c-red">Boson</span> (spin-integer). These particles follow the <span class="c-red">Bose–Einstein statistics</span>.</li>
-<li>Totally anti-symmetric under exchange operations of any pair : <span class="c-red">Fermion</span> (spin-half). These particles follow the <span class="c-red">Fermi–Dirac statistics</span>.</li>
+<li>Totally symmetric under exchange operations of any pair : <span id="term-boson" class="c-red term-def">Boson</span> (spin-integer). These particles follow the <span id="term-bose-einstein-statistics" class="c-red term-def">Bose–Einstein statistics</span>.</li>
+<li>Totally anti-symmetric under exchange operations of any pair : <span id="term-fermion" class="c-red term-def">Fermion</span> (spin-half). These particles follow the <span id="term-fermi-dirac-statistics" class="c-red term-def">Fermi–Dirac statistics</span>.</li>
 </ul></li>
 <li>Then, how do we symmetrize bosons and fermions?
 <ul>
@@ -670,7 +678,7 @@ P_{ij}^2 \ket{\psi(x_i , x_j)} = \lambda^2 \ket{\psi(x_i , x_j)} = \ket{\psi(x_i
 \ket{k_1 , k_2}_- = \frac{1}{\sqrt{2}} \left ( \ket{k_1 , k_2} - \ket{k_2 , k_1} \right ).
 \]</span> Then, we have <span class="math display">\[
 \ket{k_1 , k_1}_- = 0,
-\]</span> which is the <span class="c-red">Pauli exclusion principle</span>.</li>
+\]</span> which is the <span id="term-pauli-exclusion-principle" class="c-red term-def">Pauli exclusion principle</span>.</li>
 <li>For bosons, we have <span class="math display">\[
 \ket{k_1 , k_2}_+ = \frac{1}{\sqrt{2}} \left ( \ket{k_1 , k_2} + \ket{k_2 , k_1} \right ),
 \]</span> and <span class="math display">\[
@@ -779,7 +787,7 @@ e^{-\frac{\pi}{\lambda^2} \left( \mbf{x}'_\alpha - \mbf{x}_{\sigma_\alpha} \righ
 \]</span> The diagonal components are given by <span class="math display">\[
 \left &lt; \mbf{x}_1 , \mbf{x}_2 \mid \hat{\rho} \mid \mbf{x}_1 , \mbf{x}_2 \right &gt; = \frac{1}{Z_2} \frac{1}{2!} \frac{1}{\lambda^6} \left \{ 1 + \eta \exp \left [- \frac{2\pi}{\lambda^2} (\mbf{x}_1 - \mbf{x}_2 )^2 \right ] \right \} \ne \frac{1}{V^2}.
 \]</span></p></li>
-<li><p>Here, we can express the quantum correction as an <span class="c-red">effective potential</span> <span class="math display">\[
+<li><p>Here, we can express the quantum correction as an <span id="term-effective-potential" class="c-red term-def">effective potential</span> <span class="math display">\[
 1 + \eta \exp \left[ - \frac{2\pi}{\lambda^2} (\mbf{x}_1 - \mbf{x}_2)^2 \right] = e^{-\beta u(r)}, \qquad r = |\mbf{x}_1 - \mbf{x}_2|,
 \]</span> where <span class="math display">\[
 u(r) = - k_B T \ln \left[ 1 + \eta \exp \left( - \frac{2\pi}{\lambda^2} r^2 \right) \right].
@@ -837,7 +845,7 @@ Z_N \approx \frac{1}{N!} \left ( \frac{V}{\lambda^3} \right )^N = Z_{N,\text{cl}
 \end{aligned}
 \]</span></li>
 <li>Here, the expansion parameter is <span class="math inline">\(n \lambda^3\)</span>, which is the number of particles in a single wave packet of size <span class="math inline">\(\lambda^3\)</span>. The exchange effect appears only when the wave packets overlap, so the expansion is valid for <span class="math inline">\(n \lambda^3 \ll 1\)</span>, and <span class="math inline">\(n \lambda^3 \to 0\)</span> gives the classical limit.</li>
-<li>By using <span class="c-red">Virial expansion</span>, <span class="math display">\[
+<li>By using <span id="term-virial-expansion" class="c-red term-def">Virial expansion</span>, <span class="math display">\[
 p = nk_B T \left ( 1 + B_2 n + B_3 n^2 + \cdots \right ),
 \]</span> where <span class="math display">\[
 B_2 = -\eta \frac{\lambda^3}{2^{5/2}},
@@ -864,7 +872,7 @@ u_{ij} = u(|\mbf{x}_i - \mbf{x}_j|) = - k_B T \ln \left ( 1 + \eta f_{ij}^2 \rig
 <li>Classically, for a gas with pairwise interaction <span class="math inline">\(u_{ij}\)</span>, the partition function is <span class="math display">\[
 Z_N = \frac{1}{N! h^{3N}} \int \prod_{\alpha=1}^N d\mbf{q}_\alpha \, d\mbf{p}_\alpha \, \exp \left [ - \beta \left ( \sum_{\alpha=1}^N \frac{\mbf{p}_\alpha^2}{2m} + \sum_{i&lt;j} u_{ij} \right ) \right ] = \frac{1}{N! \lambda^{3N}} \int \prod_{\alpha=1}^N d\mbf{q}_\alpha \, e^{- \beta \sum_{i&lt;j} u_{ij}},
 \]</span> which has exactly the same form.</li>
-<li>So, the quantum ideal gas behaves as a classical gas with the pairwise <span class="c-red">statistical potential</span> <span class="math inline">\(u_{ij}\)</span>. Here, the effective potential describes the quantum corrections, even though we are dealing with an ideal gas, where there is no real interaction between particles.</li>
+<li>So, the quantum ideal gas behaves as a classical gas with the pairwise <span id="term-statistical-potential" class="c-red term-def">statistical potential</span> <span class="math inline">\(u_{ij}\)</span>. Here, the effective potential describes the quantum corrections, even though we are dealing with an ideal gas, where there is no real interaction between particles.</li>
 </ul>
 </section>
 </section>
@@ -894,7 +902,7 @@ n_\mbf{k} = \begin{cases}
   &amp;= \prod_\mbf{k} \sum_{n_\mbf{k}} e^{-\beta (\varepsilon_\mbf{k} - \mu) n_\mbf{k}}
 \end{aligned}
 \]</span> For the equality with <span class="math inline">\(!\)</span>, since each configuration <span class="math inline">\(\{n_{\mbf{k}}\}\)</span> has a unique total particle number <span class="math inline">\(N = \sum_{\mbf{k}} n_{\mbf{k}}\)</span>, summing over all <span class="math inline">\(N\)</span> and then over the configurations with fixed <span class="math inline">\(N\)</span> counts every configuration exactly once. Therefore the constraint is removed, and the sum runs over all <span class="math inline">\(\{n_{\mbf{k}}\}\)</span> independently.</p></li>
-<li><p>By introducing <span class="math inline">\(\tilde{\omega}_{\mbf{k}}\)</span>, which is the <span class="c-red">statistical weight</span> having <span class="math inline">\(n_\mbf{k}\)</span> particles with <span class="math inline">\(\mbf{k}\)</span> state, and relative weight of <span class="math inline">\(\mbf{k}\)</span> state, we have the following. <span class="math display">\[
+<li><p>By introducing <span class="math inline">\(\tilde{\omega}_{\mbf{k}}\)</span>, which is the <span id="term-statistical-weight" class="c-red term-def">statistical weight</span> having <span class="math inline">\(n_\mbf{k}\)</span> particles with <span class="math inline">\(\mbf{k}\)</span> state, and relative weight of <span class="math inline">\(\mbf{k}\)</span> state, we have the following. <span class="math display">\[
 \tilde{\omega}_{\mbf{k}} (n_{\mbf{k}}) = e^{-\beta (\varepsilon_{\mbf{k}} - \mu) n_{\mbf{k}}} , \quad \omega_{\mbf{k}} = \sum_{n_{\mbf{k}}} \tilde{\omega}_{\mbf{k}} (n_{\mbf{k}})
 \]</span></p>
 <p><span class="math display">\[
@@ -918,7 +926,7 @@ Q_\eta = \prod_\mbf{k} \left ( 1 - \eta z e^{-\beta \varepsilon_\mbf{k}} \right 
 <section id="average-occupation-number" class="level4">
 <h4 class="anchored" data-anchor-id="average-occupation-number">Average occupation number</h4>
 <ul>
-<li><p>We now compute the <span class="c-red">average occupation number</span> of the <span class="math inline">\(\mbf{k}\)</span>-state. Since <span class="math inline">\(Q_\eta = \prod_{\mbf{k}'} \omega_{\mbf{k}'}\)</span> factorizes, the probability of the configuration <span class="math inline">\(\{n_{\mbf{k}'}\}\)</span> is <span class="math inline">\(\prod_{\mbf{k}'} \tilde{\omega}_{\mbf{k}'} (n_{\mbf{k}'}) / Q_\eta\)</span>. Then, <span class="math display">\[
+<li><p>We now compute the <span id="term-average-occupation-number" class="c-red term-def">average occupation number</span> of the <span class="math inline">\(\mbf{k}\)</span>-state. Since <span class="math inline">\(Q_\eta = \prod_{\mbf{k}'} \omega_{\mbf{k}'}\)</span> factorizes, the probability of the configuration <span class="math inline">\(\{n_{\mbf{k}'}\}\)</span> is <span class="math inline">\(\prod_{\mbf{k}'} \tilde{\omega}_{\mbf{k}'} (n_{\mbf{k}'}) / Q_\eta\)</span>. Then, <span class="math display">\[
 \left &lt; n_{\mbf{k}} \right &gt; = \frac{1}{Q_\eta} \sum_{\{n_{\mbf{k}'}\}} n_{\mbf{k}} \prod_{\mbf{k}'} \tilde{\omega}_{\mbf{k}'} (n_{\mbf{k}'}) = \frac{\displaystyle \left ( \sum_{n_{\mbf{k}}} n_{\mbf{k}} \, \tilde{\omega}_{\mbf{k}} (n_{\mbf{k}}) \right ) \bcancel{\prod_{\mbf{k}' \ne \mbf{k}} \omega_{\mbf{k}'}}}{\displaystyle \omega_{\mbf{k}} \bcancel{\prod_{\mbf{k}' \ne \mbf{k}} \omega_{\mbf{k}'}}} = \frac{1}{\omega_{\mbf{k}}} \sum_{n_{\mbf{k}}} n_{\mbf{k}} \, \tilde{\omega}_{\mbf{k}} (n_{\mbf{k}}).
 \]</span> All the factors from the other states cancel, so <span class="math inline">\(\left &lt; n_{\mbf{k}} \right &gt;\)</span> depends only on the <span class="math inline">\(\mbf{k}\)</span>-state itself.</p></li>
 <li><p>For example, for bosons, <span class="math display">\[
@@ -934,7 +942,7 @@ Q_\eta = \prod_\mbf{k} \left ( 1 - \eta z e^{-\beta \varepsilon_\mbf{k}} \right 
   &amp;= \frac{1}{z^{-1} e^{\beta \varepsilon_{\mbf{k}}} - \eta},
 \end{aligned}
 \]</span> where we used <span class="math inline">\(\eta^2 = 1\)</span>.</p></li>
-<li><p>This gives the <span class="c-red">Bose–Einstein distribution</span> for <span class="math inline">\(\eta = +1\)</span> and the <span class="c-red">Fermi–Dirac distribution</span> for <span class="math inline">\(\eta = -1\)</span>. <span class="math display">\[
+<li><p>This gives the <span id="term-bose-einstein-distribution" class="c-red term-def">Bose–Einstein distribution</span> for <span class="math inline">\(\eta = +1\)</span> and the <span id="term-fermi-dirac-distribution" class="c-red term-def">Fermi–Dirac distribution</span> for <span class="math inline">\(\eta = -1\)</span>. <span class="math display">\[
 \left &lt; n_{\mbf{k}} \right &gt; = \begin{cases}
   \displaystyle \frac{1}{e^{\beta (\varepsilon_{\mbf{k}} - \mu)} - 1} &amp; \text{(Bose--Einstein)}\\[12pt]
   \displaystyle \frac{1}{e^{\beta (\varepsilon_{\mbf{k}} - \mu)} + 1} &amp; \text{(Fermi--Dirac)}
@@ -962,6 +970,11 @@ N = \frac{\partial}{\partial (\beta \mu)} \ln Q = \eta^2 \sum_\mbf{k} \frac{ze^{
 E = - \frac{\partial}{\partial \beta} \ln Q = - \eta \sum_\mbf{k} \frac{-\eta \varepsilon_{\mbf{k}} z e^{-\beta \varepsilon_\mbf{k}}}{1 - \eta z e^{-\beta \varepsilon_\mbf{k}}} = \sum_\mbf{k} \frac{\varepsilon_\mbf{k}}{z^{-1} e^{\beta \varepsilon_\mbf{k}} - \eta} = \sum_\mbf{k}  \varepsilon_{\mbf{k}} \left &lt; n_\mbf{k} \right &gt;
 \]</span></li>
 </ul>
+<div id="term-backlinks" class="term-backlinks">
+<p><strong>Defined here:</strong> <a href="../../../terms/average-occupation-number.html" class="term-chip">average occupation number</a>, <a href="../../../terms/bose-einstein-distribution.html" class="term-chip">Bose–Einstein distribution</a>, <a href="../../../terms/bose-einstein-statistics.html" class="term-chip">Bose–Einstein statistics</a>, <a href="../../../terms/boson.html" class="term-chip">boson</a>, <a href="../../../terms/density-operator.html" class="term-chip">density operator</a>, <a href="../../../terms/effective-potential.html" class="term-chip">effective potential</a>, <a href="../../../terms/exchange-operator.html" class="term-chip">exchange operator</a>, <a href="../../../terms/fermi-dirac-distribution.html" class="term-chip">Fermi–Dirac distribution</a>, <a href="../../../terms/fermi-dirac-statistics.html" class="term-chip">Fermi–Dirac statistics</a>, <a href="../../../terms/fermion.html" class="term-chip">fermion</a>, <a href="../../../terms/hilbert-space.html" class="term-chip">Hilbert space</a>, <a href="../../../terms/liouville-von-neumann-equation.html" class="term-chip">Liouville von-Neumann equation</a>, <a href="../../../terms/mixed-state.html" class="term-chip">mixed state</a>, <a href="../../../terms/pauli-exclusion-principle.html" class="term-chip">Pauli exclusion principle</a>, <a href="../../../terms/permutation-operator.html" class="term-chip">permutation operator</a>, <a href="../../../terms/pure-state.html" class="term-chip">pure state</a>, <a href="../../../terms/random-phase-approximation.html" class="term-chip">random phase approximation</a>, <a href="../../../terms/statistical-potential.html" class="term-chip">statistical potential</a>, <a href="../../../terms/statistical-weight.html" class="term-chip">statistical weight</a>, <a href="../../../terms/unitary-time-evolution-operator.html" class="term-chip">unitary time evolution operator</a>, <a href="../../../terms/virial-expansion.html" class="term-chip">virial expansion</a></p>
+<p><strong>Also used:</strong> <a href="../../../terms/mu-state.html" class="term-chip"><span class="math inline">\(\mu\)</span>-state</a>, <a href="../../../terms/canonical-ensemble.html" class="term-chip">canonical ensemble</a>, <a href="../../../terms/ensemble-average.html" class="term-chip">ensemble average</a>, <a href="../../../terms/entropy.html" class="term-chip">entropy</a>, <a href="../../../terms/fugacity.html" class="term-chip">fugacity</a>, <a href="../../../terms/grand-canonical-ensemble.html" class="term-chip">grand canonical ensemble</a>, <a href="../../../terms/grand-partition-function.html" class="term-chip">grand partition function</a>, <a href="../../../terms/helmholtz-free-energy.html" class="term-chip">Helmholtz free energy</a>, <a href="../../../terms/ideal-gas.html" class="term-chip">ideal gas</a>, <a href="../../../terms/liouvilles-theorem.html" class="term-chip">Liouville’s theorem</a>, <a href="../../../terms/mean-value.html" class="term-chip">mean value</a>, <a href="../../../terms/microcanonical-ensemble.html" class="term-chip">microcanonical ensemble</a>, <a href="../../../terms/partition-function.html" class="term-chip">partition function</a>, <a href="../../../terms/statistical-ensemble.html" class="term-chip">statistical ensemble</a>, <a href="../../../terms/temperature.html" class="term-chip">temperature</a>, <a href="../../../terms/third-law-of-thermodynamics.html" class="term-chip">third law of thermodynamics</a></p>
+<p><a href="../../../graph/index.html">Open the term graph</a></p>
+</div>
 <div class="series-nav">
 <p><a href="../../../posts/thermal-statistical/sp-4-other-ensembles/index.html">← Part II, Chapter 4. Other Ensembles</a></p>
 <p><a href="../../../posts/thermal-statistical/index.html">Contents</a></p>
@@ -979,6 +992,124 @@ E = - \frac{\partial}{\partial \beta} \ln Q = - \eta \sum_\mbf{k} \frac{-\eta \v
 <li id="fn1"><p>Actually, <span class="math inline">\(\lambda = e^{i \theta}\)</span> for some arbitrary <span class="math inline">\(\theta\)</span> is also possible, and these particle types are called <span class="c-red">anyons</span>, which appears frequently in <span class="math inline">\((2+1)\)</span>-dimensional system. However, the discussion of anyons is out of scope of this course. In this sense, we can interpret bosons and fermions as <span class="math inline">\(\theta = 0\)</span> (or <span class="math inline">\(2\pi)\)</span> and <span class="math inline">\(\theta = \pi\)</span> respectively.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section></div></main> <!-- /main -->
+<!--
+  Term graph: hover links in posts.
+  Loads graph/terms.json (tools/build_term_graph.py) and turns the first
+  occurrence of each term in a post's prose into a link to its term page,
+  with a hover card showing the defining sentence. Math, headings, code,
+  existing links and the defining span itself are never touched.
+-->
+<script>
+(function () {
+  "use strict";
+
+  function siteRoot() {
+    var s = document.querySelector('script[src*="site_libs/"]');
+    if (!s) return null;
+    var src = s.getAttribute("src");
+    return new URL(src.slice(0, src.indexOf("site_libs/")), document.baseURI);
+  }
+
+  var SKIP = "h1,h2,h3,h4,h5,h6,a,code,pre,script,style,.math,mjx-container,summary," +
+             ".term-backlinks,.series-nav,.quarto-title,#title-block-header,.term-def,.callout-title," +
+             "nav,.sidebar,.toc-actions,figcaption,.figure-caption,.keywords";
+
+  function textNodes(root) {
+    var out = [];
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !/\S/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if (!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (walker.nextNode()) out.push(walker.currentNode);
+    return out;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function card(t, data, root) {
+    var page = data.pages.find(function (p) { return p.path === t.defined_in.page; });
+    var subj = data.subjects.find(function (s) { return s.id === t.subject; });
+    var defUrl = new URL(page.url + (t.defined_in.anchor ? "#" + t.defined_in.anchor : ""), root);
+    var h = '<div class="term-card">' +
+      '<div class="term-card-head"><span class="term-card-dot" style="background:' + subj.color + '"></span>' +
+      '<strong>' + escapeHtml(t.name.replace(/\$/g, "")) + '</strong> <span class="term-card-subject">' + escapeHtml(subj.name) + '</span></div>';
+    if (t.definition_html) h += '<div class="term-card-def">' + t.definition_html + '</div>';
+    h += '<div class="term-card-foot">Defined in <a href="' + defUrl + '">' + escapeHtml(page.title) + '</a>' +
+      ' · used in ' + t.uses.length + ' page' + (t.uses.length === 1 ? '' : 's') +
+      (t.bridge ? ' · <span class="term-card-bridge">bridge term</span>' : '') +
+      ' · <a href="' + new URL(t.url, root) + '">term page</a></div></div>';
+    return h;
+  }
+
+  function run(data, root) {
+    var here = new URL(location.href);
+    var rel = decodeURI(here.pathname).slice(decodeURI(root.pathname).length);
+    if (rel === "" || rel.endsWith("/")) rel += "index.html";
+    var page = data.pages.find(function (p) { return p.url === rel; });
+    if (!page || !page.terms.length) return;
+    var main = document.querySelector("main#quarto-document-content") || document.querySelector("main");
+    if (!main) return;
+    var byId = {};
+    data.terms.forEach(function (t) { byId[t.id] = t; });
+
+    page.terms.forEach(function (id) {
+      var t = byId[id];
+      if (!t || !t.patterns.length) return;
+      var rx = new RegExp("(?<![\\w-])(?:" + t.patterns.join("|") + ")(?![\\w-])", t.case_sensitive ? "" : "i");
+      var nodes = textNodes(main);
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        var m = rx.exec(n.nodeValue);
+        if (!m) continue;
+        var after = n.splitText(m.index);
+        after.splitText(m[0].length);
+        var a = document.createElement("a");
+        a.className = "term-link";
+        a.href = new URL(t.url, root);
+        a.dataset.term = t.id;
+        a.textContent = after.nodeValue;
+        after.parentNode.replaceChild(a, after);
+        break;
+      }
+    });
+
+    var links = main.querySelectorAll("a.term-link");
+    if (window.tippy) {
+      window.tippy(links, {
+        content: function (el) { return card(byId[el.dataset.term], data, root); },
+        allowHTML: true, interactive: true, maxWidth: 460, theme: "quarto term",
+        placement: "bottom-start", appendTo: document.body, delay: [250, 0],
+        onShow: function (inst) {
+          if (window.MathJax && MathJax.typesetPromise) {
+            setTimeout(function () { MathJax.typesetPromise([inst.popper]); }, 0);
+          }
+        }
+      });
+    } else {
+      links.forEach(function (el) { el.title = byId[el.dataset.term].name.replace(/\$/g, ""); });
+    }
+  }
+
+  function start() {
+    var root = siteRoot();
+    if (!root) return;
+    fetch(new URL("graph/terms.json", root))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) { if (data) run(data, root); })
+      .catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
