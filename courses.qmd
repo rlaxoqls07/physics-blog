@@ -1,0 +1,20 @@
+---
+title: "Courses"
+description: "Every lecture-note series on this site, one card per course."
+listing:
+  id: courses
+  # Every series lives in posts/<slug>/ with its landing page at
+  # posts/<slug>/index.qmd, so a new series shows up here automatically.
+  contents: "posts/*/index.qmd"
+  sort: "title"
+  template: _listings/courses.ejs
+  fields: [title, subtitle, description, categories]
+  sort-ui: false
+  filter-ui: false
+page-layout: full
+toc: false
+title-block-banner: false
+---
+
+::: {#courses}
+:::

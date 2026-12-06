@@ -15,10 +15,10 @@ website:
     left:
       - href: index.qmd
         text: Posts
-      - href: posts/thermal-statistical/index.qmd
-        text: Thermal & Statistical Physics
-      - href: posts/topology/index.qmd
-        text: Topology
+      # One entry for all series: courses.qmd lists posts/*/index.qmd as cards,
+      # so a new series needs no navbar edit.
+      - href: courses.qmd
+        text: Courses
       - href: graph/index.qmd
         text: Term Graph
       - href: terms/index.qmd
