@@ -1,0 +1,21 @@
+\begin{tikzpicture}[use Hobby shortcut]
+			\path[spath/save=figure8]
+			([closed]0,0) .. (1.5,1) .. (.5,2) ..
+			(-.5,1) .. (.5,0) .. (0,-.5) .. (-.5,0) ..
+			(.5,1) .. (-.5,2) .. (-1.5,1) .. (0,0);
+			\tikzset{
+				spath component/.style={
+					draw,
+					postaction={decorate},
+					decoration={
+						markings,
+						mark=at position 0.5 with {\arrow{Latex}},
+						mark=at position 0.5 with {
+							\path (0,0) +(0,1ex) node {\(#1\)};
+						},
+					}
+				},
+				spath/knot={figure8}{15pt}{1,3,...,7}
+			}
+			\path (0,-.7);
+		\end{tikzpicture}

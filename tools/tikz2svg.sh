@@ -51,7 +51,9 @@ for src in "${sources[@]}"; do
   if [ -f "$local_pre" ]; then extra="\\input{$local_pre}"; fi
 
   job="$build/$(basename "$(dirname "$(dirname "$src")")")-$name"
+  # dvipsnames must reach xcolor before standalone's tikz option loads it.
   cat > "$job.tex" <<TEX
+\\PassOptionsToPackage{dvipsnames}{xcolor}
 \\documentclass[dvisvgm,tikz,border=3pt]{standalone}
 \\input{$preamble}
 $extra

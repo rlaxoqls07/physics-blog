@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=1]
+			\draw[thick] (0,0) ellipse (3cm and 2.5cm);
+			\node[above left] at (-1.5, 2) { $Y$};
+			
+			\filldraw (3,0) circle (1.5pt) node[right] {$\infty$};
+			
+			\filldraw (-1,0) circle (1.5pt) node[below right] {$x$};
+			
+			\draw[thick, dashed] (-1,0) ellipse (0.8cm and 0.6cm);
+			\node[left] at (-1.8, 0) {$U$};
+			
+			\draw[thick] (-1,0) ellipse (1.5cm and 1.2cm);
+			\node[below] at (-1, -1.2) {$C$};
+			
+			\draw[thick, dashed] (1.2, -2.2) to[out=110, in=-110] (1.2, 2.2);
+			\node at (2.2, 0.5) { $V$};
+			
+			\node at (2, 2.5) { $U \cap V = \emptyset$};
+		\end{tikzpicture}

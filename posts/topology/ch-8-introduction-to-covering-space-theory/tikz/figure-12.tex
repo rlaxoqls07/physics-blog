@@ -1,0 +1,37 @@
+\begin{tikzpicture}[scale=0.9, >=stealth, every node/.style={font=\small}]
+			\draw[thick] (0, 0) ellipse (3cm and 1.5cm);
+			\node[left] at (-3, 0) {$B$};
+			
+			\draw[thick, red, fill=red!5] (0, 0) circle (0.8cm);
+			\node[red, right] at (0.8, 0) {$U$};
+			\node[red, align=center] at (0, 0) {\scriptsize evenly \\[-1ex] \scriptsize covered};
+			
+			\draw[thick] (-3.5, 4.5) ellipse (2.5cm and 2.2cm);
+			\node[left] at (-6, 4.5) {$\tilde{B}$};
+			
+			\draw[thick, blue, fill=blue!5] (-3.5, 5.5) ellipse (1.2cm and 0.4cm);
+			\node[blue] at (-3.5, 5.5) {$\tilde{V}_{\alpha_1}$};
+			
+			\draw[thick, blue, fill=blue!5] (-3.5, 4.5) ellipse (1.2cm and 0.4cm);
+			\node[blue] at (-3.5, 4.5) {$\tilde{V}_{\alpha_2}$};
+			
+			\draw[thick, blue, fill=blue!5] (-3.5, 3.5) ellipse (1.2cm and 0.4cm);
+			\node[blue] at (-3.5, 3.5) {$\tilde{V}_{\alpha_3}$};
+			
+			\draw[thick] (3.5, 4.5) ellipse (2.5cm and 2.2cm);
+			\node[right] at (6, 4.5) {$E$};
+			
+			\draw[thick, green!60!black, fill=green!10] (3.5, 5.0) ellipse (1.2cm and 0.4cm);
+			\node[green!60!black] at (3.5, 5.0) {$W_{\beta}$};
+			
+			\draw[thick, green!60!black, fill=green!10] (3.5, 3.8) ellipse (1.2cm and 0.4cm);
+			\node[green!60!black] at (3.5, 3.8) {$W_{\beta'}$};
+			
+			\draw[->, thick, dashed] (-2.3, 5.5) to[bend left=10] node[above, font=\scriptsize] {$r$} (2.3, 5.1);
+			\draw[->, thick, dashed] (-2.3, 4.5) to[bend right=10] node[below, pos=0.4, font=\scriptsize] {$r$} (2.3, 4.9);
+			\draw[->, thick, dashed] (-2.3, 3.5) to[bend right=10] node[below, font=\scriptsize] {$r$} (2.3, 3.7);
+			
+			\draw[->, thick] (-3.5, 2.3) -- node[below] {$p$} (-1.5, 1.2);
+			\draw[->, thick] (3.5, 2.3) -- node[below] {$q$} (1.5, 1.2);
+			
+		\end{tikzpicture}

@@ -1,0 +1,46 @@
+\begin{tikzpicture}[
+		>=stealth,
+		thick
+		]
+		
+		
+		\node at (-2.4, 0) {$\pi_1$};
+		
+		\draw (-1.9, 0.9) .. controls (-2.1, 0.5) and (-2.1, -0.5) .. (-1.9, -0.9);
+		
+		\draw plot[smooth cycle, tension=0.7] coordinates {
+			(-1.6,0) (-1.0,0.7) (1.0,0.7) (1.6,0) (1.0,-0.7) (-1.0,-0.7)
+		};
+		
+		\draw (-1.2, 0.1) to[out=-70, in=250] (-0.4, 0.1);
+		\draw (-1.05, 0.0) to[out=70, in=110] (-0.55, 0.0);
+		
+		\node at (0, 0) {$\cdots$};
+		
+		\draw (0.4, 0.1) to[out=-70, in=250] (1.2, 0.1);
+		\draw (0.55, 0.0) to[out=70, in=110] (1.05, 0.0);
+		
+		\draw (1.9, 0.9) .. controls (2.1, 0.5) and (2.1, -0.5) .. (1.9, -0.9);
+		
+		
+		
+		\node at (2.8, 0) {$\sim$};
+		
+		
+		
+		\node at (3.7, 0) {$\pi_1$};
+		
+		\draw (4.2, 0.7) .. controls (4.0, 0.4) and (4.0, -0.4) .. (4.2, -0.7);
+		
+		\coordinate (Center) at (5.5, -0.15);
+		
+		\draw (Center) .. controls +(120:1.2) and +(180:1.2) .. (Center);
+		\draw (Center) .. controls +(0:1.2) and +(60:1.2) .. (Center);
+		
+		\node at (5.5, 0.45) {$\cdots$};
+		
+		\fill (Center) circle (1.5pt);
+		
+		\draw (6.8, 0.7) .. controls (7.0, 0.4) and (7.0, -0.4) .. (6.8, -0.7);
+		
+	\end{tikzpicture}

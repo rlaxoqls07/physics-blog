@@ -1,0 +1,39 @@
+\begin{tikzpicture}[scale=1.2]
+		\begin{scope}
+			\draw[thick] (0,0) rectangle (2,2);
+			
+			\draw[red, thick] (0,2) -- (1,0);
+			\draw[blue, thick] (2,2) -- (1,0);
+			
+			\draw[dashed, green, thick] (0.5,1) -- (1.5,1);
+			\node[above, green] at (1,1) {Stay};
+			
+			\node[left] at (0,1) {$C_{x_0}$};
+			\node[above] at (1,2) {$C_{x_0}$};
+			\node[right] at (2,1) {$C_{x_0}$};
+			
+			\node[below, red] at (0.5,0) {$f$};
+			\node[below, blue] at (1.5,0) {$\bar{f}$};
+			
+			\draw[red, thick] (0,0) -- (1,0);
+			
+			\draw[blue, thick] (1,0) -- (2,0);
+		\end{scope}
+
+		\begin{scope}[xshift=4.5cm, yshift=0.5cm]
+			\filldraw[black] (0,0) circle (2pt);
+			\node[below] at (0,-0.1) {$x_0$};
+			
+			\draw[thick] (0,0) to[out=90, in=180] (2, 3) to[out=0, in=90] (3.5, 1.5);
+			\draw[thick, ->] (3.5, 1.5) to[out=-90, in=0] (0.2, 0);
+			\node[below right] at (0.2, 0) {$f$};
+			
+			\draw[red, thick, ->] (0.1, 0.1) to[out=85, in=180] (1.9, 2.8) to[out=0, in=135] (2.7, 2.5) node[below] {$f$};
+			\node[red, draw, circle, inner sep=1pt, thick] at (2.2, 2.2) {1};
+			
+			\node[green, draw, circle, inner sep=1pt, thick] at (3.3, 2.8) {2};
+			
+			\draw[blue, thick, ->] (2.8, 3) to[out=135, in=0] (2.0, 3.2) to[out=180, in=95] (-0.1, 0.1) node[left] {$\bar{f}$};
+			\node[blue, draw, circle, inner sep=1pt, thick] at (-0.3, 1.5) {3};
+		\end{scope}
+	\end{tikzpicture}

@@ -1,0 +1,40 @@
+\begin{tikzpicture}[scale=0.9, >=stealth, every node/.style={font=\small}]
+			\tikzset{midarrow/.style={decoration={markings, mark=at position 0.55 with {\arrow{>}}}, postaction={decorate}}}
+			
+			\draw[thick] (0, 0) ellipse (3cm and 1.2cm);
+			\node[left] at (-3, 0) {$B$};
+			
+			\coordinate (b0) at (-1.5, 0);
+			\coordinate (b1) at (1.5, 0);
+			
+			\draw[thick, midarrow] (b0) to[bend right=30] node[below] {$q \circ \alpha$} (b1);
+			
+			\filldraw (b0) circle (1.5pt) node[below] {$b_0$};
+			\filldraw (b1) circle (1.5pt) node[below] {$q(e)$};
+			
+			\draw[thick] (-3, 4) ellipse (2.5cm and 1.5cm);
+			\node[left] at (-5.5, 4) {$\tilde{B}$};
+			
+			\coordinate (tb0) at (-4, 4);
+			\coordinate (tb1) at (-2, 4);
+			
+			\draw[thick, red, midarrow] (tb0) to[bend left=30] node[above] {$\tilde{\alpha}$} (tb1);
+			
+			\filldraw (tb0) circle (1.5pt) node[left] {$\tilde{b}_0$};
+			\filldraw (tb1) circle (1.5pt) node[right] {$\tilde{\alpha}(1)$};
+			
+			\draw[thick] (3, 4) ellipse (2.5cm and 1.5cm);
+			\node[right] at (5.5, 4) {$E$};
+			
+			\coordinate (e0) at (2, 4);
+			\coordinate (e1) at (4, 4);
+			
+			\draw[thick, blue, midarrow] (e0) to[bend left=30] node[above] {$\alpha$} (e1);
+			
+			\filldraw (e0) circle (1.5pt) node[left] {$e_0$};
+			\filldraw (e1) circle (1.5pt) node[right] {$e$};
+			
+			\draw[->, thick] (-2.5, 2.5) -- node[left] {$p$} (-1, 1.2);
+			\draw[->, thick] (2.5, 2.5) -- node[right] {$q$} (1, 1.2);
+			\draw[->, thick, dashed] (-0.5, 4) -- node[above] {$r$} (0.5, 4);
+		\end{tikzpicture}

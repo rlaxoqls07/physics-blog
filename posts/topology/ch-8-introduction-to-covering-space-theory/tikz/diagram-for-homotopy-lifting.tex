@@ -1,0 +1,36 @@
+\begin{tikzpicture}[scale=1, >=stealth]
+		
+		\tikzset{midarrow/.style={decoration={markings, mark=at position 0.55 with {\arrow{>}}}, postaction={decorate}}}
+		
+		\draw[thick] (0, 0) ellipse (3.2cm and 1.3cm);
+		\node[left, font=\small] at (-3.3, 0) {$B$};
+		
+		\coordinate (b1) at (-2.2, 0);
+		\coordinate (b2) at (2.2, 0);
+		
+		\draw[thick, midarrow] (b1) to[bend left=50] node[below, font=\footnotesize] {$H(\cdot, 0)$} (b2);
+		\draw[thick, midarrow] (b1) to[bend left=15] (b2);
+		\node[font=\normalsize] at (0, 0.05) {$\vdots$};
+		\draw[thick, midarrow] (b1) to[bend right=15] (b2);
+		\draw[thick, midarrow] (b1) to[bend right=50] node[below, font=\footnotesize] {$\,$} (b2);
+		\node[left, font=\footnotesize] at (b1) {$H$};
+		
+		\draw[thick] (0, 3.5) ellipse (3.2cm and 1.3cm);
+		\node[left, font=\small] at (-3.3, 3.5) {$E$};
+		
+		\coordinate (e1) at (-2.2, 3.5);
+		\coordinate (e2) at (2.2, 3.5);
+		
+		\draw[thick, midarrow] (e1) to[bend left=50] node[below, font=\footnotesize] {$\tilde{H}_0$} (e2);
+		\draw[thick, midarrow] (e1) to[bend left=15] (e2);
+		\node[font=\normalsize] at (0, 3.55) {$\vdots$};
+		\draw[thick, midarrow] (e1) to[bend right=15] (e2);
+		\draw[thick, midarrow] (e1) to[bend right=50] node[below, font=\footnotesize] {$\,$} (e2);
+		\node[left, font=\footnotesize] at (e1) {$\tilde{H}$};
+		
+		\draw[->, thick, red] (-2.8, 3.2) to[bend right=20] node[left, font=\small] {$p$} (-2.8, 0.3);
+		
+		\node[right, font=\small] at (3.5, 2.1) {$p \circ \tilde{H}_0 = H(\cdot, 0)$};
+		\node[right, font=\small] at (3.5, 1.5) {$p \circ \tilde{H} = H$};
+		
+	\end{tikzpicture}

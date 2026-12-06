@@ -1,0 +1,19 @@
+\begin{tikzpicture}[
+	>=stealth,
+	thick
+	]
+	
+	\draw (0,0) circle (1.5);
+	\draw (0,0) circle (3.0);
+	
+	\draw[red!80!black] (240:2.25) arc (240:510:2.25);
+	\draw[red!80!black, dashed] (150:2.25) arc (150:240:2.25);
+	
+	\foreach \ang in {10, 45, 75, 90, 135, 270, 305, 335} {
+		\draw[orange!90!black] (\ang:1.5) -- (\ang:3.0);
+	}
+	
+	\node[right] at (3.5, 2.0) {$X : \text{Annulus}$};
+	\node[right, red!80!black] at (3.5, 0.0) {$A : \text{Circle}$};
+	
+\end{tikzpicture}

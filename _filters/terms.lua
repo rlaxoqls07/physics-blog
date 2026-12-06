@@ -2,8 +2,8 @@
 --
 -- Reads graph/terms.json (written by tools/build_term_graph.py) and, for the
 -- post being rendered,
---   * gives the span that defines a term (red text, or *italics* in the GR
---     notes) the id "term-<id>", so term pages and hover cards can link to it;
+--   * gives the span that defines a term (red text, *italics* in the GR
+--     notes, or **bold** in the topology notes) the id "term-<id>", so term pages and hover cards can link to it;
 --   * adds a "Terms in this post" box before the series navigation (or at the
 --     end), listing the terms defined here and the other terms used here.
 --
@@ -82,6 +82,7 @@ local function anchor_spans(doc)
       if el.classes:includes("c-red") then return try(el, false) end
     end,
     Emph = function(el) return try(el, true) end,
+    Strong = function(el) return try(el, true) end,
   })
   return doc
 end

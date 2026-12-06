@@ -1,0 +1,38 @@
+\begin{tikzpicture}[
+		box/.style={
+			rectangle, rounded corners=4mm,
+			minimum width=6.5cm, minimum height=2.5cm,
+			align=center, draw, line width=1.5pt, fill=gray!5
+		},
+		arr/.style={
+			->, >=stealth, line width=1.5pt, gray!70!black
+		}
+		]
+		
+		\node[box, draw=blue] (urysohn) at (0, 0) {
+			\textcolor{blue}{\Large \textbf{Urysohn's}} \\[0.2em]
+			\textcolor{blue}{\Large \textbf{Lemma}} \\[0.5em]
+			\textcolor{gray!80!black}{\normalsize Normal $\implies \exists$ continuous separator}
+		};
+		
+		\node[box, draw=red] (metriz) at (9, 2.5) {
+			\textcolor{red}{\Large \textbf{Metrization}} \\[0.2em]
+			\textcolor{red}{\Large \textbf{Theorem}} \\[0.5em]
+			\textcolor{gray!80!black}{\normalsize 2nd-countable $T_3 \implies$ metrizable}
+		};
+		
+		\node[box, draw=green!60!black] (tietze) at (9, -2.5) {
+			\textcolor{green!60!black}{\Large \textbf{Tietze}} \\[0.2em]
+			\textcolor{green!60!black}{\Large \textbf{Extension}} \\[0.5em]
+			\textcolor{gray!80!black}{\normalsize Normal, $A$ closed $\implies$ extend $f$}
+		};
+		
+		\draw[arr] (urysohn.east) to[out=20, in=180]
+		node[above, align=center, font=\small\bfseries, text=gray!80!black, xshift=-1.3cm, yshift=2pt] {provides coordinate \\ functions $g_k$}
+		(metriz.west);
+		
+		\draw[arr] (urysohn.east) to[out=-20, in=180]
+		node[below, align=center, font=\small\bfseries, text=gray!80!black, xshift=-1.3cm, yshift=-2pt] {invoked at each \\ iteration step}
+		(tietze.west);
+		
+	\end{tikzpicture}

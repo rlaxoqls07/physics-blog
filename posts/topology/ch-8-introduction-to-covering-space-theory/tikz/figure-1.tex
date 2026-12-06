@@ -1,0 +1,35 @@
+\begin{tikzpicture}[scale=1, >=stealth]
+			\draw[thick] (0,0) circle (2cm);
+			
+			\begin{scope}
+				\clip (0,0) circle (2cm);
+				\fill[blue, opacity=0.1] (-2.5, -0.5) rectangle (2.5, 2.5);
+			\end{scope}
+			
+			\begin{scope}
+				\clip (0,0) circle (2cm);
+				\fill[red, opacity=0.1] (-2.5, 0.5) rectangle (2.5, -2.5);
+			\end{scope}
+			
+			\draw[red, thick] (-1.936, 0.5) arc (180:360:1.936 and 0.35);
+			\draw[red, thick, dashed] (1.936, 0.5) arc (0:180:1.936 and 0.35);
+			
+			\draw[blue, thick] (-1.936, -0.5) arc (180:360:1.936 and 0.35);
+			\draw[blue, thick, dashed] (1.936, -0.5) arc (0:180:1.936 and 0.35);
+			
+			\coordinate (P1) at (-1.93, 0.52);
+			\coordinate (P2) at (1.6, 1.2);
+			
+			\draw[thick, dashed] (P2) .. controls (0.5, 1.8) and (-1, 1.6) .. (P1);
+			
+			\draw[thick, decoration={markings, mark=at position 0.65 with {\arrow{>}}}, postaction={decorate}] 
+			(P1) .. controls (-1.5, -2) and (1.5, -2) .. 
+			node[pos=0.15, circle, fill=black, inner sep=1.5pt] (x0) {}
+			node[pos=0.15, left=3pt] {$x_0$}
+			node[pos=0.65, below right=1pt] {$\gamma$}
+			(P2);
+			
+			\node[blue] at (1.4, 1.6) {$A$};
+			\node[red] at (-1.4, -1.2) {$B$};
+			\node at (3.5, 0) {$A \cap B$ (overlap)};
+		\end{tikzpicture}

@@ -7,7 +7,9 @@ Candidates come from three places in each post:
   * text set in red, [term]{.c-red}  (how the thermal notes mark definitions),
   * the keywords line that opens every lecture, ::: {.keywords},
   * *italic* words in a sentence of the form "An *X* is ..." / "called *X*"
-    (how the GR notes mark definitions).
+    (how the GR notes mark definitions),
+  * **bold** words inside a Definition box, or after "called" and the like
+    (how the topology notes mark definitions).
 
 Terms already in _terms/terms.yml (by name or alias) are skipped, so after a
 new post is added the candidates file holds only what is new. Review it and
@@ -30,6 +32,7 @@ import termlib as tl  # noqa: E402
 
 RED = re.compile(r"\[((?:[^\[\]]|\[[^\]]*\])+)\]\{\.c-red\}")
 KEYWORDS = re.compile(r"^::: \{\.keywords\}\n\*Keywords:\*\s*(.*?)\n:::", re.M)
+STRONG = re.compile(r"(?<!\[)\*\*([^*\n]+?)\*\*")
 EMPH = re.compile(r"(?<![*\w])\*([^*\n]+?)\*(?![*\w])")
 DEF_CUE = re.compile(
     r"(\b(?:an?|the)\s+$|\bcalled\s+(?:an?\s+|the\s+)?$|\bknown as\s+(?:an?\s+|the\s+)?$|\bdefine[sd]?\s+(?:an?\s+|the\s+)?$|\bis\s+$|\bare\s+$)",
@@ -187,6 +190,12 @@ def main() -> None:
                 if DEF_CUE.search(before) or re.match(r"\s*(?:is|are|refers)\b", body[m.end(): m.end() + 12]):
                     for name in clean_name(m.group(1)):
                         add(name, page, body, masked, m.start(), "italic")
+        if tl.subject_of(page, cfg) in set(cfg.get("bold_definition_subjects", [])):
+            for m in STRONG.finditer(body):
+                before = body[max(0, m.start() - 40): m.start()]
+                if tl.in_definition_box(body, m.start()) or DEF_CUE.search(before):
+                    for name in clean_name(m.group(1)):
+                        add(name, page, body, masked, m.start(), "bold")
         for m in KEYWORDS.finditer(body):
             for name in clean_name(m.group(1)):
                 add(name, page, body, masked, m.start(), "keyword")

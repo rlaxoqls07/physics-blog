@@ -1,0 +1,31 @@
+\begin{tikzpicture}[scale=0.9, >=stealth]
+			\begin{scope}[shift={(0, 0)}]
+				
+				\draw[thick] (0, 0) ellipse (1.5cm and 0.35cm);
+				\filldraw (1.5, 0) circle (1.5pt) node[right] {Basepoint};
+				\node[right] at (1.5, -0.5) {$S^1$};
+				
+				\draw[thick, dashed, gray, ->] (1.5, 1.5) -- (1.5, 0.3);
+				\node[right] at (1.5, 0.9) {$p$};
+				
+				\draw[thick, dashed, blue] plot[domain=0:180, samples=50] ({1.5*cos(\x)}, {\x/180 + 0.35*sin(\x) + 2});
+				\draw[thick, dashed, blue] plot[domain=360:540, samples=50] ({1.5*cos(\x)}, {\x/180 + 0.35*sin(\x) + 2});
+				\draw[thick, dashed, blue] plot[domain=720:900, samples=50] ({1.5*cos(\x)}, {\x/180 + 0.35*sin(\x) + 2});
+				
+				\tikzset{midarrow/.style={decoration={markings, mark=at position 0.55 with {\arrow{>}}}, postaction={decorate}}}
+				
+				\draw[thick, blue, midarrow] plot[domain=180:360, samples=50] ({1.5*cos(\x)}, {\x/180 + 0.35*sin(\x) + 2});
+				\draw[thick, blue, midarrow] plot[domain=540:720, samples=50] ({1.5*cos(\x)}, {\x/180 + 0.35*sin(\x) + 2});
+				\draw[thick, blue, midarrow] plot[domain=900:1080, samples=50] ({1.5*cos(\x)}, {\x/180 + 0.35*sin(\x) + 2});
+				
+				\filldraw (1.5, 2) circle (1.5pt) node[right] {$-1$};
+				\filldraw (1.5, 4) circle (1.5pt) node[right] {$0$};
+				\filldraw (1.5, 6) circle (1.5pt) node[right] {$1$};
+				\filldraw (1.5, 8) circle (1.5pt) node[right] {$2$};
+				
+				\node[blue, above] at (0, 8.3) {$\mathbb{R}$};
+				
+				\node[align=left, right] at (2.5, 5) {$p: \mathbb{R} \to S^1$ \\[1.5ex] $p(t) = e^{2\pi i t}$};
+				
+			\end{scope}
+		\end{tikzpicture}

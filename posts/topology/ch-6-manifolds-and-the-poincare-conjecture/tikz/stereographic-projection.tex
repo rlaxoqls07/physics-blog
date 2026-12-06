@@ -1,0 +1,25 @@
+\begin{tikzpicture}
+		\coordinate (A) at (3,-0.25);
+		\coordinate (P) at (0,2);
+		
+		\draw (0:2cm)   arc[radius=2cm,start angle=0,end angle=180]
+		(210:2cm) arc[radius=2cm,start angle=210,end angle=330];
+		\draw (180:2cm) arc[x radius=2cm, y radius=0.5cm, start angle=180,end angle=360];
+		
+		\draw [dashed] (210:2cm) 
+		arc[start angle=210,delta angle=-30,radius=2cm]
+		arc[start angle=180,delta angle=-180,x radius=2cm,y radius=0.5cm]
+		arc[start angle=0,delta angle=-30,radius=2cm];
+		
+		\draw [dashed] (80:2cm and 0.5cm) -- (260:2cm and 0.5cm);
+		\draw [dashed] (150:2cm) coordinate(ul) -- (30:2cm) coordinate(ur);
+		
+		\draw (-4.5,-1) -- (3.5,-1) -- (4.5,1) node[anchor=south east] {\scriptsize$ z=0 $} -- (ur) (ul) -- (-3.5,1) -- (-4.5,-1);
+		
+		\draw (A) -- (P) coordinate[pos=0.47](B);
+		\path (A) node[circle, fill, inner sep=1pt, label=below:{$ P(x,y,0) $}]{};
+		\path (B) node[circle, fill, inner sep=1pt, label=left:{$ (\xi,\eta,\zeta) $}]{};
+		\path (P) node[circle, fill, inner sep=1pt, label=above:{$\{ \infty\}$}]{};
+		\draw [dashed] (-2,0) -- (2,0);
+		
+	\end{tikzpicture}

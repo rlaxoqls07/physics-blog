@@ -1,0 +1,42 @@
+\begin{tikzpicture}[
+	>=stealth,
+	thick,
+	->-/.style={postaction={decorate, decoration={markings, mark=at position 0.55 with {\arrow{>}}}}},
+	red->-/.style={postaction={decorate, decoration={markings, mark=at position 0.15 with {\arrow[red]{>}}}}}
+	]
+	
+	\begin{scope}[shift={(0,0)}]
+		
+		\foreach \i in {0,...,7} {
+			\coordinate (V\i) at (112.5 - 45*\i : 2.2);
+		}
+		
+		\draw[->-] (V0) -- (V1) node[midway, above] {$a$};
+		\draw[->-] (V1) -- (V2) node[midway, above right] {$b$};
+		\draw[->-] (V2) -- (V3) node[midway, right] {$c$};
+		\draw[->-] (V3) -- (V4) node[midway, below right] {$d$};
+		\draw[->-] (V5) -- (V4) node[midway, below] {$a$};       
+		\draw[->-] (V5) -- (V6) node[midway, below left] {$d$};  
+		\draw[->-] (V7) -- (V6) node[midway, left] {$c$};        
+		\draw[->-] (V0) -- (V7) node[midway, above left] {$b$};  
+		
+		\draw[dashed, thick] (0,0) circle (1.2);
+		\draw[dashed, thick] (0,0) circle (0.4);
+		
+		\draw[red, red->-] (0,0) circle (0.8);
+		
+	\end{scope}
+	
+	
+	\node at (5.5, -2.0) {$\langle a, b, c, d \mid a b c d a^{-1} b^{-1} c^{-1} d^{-1} \rangle$};
+	
+	
+	\node at (2.0, -3.5) {This is equivalent to};
+	
+	\draw[->, thick] (1.8, -3.0) -- (2.5, -2.3);
+	
+	\begin{scope}[shift={(5.5, -3.5)}]
+		\draw[red, red->-] (0,0) circle (0.5);
+	\end{scope}
+	
+\end{tikzpicture}

@@ -1,0 +1,40 @@
+% Extra TikZ preamble for the Topology posts (posts/topology/*).
+% Loaded by each post's tikz/_preamble.tex. Copied from the notes' preamble.tex
+% (MAS331); keep in sync with it. xcolor gets the dvipsnames option from
+% tools/tikz2svg.sh (NavyBlue, RawSienna, Goldenrod, Plum, ...).
+\usepackage{lmodern}
+\usepackage{amsfonts, mathtools, mathrsfs, bm, cancel, stmaryrd}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.13}
+\usepgfplotslibrary{fillbetween}
+\usepackage{tikz-cd}
+\usepackage{tikz-3dplot}
+\usetikzlibrary{intersections, angles, quotes, calc, positioning, arrows.meta,
+  shadows.blur, decorations.markings, arrows, shapes, decorations.pathmorphing,
+  backgrounds, 3d, bending, decorations.pathreplacing, hobby, spath3}
+
+\def\N{\ensuremath{\mathbb{N}}}
+\def\R{\ensuremath{\mathbb{R}}}
+\def\Z{\ensuremath{\mathbb{Z}}}
+\def\O{\ensuremath{\emptyset}}
+\def\Q{\ensuremath{\mathbb{Q}}}
+\def\C{\ensuremath{\mathbb{C}}}
+\let\implies\Rightarrow
+\let\impliedby\Leftarrow
+\let\iff\Leftrightarrow
+\let\epsilon\varepsilon
+\newcommand\contra{\scalebox{1.1}{$\lightning$}}
+\newcommand{\Top}{\mathcal{T}}
+\newcommand{\Bas}{\mathcal{B}}
+\newcommand{\Phomo}{\simeq_p}
+\newcommand{\Homeo}{\operatorname{Homeo}}
+\newcommand{\MCG}{\operatorname{MCG}}
+\newcommand{\deck}{\operatorname{Deck}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Inn}{\operatorname{Inn}}
+\newcommand{\Out}{\operatorname{Out}}
+\def\SL{\operatorname{SL}}
+
+\tikzset{
+    force/.style={thick, {Circle[length=2pt]}-stealth, shorten <=-1pt}
+}

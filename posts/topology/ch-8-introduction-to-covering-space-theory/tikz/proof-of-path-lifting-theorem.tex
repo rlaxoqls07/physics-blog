@@ -1,0 +1,80 @@
+\begin{tikzpicture}[scale=1.1, >=stealth]
+		
+		\draw[thick] (0, 0) ellipse (4.5cm and 1.2cm);
+		\node[left] at (-4.6, 0) {$B$};
+		
+		\draw[thick] (0, 5) ellipse (4.5cm and 1.8cm);
+		\node[left] at (-4.6, 5) {$E$};
+		
+		
+		\coordinate (x0) at (-2.5, -0.2);
+		\coordinate (x1) at (-1.2, 0.4);
+		\coordinate (x2) at (0.2, 0.2);
+		\coordinate (x3) at (1.5, -0.4);
+		\coordinate (x4) at (3.2, 0.1);
+		
+		\coordinate (e0) at (-2.5, 4.8);
+		\coordinate (e1) at (-1.2, 5.4);
+		\coordinate (e2) at (0.2, 5.2);
+		\coordinate (e3) at (1.5, 4.6);
+		\coordinate (e4) at (3.2, 5.1);
+		
+		
+		\draw[red, thick] (-1.85, 0.1) circle (0.8cm);
+		\node[red, below left] at (-1.8, -0.6) {$U_{t_1}$};
+		
+		\draw[red, thick] (-0.5, 0.3) circle (0.8cm);
+		\node[red, below] at (-0.5, -0.47) {$U_{t_2}$};
+		
+		\draw[red, thick] (0.9, 0) circle (0.8cm);
+		\node[red, below] at (0.85, 0.72) {$U_{t_3}$};
+		
+		\node[red] at (2.1, 0.4) {$\dots$};
+		
+		\draw[red, thick] (2.9, -0.1) circle (0.65cm);
+		
+		\draw[blue, thick] (-1.8, 5.1) circle (0.8cm);
+		\draw[blue, thick] (-0.5, 5.3) circle (0.8cm);
+		
+		
+		\tikzset{midarrow/.style={decoration={markings, mark=at position 0.8 with {\arrow{>}}}, postaction={decorate}}}
+		
+		\draw[thick, midarrow] (x0) to[out=60, in=180] (x1) to[out=0, in=150] (x2) to[out=-30, in=180] (x3) to[out=0, in=200] (x4);
+		\node[below] at (2.2, -0.4) {$\gamma$};
+		
+		\draw[thick, midarrow] (e0) to[out=60, in=180] (e1) to[out=0, in=150] (e2) to[out=-30, in=180] (e3) to[out=0, in=200] (e4);
+		\node[below] at (2.2, 4.6) {$\tilde{\gamma}$};
+		
+		\draw[very thick, green!60!black] (x0) to[out=60, in=180] (x1);
+		\draw[very thick, purple] (x1) to[out=0, in=150] (x2);
+		
+		\draw[very thick, green!60!black] (e0) to[out=60, in=180] (e1);
+		\draw[very thick, purple] (e1) to[out=0, in=150] (e2);
+		
+		\filldraw (x0) circle (1.5pt);
+		\filldraw (x1) circle (1.5pt);
+		\filldraw (x2) circle (1.5pt);
+		\filldraw (x4) circle (1.5pt);
+		
+		\filldraw (e0) circle (1.5pt) node[left=3pt] {$e_0$};
+		\filldraw (e1) circle (1.5pt);
+		\filldraw (e2) circle (1.5pt);
+		\filldraw (e4) circle (1.5pt);
+		
+		
+		\draw[->, thick] (-2.2, 4.5) -- (-2.2, 0.4) node[midway, left] {$p$};
+		
+		\draw[->, red, thick] (-1.8, 1.0) to[bend left=15] node[right] {$p^{-1}(U_{t_1})$} (-1.8, 4.2);
+		\draw[->, red, thick] (-0.5, 1.15) to[bend right=15] node[right] {$p^{-1}(U_{t_2})$} (-0.5, 4.45);
+		
+		\node at (3.5, 2.5) {$\gamma = p \circ \tilde{\gamma}$};
+		
+		\node[align=center, font=\small] at (-4, 3) {Choice of\\[0.5ex]preimage};
+		\draw[->, gray, thick] (-3.2, 3.2) to[out=45, in=180] (-2.6, 4.8);
+		
+		\node[blue, align=center, font=\small] at (-0.5, 6.8) {Uniquely determined\\[0.5ex]lift continuation};
+		\draw[->, blue, thick] (-0.5, 6.4) -- (-0.8, 5.5);
+		
+		\node[align=center] at (0, -2) {$0 = t_0 < t_1 < t_2 < \dots < t_N = 1,\quad t_{j+1} - t_j < \delta$};
+		
+	\end{tikzpicture}

@@ -1,0 +1,37 @@
+\begin{tikzpicture}[
+	>=stealth,
+	thick,
+	directed/.style={postaction={decorate, decoration={markings, mark=at position #1 with {\arrow{>}}}}}
+	]
+	
+	\draw plot[smooth cycle, tension=0.7] coordinates { (0,2) (1.5,2.5) (3,1.5) (2.5,-0.5) (0.5,-0.2) (-0.5,1) };
+	\node at (0, 2.3) {$X$};
+	
+	\coordinate (x0) at (1, 1);
+	\fill (x0) circle (1.5pt) node[left=2pt] {$x_0$};
+	
+	\draw[directed=0.55] (x0) .. controls (2.8, 1.8) and (2.8, 0.2) .. (x0);
+	\node at (2.2, 0.6) {$\gamma$};
+	
+	
+	\begin{scope}[shift={(6,0)}]
+		\draw plot[smooth cycle, tension=0.7] coordinates { (-0.5,2.5) (2,3) (3.5,1.5) (2.5,-1) (0,-0.5) (-1,1) };
+		\node at (-0.5, 2.8) {$Y$};
+		
+		\coordinate (fx0) at (0.5, 1.8);
+		\coordinate (gx0) at (0.5, 0);
+		
+		\fill (fx0) circle (1.5pt) node[left=2pt] {$f(x_0)$};
+		\fill (gx0) circle (1.5pt) node[left=2pt] {$g(x_0)$};
+		
+		\draw[directed=0.55] (fx0) .. controls (2.5, 2.6) and (2.5, 1.0) .. (fx0);
+		\node at (2.2, 1.2) {$f \circ \gamma$};
+		
+		\draw[directed=0.55] (gx0) .. controls (2.5, 0.8) and (2.5, -0.8) .. (gx0);
+		\node at (2.2, -0.6) {$g \circ \gamma$};
+		
+		\draw[red, directed=0.55] (fx0) .. controls (0.1, 1.2) and (0.1, 0.6) .. (gx0);
+		\node[red, left] at (0.15, 0.9) {$\delta$};
+	\end{scope}
+	
+\end{tikzpicture}

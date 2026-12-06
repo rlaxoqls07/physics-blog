@@ -1,0 +1,58 @@
+\begin{tikzpicture}[
+	>=stealth,
+	thick,
+	->-/.style={postaction={decorate, decoration={markings, mark=at position 0.55 with {\arrow{>}}}}},
+	->>-/.style={postaction={decorate, decoration={markings, mark=at position 0.52 with {\arrow{>}}, mark=at position 0.58 with {\arrow{>}}}}}
+	]
+	
+	\begin{scope}[shift={(0,0)}]
+		\coordinate (BL) at (0,0);
+		\coordinate (BR) at (2,0);
+		\coordinate (TR) at (2,2);
+		\coordinate (TL) at (0,2);
+		
+		\draw[red, ->-] (BL) -- (BR) node[midway, below] {$a$};
+		\draw[red, ->-] (TL) -- (TR) node[midway, above] {$a$};
+		
+		\draw[blue, ->>-] (BL) -- (TL) node[midway, left] {$b$};
+		\draw[blue, ->>-] (BR) -- (TR) node[midway, right] {$b$};
+		
+		\fill (BL) circle (2pt);
+		\fill (BR) circle (2pt);
+		\fill (TL) circle (2pt);
+		\fill (TR) circle (2pt);
+	\end{scope}
+	
+	\node at (3.5, 1) {$\xrightarrow{\text{Identify } a}$};
+	
+	\begin{scope}[shift={(5.5,0)}] 
+		\coordinate (V1) at (0.8, 1);
+		\coordinate (V2) at (2.8, 1);
+		
+		\draw[red, ->-] (V1) -- (V2) node[midway, above] {$a$};
+		
+		\draw[blue, ->>-] (V1) .. controls (-0.7, 2.5) and (-0.7, -0.5) .. (V1);
+		\node[blue] at (-0.5, 1) {$b$};
+		
+		\draw[blue, ->>-] (V2) .. controls (4.3, 2.5) and (4.3, -0.5) .. (V2);
+		\node[blue] at (4.1, 1) {$b$};
+		
+		\fill (V1) circle (2pt);
+		\fill (V2) circle (2pt);
+	\end{scope}
+	
+	\node at (11, 1) {$\xrightarrow{\text{Identify } b}$};
+	
+	\begin{scope}[shift={(12,0)}] 
+		\coordinate (Center) at (1.5, 1);
+		
+		\draw[red, ->-] (Center) .. controls (0, 3) and (3, 3) .. (Center);
+		\node[red] at (1.5, 2.7) {$a$};
+		
+		\draw[blue, ->>-] (Center) .. controls (0, -1) and (3, -1) .. (Center);
+		\node[blue] at (1.5, -0.8) {$b$};
+		
+		\fill (Center) circle (2pt);
+	\end{scope}
+	
+\end{tikzpicture}

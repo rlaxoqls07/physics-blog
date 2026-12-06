@@ -117,6 +117,19 @@ $$
 Shared TikZ libraries and macros are in `tools/tikz-preamble.tex`. Commit the generated SVGs:
 the CI build does not run TeX.
 
+## Lecture-note series generated from LaTeX
+
+Two series are generated from the LaTeX notes by a converter; re-run it after editing the
+notes, and never hand-edit the generated `.qmd` files.
+
+| Series | Converter | Notes |
+|---|---|---|
+| Thermal and Statistical Physics | `tools/convert_thermal_statistical.py "<Lecture note(merged)>" [I,II,A]` | one post per chapter in `posts/thermal-statistical/` |
+| Topology (MAS331) | `tools/convert_topology.py "<Topology folder>"` | one post per chapter in `posts/topology/`; Definition/Theorem/Lemma/Proposition keep the PDF's numbering; figures with yellow or pale green strokes get `.paper` (not inverted in dark mode) |
+
+Then run `tools/tikz2svg.sh` for the figures. Typos fixed in headings are listed in the
+converter's `SOURCE_PATCHES`; fix them in the `.tex` too and drop the patch.
+
 ## Term graph
 
 The [term graph](https://rlaxoqls07.github.io/physics-blog/graph/), the
@@ -127,7 +140,7 @@ and the "Defined here / Also used" box at the end of each post all come from one
 | File | Role |
 |---|---|
 | `_terms/terms.yml` | Curated list of terms (edit by hand): name, aliases, the post that defines it, the defining sentence quoted verbatim, optional `depends_on`, `match: false`, `case_sensitive: true`. Also the subject list and colours. |
-| `tools/draft_terms.py` | Proposes new terms from the posts (red text `[...]{.c-red}`, keywords lines, `*italic*` definitions in the GR notes) into `_terms/candidates.yml` (not committed). Skips terms already in `terms.yml` or under `rejected:`. |
+| `tools/draft_terms.py` | Proposes new terms from the posts (red text `[...]{.c-red}`, keywords lines, `*italic*` definitions in the GR notes, `**bold**` terms in the topology notes' Definition boxes) into `_terms/candidates.yml` (not committed). Skips terms already in `terms.yml` or under `rejected:`. |
 | `tools/build_term_graph.py` | Scans the posts and writes `graph/terms.json`, `terms/<id>.qmd` and `terms/index.qmd`. Fails if math quoted in a definition does not appear verbatim in its source post. Runs in CI before every publish. |
 | `_filters/terms.lua` | Gives each defining span the anchor `#term-<id>` and adds the terms box to each post. Never changes the post's text or math. |
 | `_includes/term-links.html` | Links the first occurrence of each term in a post to its term page, with a hover card. |

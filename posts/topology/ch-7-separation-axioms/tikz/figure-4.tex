@@ -1,0 +1,28 @@
+\begin{tikzpicture}
+			\begin{axis}[
+				width=10cm, height=4.5cm,
+				axis x line=bottom, axis y line=left,
+				ymin=0, ymax=1.1, xmin=-0.1, xmax=1.1,
+				ytick={0, 1}, xtick=\empty,
+				ylabel={$f(x)$}, xlabel={$x$},
+				axis line style={gray},
+				every tick label/.append style={font=\scriptsize\sffamily, color=gray}
+				]
+				
+				\draw[thick, dashed, color=Goldenrod] (axis cs:-0.1, 0.4) -- (axis cs:1.1, 0.4);
+				\node[Goldenrod, right] at (axis cs:1.1, 0.4) {\footnotesize $a=0.4$};
+				
+				\fill[Plum!20, opacity=0.5] (axis cs:-0.1, 0) rectangle (axis cs:0.46, 1.1);
+				\node[Plum, below] at (axis cs:0.18, 0) {\footnotesize $f^{-1}([0, a))$ --- open};
+				
+				\fill[RawSienna!20, opacity=0.5] (axis cs:0.46, 0) rectangle (axis cs:1.1, 1.1);
+				\node[RawSienna, below] at (axis cs:0.78, 0) {\footnotesize $f^{-1}((a, 1])$ --- open};
+				
+				\addplot[very thick, color=Plum] coordinates {
+					(-0.1, 0)
+					(0.1, 0)
+					(0.9, 1)
+					(1.1, 1)
+				};
+			\end{axis}
+		\end{tikzpicture}

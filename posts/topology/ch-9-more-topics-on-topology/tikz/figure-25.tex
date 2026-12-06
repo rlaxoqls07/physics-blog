@@ -1,0 +1,40 @@
+\begin{tikzpicture}[
+				>=stealth,
+				thick
+				]
+				
+				\begin{scope}
+					\clip (0,0) circle (2.5);
+					
+					\draw[orange, very thick] (-2.8, 0) -- (2.8, 0);
+					\draw[orange, very thick] (0, -2.8) -- (0, 2.8);
+					
+					\draw[red, very thick] (-2.8, -2.8) -- (2.8, 2.8);
+					\draw[red, very thick] (-2.8, 2.8) -- (2.8, -2.8);
+					
+					
+					\pgfmathsetmacro{\c}{0.3}
+					\pgfmathsetmacro{\minx}{\c/2.8}
+					
+					\draw[orange, thick] plot[domain=\minx:2.8, samples=60] (\x, {\c/\x});
+					\draw[orange, thick] plot[domain=\minx:2.8, samples=60] (-\x, {\c/\x});
+					\draw[orange, thick] plot[domain=\minx:2.8, samples=60] (-\x, {-\c/\x});
+					\draw[orange, thick] plot[domain=\minx:2.8, samples=60] (\x, {-\c/\x});
+					
+					\begin{scope}[rotate=45]
+						\draw[red, thick] plot[domain=\minx:2.8, samples=60] (\x, {\c/\x});
+						\draw[red, thick] plot[domain=\minx:2.8, samples=60] (-\x, {\c/\x});
+						\draw[red, thick] plot[domain=\minx:2.8, samples=60] (-\x, {-\c/\x});
+						\draw[red, thick] plot[domain=\minx:2.8, samples=60] (\x, {-\c/\x});
+					\end{scope}
+					
+				\end{scope}
+				
+				\draw[blue, very thick] (22.5:0.8) 
+				\foreach \a in {67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5} {
+					-- (\a:0.8)
+				} -- cycle;
+				
+				\fill[blue] (0,0) circle (3pt);
+				
+			\end{tikzpicture}
