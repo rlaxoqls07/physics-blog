@@ -1,7 +1,7 @@
 ---
 title: "Ideal Quantum Gas"
 subtitle: "Thermal and Statistical Physics · Part II, Chapter 6"
-description: "Ideal Fermi Gas, Degenerate Fermi Gas, Degenerate Bose Gas, White Dwarf Stars, and Blackbody Radiation."
+description: "Ideal Fermi Gas, Degenerate Fermi Gas, Degenerate Bose Gas, White Dwarf Stars, Blackbody Radiation, and Lattice Vibrations."
 categories: [Thermal and Statistical Physics, Lecture Notes]
 toc-depth: 2
 ---
@@ -784,6 +784,178 @@ toc-depth: 2
   p = \frac{1}{3} \frac{E}{V}
   $$
    as in @eq-p-e-3v.
+
+#### Classical Maxwell--Boltzmann Distribution
+
+- In the classical Maxwell--Boltzmann distribution, we have
+  $$
+  \left < n \right > \sim e^{-\beta \varepsilon_{\mbf{k}}} = e^{-\beta \hbar \omega}.
+  $$
+   Then we get
+  $$
+  u(\omega) d \omega = \frac{\hbar}{4\pi^2 c^2} \omega^3 e^{-\beta \hbar \omega},
+  $$
+   which known as the [Wien's law]{.c-red}. This explains the high temperature regime.
+- In the opposite limit $\hbar \omega \ll k_B T$, we can use the continuum limit.
+  $$
+  u(\omega) d \omega = \frac{c}{4} k_B T \frac{\omega^2}{\pi^2 c^3} \sim k_B T \frac{\omega^2}{\pi^2 c^2}
+  $$
+   This is known as the [Rayleigh--Jeans law]{.c-red}. Note that this has a [UV catastrophe]{.c-red}, which is a divergence of density.
+
+::: {.keywords}
+*Keywords:* Lattice vibrations
+:::
+
+## VI. Lattice Vibrations {#sec-lattice-vibrations}
+
+#### Setup
+
+- Consider a solid of $N$ atoms.
+
+  ![A solid of $N$ atoms modeled as a lattice of point masses.](figures/lattice-springs.svg){#fig-lattice-springs}
+
+   The Hamiltonian can be written as
+  $$
+  \Ham = \sum_i \frac{\mbf{p}_i^2}{2m} + \sum_{i<j} v(\mbf{x}_i - \mbf{x}_j).
+  $$
+   Considering that the fluctuation is small, we can introduce the relative displacement
+  $$
+  \mbf{u}_i = \mbf{x}_i - \mbf{x}_i ^0.
+  $$
+   Then,
+  $$
+  V(\mbf{x}) = \left . V(\{\mbf{x}_i\}) \right \vert_{\mbf{x}_i = \mbf{x}_i ^0} + \cancelto{0}{\sum_i \left . \frac{\partial V}{\partial \mbf{x}_i} \right \vert_{\mbf{x}_i = \mbf{x}_i ^0}} (\mbf{x}_i - \mbf{x}_i ^0) + \frac{1}{2} \left . \sum_{i,j} \frac{\partial ^2 V}{\partial \mbf{x}_i \mbf{x}_j} \right \vert_{\begin{smallmatrix}
+      \mbf{x}_i = \mbf{x}_i ^0\\
+      \mbf{x}_j = \mbf{x}_j ^0
+  \end{smallmatrix}} (\mbf{x}_i - \mbf{x}_i ^0) (\mbf{x}_j - \mbf{x}_j ^0).
+  $$
+   So,
+  $$
+  \Ham \simeq \sum_i \frac{1}{2} m \dot{\mbf{u}}_i ^2 + \frac{1}{2} \sum_{i,j} V_{ij}^{(2)} \mbf{u}_i \mbf{u}_j.
+  $$
+- We can transform the Hamiltonian into
+  $$
+  \Ham = \frac{1}{2} \sum_{i=1}^{3N} m \left ( \dot{\mbf{q}}_i ^2 + \omega_i ^2 \mbf{q}_i ^2 \right ),
+  $$
+   which is a non-interacting system made of $3N$ harmonic oscillators.
+
+#### Einstein theory
+
+- We developed a theory for distinguishable independent harmonic oscillators. For a single harmonic oscillator,
+  $$
+  E = \hbar \omega \left (n+ \frac{1}{2} \right ),
+  $$
+   and the full partition function is given by $Z_N = Z_1 ^N$, where
+  $$
+  Z_1 = \sum_{n=0}^\infty e^{-\beta \hbar \omega(n+ \frac{1}{2})} = e^{- \frac{1}{2} \beta \hbar \omega} \frac{1}{1 - e^{-\beta \hbar \omega}}.
+  $$
+   The internal energy can be derived as
+  $$
+  E_1 = -\frac{\partial}{\partial \beta} \ln Z_1 = \frac{1}{2} \hbar \omega + \frac{\hbar \omega e^{-\beta \hbar \omega}}{1 - e^{-\beta \hbar \omega}} = \hbar \omega \left ( \frac{1}{2} + \frac{1}{e^{\beta \hbar \omega} - 1} \right ).
+  $$
+   Then the heat capacity for single harmonic oscillator is
+  $$
+  \begin{aligned}
+    C_1 &= \frac{\partial \beta}{\partial T}\, \frac{\partial E_1}{\partial \beta}\\
+    &= - \frac{1}{k_B T^2} \, \frac{(\hbar \omega)^2 e^{\beta \hbar \omega}}{(e^{\beta \hbar \omega} - 1)^2} = k_B (\beta \hbar \omega)^2 \, \frac{e^{\beta \hbar \omega}}{(e^{\beta \hbar \omega} - 1)^2},
+  \end{aligned}
+  $$
+   and the full heat capacity is $C_N = 3N \cdot C_1$.
+- Taking $\beta \hbar \omega = x$, we look for the limit where $x \ll 1$ and $x \gg 1$.
+  $$
+  C_N \sim \frac{x^2 e^x}{(e^x - 1)^2} \sim \begin{cases}
+    3N k_B & x \ll 1\\
+    x^2 e^{-x} & x \gg 1.
+  \end{cases}
+  $$
+   But experimentally, we had $C_N \sim T^3$ at $x \gg 1$.
+
+  ![Heat capacity of a solid. Both curves approach the classical value $3 N k_B$ at high temperature.](figures/einstein-heat-capacity.svg){#fig-einstein-heat-capacity}
+
+#### From atoms to normal modes
+
+- The $3N$ oscillators of the setup are normal modes with frequencies $\omega_i$, so in general
+  $$
+  C_N = \sum_{i=1}^{3N} C_1(\omega_i) = \int_0^\infty d\omega \, \mathcal{D}(\omega) \, C_1(\omega), \qquad \int_0^\infty d\omega \, \mathcal{D}(\omega) = 3N.
+  $$
+   The Einstein theory takes $\mathcal{D}(\omega) = 3N \delta(\omega - \omega_E)$, as if each atom vibrated alone between fixed neighbours. At low $T$ only the modes with $\hbar \omega \lesssim k_B T$ are excited, and $\mathcal{D}(\omega) \propto \omega^s$ gives $C_N \propto T^{s+1}$, so the observed $T^3$ requires $\mathcal{D}(\omega) \propto \omega^2$: there must be modes of arbitrarily low frequency.
+- They exist because $v$ depends only on $\mbf{x}_i - \mbf{x}_j$. A uniform translation of the crystal costs no energy, so a displacement wave $\mbf{u}_i \propto e^{i (\mbf{k} \cdot \mbf{x}_i^0 - \omega t)}$ has $\omega \to 0$ as $k \to 0$, that is, $\omega = vk$ at long wavelength. The normal modes are collective sound waves rather than single atoms, and, as for photons in the previous section, a mode $(\mbf{k}, \alpha)$ with $n_{\mbf{k} \alpha}$ quanta can be read as $n_{\mbf{k} \alpha}$ bosons of energy $\hbar \omega$ and momentum $\hbar \mbf{k}$, with $\mu = 0$.
+
+#### Debye theory, Phonon
+
+- These quanta are called [phonons]{.c-red}. At long wavelength,
+  $$
+  E = v |\mbf{p}| = v \hbar k = \hbar \omega.
+  $$
+- Since we have $2$ transverse and $1$ longitudinal directions, we get
+  $$
+  \begin{aligned}
+    3N = \sum_{\mbf{k} , \alpha} 1 \quad \overset{V \to \infty}{\longrightarrow} \quad & 3V \int \frac{d^3 \mbf{k}}{(2\pi)^3}\\
+    =&\frac{3V}{2\pi^2} \int _0 ^{k_{\max}} dk \, k^2\\
+    =& \frac{V}{2\pi^2} k_{\max}^3.
+  \end{aligned}
+  $$
+   So,
+  $$
+  k_{\max} = \left ( \frac{6\pi^2 N}{V} \right )^{1/3}.
+  $$
+   We define the [Debye frequency]{.c-red} as
+  $$
+  \omega_D = v k_{\max} = v \left ( 6\pi^2 n \right )^{1/3}.
+  $$
+- Then, we get the energy as following.
+  $$
+  \begin{aligned}
+    E &= \sum_{\mbf{k} , \alpha} \hbar \omega_{\alpha , \mbf{k}} \left ( \left < n_\mbf{k} \right > + \frac{1}{2} \right )\\
+    &= 3 \sum_{\mbf{k}} \hbar k v \left ( \frac{1}{2} + \frac{1}{e^{\beta \hbar kv} - 1} \right )\\
+    &= E_0 + 3 V \int \frac{d^3 \mbf{k}}{(2\pi)^3} \, \frac{\hbar kv}{e^{\beta \hbar kv} - 1}
+  \end{aligned}
+  $$
+   Here, the $\frac{1}{2}$ factor gives the zero-point energy $E_0$. Unlike that of the cavity in the previous section, it is finite, because the sum over modes stops at $k_{\max}$:
+  $$
+  E_0 = \frac{3V}{2\pi^2} \int_0^{k_{\max}} dk \, k^2 \, \frac{\hbar k v}{2} = \frac{3V \hbar v}{16\pi^2} \, k_{\max}^4 = \frac{9}{8} N \hbar \omega_D.
+  $$
+   It does not depend on $T$, so it does not contribute to the heat capacity.
+  $$
+  \begin{aligned}
+    E &= E_0 + \frac{3V}{2\pi^2} \int _0 ^{k_{\max}} dk \, k^2 \, \frac{\hbar kv}{e^{\beta \hbar kv} - 1}\\
+    &= E_0 + \frac{3V}{2\pi^2} \, \frac{\hbar v}{(\beta \hbar v)^4} \int_0 ^{\beta \hbar \omega_D} dt \, \frac{t^3}{e^t - 1}
+  \end{aligned}
+  $$
+   Note that the prefactor is
+  $$
+  \frac{\hbar v}{(\beta \hbar v)^4} = \frac{k_B T}{(\beta \hbar v)^3} = (k_B T)^4 \left / \left ( \hbar \frac{\omega_D}{(6\pi^2 n)^{1/3} } \right )^3 \right . = \frac{(k_B T)^4 6\pi ^2 n}{(\hbar \omega_D)^3}.
+  $$
+   Then,
+  $$
+  E = E_0 + 9N (k_B T) \, \frac{1}{(\beta \hbar \omega_D)^3} \int_0 ^{\beta \hbar \omega_D} dt \, \frac{t^3}{e^t - 1}.
+  $$
+- We know the integral
+  $$
+  D(x) = \frac{3}{x^3} \int_0 ^x dt \, \frac{t^3}{e^t - 1} = \begin{cases}
+    \displaystyle 1 - \frac{3x}{8} + \frac{x^2}{20} - \cdots &x \ll 1\\[12pt]
+    \displaystyle \frac{\pi^4}{5x^3} + \cdots & x \gg 1.
+  \end{cases}
+  $$
+   Defining the [Debye temperature]{.c-red} as
+  $$
+  \beta \hbar \omega_D = \frac{\hbar \omega_D}{k_B T} = \frac{T_D}{T},
+  $$
+   we get the energy as
+  $$
+  E - E_0 \simeq \begin{cases}
+    \displaystyle 3N k_B T \left ( 1 - \frac{3}{8} \left ( \frac{T_D}{T} \right ) + \cdots \right ) & T \gg T_D\\[12pt]
+    \displaystyle 3N k_B T \, \frac{\pi^4}{5} \left ( \frac{T}{T_D} \right )^3 & T \ll T_D.
+  \end{cases}
+  $$
+- Taking derivative to get the heat capacity, the leading behavior is
+  $$
+  C_N \simeq \begin{cases}
+    \displaystyle 3N k_B & T \gg T_D\\[12pt]
+    \displaystyle \frac{12\pi^4}{5} N k_B \left ( \frac{T}{T_D} \right )^3 & T \ll T_D.
+  \end{cases}
+  $$
+   This accurately explains the behavior that is observed experimentally before.
 
 
 ::: {.series-nav}

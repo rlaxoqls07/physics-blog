@@ -52,6 +52,7 @@ bold_definition_subjects: [topology]
 
 # Candidate names you decided against; tools/draft_terms.py will not propose them again.
 rejected:
+- Lattice vibrations
 - anyons
 - density operator for a mixed state
 - density operator for a pure state
@@ -1578,3 +1579,27 @@ terms:
   name: quasi-isometric
   defined_in: posts/topology/ch-9-more-topics-on-topology/index.qmd
   definition: In this case, we say that $X$ and $Y$ are **quasi-isometric**.
+- id: wiens-law
+  name: Wien's law
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: which known as the [Wien's law]{.c-red}.
+- id: rayleigh-jeans-law
+  name: Rayleigh--Jeans law
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: This is known as the [Rayleigh--Jeans law]{.c-red}.
+- id: uv-catastrophe
+  name: UV catastrophe
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: Note that this has a [UV catastrophe]{.c-red}, which is a divergence of density.
+- id: phonon
+  name: phonon
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: These quanta are called [phonons]{.c-red}.
+- id: debye-frequency
+  name: Debye frequency
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: "We define the [Debye frequency]{.c-red} as \n\n$$\n\\omega_D = v k_{\\max} = v \\left ( 6\\pi^2 n \\right )^{1/3}.\n$$"
+- id: debye-temperature
+  name: Debye temperature
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: "Defining the [Debye temperature]{.c-red} as \n\n$$\n\\beta \\hbar \\omega_D = \\frac{\\hbar \\omega_D}{k_B T} = \\frac{T_D}{T},\n$$\n\nwe get the energy as \n\n$$\nE - E_0 \\simeq \\begin{cases}\n\\displaystyle 3N k_B T \\left ( 1 - \\frac{3}{8} \\left ( \\frac{T_D}{T} \\right ) + \\cdots \\right ) & T \\gg T_D\\\\[12pt]\n\\displaystyle 3N k_B T \\, \\frac{\\pi^4}{5} \\left ( \\frac{T}{T_D} \\right )^3 & T \\ll T_D.\n\\end{cases}\n$$"

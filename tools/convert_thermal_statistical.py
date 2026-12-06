@@ -917,9 +917,9 @@ SOURCE_PATCHES = [
 # file after which each group is placed. Remove an entry once the master
 # file includes it.
 EXTRA_INPUTS = {
-    # Degenerate Bose gas, white dwarfs, blackbody radiation: they continue
+    # Degenerate Bose gas, white dwarfs, blackbody radiation, lattice vibrations: they continue
     # chapter 6 (Ideal Quantum Gas) of Part II.
-    "SP_les_19": ["SP_les_20", "SP_les_21", "SP_les_22"],
+    "SP_les_19": ["SP_les_20", "SP_les_21", "SP_les_22", "SP_les_23"],
 }
 
 
