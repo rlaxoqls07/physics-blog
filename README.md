@@ -116,3 +116,30 @@ $$
 
 Shared TikZ libraries and macros are in `tools/tikz-preamble.tex`. Commit the generated SVGs:
 the CI build does not run TeX.
+
+## Term graph
+
+The [term graph](https://rlaxoqls07.github.io/physics-blog/graph/), the
+[glossary](https://rlaxoqls07.github.io/physics-blog/terms/), the hover cards on terms in posts,
+and the "Defined here / Also used" box at the end of each post all come from one file,
+`_terms/terms.yml`.
+
+| File | Role |
+|---|---|
+| `_terms/terms.yml` | Curated list of terms (edit by hand): name, aliases, the post that defines it, the defining sentence quoted verbatim, optional `depends_on`, `match: false`, `case_sensitive: true`. Also the subject list and colours. |
+| `tools/draft_terms.py` | Proposes new terms from the posts (red text `[...]{.c-red}`, keywords lines, `*italic*` definitions in the GR notes) into `_terms/candidates.yml` (not committed). Skips terms already in `terms.yml` or under `rejected:`. |
+| `tools/build_term_graph.py` | Scans the posts and writes `graph/terms.json`, `terms/<id>.qmd` and `terms/index.qmd`. Fails if math quoted in a definition does not appear verbatim in its source post. Runs in CI before every publish. |
+| `_filters/terms.lua` | Gives each defining span the anchor `#term-<id>` and adds the terms box to each post. Never changes the post's text or math. |
+| `_includes/term-links.html` | Links the first occurrence of each term in a post to its term page, with a hover card. |
+| `graph/index.qmd`, `graph/term-graph.js` | The interactive graph (Observable JS + D3). |
+
+Edges: a term is linked to every post whose prose uses it (math is ignored), and term A
+points to term B when B occurs in A's quoted definition (or is listed in A's `depends_on`).
+A term used in two or more subjects is a *bridge term*.
+
+After adding a post:
+
+```sh
+python3 tools/draft_terms.py        # review _terms/candidates.yml, move entries into terms.yml
+python3 tools/build_term_graph.py   # regenerate (CI also does this on push)
+```
