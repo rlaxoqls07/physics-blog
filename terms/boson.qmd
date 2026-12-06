@@ -17,6 +17,6 @@ Quoted from [Quantum Statistical Mechanics](../posts/thermal-statistical/sp-5-qu
 ## Used in
 
 - [Quantum Statistical Mechanics](../posts/thermal-statistical/sp-5-quantum-statistical-mechanics/index.qmd) (defined here) · Statistical Mechanics · 16 mentions
-- [Ideal Quantum Gas](../posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd) · Statistical Mechanics · 1 mention
+- [Ideal Quantum Gas](../posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd) · Statistical Mechanics · 2 mentions
 
 [Show in the term graph](../graph/index.qmd#boson){.btn .btn-outline-primary .btn-sm}

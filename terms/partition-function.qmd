@@ -18,7 +18,7 @@ Quoted from [Canonical Ensemble](../posts/thermal-statistical/sp-3-canonical-ens
 
 - [Canonical Ensemble](../posts/thermal-statistical/sp-3-canonical-ensemble/index.qmd) (defined here) · Statistical Mechanics · 14 mentions
 - [Quantum Statistical Mechanics](../posts/thermal-statistical/sp-5-quantum-statistical-mechanics/index.qmd) · Statistical Mechanics · 6 mentions
-- [Ideal Quantum Gas](../posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd) · Statistical Mechanics · 2 mentions
+- [Ideal Quantum Gas](../posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd) · Statistical Mechanics · 3 mentions
 - [Other Ensembles](../posts/thermal-statistical/sp-4-other-ensembles/index.qmd) · Statistical Mechanics · 1 mention
 
 ## Used to define

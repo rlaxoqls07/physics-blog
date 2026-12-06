@@ -20,7 +20,7 @@ Quoted from [Thermodynamic Laws](../posts/thermal-statistical/tp-2-thermodynamic
 
 ## Used in
 
-- [Ideal Quantum Gas](../posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd) · Statistical Mechanics · 19 mentions
+- [Ideal Quantum Gas](../posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd) · Statistical Mechanics · 21 mentions
 - [Thermodynamic Potentials](../posts/thermal-statistical/tp-5-thermodynamic-potentials/index.qmd) · Thermodynamics · 17 mentions
 - [Entropy and the Second Law](../posts/thermal-statistical/tp-4-entropy-and-the-second-law/index.qmd) · Thermodynamics · 16 mentions
 - [Phase Transitions](../posts/thermal-statistical/tp-6-phase-transitions/index.qmd) · Thermodynamics · 10 mentions

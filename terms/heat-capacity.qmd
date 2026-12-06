@@ -20,7 +20,7 @@ Quoted from [Thermodynamic Laws](../posts/thermal-statistical/tp-2-thermodynamic
 
 ## Used in
 
-- [Ideal Quantum Gas](../posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd) · Statistical Mechanics · 4 mentions
+- [Ideal Quantum Gas](../posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd) · Statistical Mechanics · 9 mentions
 - [Entropy and the Second Law](../posts/thermal-statistical/tp-4-entropy-and-the-second-law/index.qmd) · Thermodynamics · 3 mentions
 - [Partial Derivatives and Jacobians](../posts/thermal-statistical/app-d-partial-derivatives-and-jacobians/index.qmd) · Mathematical Methods · 2 mentions
 - [Ensemble Theory](../posts/thermal-statistical/sp-2-ensemble-theory/index.qmd) · Statistical Mechanics · 2 mentions
