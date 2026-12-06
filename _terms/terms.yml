@@ -1,0 +1,1186 @@
+# Term graph: the curated list of terms (see README, "Term graph").
+#
+# Edit this file by hand. tools/build_term_graph.py reads it on every build and
+# regenerates graph/terms.json and the pages under terms/. To pick up terms from
+# new posts, run tools/draft_terms.py and copy entries from _terms/candidates.yml.
+#
+# Each term:
+#   id           stable slug, used in URLs (terms/<id>.html)
+#   name         display name
+#   aliases      other spellings matched in the posts (plurals are automatic)
+#   defined_in   the post where the term is introduced
+#   definition   the defining sentence, quoted verbatim from that post
+#                (Markdown with $...$ and $$...$$ math, exactly as in the post)
+#   depends_on   optional: ids of terms this definition relies on, added to the
+#                ones found automatically in the definition text
+#   match        optional: false = never auto-detect uses (only the definition counts)
+#   case_sensitive  optional: true = match the exact case only
+
+subjects:
+  - id: thermo
+    name: Thermodynamics
+    color: "#d95f02"
+    pages: ["posts/thermal-statistical/tp-*"]
+  - id: statmech
+    name: Statistical Mechanics
+    color: "#1b9e77"
+    pages: ["posts/thermal-statistical/sp-*"]
+  - id: math
+    name: Mathematical Methods
+    color: "#7570b3"
+    pages: ["posts/thermal-statistical/app-*"]
+  - id: gr
+    name: General Relativity
+    color: "#e7298a"
+    pages: ["posts/gr-*"]
+
+# Pages that are not scanned (series index, notation tables).
+exclude_pages:
+  - posts/thermal-statistical/index.qmd
+  - posts/thermal-statistical/notation/index.qmd
+
+# Subjects whose posts mark definitions with *italics* rather than red text.
+italic_definition_subjects: [gr]
+
+# Candidate names you decided against; tools/draft_terms.py will not propose them again.
+rejected:
+- anyons
+- density operator for a mixed state
+- density operator for a pure state
+- Direction of heat flow
+- Distribution
+- Elastic rod
+- Energy fluctuations
+- Equilibrium conditions
+- Examples of thermodynamic processes
+- exchange operators
+- Identical particles
+- incompressible
+- Kubo type
+- large number
+- Moment
+- Normalization
+- Paramagnetic system
+- Probability
+- Quantum ensemble theory
+- 'Quantum ideal gas : Canonical ensemble'
+- 'Quantum ideal gas : Grand Canonical ensemble'
+- Quantum statistical mechanics
+- Specific heat
+- Statistical Mechanics
+- superheated
+- Thermodynamics
+- Unbiased estimates
+- White Dwarf Stars
+
+# --- Terms -----------------------------------------------------------------
+terms:
+- id: experimental-probability
+  name: experimental probability
+  defined_in: posts/thermal-statistical/tp-1-preliminary/index.qmd
+  definition: |-
+    [Experimental probability]{.c-red} is a relative frequency of an outcome out of $N$ trials so that
+
+    $$
+    P_A = \lim_{N \to \infty} \frac{N_A}{N}.
+    $$
+- id: theoretical-probability
+  name: theoretical probability
+  defined_in: posts/thermal-statistical/tp-1-preliminary/index.qmd
+  definition: '[Theoretical probability]{.c-red} is a theoretical estimate of probability based on uncertainty.'
+- id: discrete-probability-distribution
+  name: discrete probability distribution
+  defined_in: posts/thermal-statistical/tp-1-preliminary/index.qmd
+  definition: '[Discrete probability distribution]{.c-red}'
+- id: mean-value
+  name: mean value
+  aliases:
+  - expectation value
+  defined_in: posts/thermal-statistical/tp-1-preliminary/index.qmd
+  definition: |-
+    [Mean value]{.c-red} (expectation value, average):
+
+    $$
+    \left < x \right > = \sum_i x_i p_i.
+    $$
+- id: squared-mean
+  name: squared mean
+  defined_in: posts/thermal-statistical/tp-1-preliminary/index.qmd
+  definition: |-
+    [Squared mean]{.c-red}:
+
+    $$
+    \left < x^2 \right > = \sum_i x_i ^2 p_i
+    $$
+- id: continuous-probability-distribution
+  name: continuous probability distribution
+  defined_in: posts/thermal-statistical/tp-1-preliminary/index.qmd
+  definition: '[Continuous probability distribution]{.c-red}'
+- id: variance
+  name: variance
+  defined_in: posts/thermal-statistical/tp-1-preliminary/index.qmd
+  definition: '[Variance, Standard deviation]{.c-red}'
+- id: standard-deviation
+  name: standard deviation
+  defined_in: posts/thermal-statistical/tp-1-preliminary/index.qmd
+  definition: '[Variance, Standard deviation]{.c-red}'
+- id: binomial-distribution
+  name: binomial distribution
+  defined_in: posts/thermal-statistical/tp-1-preliminary/index.qmd
+  definition: This is called the [binomial distribution]{.c-red}.
+- id: stirling-approximation
+  name: Stirling approximation
+  defined_in: posts/thermal-statistical/tp-1-preliminary/index.qmd
+  definition: Here is where we need [Stirling approximation]{.c-red} to take derivative of $\ln k!$.
+- id: moment-generating-function
+  name: moment generating function
+  defined_in: posts/thermal-statistical/tp-1-preliminary/index.qmd
+  definition: The [moment generating function]{.c-red} is defined as the following.
+- id: cumulant
+  name: cumulant
+  defined_in: posts/thermal-statistical/tp-1-preliminary/index.qmd
+  definition: '[Cumulant]{.c-red} of a probability distribution is a quantity that provide an alternative to the moment of the distribution.'
+- id: cumulant-generating-function
+  name: cumulant generating function
+  defined_in: posts/thermal-statistical/tp-1-preliminary/index.qmd
+  definition: |-
+    Cumulant of a random variable is defined using the [cumulant generating function]{.c-red}, which is the natural logarithm of the moment generating function:
+
+    $$
+    \ln \tilde{p}(k) = \ln \left < e^{-ikx} \right > = \sum_{n=0}^{\infty} \frac{(-ik)^n}{n!} \left <x^n \right >_c.
+    $$
+- id: covariance
+  name: covariance
+  defined_in: posts/thermal-statistical/tp-1-preliminary/index.qmd
+  definition: This is the [covariance]{.c-red}.
+- id: statistical-independency
+  name: statistical independency
+  defined_in: posts/thermal-statistical/tp-1-preliminary/index.qmd
+  definition: |-
+    Considering [statistical independency]{.c-red} of these two groups, we get the conditional probability as
+
+    $$
+    p(x_1 , \, \cdots , \, x_s | x_{s+1} , \, \cdots , \, x_N) \underset{\begin{smallmatrix}
+    \text{Bayes'}\\
+    \text{theorem}
+    \end{smallmatrix}}{=} \frac{p(x_1 , \, \cdots , \, x_N)}{p(x_{s+1} , \, \cdots , \, x_N)} \underset{\begin{smallmatrix}
+    \text{Statistical}\\
+    \text{independence}
+    \end{smallmatrix}}{=} p(x_1 , \, \cdots , \, x_s).
+    $$
+- id: iid
+  name: i.i.d.
+  aliases:
+  - i.i.d
+  - independent, identically distributed
+  defined_in: posts/thermal-statistical/tp-1-preliminary/index.qmd
+  definition: We call these two conditions as [i.i.d]{.c-red}, meaning independent, identically distributed.
+- id: central-limit-theorem
+  name: central limit theorem
+  defined_in: posts/thermal-statistical/tp-1-preliminary/index.qmd
+  definition: This is called the [central limit theorem]{.c-red}.
+- id: thermal-contact
+  name: thermal contact
+  defined_in: posts/thermal-statistical/tp-2-thermodynamic-laws/index.qmd
+  definition: '[Thermal contact]{.c-red}: Two systems are able to exchange energy while keeping external parameters fixed.'
+- id: thermal-equilibrium
+  name: thermal equilibrium
+  defined_in: posts/thermal-statistical/tp-2-thermodynamic-laws/index.qmd
+  definition: This is called the [thermal equilibrium]{.c-red}.
+- id: temperature
+  name: temperature
+  defined_in: posts/thermal-statistical/tp-2-thermodynamic-laws/index.qmd
+  definition: This quantity is the [temperature]{.c-red}.
+- id: multiplicity
+  name: multiplicity
+  defined_in: posts/thermal-statistical/tp-2-thermodynamic-laws/index.qmd
+  definition: Here, $\Omega_N (k)$ is called the [multiplicity]{.c-red}.
+- id: fundamental-definition-of-temperature
+  name: fundamental definition of temperature
+  aliases:
+  - fundamental definition of thermodynamic temperature
+  defined_in: posts/thermal-statistical/tp-2-thermodynamic-laws/index.qmd
+  definition: This is the [fundamental definition of temperature]{.c-red}.
+- id: entropy
+  name: entropy
+  defined_in: posts/thermal-statistical/tp-2-thermodynamic-laws/index.qmd
+  definition: From the fundamental definition of temperature, we can define what the [entropy]{.c-red} is.
+- id: state-variables
+  name: state variables
+  defined_in: posts/thermal-statistical/tp-2-thermodynamic-laws/index.qmd
+  definition: In thermal equilibrium, properties of a macroscopic system specified by a set of [state variables]{.c-red} such as $E, V, T, p$ is independent of history of system.
+- id: external-parameter
+  name: external parameter
+  defined_in: posts/thermal-statistical/tp-2-thermodynamic-laws/index.qmd
+  definition: '$\Delta E = W$: This is associated with energy level changes due to change of [external parameter]{.c-red}.'
+- id: exact-differential
+  name: exact differential
+  defined_in: posts/thermal-statistical/tp-2-thermodynamic-laws/index.qmd
+  definition: Here, $dF$ is called the [exact differential]{.c-red}.
+- id: inexact-differential
+  name: inexact differential
+  defined_in: posts/thermal-statistical/tp-2-thermodynamic-laws/index.qmd
+  definition: If $dF$ is not exact, we write an [inexact differential]{.c-red} $\dbar F$.
+- id: integrating-factor
+  name: integrating factor
+  defined_in: posts/thermal-statistical/tp-2-thermodynamic-laws/index.qmd
+  definition: Here, $\frac{1}{x}$ is called an [integrating factor]{.c-red}.
+- id: constant-volume-heat-capacity
+  name: heat capacity at constant volume
+  aliases:
+  - constant volume heat capacity
+  defined_in: posts/thermal-statistical/tp-2-thermodynamic-laws/index.qmd
+  definition: We can define a [constant volume heat capacity]{.c-red} as $C_V = \left ( \frac{\dbar Q}{dT} \right )_V$.
+- id: constant-pressure-heat-capacity
+  name: heat capacity at constant pressure
+  aliases:
+  - constant pressure heat capacity
+  defined_in: posts/thermal-statistical/tp-2-thermodynamic-laws/index.qmd
+  definition: We can define a [constant pressure heat capacity]{.c-red} as $C_p = \left ( \frac{\partial E}{\partial T} \right )_p + p \left ( \frac{\partial V}{\partial T} \right )_p$.
+- id: first-law-of-thermodynamics
+  name: first law of thermodynamics
+  aliases:
+  - The first law
+  defined_in: posts/thermal-statistical/tp-2-thermodynamic-laws/index.qmd
+  definition: ''
+- id: heat-capacity
+  name: heat capacity
+  defined_in: posts/thermal-statistical/tp-2-thermodynamic-laws/index.qmd
+  definition: We can define a [constant volume heat capacity]{.c-red} as $C_V = \left ( \frac{\dbar Q}{dT} \right )_V$.
+- id: ideal-gas-law
+  name: ideal gas law
+  defined_in: posts/thermal-statistical/tp-3-the-ideal-gas/index.qmd
+  definition: Combining these, we get $pV = N k_B T$, called the [ideal gas law]{.c-red}.
+- id: maxwells-velocity-distribution
+  name: Maxwell's velocity distribution
+  defined_in: posts/thermal-statistical/tp-3-the-ideal-gas/index.qmd
+  definition: This is the [Maxwell's velocity distribution]{.c-red}.
+- id: equipartition-theorem
+  name: equipartition theorem
+  defined_in: posts/thermal-statistical/tp-3-the-ideal-gas/index.qmd
+  definition: This is called the [equipartition theorem]{.c-red}.
+- id: specific-heat-capacity-at-constant-volume
+  name: specific heat capacity at constant volume
+  defined_in: posts/thermal-statistical/tp-3-the-ideal-gas/index.qmd
+  definition: We also define the [specific heat capacity at constant volume]{.c-red} as $c_V = \frac{C_V}{N} = \frac{3}{2} k_B$.
+- id: specific-heat-capacity-at-constant-pressure
+  name: specific heat capacity at constant pressure
+  defined_in: posts/thermal-statistical/tp-3-the-ideal-gas/index.qmd
+  definition: We can also define [specific heat capacity at constant pressure]{.c-red} $c_p$ similarly.
+- id: adiabatic-exponent
+  name: adiabatic exponent
+  defined_in: posts/thermal-statistical/tp-3-the-ideal-gas/index.qmd
+  definition: We define the [adiabatic exponent]{.c-red} $\gamma$ as the ratio between $c_p$ and $c_V$.
+- id: fundamental-thermodynamic-relation
+  name: fundamental thermodynamic relation
+  aliases:
+  - fundamental relation of thermodynamics
+  defined_in: posts/thermal-statistical/tp-3-the-ideal-gas/index.qmd
+  definition: which is the [fundamental thermodynamic relation]{.c-red}.
+- id: ideal-gas
+  name: ideal gas
+  defined_in: posts/thermal-statistical/tp-3-the-ideal-gas/index.qmd
+  definition: Combining these, we get $pV = N k_B T$, called the [ideal gas law]{.c-red}.
+- id: reversible-process
+  name: reversible process
+  defined_in: posts/thermal-statistical/tp-4-entropy-and-the-second-law/index.qmd
+  definition: '[Reversible process]{.c-red} is an idealized process that can be reversed, restoring both the system and its surroundings to their exact initial states without any net change.'
+- id: isothermal-expansion
+  name: isothermal expansion
+  defined_in: posts/thermal-statistical/tp-3-the-ideal-gas/index.qmd
+  definition: ''
+- id: thermodynamic-process
+  name: thermodynamic process
+  defined_in: posts/thermal-statistical/tp-4-entropy-and-the-second-law/index.qmd
+  definition: '[Thermodynamic process]{.c-red} is a change of thernodynamic states induced by changes of external condition or thermodynamic parameters.'
+- id: quasi-static-process
+  name: quasi-static process
+  aliases:
+  - quasistatic process
+  defined_in: posts/thermal-statistical/tp-4-entropy-and-the-second-law/index.qmd
+  definition: '[Quasi-static process]{.c-red} is a process that transforms sufficiently slowly so that it maintains at equilibrium at every moment.'
+- id: heat-reservoir
+  name: heat reservoir
+  defined_in: posts/thermal-statistical/tp-4-entropy-and-the-second-law/index.qmd
+  definition: A [heat reservoir]{.c-red} is an idealized large scale system with infinite heat capacity that can absorb or release unlimited amount of heat without any temperature change.
+- id: adiabatic-expansion
+  name: adiabatic expansion
+  defined_in: posts/thermal-statistical/tp-4-entropy-and-the-second-law/index.qmd
+  definition: An [adiabatic expansion]{.c-red} is a thermodynamic process where a system expands in volume without exchanging heat with its surroundings.
+- id: engine
+  name: engine
+  aliases:
+  - heat engine
+  defined_in: posts/thermal-statistical/tp-4-entropy-and-the-second-law/index.qmd
+  definition: '[Engine]{.c-red} is a system operating a ‘cyclic'' process that converts heat into work.'
+- id: carnot-engine
+  name: Carnot engine
+  defined_in: posts/thermal-statistical/tp-4-entropy-and-the-second-law/index.qmd
+  definition: '[Carnot engine]{.c-red} is any engine that operates in a reversible way between two given temperatures $T_h$ and $T_c$.'
+- id: carnot-cycle
+  name: Carnot cycle
+  defined_in: posts/thermal-statistical/tp-4-entropy-and-the-second-law/index.qmd
+  definition: '[Carnot cycle]{.c-red} is a reversible cycle with 2 isothermal and 2 adiabatic process with an ideal gas.'
+- id: clausius-entropy
+  name: Clausius entropy
+  aliases:
+  - thermodynamic entropy
+  defined_in: posts/thermal-statistical/tp-4-entropy-and-the-second-law/index.qmd
+  definition: called as the [Clausius entropy]{.c-red} or [thermodynamic entropy]{.c-red}.
+- id: clausius-theorem
+  name: Clausius' theorem
+  aliases:
+  - Clausius theorem
+  - Clausius inequality
+  defined_in: posts/thermal-statistical/tp-4-entropy-and-the-second-law/index.qmd
+  definition: ''
+- id: helmholtz-free-energy
+  name: Helmholtz free energy
+  defined_in: posts/thermal-statistical/tp-5-thermodynamic-potentials/index.qmd
+  definition: We define $F:= E - TS$ as the [Helmholtz free energy]{.c-red}.
+- id: gibbs-free-energy
+  name: Gibbs free energy
+  defined_in: posts/thermal-statistical/tp-5-thermodynamic-potentials/index.qmd
+  definition: We define $G:= E - TS + pV$ as the [Gibbs free energy]{.c-red}.
+- id: grand-potential
+  name: grand potential
+  defined_in: posts/thermal-statistical/tp-5-thermodynamic-potentials/index.qmd
+  definition: We define $\Phi := E - TS - \mu N$ as the [grand potential]{.c-red}.
+- id: legendre-transformation
+  name: Legendre transformation
+  defined_in: posts/thermal-statistical/tp-5-thermodynamic-potentials/index.qmd
+  definition: To explain this process rigorously, we use a transformation called the [Legendre transformation]{.c-red}.
+- id: enthalpy
+  name: enthalpy
+  defined_in: posts/thermal-statistical/tp-5-thermodynamic-potentials/index.qmd
+  definition: |-
+    We define the [enthalpy]{.c-red} as
+
+    $$
+    H = E + pV.
+    $$
+- id: maxwells-relations
+  name: Maxwell's relations
+  defined_in: posts/thermal-statistical/tp-5-thermodynamic-potentials/index.qmd
+  definition: These four results are called the [Maxwell's relations]{.c-red}.
+- id: isobaric-thermal-expansion-coefficient
+  name: isobaric thermal expansion coefficient
+  defined_in: posts/thermal-statistical/tp-5-thermodynamic-potentials/index.qmd
+  definition: as the [isobaric thermal expansion coefficient]{.c-red}.
+- id: isothermal-compressibility
+  name: isothermal compressibility
+  defined_in: posts/thermal-statistical/tp-5-thermodynamic-potentials/index.qmd
+  definition: |-
+    by defining [isothermal compressibility]{.c-red} as
+
+    $$
+    \kappa_T = - \frac{1}{V} \left ( \frac{\partial V}{\partial p} \right )_T.
+    $$
+- id: eulers-equation
+  name: Euler's equation
+  defined_in: posts/thermal-statistical/tp-5-thermodynamic-potentials/index.qmd
+  definition: This is the [Euler's equation]{.c-red} for thermodynamics.
+- id: gibbs-duhem-relation
+  name: Gibbs-Duhem relation
+  defined_in: posts/thermal-statistical/tp-5-thermodynamic-potentials/index.qmd
+  definition: which is the [Gibbs-Duhem relation]{.c-red}.
+- id: youngs-modulus
+  name: Young's modulus
+  defined_in: posts/thermal-statistical/tp-5-thermodynamic-potentials/index.qmd
+  definition: |-
+    Then, the [Young's modulus]{.c-red} is defined as
+
+    $$
+    Y_T = \frac{\text{$\sigma$ (stress)}}{\text{$\varepsilon$ (strain)}} = \frac{\left ( \frac{df}{A} \right )_T}{\left ( \frac{dL}{L} \right )_T} = \frac{L}{A} \left ( \frac{df}{dL} \right )_T.
+    $$
+- id: expansion-coefficient-at-constant-f
+  name: expansion coefficient at constant $f$
+  defined_in: posts/thermal-statistical/tp-5-thermodynamic-potentials/index.qmd
+  definition: where $\alpha_f > 0$ is the [expansion coefficient at constant $f$]{.c-red}.
+- id: total-magnetic-moment
+  name: total magnetic moment
+  defined_in: posts/thermal-statistical/tp-5-thermodynamic-potentials/index.qmd
+  definition: Here, $M$ is the [total magnetic moment]{.c-red}.
+- id: magnetic-susceptibility
+  name: magnetic susceptibility
+  defined_in: posts/thermal-statistical/tp-5-thermodynamic-potentials/index.qmd
+  definition: Also, define $\chi = \lim_{H \to 0} \frac{M}{VH}$ as the [magnetic susceptibility]{.c-red}.
+- id: third-law-of-thermodynamics
+  name: third law of thermodynamics
+  aliases:
+  - The third law
+  defined_in: posts/thermal-statistical/tp-5-thermodynamic-potentials/index.qmd
+  definition: '[The third law]{.c-red} states that as $T \to 0$, $\Omega \to 1$, then $S \to 0$ for all systems in thermal equilibrium.'
+- id: nucleus-spin-degree-of-freedom
+  name: nucleus spin degree of freedom
+  defined_in: posts/thermal-statistical/tp-5-thermodynamic-potentials/index.qmd
+  definition: If $T<T_0$, the [nucleus spin degree of freedom]{.c-red} $\Omega_S = (2I+1)^N$ where $I$ is the [angular momentum quantum number]{.c-red}, and $N$ is the number of spins.
+- id: angular-momentum-quantum-number
+  name: angular momentum quantum number
+  defined_in: posts/thermal-statistical/tp-5-thermodynamic-potentials/index.qmd
+  definition: If $T<T_0$, the [nucleus spin degree of freedom]{.c-red} $\Omega_S = (2I+1)^N$ where $I$ is the [angular momentum quantum number]{.c-red}, and $N$ is the number of spins.
+- id: le-chateliers-principle
+  name: Le Chatelier's principle
+  defined_in: posts/thermal-statistical/tp-5-thermodynamic-potentials/index.qmd
+  definition: This stabilizing behavior is an example of [Le Chatelier's principle]{.c-red}.
+- id: critical-point-opalescence
+  name: critical point opalescence
+  defined_in: posts/thermal-statistical/tp-5-thermodynamic-potentials/index.qmd
+  definition: Using this, we can explain the [critical point opalescence]{.c-red}.
+- id: thermodynamic-potential
+  name: thermodynamic potential
+  aliases:
+  - Thermodynamic potentials
+  defined_in: posts/thermal-statistical/tp-5-thermodynamic-potentials/index.qmd
+  definition: ''
+- id: clausius-clapeyron-equation
+  name: Clausius-Clapeyron equation
+  defined_in: posts/thermal-statistical/tp-6-phase-transitions/index.qmd
+  definition: This is the [Clausius-Clapeyron equation]{.c-red}.
+- id: latent-heat
+  name: latent heat
+  defined_in: posts/thermal-statistical/tp-6-phase-transitions/index.qmd
+  definition: This added heat is called the [latent heat]{.c-red} $L$.
+- id: triple-point
+  name: triple point
+  defined_in: posts/thermal-statistical/tp-6-phase-transitions/index.qmd
+  definition: '[Triple point]{.c-red} is the specific temperature and pressure where all three phases coexist in equilibrium.'
+- id: critical-point
+  name: critical point
+  defined_in: posts/thermal-statistical/tp-6-phase-transitions/index.qmd
+  definition: '[Critical point]{.c-red} is the endpoint of the liquid-gas phase boundary.'
+- id: supercritical-fluid
+  name: supercritical fluid
+  defined_in: posts/thermal-statistical/tp-6-phase-transitions/index.qmd
+  definition: Beyond this point, the physical distinction between liquid and gas disappears, resulting in a single [supercritical fluid]{.c-red} phase.
+- id: supercooled-gas
+  name: supercooled gas
+  defined_in: posts/thermal-statistical/tp-6-phase-transitions/index.qmd
+  definition: Also, it's possible to have gas phase at temperature below $T_c$, known as [supercooled gas]{.c-red}.
+- id: gibbs-phase-law
+  name: Gibbs phase law
+  defined_in: posts/thermal-statistical/tp-6-phase-transitions/index.qmd
+  definition: This is known as the [Gibbs phase law]{.c-red}.
+- id: coordination-number
+  name: coordination number
+  defined_in: posts/thermal-statistical/tp-6-phase-transitions/index.qmd
+  definition: Here, $z$ is the [coordination number]{.c-red}, which is the number of nearest neighbor surrounding a particle.
+- id: flory-huggins-interaction-parameter
+  name: Flory-Huggins interaction parameter
+  defined_in: posts/thermal-statistical/tp-6-phase-transitions/index.qmd
+  definition: Here, $\chi$ is a dimensionless quantity called the [Flory-Huggins interaction parameter]{.c-red}.
+- id: miscibility-gap
+  name: miscibility gap
+  defined_in: posts/thermal-statistical/tp-6-phase-transitions/index.qmd
+  definition: Defining $\phi'$ and $\phi''$ at local minimums, we get the [miscibility gap]{.c-red} $\phi' < \phi < \phi''$.
+- id: metastable-region
+  name: metastable region
+  defined_in: posts/thermal-statistical/tp-6-phase-transitions/index.qmd
+  definition: This region is called the [metastable region]{.c-red}.
+- id: spinodal-decomposition
+  name: spinodal decomposition
+  defined_in: posts/thermal-statistical/tp-6-phase-transitions/index.qmd
+  definition: This is a process called [spinodal decomposition]{.c-red}.
+- id: binodal-line
+  name: binodal line
+  defined_in: posts/thermal-statistical/tp-6-phase-transitions/index.qmd
+  definition: The [binodal line]{.c-red} represents the coexistance curve.
+- id: spinodal-line
+  name: spinodal line
+  defined_in: posts/thermal-statistical/tp-6-phase-transitions/index.qmd
+  definition: The [spinodal line]{.c-red} marks the inflection points where the second derivative is zero.
+- id: statistical-ensemble
+  name: statistical ensemble
+  aliases:
+  - Gibbs ensemble
+  defined_in: posts/thermal-statistical/tp-7-kinetic-theory/index.qmd
+  definition: These microstates are called the [statistical ensemble]{.c-red} on the [Gibbs ensemble]{.c-red}.
+- id: ergodic-hypothesis
+  name: ergodic hypothesis
+  defined_in: posts/thermal-statistical/tp-7-kinetic-theory/index.qmd
+  definition: To bridge the gap between experimental measurement and theoretical calculation, we invoke the [Ergodic hypothesis]{.c-red}.
+- id: poisson-bracket
+  name: Poisson bracket
+  defined_in: posts/thermal-statistical/tp-7-kinetic-theory/index.qmd
+  definition: Here, we've introduced some operators. $\{- , -\}$ is the [Poisson bracket]{.c-red}, and $\mathfrak{L}$ is the [Liouville operator]{.c-red}.
+- id: liouville-operator
+  name: Liouville operator
+  defined_in: posts/thermal-statistical/tp-7-kinetic-theory/index.qmd
+  definition: Here, we've introduced some operators. $\{- , -\}$ is the [Poisson bracket]{.c-red}, and $\mathfrak{L}$ is the [Liouville operator]{.c-red}.
+- id: liouvilles-theorem
+  name: Liouville's theorem
+  aliases:
+  - Liouville theorem
+  - Liouville equation
+  defined_in: posts/thermal-statistical/tp-7-kinetic-theory/index.qmd
+  definition: which is the [Liouville equation]{.c-red} or the [Liouville's theorem]{.c-red}.
+- id: poincare-recurrence-theorem
+  name: Poincaré recurrence theorem
+  defined_in: posts/thermal-statistical/tp-7-kinetic-theory/index.qmd
+  definition: This implies that the physical system will eventually exhibit quasi-periodic behavior, a mathematical inevitability formalized by the [Poincaré recurrence theorem]{.c-red}.
+- id: reduced-distribution-function
+  name: reduced distribution function
+  defined_in: posts/thermal-statistical/tp-7-kinetic-theory/index.qmd
+  definition: Here, the underbraced part is called the [reduced distribution function]{.c-red}, which we define as $f_1 (\mbf{q}_1 , \mbf{p}_1 ; t)$.
+- id: hydrodynamic-kinetic-energy
+  name: hydrodynamic kinetic energy
+  defined_in: posts/thermal-statistical/tp-7-kinetic-theory/index.qmd
+  definition: we get the [hydrodynamic kinetic energy]{.c-red}.
+- id: hydrodynamic-density-field
+  name: hydrodynamic density field
+  defined_in: posts/thermal-statistical/tp-7-kinetic-theory/index.qmd
+  definition: Here, $n(\mbf{q} , t)$ is the [hydrodynamic density field]{.c-red}, and $T(\mbf{q} , t)$ is the [hydrodynamic temperature field]{.c-red}.
+- id: hydrodynamic-temperature-field
+  name: hydrodynamic temperature field
+  defined_in: posts/thermal-statistical/tp-7-kinetic-theory/index.qmd
+  definition: Here, $n(\mbf{q} , t)$ is the [hydrodynamic density field]{.c-red}, and $T(\mbf{q} , t)$ is the [hydrodynamic temperature field]{.c-red}.
+- id: bbgky-equation
+  name: BBGKY equation
+  defined_in: posts/thermal-statistical/tp-7-kinetic-theory/index.qmd
+  definition: which is the [BBGKY equation]{.c-red}, where BBGKY stands for five physicists Bogoliubov-Born-Green-Kirkwood-Yvon.
+- id: bbgky-hierarchy
+  name: BBGKY hierarchy
+  defined_in: posts/thermal-statistical/tp-7-kinetic-theory/index.qmd
+  definition: This concept is called the [BBGKY hierarchy]{.c-red}.
+- id: vlasov-approximation
+  name: Vlasov approximation
+  defined_in: posts/thermal-statistical/tp-7-kinetic-theory/index.qmd
+  definition: |-
+    So, by adopting the [Vlasov approximation]{.c-red} $f_2 (z_1 , z_2 ; t) = f_1 (z_1 ;t) f_1 (z_2 ; t)$, we can derive
+
+    $$
+    \left ( \frac{\partial}{\partial t} + \frac{p}{m} \frac{\partial}{\partial q} + \left ( F^\text{ext} + \overline{F} \right ) \frac{\partial}{\partial p} \right ) f_1 (q,p;t) = 0
+    $$
+
+    which is the [Vlasov equation]{.c-red}.
+- id: vlasov-equation
+  name: Vlasov equation
+  defined_in: posts/thermal-statistical/tp-7-kinetic-theory/index.qmd
+  definition: which is the [Vlasov equation]{.c-red}.
+- id: debye-length
+  name: Debye length
+  defined_in: posts/thermal-statistical/tp-7-kinetic-theory/index.qmd
+  definition: where $\lambda_D$ is the [Debye length]{.c-red}.
+- id: plasma-frequency
+  name: plasma frequency
+  defined_in: posts/thermal-statistical/tp-7-kinetic-theory/index.qmd
+  definition: |-
+    We define the [plasma frequency]{.c-red} $\omega_p$ as
+
+    $$
+    \omega_p ^2 = \frac{4\pi ne^2}{m}.
+    $$
+- id: plasmon
+  name: plasmon
+  defined_in: posts/thermal-statistical/tp-7-kinetic-theory/index.qmd
+  definition: The quantum of this collective plasma oscillation is called a [plasmon]{.c-red}.
+- id: response-function
+  name: response function
+  defined_in: posts/thermal-statistical/tp-7-kinetic-theory/index.qmd
+  definition: The [response function]{.c-red} often expressed as the dielectric function $\varepsilon (k,w)$ is important to understand macroscopic many body system, because it tells us how the system's density or current responds to a perturbation.
+- id: kinetic-theory
+  name: kinetic theory
+  defined_in: posts/thermal-statistical/tp-7-kinetic-theory/index.qmd
+  definition: ''
+- id: plasma
+  name: plasma
+  defined_in: posts/thermal-statistical/tp-7-kinetic-theory/index.qmd
+  definition: |-
+    We introduce a dimensionless plasma parameter
+
+    $$
+    \rho_p = \frac{e^2 / d}{k_B T} \sim \frac{d^2}{\lambda_D ^2} \ll 1 \quad \text{Weakly coupled system}
+    $$
+
+    where $\lambda_D$ is the [Debye length]{.c-red}.
+- id: mu-state
+  name: $\mu$-state
+  aliases:
+  - microscopic state
+  - microstate
+  defined_in: posts/thermal-statistical/sp-2-ensemble-theory/index.qmd
+  definition: From now on, we use [$\mu$-state]{.c-red} for the shorthand of microscopic state.
+- id: m-state
+  name: $M$-state
+  aliases:
+  - macroscopic state
+  - macrostate
+  defined_in: posts/thermal-statistical/sp-2-ensemble-theory/index.qmd
+  definition: We can think of a subset of all possible $\mu$-states, belonging to the same [$M$-state]{.c-red}.
+- id: phase-space-probability-density
+  name: phase space probability density
+  defined_in: posts/thermal-statistical/sp-2-ensemble-theory/index.qmd
+  definition: |-
+    We introduce the [phase space probability density]{.c-red}
+
+    $$
+    \rho (\mathbf{q} , \mathbf{p}, t) d \mathbf{q} d\mathbf{p},
+    $$
+
+    which represents the number of representative points contained in a volume element $d \mathbf{q} d \mathbf{p}$ around $(\mathbf{q} , \mathbf{p})$.
+- id: ensemble-average
+  name: ensemble average
+  defined_in: posts/thermal-statistical/sp-2-ensemble-theory/index.qmd
+  definition: The [ensemble average]{.c-red} is the average of a physical observable $\mathcal{O}$ in a given $M$-state over the Gibbs ensemble.
+- id: microcanonical-ensemble
+  name: microcanonical ensemble
+  defined_in: posts/thermal-statistical/sp-2-ensemble-theory/index.qmd
+  definition: The [microcanonical ensemble]{.c-red} is the statistical ensemble consisting of all accessible $\mu$-states compatible with the fixed macroscopic variables $(E,V,N)$.
+- id: density-of-states
+  name: density of states
+  defined_in: posts/thermal-statistical/sp-2-ensemble-theory/index.qmd
+  definition: |-
+    We define the [density of states]{.c-red} by
+
+    $$
+    g(E) \equiv \frac{\partial\Sigma(E)}{\partial E} = \int d\mbf{q} d\mbf{p}\, \delta\left( E-\Ham(\mbf{q},\mbf{p}) \right).
+    $$
+- id: gibbs-entropy
+  name: Gibbs entropy
+  defined_in: posts/thermal-statistical/sp-2-ensemble-theory/index.qmd
+  definition: |-
+    For a discrete probability distribution $p(\mu)$ satisfying $p(\mu)\geq 0$ and $\sum_\mu p(\mu)=1$, we define the [Gibbs entropy]{.c-red} by
+
+    $$
+    S=-k_B\left<\ln p(\mu)\right>=-k_B\sum_\mu p(\mu)\ln p(\mu).
+    $$
+- id: zeroth-law-of-thermodynamics
+  name: zeroth law of thermodynamics
+  aliases:
+  - zeroth law
+  defined_in: posts/thermal-statistical/sp-2-ensemble-theory/index.qmd
+  definition: The [zeroth law of thermodynamics]{.c-red} ([section 2.I](../tp-2-thermodynamic-laws/index.qmd#sec-tp-0th-law) of Part I) states that if two systems are each in thermal equilibrium with a third system, then they are in thermal equilibrium with each other.
+- id: volume-of-d-dimensional-unit-sphere
+  name: volume of $d$-dimensional unit sphere
+  defined_in: posts/thermal-statistical/sp-2-ensemble-theory/index.qmd
+  definition: where $V_d (R) = C_d R^d$ for the [volume of $d$-dimensional unit sphere]{.c-red} $C_d$.
+- id: generalized-solid-angle
+  name: generalized solid angle
+  defined_in: posts/thermal-statistical/sp-2-ensemble-theory/index.qmd
+  definition: Also, introduce $A_d (R) = S_d R^{d-1}$ where, $S_d$ is the [generalized solid angle]{.c-red}.
+- id: de-broglie-thermal-wavelength
+  name: de Broglie thermal wavelength
+  defined_in: posts/thermal-statistical/sp-2-ensemble-theory/index.qmd
+  definition: |-
+    where $\lambda_{\text{th}} (T)$ is the [de Broglie thermal wavelength]{.c-red} defined by
+
+    $$
+    \frac{1}{\lambda_{\text{th}}^2} = \frac{2\pi m k_B T}{h^2}.
+    $$
+- id: gibbs-paradox
+  name: Gibbs paradox
+  defined_in: posts/thermal-statistical/sp-2-ensemble-theory/index.qmd
+  definition: This is called [the Gibbs paradox]{.c-red}.
+- id: statistical-postulate
+  name: statistical postulate
+  defined_in: posts/thermal-statistical/sp-2-ensemble-theory/index.qmd
+  definition: ''
+- id: quasi-ergodic-hypothesis
+  name: quasi-ergodic hypothesis
+  defined_in: posts/thermal-statistical/sp-2-ensemble-theory/index.qmd
+  definition: ''
+- id: boltzmann-factor
+  name: Boltzmann factor
+  defined_in: posts/thermal-statistical/sp-3-canonical-ensemble/index.qmd
+  definition: and we define this as the famous [Boltzmann factor]{.c-red}.
+- id: boltzmann-distribution
+  name: Boltzmann distribution
+  defined_in: posts/thermal-statistical/sp-3-canonical-ensemble/index.qmd
+  definition: |-
+    To normalize this to be a distribution, we define the [Boltzmann distribution]{.c-red} as
+
+    $$
+    P(\vec{x}_s) = \frac{1}{Z} e^{-\beta \Ham_s (\vec{x}_s)} , \quad \beta = \frac{1}{k_B T}
+    $$
+
+    where$Z$ is a normalization constant called the [Partition function]{.c-red}.
+- id: partition-function
+  name: partition function
+  defined_in: posts/thermal-statistical/sp-3-canonical-ensemble/index.qmd
+  definition: where$Z$ is a normalization constant called the [Partition function]{.c-red}.
+- id: information-theory
+  name: information theory
+  defined_in: posts/thermal-statistical/sp-3-canonical-ensemble/index.qmd
+  definition: In [information theory]{.c-red}, we use [bit]{.c-red} as a measure of information, also called [Shannon's bit]{.c-red}.
+- id: bit
+  name: bit
+  aliases:
+  - Shannon's bit
+  defined_in: posts/thermal-statistical/sp-3-canonical-ensemble/index.qmd
+  definition: In [information theory]{.c-red}, we use [bit]{.c-red} as a measure of information, also called [Shannon's bit]{.c-red}.
+- id: coding-scheme
+  name: coding scheme
+  defined_in: posts/thermal-statistical/sp-3-canonical-ensemble/index.qmd
+  definition: This assignment is called the [coding scheme]{.c-red}.
+- id: information-content
+  name: information content
+  defined_in: posts/thermal-statistical/sp-3-canonical-ensemble/index.qmd
+  definition: |-
+    The [information content]{.c-red}, which is a measure of information is defined as
+
+    $$
+    h(x) = \log \left ( \frac{1}{P(x)} \right ).
+    $$
+- id: shannons-entropy
+  name: Shannon's entropy
+  defined_in: posts/thermal-statistical/sp-3-canonical-ensemble/index.qmd
+  definition: This is the [Shannon's entropy]{.c-red} of information source.
+- id: shannons-source-coding-theorem
+  name: Shannon's source coding theorem
+  defined_in: posts/thermal-statistical/sp-3-canonical-ensemble/index.qmd
+  definition: This is [Shannon's source coding theorem]{.c-red}.
+- id: generalized-equipartition-theorem
+  name: generalized equipartition theorem
+  defined_in: posts/thermal-statistical/sp-3-canonical-ensemble/index.qmd
+  definition: This is the [generalized equipartition theorem]{.c-red}.
+- id: virial-theorem
+  name: virial theorem
+  defined_in: posts/thermal-statistical/sp-3-canonical-ensemble/index.qmd
+  definition: |-
+    \sum_{i=1}^{3N} \left < q_i \dot{p_i} \right > = 3Nk_B T,
+
+    $$
+    which is the [Virial theorem]{.c-red}.
+    - For example, given a conservative force $F = - \nabla V$ for $V(r_i) \propto r_i ^\alpha$,
+    $$
+- id: canonical-ensemble
+  name: canonical ensemble
+  defined_in: posts/thermal-statistical/sp-3-canonical-ensemble/index.qmd
+  definition: In canonical ensemble, we would like to transform $E$ into a much measurable and controllable quantity by using Legendre transform ([chapter 5](../tp-5-thermodynamic-potentials/index.qmd) of Part I).
+- id: ensemble-equivalence
+  name: ensemble equivalence
+  aliases:
+  - equivalence of ensembles
+  defined_in: posts/thermal-statistical/sp-3-canonical-ensemble/index.qmd
+  definition: ''
+- id: grand-canonical-ensemble
+  name: grand canonical ensemble
+  defined_in: posts/thermal-statistical/sp-4-other-ensembles/index.qmd
+  definition: This is called the [grand canonical ensemble]{.c-red}.
+- id: grand-partition-function
+  name: grand partition function
+  defined_in: posts/thermal-statistical/sp-4-other-ensembles/index.qmd
+  definition: |-
+    is the [grand partition function]{.c-red}.
+
+    $$
+    Q = \sum_{N=0}^\infty e^{\beta \mu N} \sum e^{-\beta \Ham_N} = \sum_{N=0}^\infty z^N Z_N (T,V)
+    $$
+
+    where $z = e^{\beta \mu}$ is the [fugacity]{.c-red} and $Z_N$ is the partition function for fixed $N$.
+- id: fugacity
+  name: fugacity
+  defined_in: posts/thermal-statistical/sp-4-other-ensembles/index.qmd
+  definition: where $z = e^{\beta \mu}$ is the [fugacity]{.c-red} and $Z_N$ is the partition function for fixed $N$.
+- id: gibbs-canonical-ensemble
+  name: Gibbs canonical ensemble
+  defined_in: posts/thermal-statistical/sp-4-other-ensembles/index.qmd
+  definition: This is called the [Gibbs canonical ensemble]{.c-red}.
+- id: gibbs-partition-function
+  name: Gibbs partition function
+  defined_in: posts/thermal-statistical/sp-4-other-ensembles/index.qmd
+  definition: |-
+    where the normalization constant $\Xi$ is called [Gibbs partition function]{.c-red}, defined by
+
+    $$
+    \Xi = \sum_{\vec{x}_s} e^{-\beta \Ham_s (\vec{x}_s) - \beta pV(\vec{x}_s)}.
+    $$
+- id: hilbert-space
+  name: Hilbert space
+  defined_in: posts/thermal-statistical/sp-5-quantum-statistical-mechanics/index.qmd
+  definition: Instead, we use [Hilbert space]{.c-red}.
+- id: density-operator
+  name: density operator
+  defined_in: posts/thermal-statistical/sp-5-quantum-statistical-mechanics/index.qmd
+  definition: Here, we defined $\hat{\rho} = \ket{\psi} \bra{\psi}$, which is called the [density operator]{.c-red}.
+- id: liouville-von-neumann-equation
+  name: Liouville von-Neumann equation
+  defined_in: posts/thermal-statistical/sp-5-quantum-statistical-mechanics/index.qmd
+  definition: This is the [Liouville von-Neumann equation]{.c-red}, briefly introduced in [Eq.
+- id: unitary-time-evolution-operator
+  name: unitary time evolution operator
+  defined_in: posts/thermal-statistical/sp-5-quantum-statistical-mechanics/index.qmd
+  definition: This $U$ is the [unitary time evolution operator]{.c-red}.
+- id: pure-state
+  name: pure state
+  aliases:
+  - pure ensemble
+  defined_in: posts/thermal-statistical/sp-5-quantum-statistical-mechanics/index.qmd
+  definition: If a physical system is described by a single state, we call this a [pure state]{.c-red}, or a [pure ensemble]{.c-red}.
+- id: mixed-state
+  name: mixed state
+  aliases:
+  - mixed ensemble
+  defined_in: posts/thermal-statistical/sp-5-quantum-statistical-mechanics/index.qmd
+  definition: If a physical system is described by a several states, we call this a [mixed state]{.c-red}, or a [mixed ensemble]{.c-red}.
+- id: random-phase-approximation
+  name: random phase approximation
+  aliases:
+  - postulate of random phase
+  - RPA
+  defined_in: posts/thermal-statistical/sp-5-quantum-statistical-mechanics/index.qmd
+  definition: which is called the [postulate of random phase]{.c-red}, or the [random phase approximation]{.c-red}, i.e., [RPA]{.c-red}.
+- id: exchange-operator
+  name: exchange operator
+  defined_in: posts/thermal-statistical/sp-5-quantum-statistical-mechanics/index.qmd
+  definition: |-
+    We define the [exchange operator]{.c-red} $P_{ij}$ so that
+
+    $$
+    P_{ij} \ket{\psi (x_1 , \cdots , x_i , \cdots , x_j , \cdots ,x_N)} = \ket{\psi(x_1 , \cdots , x_j , \cdots , x_i , \cdots , x_N)}.
+    $$
+- id: permutation-operator
+  name: permutation operator
+  defined_in: posts/thermal-statistical/sp-5-quantum-statistical-mechanics/index.qmd
+  definition: A [permutation operator]{.c-red} $\hat{P}$ is a generalization of the exchange operator.
+- id: boson
+  name: boson
+  defined_in: posts/thermal-statistical/sp-5-quantum-statistical-mechanics/index.qmd
+  definition: 'Totally symmetric under exchange operations of any pair : [Boson]{.c-red} (spin-integer).'
+- id: bose-einstein-statistics
+  name: Bose--Einstein statistics
+  defined_in: posts/thermal-statistical/sp-5-quantum-statistical-mechanics/index.qmd
+  definition: These particles follow the [Bose--Einstein statistics]{.c-red}.
+- id: fermion
+  name: fermion
+  defined_in: posts/thermal-statistical/sp-5-quantum-statistical-mechanics/index.qmd
+  definition: 'Totally anti-symmetric under exchange operations of any pair : [Fermion]{.c-red} (spin-half).'
+- id: fermi-dirac-statistics
+  name: Fermi--Dirac statistics
+  defined_in: posts/thermal-statistical/sp-5-quantum-statistical-mechanics/index.qmd
+  definition: These particles follow the [Fermi--Dirac statistics]{.c-red}.
+- id: pauli-exclusion-principle
+  name: Pauli exclusion principle
+  defined_in: posts/thermal-statistical/sp-5-quantum-statistical-mechanics/index.qmd
+  definition: which is the [Pauli exclusion principle]{.c-red}.
+- id: effective-potential
+  name: effective potential
+  defined_in: posts/thermal-statistical/sp-5-quantum-statistical-mechanics/index.qmd
+  definition: |-
+    Here, we can express the quantum correction as an [effective potential]{.c-red}
+
+    $$
+    1 + \eta \exp \left[ - \frac{2\pi}{\lambda^2} (\mbf{x}_1 - \mbf{x}_2)^2 \right] = e^{-\beta u(r)}, \qquad r = |\mbf{x}_1 - \mbf{x}_2|,
+    $$
+
+    where
+
+    $$
+    u(r) = - k_B T \ln \left[ 1 + \eta \exp \left( - \frac{2\pi}{\lambda^2} r^2 \right) \right].
+    $$
+- id: virial-expansion
+  name: virial expansion
+  defined_in: posts/thermal-statistical/sp-5-quantum-statistical-mechanics/index.qmd
+  definition: |-
+    By using [Virial expansion]{.c-red},
+
+    $$
+    p = nk_B T \left ( 1 + B_2 n + B_3 n^2 + \cdots \right ),
+    $$
+
+    where
+
+    $$
+    B_2 = -\eta \frac{\lambda^3}{2^{5/2}},
+    $$
+
+    describes the pairwise interaction between two partices.
+- id: statistical-potential
+  name: statistical potential
+  defined_in: posts/thermal-statistical/sp-5-quantum-statistical-mechanics/index.qmd
+  definition: So, the quantum ideal gas behaves as a classical gas with the pairwise [statistical potential]{.c-red} $u_{ij}$.
+- id: statistical-weight
+  name: statistical weight
+  defined_in: posts/thermal-statistical/sp-5-quantum-statistical-mechanics/index.qmd
+  definition: By introducing $\tilde{\omega}_{\mbf{k}}$, which is the [statistical weight]{.c-red} having $n_\mbf{k}$ particles with $\mbf{k}$ state, and relative weight of $\mbf{k}$ state, we have the following.
+- id: average-occupation-number
+  name: average occupation number
+  defined_in: posts/thermal-statistical/sp-5-quantum-statistical-mechanics/index.qmd
+  definition: We now compute the [average occupation number]{.c-red} of the $\mbf{k}$-state.
+- id: bose-einstein-distribution
+  name: Bose--Einstein distribution
+  defined_in: posts/thermal-statistical/sp-5-quantum-statistical-mechanics/index.qmd
+  definition: This gives the [Bose--Einstein distribution]{.c-red} for $\eta = +1$ and the [Fermi--Dirac distribution]{.c-red} for $\eta = -1$.
+- id: fermi-dirac-distribution
+  name: Fermi--Dirac distribution
+  defined_in: posts/thermal-statistical/sp-5-quantum-statistical-mechanics/index.qmd
+  definition: This gives the [Bose--Einstein distribution]{.c-red} for $\eta = +1$ and the [Fermi--Dirac distribution]{.c-red} for $\eta = -1$.
+- id: spin-degeneracy-factor
+  name: spin degeneracy factor
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: Here, $g$ is the [spin degeneracy factor]{.c-red} $g = 2s+1$.
+- id: fermi-dirac-function
+  name: Fermi-Dirac function
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: Here, $f^-$ is called the [Fermi-Dirac function]{.c-red}, and $f^+$ is called the [Bose-Einstein function]{.c-red}.
+- id: bose-einstein-function
+  name: Bose-Einstein function
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: Here, $f^-$ is called the [Fermi-Dirac function]{.c-red}, and $f^+$ is called the [Bose-Einstein function]{.c-red}.
+- id: fermi-energy
+  name: Fermi energy
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: |-
+    We define the [Fermi energy]{.c-red} as
+
+    $$
+    \varepsilon_F = \lim_{T\to 0} \mu = \frac{\hbar^2 k_F ^2}{2m},
+    $$
+
+    where $k_F$ is the [Fermi wavenumber]{.c-red}.
+- id: fermi-wavenumber
+  name: Fermi wavenumber
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: where $k_F$ is the [Fermi wavenumber]{.c-red}.
+- id: fermi-temperature
+  name: Fermi temperature
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: Here, $T_F$ is the [Fermi temperature]{.c-red} defined by $\varepsilon_F = k_B T_F$.
+- id: bose-einstein-condensation
+  name: Bose--Einstein condensation
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: This macroscopic occupation of the ground state is called the [Bose--Einstein condensation]{.c-red}.
+- id: critical-temperature
+  name: critical temperature
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: where $T_c$ is the [critical temperature]{.c-red}.
+- id: main-sequence
+  name: main sequence
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: We know a simple relation between brightness and color of stars, which is known as [main sequence]{.c-red}.
+- id: red-giant
+  name: red giant
+  aliases:
+  - red giants
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: But there are two exceptions [red giants]{.c-red} and [white dwarfs]{.c-red}.
+- id: white-dwarf
+  name: white dwarf
+  aliases:
+  - white dwarfs
+  - white dwarf star
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: But there are two exceptions [red giants]{.c-red} and [white dwarfs]{.c-red}.
+- id: fermi-momentum
+  name: Fermi momentum
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: |-
+    We define the [Fermi momentum]{.c-red} as
+
+    $$
+    p_F = \left ( \frac{3n}{4\pi g} \right )^{1/3} h.
+    $$
+- id: chandrasekhar-limit
+  name: Chandrasekhar limit
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: where $M_0 = (a/c)^{3/2}$ is the [Chandrasekhar limit]{.c-red}.
+- id: shock-wave
+  name: shock wave
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: The infalling outer part bounces off this stiff core, which generates an outward [shock wave]{.c-red}.
+- id: supernova
+  name: supernova
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: The shock blows off the outer layers of the star, which is observed as a [supernova]{.c-red}.
+- id: neutron-star
+  name: neutron star
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: Since neutrons are also fermions, the core can be supported by the neutron degeneracy pressure, which gives a [neutron star]{.c-red}.
+- id: black-hole
+  name: black hole
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: If the core is heavier than this, nothing can stop the collapse, and the core becomes a [black hole]{.c-red}.
+- id: normal-ordering
+  name: normal ordering
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: In field theory this redefinition is called [normal ordering]{.c-red}.
+- id: casimir-effect
+  name: Casimir effect
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: That is the [Casimir effect]{.c-red}, so the $\frac{1}{2}$ is physically real even though it drops out here.
+- id: spectral-radiation-density
+  name: spectral radiation density
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: '[Spectral radiation density]{.c-red} is the energy flux emitting from cavity per unit time, per unit area, per unit frequency interval.'
+- id: stefan-boltzmann-relation
+  name: Stefan--Boltzmann relation
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: and $\Phi = \sigma T^4$ is the [Stefan--Boltzmann relation]{.c-red}.
+- id: ideal-fermi-gas
+  name: ideal Fermi gas
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: ''
+- id: degenerate-fermi-gas
+  name: degenerate Fermi gas
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: ''
+- id: sommerfeld-expansion
+  name: Sommerfeld expansion
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: ''
+- id: degenerate-bose-gas
+  name: degenerate Bose gas
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: ''
+- id: blackbody-radiation
+  name: blackbody radiation
+  aliases:
+  - black-body radiation
+  defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
+  definition: ''
+- id: inertial-frame
+  name: inertial frame
+  defined_in: posts/gr-01-special-relativity/index.qmd
+  definition: An *inertial frame* is a coordinate system in which every freely moving particle travels with constant velocity.
+- id: timelike
+  name: timelike
+  defined_in: posts/gr-01-special-relativity/index.qmd
+  definition: The separation is *timelike* if $\Delta s^2<0$.
+- id: 'null'
+  name: 'null'
+  aliases:
+  - lightlike
+  defined_in: posts/gr-01-special-relativity/index.qmd
+  definition: The separation is *null*, or *lightlike*, if $\Delta s^2=0$.
+- id: spacelike
+  name: spacelike
+  defined_in: posts/gr-01-special-relativity/index.qmd
+  definition: The separation is *spacelike* if $\Delta s^2>0$.
+- id: twin-paradox
+  name: twin paradox
+  defined_in: posts/gr-01-special-relativity/index.qmd
+  definition: This difference is sometimes called the *twin paradox*; the apparent paradox disappears because $B$ changes inertial frames at the turnaround, whereas $A$ follows a single inertial worldline throughout.
+- id: einstein-summation-convention
+  name: Einstein summation convention
+  defined_in: posts/gr-01-special-relativity/index.qmd
+  definition: |-
+    Using $x^\mu=(t,x,y,z)$ and the *Einstein summation convention*, according to which every index repeated once up and once down is summed over $0,1,2,3$, we may write
+
+    $$
+    \dd{s}^2=\eta_{\mu\nu}\,\dd{x}^\mu\dd{x}^\nu,
+    \qquad
+    \eta_{\mu\nu}=\operatorname{diag}(-1,1,1,1).
+    $$
+- id: lorentzian-metric
+  name: Lorentzian metric
+  defined_in: posts/gr-01-special-relativity/index.qmd
+  definition: With the sign convention in @eq-minkowski-metric, it has one negative and three positive eigenvalues, so it is a *Lorentzian metric*.
+- id: lorentz-transformation
+  name: Lorentz transformation
+  aliases:
+  - Lorentz transformations
+  defined_in: posts/gr-01-special-relativity/index.qmd
+  definition: Matrices satisfying @eq-lorentz-condition are called *Lorentz transformations*.
+- id: poincare-group
+  name: Poincaré group
+  defined_in: posts/gr-01-special-relativity/index.qmd
+  definition: |-
+    which form the *Poincaré group*
+
+    $$
+    \operatorname{ISO}(1,3)
+    =\mathbb{R}^{1,3}\rtimes O(1,3).
+    $$
+- id: minkowski-interval
+  name: Minkowski interval
+  aliases:
+  - spacetime interval
+  - squared spacetime interval
+  defined_in: posts/gr-01-special-relativity/index.qmd
+  definition: |-
+    For two events with coordinate differences $\Delta x^\mu=(\Delta t,\Delta x,\Delta y,\Delta z)$, the squared spacetime interval is
+
+    $$
+    \Delta s^2
+    =-(c\Delta t)^2+(\Delta x)^2+(\Delta y)^2+(\Delta z)^2.
+    $$
+- id: proper-time
+  name: proper time
+  aliases:
+  - proper-time separation
+  defined_in: posts/gr-01-special-relativity/index.qmd
+  definition: |-
+    For timelike-separated events, their invariant proper-time separation is defined by
+
+    $$
+    (\Delta\tau)^2=-\Delta s^2.
+    $$
+- id: proper-length
+  name: proper length
+  defined_in: posts/gr-01-special-relativity/index.qmd
+  definition: |-
+    If $\gamma$ is spacelike, its proper length is instead
+
+    $$
+    L[\gamma]
+    =\int_{\lambda_1}^{\lambda_2}
+    \sqrt{\eta_{\mu\nu}
+    \frac{\dd{x}^\mu}{\dd{\lambda}}
+    \frac{\dd{x}^\nu}{\dd{\lambda}}}\,\dd{\lambda}.
+    $$
+- id: minkowski-metric
+  name: Minkowski metric
+  defined_in: posts/gr-01-special-relativity/index.qmd
+  definition: The matrix $\eta_{\mu\nu}$ is the Minkowski metric in inertial Cartesian coordinates.
+- id: line-element
+  name: line element
+  defined_in: posts/gr-01-special-relativity/index.qmd
+  definition: |-
+    For infinitesimally separated events, the line element is
+
+    $$
+    \dd{s}^2=-\dd{t}^2+\dd{x}^2+\dd{y}^2+\dd{z}^2.
+    $$
+- id: riemannian-metric
+  name: Riemannian metric
+  aliases:
+  - Riemannian
+  defined_in: posts/gr-01-special-relativity/index.qmd
+  definition: A positive-definite metric, by contrast, is Riemannian; the standard metric on Euclidean space is the basic example.
+- id: lorentz-group
+  name: Lorentz group
+  aliases:
+  - proper orthochronous Lorentz group
+  defined_in: posts/gr-01-special-relativity/index.qmd
+  definition: 'The continuous proper orthochronous Lorentz group has six independent generators: three spatial rotations and three boosts.'
+- id: boost
+  name: boost
+  aliases:
+  - Lorentz boost
+  defined_in: posts/gr-01-special-relativity/index.qmd
+  definition: A boost relates inertial frames moving at a constant relative velocity; a spatial translation is not a Lorentz transformation.
+- id: rapidity
+  name: rapidity
+  defined_in: posts/gr-01-special-relativity/index.qmd
+  definition: leaving $y$ and $z$ unchanged, where $\phi=\operatorname{artanh}v$ is the rapidity.
+- id: einstein-synchronization
+  name: Einstein synchronization
+  defined_in: posts/gr-01-special-relativity/index.qmd
+  definition: |-
+    Einstein synchronization defines the reading $t_2$ of the clock at $\vb{x}_2$ at the reflection event by
+
+    $$
+    t_2=\frac{t_1+t'_1}{2}.
+    $$
+- id: poincare-transformation
+  name: Poincaré transformation
+  defined_in: posts/gr-01-special-relativity/index.qmd
+  definition: Any two inertial coordinate systems are related by a Poincaré transformation.
+- id: worldline
+  name: worldline
+  aliases:
+  - world line
+  defined_in: posts/gr-01-special-relativity/index.qmd
+  definition: ''
+- id: light-cone
+  name: light cone
+  aliases:
+  - lightcone
+  defined_in: posts/gr-01-special-relativity/index.qmd
+  definition: ''
+- id: minkowski-spacetime
+  name: Minkowski spacetime
+  aliases:
+  - flat spacetime
+  defined_in: posts/gr-01-special-relativity/index.qmd
+  definition: ''

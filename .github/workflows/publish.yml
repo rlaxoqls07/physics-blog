@@ -22,6 +22,18 @@ jobs:
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
 
+      # Term graph: regenerate graph/terms.json and terms/*.qmd from
+      # _terms/terms.yml and the current posts, so new notes join the graph.
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the term graph
+        run: |
+          python -m pip install --quiet pyyaml
+          python tools/build_term_graph.py
+
       # TikZ figures are pre-rendered to SVG and committed (tools/tikz2svg.sh),
       # so no TeX installation is needed here.
       - name: Render and publish to gh-pages

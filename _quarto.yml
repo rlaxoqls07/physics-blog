@@ -1,6 +1,9 @@
 project:
   type: website
   output-dir: _site
+  # graph/terms.json is fetched by the hover links on every post.
+  resources:
+    - graph/terms.json
 
 website:
   title: "Taebin's Physics Notes"
@@ -14,6 +17,10 @@ website:
         text: Posts
       - href: posts/thermal-statistical/index.qmd
         text: Thermal & Statistical Physics
+      - href: graph/index.qmd
+        text: Term Graph
+      - href: terms/index.qmd
+        text: Glossary
       - href: about.qmd
         text: About
     right:
@@ -31,6 +38,7 @@ format:
     number-sections: false
     html-math-method: mathjax
     include-in-header: _includes/mathjax-config.html
+    include-after-body: _includes/term-links.html
     code-copy: true
     smooth-scroll: true
     link-external-newwindow: true
@@ -38,6 +46,7 @@ format:
     filters:
       - path: _filters/collapsible.lua
         at: pre-ast
+      - _filters/terms.lua
 
 crossref:
   eq-prefix: Eq.

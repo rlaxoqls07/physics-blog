@@ -1,0 +1,24 @@
+---
+title: "Term Graph"
+description: "How the terms in these notes connect the subjects: every term, the posts that use it, and the terms its definition is built on."
+toc: false
+page-layout: full
+code-copy: false
+---
+
+Each circle is a term, coloured by the subject in which it is defined; each square is a post. A line from a term to a post means the term is used there, and an arrow from one term to another means the second term appears in the first one's definition. Larger, ringed circles are *bridge terms*, used in more than one subject. Click a node for its definition and connections, or pick two terms to see the shortest chain linking them. The full list is in the [glossary](../terms/index.qmd).
+
+```{ojs}
+//| echo: false
+import { termGraph } from "./term-graph.js"
+```
+
+```{ojs}
+//| echo: false
+termData = FileAttachment("terms.json").json()
+```
+
+```{ojs}
+//| echo: false
+termGraph(d3, termData, new URL("../", document.baseURI))
+```

@@ -7,3 +7,5 @@
 /tools/.tikz-build/
 
 **/*.quarto_ipynb
+_terms/candidates.yml
+__pycache__/
