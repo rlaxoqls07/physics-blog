@@ -2,7 +2,7 @@
 title: "A Duality Web in 2+1 Dimensions"
 subtitle: "Course presentation, PH.50004 Graduate Quantum Mechanics II, KAIST, Fall 2026"
 description: "From the seed boson–fermion duality to QED₃ and the O(2) Wilson–Fisher theory, following Seiberg, Senthil, Wang and Witten, with two further directions: a ℤ₄ response stabilizer in SL(2,ℤ) and the duality on a disk."
-date: 2026-11-29
+date: 2026-12-08
 categories: [Talks, Quantum Field Theory]
 resources:
   - slides.pdf
