@@ -2,15 +2,24 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/talks/index.html",
       "/posts/topology/index.html",
       "/posts/thermal-statistical/index.html",
       "/posts/gr-01-special-relativity/index.html"
     ]
   },
   {
+    "listing": "/posts/talks/index.html",
+    "items": [
+      "/posts/talks/ph504-duality-web/index.html",
+      "/posts/talks/ph450-charm-quark-mass/index.html"
+    ]
+  },
+  {
     "listing": "/courses.html",
     "items": [
       "/posts/gr-01-special-relativity/index.html",
+      "/posts/talks/index.html",
       "/posts/thermal-statistical/index.html",
       "/posts/topology/index.html"
     ]

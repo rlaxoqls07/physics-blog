@@ -10,7 +10,48 @@
 <atom:link href="https://rlaxoqls07.github.io/physics-blog/index.xml" rel="self" type="application/rss+xml"/>
 <description>Lecture notes and reviews in theoretical physics and mathematics.</description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Sun, 06 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 07 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Talks</title>
+  <link>https://rlaxoqls07.github.io/physics-blog/posts/talks/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>Each page below has the full slide deck (viewable in the page or downloadable as a PDF), a short abstract, and the main line of the argument written out with the equations in full. Longer calculations are folded: click a derivation to open it.</p>
+<div id="listing-talks" class="quarto-listing quarto-listing-container-custom">
+<div class="course-grid">
+
+  <a class="course-card talk-card" href="../../posts/talks/ph504-duality-web/index.html" data-index="0" data-categories="VGFsa3MlMkNRdWFudHVtJTIwRmllbGQlMjBUaGVvcnk=" data-listing-date-sort="1796688000000" data-listing-file-modified-sort="1796659398382" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1036">
+    <div class="course-card-subject">Quantum Field Theory · Dec 8, 2026</div>
+    <h3 class="course-card-title anchored">A Duality Web in 2+1 Dimensions</h3>
+    <div class="course-card-subtitle">Course presentation, PH.50004 Graduate Quantum Mechanics II, KAIST, Fall 2026</div>
+    <p class="course-card-desc">From the seed boson–fermion duality to QED₃ and the O(2) Wilson–Fisher theory, following Seiberg, Senthil, Wang and Witten, with two further directions: a ℤ₄ response stabilizer in SL(2,ℤ) and the duality on a disk.</p>
+    <span class="course-card-open">View talk →</span>
+  </a>
+
+  <a class="course-card talk-card" href="../../posts/talks/ph450-charm-quark-mass/index.html" data-index="1" data-categories="VGFsa3MlMkNQYXJ0aWNsZSUyMFBoeXNpY3M=" data-listing-date-sort="1796169600000" data-listing-file-modified-sort="1796659398380" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1002">
+    <div class="course-card-subject">Particle Physics · Dec 2, 2026</div>
+    <h3 class="course-card-title anchored">Predicting the Charm-Quark Mass from Neutral Kaons</h3>
+    <div class="course-card-subtitle">Course presentation, PH.40050 Nuclear and Elementary Particle Physics, KAIST, Fall 2026</div>
+    <p class="course-card-desc">How the neutral-kaon mass splitting fixes the charm-quark mass: the GIM-suppressed box diagram, the local |ΔS| = 2 operator, the vacuum insertion approximation, and m_c ≈ 1.6 GeV from modern inputs.</p>
+    <span class="course-card-open">View talk →</span>
+  </a>
+
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
+
+
+
+
+ ]]></description>
+  <category>Talks</category>
+  <guid>https://rlaxoqls07.github.io/physics-blog/posts/talks/</guid>
+  <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+</item>
 <item>
   <title>Topology</title>
   <link>https://rlaxoqls07.github.io/physics-blog/posts/topology/</link>
