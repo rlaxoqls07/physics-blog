@@ -19,6 +19,8 @@ website:
       # so a new series needs no navbar edit.
       - href: courses.qmd
         text: Courses
+      - href: posts/talks/index.qmd
+        text: Talks
       - href: graph/index.qmd
         text: Term Graph
       - href: terms/index.qmd

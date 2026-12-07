@@ -1,0 +1,22 @@
+---
+title: "Talks"
+subtitle: "Course presentations and seminar talks"
+description: "Slides and summaries of my talks: paper presentations for courses and seminars, each with the full slide deck and the key derivations written out."
+date: 2026-12-07
+categories: [Talks]
+toc: false
+listing:
+  id: talks
+  # Each talk lives in posts/talks/<slug>/index.qmd with its deck as slides.pdf.
+  contents: "*/index.qmd"
+  sort: "date desc"
+  template: ../../_listings/talks.ejs
+  fields: [title, subtitle, description, date, categories]
+  sort-ui: false
+  filter-ui: false
+---
+
+Each page below has the full slide deck (viewable in the page or downloadable as a PDF), a short abstract, and the main line of the argument written out with the equations in full. Longer calculations are folded: click a derivation to open it.
+
+::: {#talks}
+:::

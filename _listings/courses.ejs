@@ -6,7 +6,7 @@
     <h3 class="course-card-title"><%= item.title %></h3>
     <% if (item.subtitle) { %><div class="course-card-subtitle"><%= item.subtitle %></div><% } %>
     <% if (item.description) { %><p class="course-card-desc"><%= item.description %></p><% } %>
-    <span class="course-card-open">Open notes →</span>
+    <span class="course-card-open"><%= (item.categories || []).includes("Talks") ? "View talks →" : "Open notes →" %></span>
   </a>
 <% } %>
 </div>
