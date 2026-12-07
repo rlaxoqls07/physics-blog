@@ -6,7 +6,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write   # quarto publish pushes the rendered site to the gh-pages branch
+  contents: write     # quarto publish pushes the rendered site to the gh-pages branch
+  discussions: read   # tools/resolve_giscus.py looks up the comments category id
 
 concurrency:
   group: pages
@@ -33,6 +34,13 @@ jobs:
         run: |
           python -m pip install --quiet pyyaml
           python tools/build_term_graph.py
+
+      # Comments (giscus): fill in the Discussions category id, or turn
+      # comments off for this build if Discussions isn't set up yet.
+      - name: Configure comments
+        run: python tools/resolve_giscus.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # TikZ figures are pre-rendered to SVG and committed (tools/tikz2svg.sh),
       # so no TeX installation is needed here.

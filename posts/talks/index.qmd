@@ -5,6 +5,8 @@ description: "Slides and summaries of my talks: paper presentations for courses 
 date: 2026-12-07
 categories: [Talks]
 toc: false
+# A listing page: comments belong on the individual talks.
+comments: false
 listing:
   id: talks
   # Each talk lives in posts/talks/<slug>/index.qmd with its deck as slides.pdf.
