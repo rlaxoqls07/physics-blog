@@ -1,0 +1,157 @@
+---
+title: "A Duality Web in 2+1 Dimensions"
+subtitle: "Course presentation, PH.50004 Graduate Quantum Mechanics II, KAIST, Fall 2026"
+description: "From the seed boson–fermion duality to QED₃ and the O(2) Wilson–Fisher theory, following Seiberg, Senthil, Wang and Witten, with two further directions: a ℤ₄ response stabilizer in SL(2,ℤ) and the duality on a disk."
+date: 2026-11-29
+categories: [Talks, Quantum Field Theory]
+resources:
+  - slides.pdf
+---
+
+::: {.talk-meta}
+Based on N. Seiberg, T. Senthil, C. Wang and E. Witten, "A Duality Web in 2+1 Dimensions and Condensed Matter Physics," *Ann. Phys.* **374**, 395 (2016), [arXiv:1606.01989](https://arxiv.org/abs/1606.01989). · [Download slides (PDF)](slides.pdf) · [All talks](../index.qmd)
+:::
+
+## Abstract
+
+An infrared duality asserts that two different Lagrangians flow to the same low-energy theory. Seiberg, Senthil, Wang and Witten (SSWW) showed that a single conjectured *seed* duality, between a free Dirac fermion and a Wilson–Fisher scalar coupled to a Chern–Simons gauge field, generates a whole web of further dualities by operations on background fields. This talk states the seed duality, checks it by matching the massive phases and their topological responses, and then gauges the background field to derive a duality between QED$_3$ with one Dirac fermion and the $O(2)$ Wilson–Fisher theory. It closes with two proposed extensions: the subgroup of $\mathrm{SL}(2,\mathbb Z)$ that preserves a pair of responses, which is $\mathbb Z_4$, and the question of compatible boundary conditions when spacetime is $\mathbb R\times D^2$.
+
+The main talk is PDF pages 1–11. Pages 12–58 are a backup appendix of self-contained calculations prepared for questions; its index page links to each topic.
+
+## Slides
+
+::: {.talk-slides}
+```{=html}
+<object data="slides.pdf#view=FitH" type="application/pdf" aria-label="Slides: A duality web in 2+1 dimensions">
+  <p class="talk-slides-fallback">Your browser cannot show the PDF here. <a href="slides.pdf">Open the slides (PDF)</a>.</p>
+</object>
+```
+:::
+
+## The argument
+
+**Conventions.** $D_{c,\mu}=\partial_\mu-ic_\mu$, $\eta_{\mu\nu}=\operatorname{diag}(1,-1,-1)$, $\epsilon^{012}=+1$, and $\int_M d\omega=\int_{\partial M}\omega$. Lower-case $b$ and upper-case $B$ are ordinary $U(1)$ gauge fields; $A$ and $a$ are spin$_c$ connections. Forms are local representatives of globally defined actions, and $\mathcal L_{\mathrm F}[A]$ uses the $U(1)_{-1/2}$ regulator convention of SSWW.
+
+### The seed boson–fermion duality
+
+$$
+\mathcal L_{\mathrm F}[A]
+\;\underset{\mathrm{IR}}{\longleftrightarrow}\;
+\mathcal L_{\mathrm{WF}}[b]+\frac{1}{4\pi}\,b\wedge db+\frac{1}{2\pi}\,b\wedge dA ,
+$$ {#eq-ph504-seed}
+where
+$$
+\mathcal L_{\mathrm F}[A]=i\bar\psi\gamma^\mu D_{A,\mu}\psi,\qquad
+\mathcal L_{\mathrm{WF}}[b]=\lvert D_b\phi\rvert^2-\lambda\lvert\phi\rvert^4 .
+$$
+The left side is a free Dirac fermion coupled to the background $A$. On the right, $b$ is dynamical: the level-one Chern–Simons term ties charge to flux, and the BF coupling makes the flux of $b$ the current that $A$ probes. The scalar mass is tuned to criticality and $\lambda>0$.
+
+::: {.derivation title="Equation of motion for $b$ and flux attachment"}
+Holding $\phi,\phi^*$ fixed, $\delta_b(D_\mu\phi)=-i\phi\,\delta b_\mu$, so the scalar current is
+$$
+j_b^\mu\equiv\frac{\delta S_\phi}{\delta b_\mu}=i\bigl[\phi^*D^\mu\phi-(D^\mu\phi)^*\phi\bigr].
+$$
+For $S_{\mathrm{CS}}=\frac{k}{4\pi}\int_M b\wedge db$, using $d(b\wedge\delta b)=db\wedge\delta b-b\wedge d\delta b$,
+$$
+\delta S_{\mathrm{CS}}=\frac{k}{2\pi}\int_M\delta b\wedge db-\frac{k}{4\pi}\int_{\partial M}b\wedge\delta b ,
+$$
+and similarly for $S_{\mathrm{BF}}=\frac1{2\pi}\int_M b\wedge dA$,
+$$
+\delta S_{\mathrm{BF}}=\frac1{2\pi}\int_M\bigl(\delta b\wedge dA+\delta A\wedge db\bigr)-\frac1{2\pi}\int_{\partial M}b\wedge\delta A .
+$$
+Away from the boundary the physical current is $j_A^\mu=\frac{1}{2\pi}\epsilon^{\mu\nu\rho}\partial_\nu b_\rho$, and the equation of motion for $b$ is
+$$
+j_b^\mu+\frac{k}{2\pi}\epsilon^{\mu\nu\rho}\partial_\nu b_\rho+\frac1{2\pi}\epsilon^{\mu\nu\rho}\partial_\nu A_\rho=0 .
+$$
+Its $\mu=0$ component with $k=1$ and $B_b=\partial_xb_y-\partial_yb_x$ is the Gauss law $\rho_b=-\frac{1}{2\pi}\bigl(B_b+B_A\bigr)$: scalar charge is bound to flux.
+:::
+
+### Mass deformation: do the phases match?
+
+Deform both sides by the relevant singlet operator,
+$$
+\delta\mathcal L_{\mathrm F}=+m\bar\psi\psi,\qquad \delta\mathcal L_{\mathrm{WF}}=-r\lvert\phi\rvert^2 .
+$$
+
+| Fermion | Scalar + gauge field | IR response |
+|---|---|---|
+| $m>0$ | $r<0$: Higgs phase | $0$ |
+| $m<0$ | $r>0$: massive scalar | $-\dfrac{1}{4\pi}\displaystyle\int A\wedge dA-2\,\mathrm{CS}_{\mathrm{grav}}$ |
+
+For $r>0$ the scalar is gapped and can be integrated out, leaving
+$$
+S_{\mathrm{IR}}=\frac{1}{4\pi}\int(b+A)\wedge d(b+A)-\frac{1}{4\pi}\int A\wedge dA ,
+$$
+which is the right side of @eq-ph504-seed up to a boundary term. The first term is $U(1)_1$ for $b+A$, a trivial theory up to the gravitational counterterm $-2\,\mathrm{CS}_{\mathrm{grav}}$, so the response matches the $m<0$ fermion. For $r<0$ the Higgs mechanism removes $b$ and the response vanishes, matching $m>0$. Matching the phases is a consistency check, not a proof.
+
+### Gauging the background field
+
+Promote $A$ to a dynamical field $a$ and add, on both sides, a new background $B$:
+$$
+\Delta\mathcal L=\frac{1}{2\pi}\,a\wedge dB-\frac{1}{4\pi}\,B\wedge dB .
+$$
+On the bosonic side, $b\wedge da=a\wedge db$ up to a total derivative, so
+$$
+\mathcal L_{\mathrm{WF}}[b]+\frac{1}{4\pi}\,b\wedge db+\frac{1}{2\pi}\,a\wedge d(b+B)-\frac{1}{4\pi}\,B\wedge dB ,
+$$
+and $a$ now appears only linearly: it is a Lagrange multiplier. For a compact $U(1)$ field the BF integral is a delta functional,
+$$
+\int\mathcal Da\;\exp\Bigl(\frac{i}{2\pi}\int a\wedge d(b+B)\Bigr)=\delta(b+B),
+$$
+so $b=-B$ up to gauge. Substituting, $\frac{1}{4\pi}(-B)\wedge d(-B)=\frac{1}{4\pi}B\wedge dB$ cancels the counterterm, and only $\mathcal L_{\mathrm{WF}}[-B]$ remains.
+
+### QED$_3$ and the $O(2)$ Wilson–Fisher theory
+
+Assuming the seed relation, the result is a new duality:
+$$
+\underbrace{\mathcal L_{\mathrm F}[a]+\frac{1}{2\pi}\,a\wedge dB-\frac{1}{4\pi}\,B\wedge dB}_{\mathrm{QED}_3}
+\;\underset{\mathrm{IR}}{\longleftrightarrow}\;
+\underbrace{\lvert D_{-B}\phi\rvert^2-\lambda\lvert\phi\rvert^4}_{O(2)\ \text{Wilson–Fisher}} .
+$$ {#eq-ph504-qed3}
+The left side is one Dirac fermion coupled to a dynamical gauge field (in the $U(1)_{-1/2}$ convention); the right side is an interacting complex scalar in which only the background $B$ remains. Gauging generated a new duality, which raises the question of which combinations of operations return us to where we started.
+
+## Further directions
+
+### Direction 1: a response stabilizer and projectivity
+
+Gauging, $S$, and shifting the background Chern–Simons level, $T$, act on a response level $k$ as
+$$
+S:k\mapsto-\frac1k,\qquad T:k\mapsto k+1,
+$$
+generating $\mathrm{SL}(2,\mathbb Z)$ acting by fractional linear transformations. The transformations preserving a chosen object form its stabilizer. As a first test, take the response pair $\{0,-1\}$ of @eq-ph504-seed.
+
+::: {.derivation title="The stabilizer of $\{0,-1\}$ is $\mathbb Z_4$"}
+Let $g=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\mathrm{SL}(2,\mathbb Z)$ act as $k\mapsto\frac{ak+b}{ck+d}$.
+
+*Fixing both points.* $g\cdot0=0$ forces $b=0$, so $ad=1$ and $a=d=\pm1$. Then $g\cdot(-1)=\frac{-a}{-c+a}=-1$ forces $c=0$. The pointwise stabilizer is $\{\pm I\}$.
+
+*Swapping them.* Take
+$$
+g_*=\begin{pmatrix}-1&-1\\2&1\end{pmatrix},\qquad g_*\cdot k=\frac{-k-1}{2k+1}.
+$$
+Then $g_*\cdot0=-1$ and $g_*\cdot(-1)=\frac{0}{-1}=0$. Any other swap differs from $g_*$ by an element of the pointwise stabilizer, so the swaps are exactly $\pm g_*$. Finally
+$$
+g_*^2=\begin{pmatrix}1-2&1-1\\-2+2&-2+1\end{pmatrix}=-I,\qquad g_*^4=I ,
+$$
+so the stabilizer is
+$$
+H=\{\pm I,\pm g_*\}\cong\mathbb Z_4\subset\mathrm{SL}(2,\mathbb Z).
+$$
+:::
+
+On partition functions the modular action is in general projective: relations such as $g_*^4=I$ hold only up to invertible phases (gravitational Chern–Simons terms and spin$_c$ counterterms), and Bhardwaj, Lee and Tachikawa (Sec. 3.2) show how such an action can restrict to an exact order-four lift in the ordinary-spin setting. The proposed test is whether the lifted operation satisfies $\widehat g_*^{\,4}=1$ on partition functions, retaining the gravitational factors and the allowed spin$_c$ counterterms.
+
+### Direction 2: the duality on a disk
+
+The gauging step used integration by parts. On a manifold with boundary, since $d(b\wedge a)=db\wedge a-b\wedge da$ and $db\wedge a=a\wedge db$,
+$$
+\int_M b\wedge da=\int_M a\wedge db-\int_{\partial M}b\wedge a .
+$$
+On $M=\mathbb R\times D^2$ the boundary term no longer vanishes. The proposed calculation is to derive boundary conditions from the variation of the action, add boundary terms or boundary fields where gauge invariance requires them, and check the gapped and broken-$U(1)$ scalar phases. The goal is a pair of compatible boundary prescriptions for the two descriptions in @eq-ph504-qed3.
+
+## References
+
+- N. Seiberg, T. Senthil, C. Wang and E. Witten, *Ann. Phys.* **374**, 395 (2016), [arXiv:1606.01989](https://arxiv.org/abs/1606.01989).
+- E. Witten, "SL(2,Z) action on three-dimensional conformal field theories with Abelian symmetry" (2003), [arXiv:hep-th/0307041](https://arxiv.org/abs/hep-th/0307041).
+- L. Bhardwaj, Y. Lee and Y. Tachikawa, "$\mathrm{SL}(2,\mathbb Z)$ action on QFTs with $\mathbb Z_2$ symmetry and the Brown–Kervaire invariants," *JHEP* **11** (2020) 141, [arXiv:2009.10099](https://arxiv.org/abs/2009.10099).
+- K. Aitken, A. Baumgartner, A. Karch and B. Robinson, "3d Abelian Dualities with Boundaries," *JHEP* **03** (2018) 053, [arXiv:1712.02801](https://arxiv.org/abs/1712.02801).

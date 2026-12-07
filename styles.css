@@ -379,3 +379,24 @@ a.course-card:hover, a.course-card:focus-visible {
   font-size: .85rem;
   color: var(--pn-blue);
 }
+
+/* ------------------------------------------------------------------ */
+/* Talks: embedded slide decks (posts/talks/<slug>/slides.pdf).       */
+/* ------------------------------------------------------------------ */
+.talk-slides {
+  margin: 1rem 0 .4rem;
+  border: 1px solid var(--pn-border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--pn-surface);
+}
+.talk-slides object {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 22rem;
+  border: 0;
+}
+.talk-slides .talk-slides-fallback { padding: 1rem 1.2rem; color: var(--pn-text-2); }
+.talk-meta { color: var(--pn-text-2); font-size: .92rem; margin-bottom: .6rem; }
+.talk-meta a { white-space: nowrap; }

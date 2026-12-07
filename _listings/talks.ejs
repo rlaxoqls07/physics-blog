@@ -1,0 +1,13 @@
+```{=html}
+<div class="course-grid">
+<% for (const item of items) { %>
+  <a class="course-card talk-card" href="<%- item.path %>" <%= metadataAttrs(item) %>>
+    <div class="course-card-subject"><%= (item.categories || []).filter(c => c !== "Talks").join(" · ") %><% if (item.date) { %> · <%= item.date %><% } %></div>
+    <h3 class="course-card-title"><%= item.title %></h3>
+    <% if (item.subtitle) { %><div class="course-card-subtitle"><%= item.subtitle %></div><% } %>
+    <% if (item.description) { %><p class="course-card-desc"><%= item.description %></p><% } %>
+    <span class="course-card-open">View talk →</span>
+  </a>
+<% } %>
+</div>
+```

@@ -1,0 +1,176 @@
+---
+title: "Predicting the Charm-Quark Mass from Neutral Kaons"
+subtitle: "Course presentation, PH.40050 Nuclear and Elementary Particle Physics, KAIST, Fall 2026"
+description: "How the neutral-kaon mass splitting fixes the charm-quark mass: the GIM-suppressed box diagram, the local |ΔS| = 2 operator, the vacuum insertion approximation, and m_c ≈ 1.6 GeV from modern inputs."
+date: 2026-12-02
+categories: [Talks, Particle Physics]
+resources:
+  - slides.pdf
+---
+
+::: {.talk-meta}
+Based on M. K. Gaillard and B. W. Lee, "Rare decay modes of the K mesons in gauge theories," *Phys. Rev. D* **10**, 897 (1974). · [Download slides (PDF)](slides.pdf) · [All talks](../index.qmd)
+:::
+
+## Abstract
+
+Before the charm quark was discovered, Gaillard and Lee used the observed $K_L$–$K_S$ mass difference to predict its mass. In a theory with the GIM mechanism, the $|\Delta S|=2$ transition $K^0\to\bar K^0$ first arises from a box diagram with two $W$ bosons, and the unitarity of the Cabibbo matrix cancels the leading part of the loop. What survives is proportional to $m_c^2$, so the measured splitting $\Delta m_K$ fixes $m_c$. This talk reconstructs the calculation step by step: the mass matrix of the neutral kaon system, the box amplitude and its GIM cancellation, the resulting local four-quark operator, and its kaon matrix element in the vacuum insertion approximation. With present-day inputs the leading-order formula gives $m_c\approx 1.62\ \mathrm{GeV}$, to be compared with the $1.5\ \mathrm{GeV}$ of the original paper.
+
+## Slides
+
+::: {.talk-slides}
+```{=html}
+<object data="slides.pdf#view=FitH" type="application/pdf" aria-label="Slides: Predicting the charm-quark mass from neutral kaons">
+  <p class="talk-slides-fallback">Your browser cannot show the PDF here. <a href="slides.pdf">Open the slides (PDF)</a>.</p>
+</object>
+```
+:::
+
+## The argument
+
+### A first clue from $K_L\to\mu^+\mu^-$
+
+The short-distance part of $K_L\to\mu^+\mu^-$ comes from two weak box diagrams, one with an internal $u$ and one with an internal $c$. With two generations their sum is
+$$
+\mathcal M_{\text{box}} = g^4 \sin\theta_C\cos\theta_C\,\bigl[f(m_c^2)-f(m_u^2)\bigr],
+$$
+which vanishes if $m_c=m_u$. Could the measured dimuon rate therefore determine $m_c$? In practice the rate is dominated by two-photon exchange, $K_L\to\gamma\gamma\to\mu^+\mu^-$, which hides the short-distance piece. A cleaner observable is the $K_L$–$K_S$ mass splitting.
+
+### The mixing amplitude splits the two masses
+
+In the flavour basis $\{\lvert K^0\rangle,\lvert\bar K^0\rangle\}$, $\mathsf{CPT}$ invariance makes the two diagonal entries of the mass matrix equal. The weak interaction allows $K^0\leftrightarrow\bar K^0$ transitions, so
+$$
+M=\begin{pmatrix} m_0 & M_{12}\\ M_{12}^{*} & m_0\end{pmatrix}
+\quad\Longrightarrow\quad
+m_\pm = m_0\pm\lvert M_{12}\rvert .
+$$
+In the $\mathsf{CP}$-conserving limit the eigenstates are $K_L$ and $K_S$, and
+$$
+\Delta m_K \equiv m_{K_L}-m_{K_S} = 2\lvert M_{12}\rvert .
+$$ {#eq-ph450-dmk}
+The measured value is $\Delta m_K = 3.484(6)\times 10^{-15}\ \mathrm{GeV}$ (PDG 2024). The task is to compute $M_{12}$ as a function of $m_c$.
+
+### The box diagram and the GIM cancellation
+
+The leading contribution to $K^0\to\bar K^0$ is a box with four weak vertices, two $W$ propagators, and two internal up-type quark lines, each of which independently carries $u$ or $c$. Each quark line $i\in\{u,c\}$ comes with the Cabibbo factor
+$$
+\lambda_i = V_{is}^{*}V_{id},\qquad
+\lambda_u = -\lambda_c = \sin\theta_C\cos\theta_C ,
+$$
+where $\lambda_u+\lambda_c=0$ is the orthogonality of the $2\times 2$ Cabibbo matrix.
+
+For fixed internal flavours $i,j$, the amplitude is
+$$
+\begin{aligned}
+i\mathcal M_{ij} = \Bigl(\frac{g}{\sqrt2}\Bigr)^{4}\lambda_i\lambda_j\int\frac{d^4k}{(2\pi)^4}\;
+&\frac{1}{\bigl(k^2-m_W^2+i\varepsilon\bigr)^2\bigl(k^2-m_i^2+i\varepsilon\bigr)\bigl(k^2-m_j^2+i\varepsilon\bigr)}\\
+&\times\bigl[\bar u_d(p_3)\,\gamma^\mu P_L(\slashed k+m_i)\gamma^\nu P_L\,u_s(p_1)\bigr]\,\bigl[\bar v_s(p_2)\,\gamma_\nu P_L(\slashed k+m_j)\gamma_\mu P_L\,v_d(p_4)\bigr],
+\end{aligned}
+$$
+with $P_L=\tfrac12(1-\gamma^5)$, so that $P_L\psi=\psi_L$, and external momenta neglected inside the loop. Since $P_L\gamma^\alpha = \gamma^\alpha P_R$ and $P_R P_L=0$, the mass term drops out of each line:
+$$
+\gamma^\mu P_L(\slashed k+m)\gamma^\nu P_L = \gamma^\mu \slashed k\,\gamma^\nu P_L .
+$$
+After the Dirac algebra the numerator supplies a factor of $k^2$ times a product of two left-handed currents.
+
+Wick-rotate and write $t=k_E^2$, $P_i(t)=1/(t+m_i^2)$. Summing over the four flavour assignments and using $\lambda_u=-\lambda_c$,
+$$
+\sum_{i,j\in\{u,c\}}\lambda_i\lambda_j P_iP_j
+= \lambda_u^2P_u^2+2\lambda_u\lambda_cP_uP_c+\lambda_c^2P_c^2
+= \lambda_c^2\bigl(P_c-P_u\bigr)^2 .
+$$
+The amplitude is the square of a GIM difference, which is why it is so sensitive to $m_c$.
+
+### The local $|\Delta S|=2$ operator
+
+The two left-handed currents assemble into the local four-quark operator
+$$
+Q_{LL} = \bigl(\bar s_\alpha\gamma^\mu P_L d_\alpha\bigr)\bigl(\bar s_\beta\gamma_\mu P_L d_\beta\bigr),
+$$
+with colour indices $\alpha,\beta$. The $W$ carries no colour, so colour flows along each quark line. What remains is the scalar loop integral, which fixes the coefficient of $Q_{LL}$.
+
+::: {.derivation title="The loop integral leaves $m_c^2$"}
+The four-dimensional Euclidean measure reduces, after the angular integral, to
+$$
+\int\frac{d^4k_E}{(2\pi)^4}\;\longrightarrow\;\frac{2\pi^2}{(2\pi)^4}\int k_E^3\,dk_E=\frac{1}{16\pi^2}\int t\,dt .
+$$
+Take $m_u=0$ and keep the leading term for $m_c\ll m_W$, so that the two $W$ propagators factor out as $1/m_W^4$. With the factor $k^2\to t$ from the numerator, the mass dependence is
+$$
+J=\int_0^\infty dt\;t^2\Bigl(\frac{1}{t+m_c^2}-\frac1t\Bigr)^{2}
+=m_c^4\int_0^\infty\frac{dt}{(t+m_c^2)^2}
+=m_c^4\Bigl[-\frac{1}{t+m_c^2}\Bigr]_0^\infty=m_c^2 .
+$$
+The integral is ultraviolet-convergent only because of the GIM square; without it each term would grow with the cutoff. Hence
+$$
+I_{\text{box}}\simeq\frac{m_c^2}{16\pi^2\,m_W^4}.
+$$
+:::
+
+Collecting couplings with $G_F/\sqrt2=g^2/(8m_W^2)$ gives the $|\Delta S|=2$ effective Hamiltonian density
+$$
+\mathcal H_{\text{eff}}^{|\Delta S|=2}=C_{LL}\,Q_{LL}+C_{LL}^{*}\,Q_{LL}^{\dagger},
+\qquad
+C_{LL}=\frac{G_F^2}{4\pi^2}\,\lambda_c^2\,m_c^2 .
+$$ {#eq-ph450-heff}
+
+### The kaon matrix element: vacuum insertion
+
+We need $\langle\bar K^0\rvert Q_{LL}\lvert K^0\rangle$. The kaon is a bound state of the strong interaction, so we cannot simply insert free external spinors. Following Gaillard and Lee, use the vacuum insertion approximation. Write $J_L^\mu=\bar s\gamma^\mu P_L d$, so $Q_{LL}=J_{L}^{\mu}J_{L\mu}$, and insert a complete set of states,
+$$
+\langle\bar K^0\rvert J_L^\mu J_{L\mu}\lvert K^0\rangle=\sum_n\langle\bar K^0\rvert J_L^\mu\lvert n\rangle\langle n\rvert J_{L\mu}\lvert K^0\rangle ,
+$$
+keeping only $\lvert n\rangle=\lvert 0\rangle$: the $d$ field annihilates the $d$ of the $K^0$ and the $\bar s$ field annihilates its $\bar s$, while $J_L$ can also create a $\bar K^0$ from the vacuum.
+
+::: {.derivation title="Vacuum insertion and the bag parameter"}
+Substituting $P_L=\tfrac12(1-\gamma^5)$, only the axial part survives between the vacuum and a pseudoscalar, by parity:
+$$
+\langle 0\rvert J_L^\mu\lvert K^0(p)\rangle=-\frac12\langle 0\rvert\bar s\gamma^\mu\gamma^5 d\lvert K^0(p)\rangle=-\frac{i}{2}f_K\,p^\mu .
+$$
+Then
+$$
+\langle\bar K^0\rvert J_L^\mu\lvert 0\rangle\langle 0\rvert J_{L\mu}\lvert K^0\rangle
+=\Bigl(\frac{i}{2}f_Kp^\mu\Bigr)\Bigl(-\frac{i}{2}f_Kp_\mu\Bigr)=\frac14 f_K^2m_K^2 .
+$$
+Two further factors come from the colour structure. A factor $2$ counts which of the two currents annihilates the incoming kaon, and a factor $1+\tfrac1{N_c}=\tfrac43$ comes from the two ways of contracting the colour indices (the Fierz-rearranged term is colour-suppressed). Altogether $2\cdot\tfrac43\cdot\tfrac14=\tfrac23$, and
+$$
+\langle\bar K^0\rvert Q_{LL}\lvert K^0\rangle=\frac23 f_K^2m_K^2B_K ,
+$$
+where the bag parameter $B_K$ is the ratio of the exact matrix element to its vacuum-insertion value. Gaillard and Lee take $B_K=1$.
+:::
+
+### From the box amplitude to the mass splitting
+
+With relativistic normalisation of states,
+$$
+M_{12}=\frac{\langle\bar K^0\rvert\mathcal H_{\text{eff}}^{|\Delta S|=2}\lvert K^0\rangle}{2m_K}
+=\frac{C_{LL}}{2m_K}\cdot\frac23 f_K^2m_K^2B_K ,
+$$
+so by @eq-ph450-dmk and @eq-ph450-heff,
+$$
+\Delta m_K=2\lvert M_{12}\rvert=\frac23\,C_{LL}\,f_K^2m_KB_K
+=\frac{G_F^2f_K^2m_K}{6\pi^2}\,\lambda_c^2\,B_K\,m_c^2 .
+$$ {#eq-ph450-result}
+
+### The charm-quark mass
+
+Solving @eq-ph450-result for $m_c$ with $B_K=1$,
+$$
+m_c=\sqrt{\frac{6\pi^2\,\Delta m_K}{G_F^2f_K^2m_K\lambda_c^2}}\approx 1.62\ \mathrm{GeV},
+$$
+using
+
+| Quantity | Value | Source |
+|---|---|---|
+| $G_F$ | $1.1663788(6)\times10^{-5}\ \mathrm{GeV}^{-2}$ | PDG |
+| $f_K$ | $0.1557(3)\ \mathrm{GeV}$ | FLAG |
+| $m_{K^0}$ | $0.497611(13)\ \mathrm{GeV}$ | PDG |
+| $\lambda_c=V_{cs}^{*}V_{cd}$ | $-0.21859(78)$ | PDG |
+| $\Delta m_K=m_{K_L}-m_{K_S}$ | $3.484(6)\times10^{-15}\ \mathrm{GeV}$ | PDG |
+
+Gaillard and Lee obtained $m_c\approx1.5\ \mathrm{GeV}$. The value $1.62\ \mathrm{GeV}$ is what the same leading-order formula gives with modern inputs; a precise determination needs QCD corrections to the box, a lattice value of $B_K$, and long-distance contributions to the mixing, all of which this estimate leaves out.
+
+## References
+
+- M. K. Gaillard and B. W. Lee, *Phys. Rev. D* **10**, 897 (1974).
+- Particle Data Group, S. Navas *et al.*, *Phys. Rev. D* **110**, 030001 (2024).
+- Flavour Lattice Averaging Group (FLAG), *FLAG Review*.

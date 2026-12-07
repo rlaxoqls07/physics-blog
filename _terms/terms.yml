@@ -43,6 +43,8 @@ exclude_pages:
   - posts/thermal-statistical/index.qmd
   - posts/thermal-statistical/notation/index.qmd
   - posts/topology/index.qmd
+  # Talks are summaries of slide decks, not lecture notes; they have no subject yet.
+  - posts/talks/*
 
 # Subjects whose posts mark definitions with *italics* rather than red text.
 italic_definition_subjects: [gr]
