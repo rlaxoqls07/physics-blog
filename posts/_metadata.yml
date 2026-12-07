@@ -1,3 +1,22 @@
 # Defaults applied to every post under posts/
 title-block-banner: false
 toc: true
+
+# Comment section (giscus): each page gets a GitHub Discussion in this repo,
+# matched by its URL path. Readers sign in with GitHub to comment.
+# category-id is filled in at build time by tools/resolve_giscus.py (CI), so
+# it stays empty here; if Discussions or the category are missing, that script
+# turns comments off for the build instead of showing a broken widget.
+comments:
+  giscus:
+    repo: rlaxoqls07/physics-blog
+    repo-id: R_kgDOTGor8w
+    category: Announcements
+    category-id: ""
+    mapping: pathname
+    reactions-enabled: true
+    input-position: top
+    language: en
+    theme:
+      light: light
+      dark: transparent_dark
