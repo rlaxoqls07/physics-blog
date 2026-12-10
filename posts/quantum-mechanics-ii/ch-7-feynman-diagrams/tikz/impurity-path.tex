@@ -1,0 +1,29 @@
+\begin{tikzpicture}[line cap=round, >=Stealth]
+		\draw[->] (-0.6,-0.1) -- (-0.6,0.5) node[above] {$y$};
+		\draw[->] (-0.6,-0.1) -- (-0.05,-0.1) node[right] {$x$};
+		\draw[->] (-0.6,-0.1) -- (-0.9,-0.45) node[below] {$z$};
+		\coordinate (ra) at (1,0);
+		\coordinate (P1) at (3,1);
+		\coordinate (P2) at (4.6,0.1);
+		\coordinate (P3) at (5.6,0.9);
+		\coordinate (Pn) at (7.3,1);
+		\coordinate (rb) at (8.4,0.2);
+		\draw[arrowmid] (ra) -- (P1);
+		\draw[arrowmid] (P1) -- (P2);
+		\draw[arrowmid] (P2) -- (P3);
+		\draw[arrowmid] (Pn) -- (rb);
+		\node at (6.45,0.55) {$\cdots$};
+		\foreach \p in {ra, P1, P2, Pn} {\node[inner sep=0pt] at (\p) {$\times$};}
+		\node[below left] at (ra) {$\mbf{r}_a$};
+		\node[above] at (P1) {$\mbf{P}_1$};
+		\node[below right] at (P2) {$\mbf{P}_2$};
+		\node[above] at (Pn) {$\mbf{P}_n$};
+		\node[below right] at (rb) {$\mbf{r}_b$};
+		\begin{scope}[teal!70, ->]
+			\draw (1.2,-0.4) -- (4.2,-0.4);
+			\draw (4.3,0.45) -- (3.3,1.0);
+			\draw (3.3,1.25) -- (6.1,1.35);
+			\draw (6.2,1.25) -- (5.3,-0.2);
+			\draw (5.5,-0.3) -- (8.2,-0.3);
+		\end{scope}
+	\end{tikzpicture}

@@ -1,0 +1,8 @@
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, xscale=0.75, yscale=0.75]
+			\draw[->] (-3.6,0) -- (3.9,0) node[right] {$k$};
+			\draw[->] (0,-2.3) -- (0,2.5) node[above] {$\varepsilon_k$};
+			\draw[thick, domain=-3.1416:3.1416, samples=120] plot (\x, {sqrt((cos(\x r)+1)^2 + (sin(\x r))^2)});
+			\draw[thick, domain=-3.1416:3.1416, samples=120] plot (\x, {-sqrt((cos(\x r)+1)^2 + (sin(\x r))^2)});
+			\fill (3.1416,0) circle (0.07);
+			\node[above right] at (3.1416,0) {$\pi$};
+		\end{tikzpicture}

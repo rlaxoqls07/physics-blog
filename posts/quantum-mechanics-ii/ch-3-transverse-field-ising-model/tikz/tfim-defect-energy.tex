@@ -1,0 +1,11 @@
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth]
+			\draw[->] (0,0) -- (4.4,0) node[right] {$h/J$};
+			\draw[->] (0,0) -- (0,2.9) node[above] {$\Delta E$ to create defect};
+			\node[left] at (0,2.2) {$4J$};
+			\draw[thick, red, domain=0:1.6, samples=40] plot (\x, {2.2*(1-(\x/3.5)^2)});
+			\draw[thick, red, dashed, domain=1.6:3.5, samples=40] plot (\x, {2.2*(1-(\x/3.5)^2)});
+			\node[red] at (3.5,0) {$\times$};
+			\node[red, below] at (3.5,-0.1) {$h_c$};
+			\draw[->, red] (3.55,0.15) .. controls (3.7,1.0) and (4.3,1.4) .. (5.1,1.4);
+			\node[right] at (5.1,1.4) {$\simeq \ket{\rightarrow \rightarrow \rightarrow \cdots \rightarrow}$};
+		\end{tikzpicture}

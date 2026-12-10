@@ -1,0 +1,16 @@
+\begin{tikzpicture}[line cap=round]
+		\fseg{0}{1.2} \fseg{1.2}{2.6}
+		\node at (3.1,0) {$\cdots$};
+		\fseg{3.6}{5.0} \fseg{5.0}{6.4} \fseg{6.4}{7.8}
+		\foreach \x in {1.2, 5.0, 6.4} {\vtx{\x} \draw[dashed, arrowmid] (\x,1.1) -- (\x,0); \istar{\x}{1.1}}
+		\node[below] at (0.6,0) {$\mbf{k}_b$};
+		\node[below] at (1.2,0) {$n$};
+		\node[below] at (1.9,0) {$\mbf{k}_{n - 1}$};
+		\node[below] at (4.3,0) {$\mbf{k}_2$};
+		\node[below] at (5.7,0) {$\mbf{k}_1$};
+		\node[below] at (7.1,0) {$\mbf{k}_a$};
+		\node[right] at (1.2,0.5) {$\mbf{k}_b - \mbf{k}_{n - 1}$};
+		\node[above] at (1.2,1.2) {$\mbf{P}_n$};
+		\node[above] at (5.0,1.2) {$\mbf{P}_2$};
+		\node[above] at (6.4,1.2) {$\mbf{P}_1$};
+	\end{tikzpicture}

@@ -1,0 +1,7 @@
+% tikz2svg: math
+$\displaystyle
+\begin{aligned}
+\Sigma_\mbf{k} &= \impd{\fseg{0}{1.6} \vtx{0} \vtx{1.6} \iline{0.8}{1.1}{0} \iline{0.8}{1.1}{1.6} \istar{0.8}{1.1} \node[below] at (0.8,0) {$\mbf{k}'$}; \node[left] at (0.2,0.6) {$\mbf{k}' - \mbf{k}$}; \node[right] at (1.4,0.6) {$\mbf{k} - \mbf{k}'$};} \sim \mathcal{O}(u^2)\\
+&= n_\text{imp} \int d\mbf{k}' \frac{1}{i k_n - \xi_{\mbf{k}'}} u_{\mbf{k}' - \mbf{k}} u_{\mbf{k} - \mbf{k}'}\\
+&= n_\text{imp} \int d\mbf{k}' \frac{|u_{\mbf{k} - \mbf{k}'}|^2}{i k_n - \xi_{\mbf{k}'}}
+\end{aligned}$

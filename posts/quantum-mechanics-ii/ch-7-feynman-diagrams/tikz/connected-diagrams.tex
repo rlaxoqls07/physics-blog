@@ -1,0 +1,33 @@
+\begin{tikzpicture}[line cap=round]
+			\node at (-0.6,0) {$\mathcal{G}(b , a) =$};
+			\draw[arrowmid] (0.6,-0.7) -- (0.6,0.7);
+			\node at (1.2,0) {$+$};
+			\draw[arrowmid] (1.7,-0.7) -- (2.3,0);
+			\draw[arrowmid] (2.3,0) -- (1.7,0.7);
+			\draw[wig] (2.3,0) -- (3.1,0);
+			\floop{3.55,0}{0.45}{-60}{1}
+			\node at (4.4,0) {$+$};
+			\draw[arrowmid] (5.0,-0.8) -- (5.0,0);
+			\draw[arrowmid] (5.0,0) -- (5.9,0);
+			\draw[arrowmid] (5.9,0) -- (5.9,0.8);
+			\draw[wig] (5.0,0) to[out=-70, in=-110] (5.9,0);
+			\begin{scope}[shift={(0,-2.4)}]
+				\node at (1.2,0) {$+$};
+				\draw[arrowmid] (1.8,-1.0) -- (1.8,-0.45);
+				\draw[arrowmid] (1.8,-0.45) -- (1.8,0.45);
+				\draw[arrowmid] (1.8,0.45) -- (1.8,1.0);
+				\draw[wig] (1.8,0.45) -- (2.45,0.45);
+				\draw[wig] (1.8,-0.45) -- (2.45,-0.45);
+				\floop{2.85,0.45}{0.4}{-30}{1}
+				\floop{2.85,-0.45}{0.4}{-30}{1}
+				\node at (3.9,0) {$+$};
+				\draw[arrowmid] (4.6,-1.0) -- (4.6,-0.45);
+				\draw[arrowmid] (4.6,-0.45) -- (4.6,0.45);
+				\draw[arrowmid] (4.6,0.45) -- (4.6,1.0);
+				\draw[wig] (4.6,0.45) -- (5.4,0.45);
+				\draw[wig] (4.6,-0.45) -- (5.4,-0.45);
+				\draw[arrowmid] (5.4,-0.45) -- (5.4,0.45);
+				\draw[arrowmid] (5.4,0.45) arc (90:-90:0.45);
+				\node at (6.6,0) {$+ \cdots$};
+			\end{scope}
+		\end{tikzpicture}

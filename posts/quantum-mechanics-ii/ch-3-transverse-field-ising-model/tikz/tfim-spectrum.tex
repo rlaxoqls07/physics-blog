@@ -1,0 +1,17 @@
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, xscale=0.8, yscale=0.85]
+			\draw[->] (-3.5,0) -- (3.7,0) node[right] {$k$};
+			\draw[->] (0,-2) -- (0,2.1) node[above] {$\varepsilon_k$};
+			\draw[thick, domain=-3.1416:3.1416, samples=120] plot (\x, {sqrt((cos(\x r)+0.7)^2 + (sin(\x r))^2)});
+			\draw[thick, domain=-3.1416:3.1416, samples=120] plot (\x, {-sqrt((cos(\x r)+0.7)^2 + (sin(\x r))^2)});
+			\node[right] at (0.7,1.75) {$\sqrt{(J \cos k + h)^2 + J^2 \sin^2 k}$};
+			\node at (0,-2.6) {(a)};
+			\begin{scope}[xshift=10cm]
+				\draw[->] (-3.5,0) -- (3.7,0) node[right] {$k$};
+				\draw[->] (0,-2) -- (0,2.1) node[above] {$\varepsilon_k$};
+				\draw[thick] (-3.1416,1) -- (3.1416,1) node[right] {$J$};
+				\draw[thick] (-3.1416,-1) -- (3.1416,-1) node[right] {$-J$};
+				\draw[<->] (-3.5,-1) -- (-3.5,1);
+				\node[left] at (-3.5,0) {$2J$};
+				\node at (0,-2.6) {(b)};
+			\end{scope}
+		\end{tikzpicture}

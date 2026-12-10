@@ -1,0 +1,10 @@
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth]
+			\draw[->] (-1.6,0) -- (2.6,0) node[right] {$k_y$};
+			\draw[->] (0,-0.9) -- (0,2.9) node[above] {$E_{\mbf{k}}$};
+			\draw[->] (0.9,0.6) -- (-1.4,-1.0) node[below left] {$k_x$};
+			\draw[thick] (0,0) -- (-1.1,2.2);
+			\draw[thick] (0,0) -- (1.1,2.2);
+			\draw[thick] (0,2.2) ellipse (1.1 and 0.28);
+			\node[right] (ph) at (1.6,3.1) {photons (in dual description)};
+			\draw[->] (ph.west) .. controls (1.2,3.0) and (1.0,2.6) .. (0.8,2.35);
+		\end{tikzpicture}

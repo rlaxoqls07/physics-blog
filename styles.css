@@ -400,3 +400,16 @@ a.course-card:hover, a.course-card:focus-visible {
 .talk-slides .talk-slides-fallback { padding: 1rem 1.2rem; color: var(--pn-text-2); }
 .talk-meta { color: var(--pn-text-2); font-size: .92rem; margin-bottom: .6rem; }
 .talk-meta a { white-space: nowrap; }
+
+/* ------------------------------------------------------------------ */
+/* Graduate Quantum Mechanics II notes (tools/convert_qm2.py):         */
+/* equations that draw Feynman diagrams are LaTeX-rendered SVGs.       */
+/* ------------------------------------------------------------------ */
+.eq-diagram { text-align: center; margin: 1em 0; overflow-x: auto; }
+.eq-diagram p { margin: 0; }
+.eq-diagram img { max-width: none; }
+img.eq-img-inline { vertical-align: middle; display: inline; margin: 0 0.1em; }
+/* The lecture line and the keywords that follow it share one rule. */
+.lecture-mark + .keywords { border-top: none; padding-top: 0; margin-top: 0; }
+/* \item[(i)] lists: the label stands in for the bullet. */
+.labelled-list > ul { list-style: none; padding-left: 0.6em; }

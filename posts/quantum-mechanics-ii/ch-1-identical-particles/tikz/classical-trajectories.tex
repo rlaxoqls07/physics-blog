@@ -1,0 +1,9 @@
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth,
+			mid/.style={decoration={markings, mark=at position 0.5 with {\arrow{>}}}, postaction={decorate}}]
+			\draw[thick, mid] (0,2.4) .. controls (1.8,0.9) and (3.2,0.9) .. (5,2.2);
+			\node[above left] at (0,2.4) {$1$};
+			\node[above right] at (5,2.2) {$2$};
+			\draw[thick, mid] (0,0) .. controls (1.8,1.5) and (3.2,1.5) .. (5,0.1);
+			\node[below left] at (0,0) {$1$};
+			\node[below right] at (5,0.1) {$2$};
+		\end{tikzpicture}

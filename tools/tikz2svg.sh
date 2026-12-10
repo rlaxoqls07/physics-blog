@@ -51,10 +51,19 @@ for src in "${sources[@]}"; do
   if [ -f "$local_pre" ]; then extra="\\input{$local_pre}"; fi
 
   job="$build/$(basename "$(dirname "$(dirname "$src")")")-$name"
+  # A source whose first line is "% tikz2svg: math" holds an equation (which may
+  # draw TikZ inside it) rather than a tikzpicture: typeset it as one page.
+  if head -n1 "$src" | grep -q '^% tikz2svg: math'; then
+    class='\documentclass[dvisvgm,border=2pt]{standalone}
+\def\pgfsysdriver{pgfsys-dvisvgm.def}
+\usepackage{tikz}'
+  else
+    class='\documentclass[dvisvgm,tikz,border=3pt]{standalone}'
+  fi
   # dvipsnames must reach xcolor before standalone's tikz option loads it.
   cat > "$job.tex" <<TEX
 \\PassOptionsToPackage{dvipsnames}{xcolor}
-\\documentclass[dvisvgm,tikz,border=3pt]{standalone}
+$class
 \\input{$preamble}
 $extra
 \\begin{document}

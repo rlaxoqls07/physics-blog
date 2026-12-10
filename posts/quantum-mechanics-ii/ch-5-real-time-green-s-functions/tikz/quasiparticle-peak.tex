@@ -1,0 +1,10 @@
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth]
+			\draw[->] (0,0) -- (5.5,0) node[right] {$\omega$};
+			\draw[->] (0,0) -- (0,2.7) node[above] {$A$};
+			\draw[thick, domain=0.3:5, samples=200] plot (\x, {0.125/((\x-2.5)^2 + 0.0625)});
+			\draw[densely dashed] (2.5,0) -- (2.5,2.0);
+			\node[below] at (2.5,0) {$\xi_{\mbf{k}}$};
+			\draw[<->] (2.25,1.0) -- (2.75,1.0);
+			\node[right] at (2.95,1.45) {$\Delta \omega$: when there's interaction / lifetime};
+			\draw (2.75,1.0) -- (2.95,1.45);
+		\end{tikzpicture}

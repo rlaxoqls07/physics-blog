@@ -1,0 +1,12 @@
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, xscale=1.3, yscale=1.3]
+			\draw[->] (-2.2,0) -- (2.3,0) node[right] {$\phi$};
+			\draw[->] (0,-0.6) -- (0,2.7) node[above] {$E$};
+			\draw[thick, domain=-1.5:1.5, samples=80] plot (\x, {0.5*\x*\x + 0.25*\x*\x*\x*\x});
+			\draw[thick, domain=-1.85:1.85, samples=100] plot (\x, {-0.5*\x*\x + 0.25*\x*\x*\x*\x});
+			\node[right] at (1.5,2.4) {$m > 0$};
+			\node[right] at (1.85,1.2) {$m < 0$};
+			\draw[densely dotted] (1,0) -- (1,-0.25);
+			\draw[densely dotted] (-1,0) -- (-1,-0.25);
+			\node[below] at (1,-0.3) {$\phi_0$};
+			\node[below] at (-1,-0.3) {$- \phi_0$};
+		\end{tikzpicture}

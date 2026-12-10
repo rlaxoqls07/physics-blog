@@ -1,0 +1,15 @@
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth,
+			prop/.style={postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth}}}}]
+			\draw[prop] (0,0.5) -- (1.4,0.5);
+			\node at (0.7,-0.5) {$\Psi_0$};
+			\draw[prop] (2.6,0) -- (3.3,1);
+			\draw[prop] (3.3,1) -- (4.0,0);
+			\node at (3.3,1) {$\times$};
+			\node at (3.3,-0.5) {$G_0 V \Psi_0$};
+			\draw[prop] (5.2,0) -- (5.9,1);
+			\draw[prop] (5.9,1) -- (6.6,0);
+			\draw[prop] (6.6,0) -- (7.3,1);
+			\node at (5.9,1) {$\times$};
+			\node at (6.6,0) {$\times$};
+			\node at (6.25,-0.5) {$G_0 V G_0 V \Psi_0$};
+		\end{tikzpicture}

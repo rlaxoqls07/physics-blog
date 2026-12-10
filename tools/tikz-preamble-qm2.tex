@@ -1,0 +1,27 @@
+% Extra TikZ preamble for the Graduate Quantum Mechanics II posts
+% (posts/quantum-mechanics-ii/*). Loaded by each post's tikz/_preamble.tex.
+% Copied from the notes' preamble.tex and style.sty; keep in sync with them.
+% The diagram macros and TikZ styles that the lecture files define are
+% collected by tools/convert_qm2.py into tikz-preamble-qm2-macros.tex.
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{cancel}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{decorations.markings, calc, arrows.meta}
+
+\definecolor{mygreen}{RGB}{3, 255, 0}
+\definecolor{myblue}{RGB}{0,0,255}
+\definecolor{myred}{RGB}{255,0,0}
+\definecolor{mypink}{RGB}{216, 17, 126}
+
+\let\mbf\mathbf
+% \Tr, \bra and \ket come from the physics package (tools/tikz-preamble.tex);
+% \braket{a|b} is rewritten to \langle a|b\rangle by the converter.
+
+\pgfmathdeclarefunction{gauss}{2}{%
+  \pgfmathparse{1/(#2*sqrt(2*pi))*exp(-((x-#1)^2)/(2*#2^2))}%
+}
+
+\input{tikz-preamble-qm2-macros.tex}

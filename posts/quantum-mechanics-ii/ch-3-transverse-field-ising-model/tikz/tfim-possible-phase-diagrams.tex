@@ -1,0 +1,42 @@
+\begin{tikzpicture}[line cap=round, >=Stealth]
+			\draw[line width=6pt, yellow!60] (0,0) -- (7,0);
+			\draw (0,0) -- (7,0);
+			\draw[fill=white] (0,0) circle (0.12);
+			\draw[fill=white] (7,0) circle (0.12);
+			\draw (3.5,0) circle (0.12);
+			\draw (3.5,-0.12) -- (3.5,0.12);
+			\node[right] at (7.15,0) {$J/h$};
+			\node[below, align=center] at (0,-0.2) {\small $J = 0$\\ \small $h \neq 0$};
+			\node[below, align=center] at (7,-0.2) {\small $J \neq 0$\\ \small $h = 0$};
+			\node[above] at (1.75,0.15) {PM};
+			\node[above] at (5.25,0.15) {FM};
+			\foreach \x in {2.5,3.5,4.5} {\node at (\x,0.6) {?};}
+			\node[red, above, align=center] at (0,0.5) {\small $\mathbb{Z}_2$ sym.\\ \small (Paramagnet)};
+			\node[red, above, align=center] at (7,0.5) {\small breaks $\mathbb{Z}_2$ sym.\\ \small (Ferromagnet)};
+			\begin{scope}[shift={(0,-1.9)}]
+				\draw[->] (0,0) -- (7,0) node[right] {$J/h$};
+				\draw (2.3,-0.1) -- (2.3,0.1);
+				\draw (4.7,-0.1) -- (4.7,0.1);
+				\node[below] at (1.15,-0.05) {PM};
+				\node[above] at (3.5,0.05) {new};
+				\node[below] at (3.5,-0.05) {phase};
+				\node[below] at (5.85,-0.05) {FM};
+			\end{scope}
+			\begin{scope}[shift={(0,-3.2)}]
+				\draw[line width=6pt, cyan!40] (0,0) -- (7,0);
+				\draw[->] (0,0) -- (7,0) node[right] {$J/h$};
+				\draw[fill=white] (0,0) circle (0.12);
+				\draw (0,-0.12) -- (0,0.12);
+				\node[above] at (2,0.1) {FM};
+				\node[left] at (-0.15,0) {\small $J = 0$};
+			\end{scope}
+			\begin{scope}[shift={(0,-4.3)}]
+				\draw[line width=6pt, cyan!40] (0,0) -- (7,0);
+				\draw (0,0) -- (7,0);
+				\draw[fill=white] (0,0) circle (0.12);
+				\draw[fill=white] (7,0) circle (0.12);
+				\node[above] at (3.5,0.1) {PM};
+				\node[right] at (7.15,0.1) {$J/h$};
+				\node[right] at (7.15,-0.3) {FM};
+			\end{scope}
+		\end{tikzpicture}
