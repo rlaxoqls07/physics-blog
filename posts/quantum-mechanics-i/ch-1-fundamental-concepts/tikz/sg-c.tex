@@ -1,0 +1,22 @@
+\begin{tikzpicture}[>=Stealth, font=\small,
+			sgbox/.style={draw,thick,fill=white,minimum width=1.5cm,minimum height=1.0cm,inner sep=2pt}]
+			\node[sgbox] (oven) at (0,0)   {Oven};
+			\node[sgbox] (sgz1) at (2.4,0) {SG\,$\hat{z}$};
+			\node[sgbox] (sgx)  at (5.9,0) {SG\,$\hat{x}$};
+			\node[sgbox] (sgz2) at (9.4,0) {SG\,$\hat{z}$};
+			\draw[thick] (0.75,0) -- (1.65,0);
+			\draw[thick] (3.15,0.25) -- (5.15,0.25);
+			\draw[thick] (3.15,-0.25) -- (4.13,-0.25);
+			\node[font=\footnotesize,anchor=south] at (4.15,0.32) {$S_{z}+$ beam};
+			\node[font=\footnotesize,anchor=north] at (3.64,-0.74) {$S_{z}-$ beam};
+			\beamstop{4.25}{-0.25}
+			\draw[thick] (6.65,0.25) -- (8.65,0.25);
+			\draw[thick] (6.65,-0.25) -- (7.63,-0.25);
+			\node[font=\footnotesize,anchor=south] at (7.65,0.32) {$S_{x}+$ beam};
+			\node[font=\footnotesize,anchor=north] at (7.14,-0.74) {$S_{x}-$ beam};
+			\beamstop{7.75}{-0.25}
+			\draw[thick] (10.15,0.25) -- (11.0,0.25);
+			\draw[thick] (10.15,-0.25) -- (11.0,-0.25);
+			\node[font=\footnotesize,anchor=west] at (11.1,0.25) {$S_{z}+$ beam};
+			\node[font=\footnotesize,anchor=west] at (11.1,-0.25) {$S_{z}-$ beam};
+		\end{tikzpicture}

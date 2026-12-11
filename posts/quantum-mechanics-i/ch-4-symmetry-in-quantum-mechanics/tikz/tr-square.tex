@@ -1,0 +1,20 @@
+\begin{tikzpicture}[>=Stealth,font=\small]
+			\node at (-3.6,2.15) {$t=-\delta t$};
+			\node at (0,2.15) {$t=0$};
+			\node at (3.7,2.15) {$t=+\delta t$};
+			\node (am) at (-3.6,1.1) {$\ket{\alpha,-\delta t}$};
+			\node (a0) at (0,1.1) {$\ket{\alpha}$};
+			\node (ap) at (3.7,1.1) {$\ket{\alpha,\delta t}$};
+			\draw[->] (a0) -- node[above,inner sep=2pt]
+				{$1-\frac{iH\delta t}{\hbar}$} (ap);
+			\draw[->] (a0) -- node[above,inner sep=2pt]
+				{$1+\frac{iH\delta t}{\hbar}$} (am);
+			\node (t0) at (0,-1.1) {$\Theta\ket{\alpha}$};
+			\node (tp) at (3.7,-1.1)
+				{$\left(1-\frac{iH\delta t}{\hbar}\right)\Theta\ket{\alpha}$};
+			\draw[->] (a0) -- node[right,inner sep=3pt] {$\Theta$} (t0);
+			\draw[->] (t0) -- node[above,inner sep=2pt]
+				{$1-\frac{iH\delta t}{\hbar}$} (tp);
+			\draw[->,dashed,thick] (am.south) to[out=-90,in=-90,looseness=0.7]
+				node[pos=0.5,inner sep=2pt,fill=white] {$\Theta$} (tp.south);
+		\end{tikzpicture}

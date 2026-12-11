@@ -1,0 +1,12 @@
+\begin{tikzpicture}[>=Stealth]
+			\draw[->,thick,blue!65!black] (-0.35,-1.35) -- (-0.35,1.35) node[above] {$B_{z}$};
+			\draw[red!70!black,thin] (-0.35,0) -- (3.6,0);
+			\draw[very thick,->] (0.45,0.12) .. controls (1.7,0.4) .. (3.05,1.2);
+			\draw[very thick,->] (0.45,-0.12) .. controls (1.7,-0.4) .. (3.05,-1.2);
+			\fill[green!60!black,opacity=0.45] (3.32,1.3) ellipse (0.3 and 0.34);
+			\fill[green!60!black,opacity=0.45] (3.32,-1.3) ellipse (0.3 and 0.34);
+			\draw[very thick] (3.32,-1.95) -- (3.32,1.95);
+			\node[font=\footnotesize] at (3.32,-2.25) {screen};
+			\node[anchor=west] at (3.75,1.3) {$\dyad{\uparrow}$};
+			\node[anchor=west] at (3.75,-1.3) {$\dyad{\downarrow}$};
+		\end{tikzpicture}

@@ -1,0 +1,18 @@
+\begin{tikzpicture}[>=Stealth,font=\small]
+			\draw[->] (0,-1.15) -- (0,2.25) node[anchor=south east,inner sep=2pt] {$E$};
+			\foreach \i in {0,1,2,3}{
+				\draw[thick] (0.55+\i*0.62,0.55) -- (1.05+\i*0.62,0.55);
+			}
+			\node[anchor=north,inner sep=6pt] at (1.7,0.45) {$\{\ket{m^{(0)}}\}$, $g$-fold};
+			\draw[->] (3.35,0.55) -- (4.65,1.75);
+			\draw[->] (3.35,0.55) -- (4.65,1.05);
+			\draw[->] (3.35,0.55) -- (4.65,0.30);
+			\draw[->] (3.35,0.55) -- (4.65,-0.55);
+			\node[anchor=north,inner sep=7pt] at (4.05,-0.80) {$V$};
+			\foreach \y in {1.75,1.05,0.30,-0.55}{
+				\draw[thick] (4.85,\y) -- (5.75,\y);
+			}
+			\draw[decorate,decoration={brace,amplitude=6pt}]
+				(5.95,1.90) -- (5.95,-0.70)
+				node[midway,anchor=west,inner sep=9pt] {$\{\ket{l}\}$};
+		\end{tikzpicture}

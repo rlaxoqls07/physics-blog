@@ -1,0 +1,28 @@
+\begin{tikzpicture}[>=Stealth,font=\small,xscale=0.62,yscale=1.0]
+			\draw[cyan!25,line width=5pt,domain=-8.62:8.58,samples=200,smooth]
+				plot (\x,{3.45/(1+0.82*\x*\x)});
+			\draw[->] (-9.4,0) -- (9.7,0) node[anchor=north,inner sep=5pt] {$\omega$};
+			\draw[->] (0,-0.45) -- (0,4.15);
+			\node[anchor=south,inner sep=3pt] at (0,4.15)
+				{$f(\omega;t)=\dfrac{4\sin^{2}(\omega t/2)}{\omega^{2}}$};
+			\draw[very thick,blue!70!black,domain=-8.62:8.58,samples=400,smooth]
+				plot (\x,{3.3*(sin(deg(\x))/(\x))^2});
+			\draw[dashed,gray] (0.05,3.30) -- (3.05,3.30);
+			\node[anchor=west,inner sep=3pt] at (3.10,3.30) {$f(0;t)=t^{2}$};
+			\foreach \z/\lab in {-6.2832/{-4\pi/t}, -3.1416/{-2\pi/t},
+				3.1416/{2\pi/t}, 6.2832/{4\pi/t}}
+			{
+				\draw[red!75!black,thick] (\z,-0.11) -- (\z,0.11);
+				\node[red!75!black,anchor=north,inner sep=4pt] at (\z,-0.13) {$\lab$};
+			}
+			\draw[dashed,gray] (-3.1416,-0.05) -- (-3.1416,-0.95);
+			\draw[dashed,gray] (3.1416,-0.05) -- (3.1416,-0.95);
+			\draw[<->,blue,thick] (-3.1416,-0.95) -- (3.1416,-0.95);
+			\node[blue,anchor=north,inner sep=3pt] at (0,-1.0)
+				{$\Delta\omega\sim\dfrac{4\pi}{t}
+				\quad\Longleftrightarrow\quad
+				\Delta E\,\Delta t\sim\hbar$};
+			\node[cyan!45!blue,anchor=west,inner sep=2pt] at (4.05,2.30)
+				{overall decay $\propto 1/\omega^{2}$};
+			\draw[->,cyan!45!blue] (4.30,2.15) -- (3.05,0.52);
+		\end{tikzpicture}

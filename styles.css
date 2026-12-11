@@ -413,3 +413,9 @@ img.eq-img-inline { vertical-align: middle; display: inline; margin: 0 0.1em; }
 .lecture-mark + .keywords { border-top: none; padding-top: 0; margin-top: 0; }
 /* \item[(i)] lists: the label stands in for the bullet. */
 .labelled-list > ul { list-style: none; padding-left: 0.6em; }
+
+/* Graduate QM I: numbered items inside the bullet lists, as in the PDF
+   (theorems in red, remarks in italics, questions in bold). */
+.thm-lead { color: var(--pn-red); }
+.thm-lead.rem-lead { color: inherit; font-style: italic; }
+.thm-lead.q-lead { color: inherit; }

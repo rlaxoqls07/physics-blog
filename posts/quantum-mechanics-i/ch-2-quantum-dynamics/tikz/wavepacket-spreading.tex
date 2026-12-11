@@ -1,0 +1,12 @@
+\begin{tikzpicture}[>=Stealth]
+			\draw[->] (-4.2,0) -- (4.6,0) node[below right] {$x$};
+			\draw[->] (0,-0.2) -- (0,3.35) node[above left] {$\abs{\psi}^{2}$};
+			\draw[thick,magenta!65!black,smooth,domain=-4.1:4.1,samples=160]
+			plot (\x,{0.82*exp(-(\x*\x)/(2*1.5*1.5))});
+			\draw[thick,cyan!65!black,smooth,domain=-4.1:4.1,samples=220]
+			plot (\x,{2.9*exp(-(\x*\x)/(2*0.42*0.42))});
+			\draw[->,red!75!black] (2.05,2.85) -- (0.28,2.5);
+			\node[red!75!black,anchor=west] at (2.1,2.85) {at $t=0$};
+			\draw[->,red!75!black] (2.55,1.55) -- (1.3,0.62);
+			\node[red!75!black,anchor=west] at (2.6,1.55) {later time};
+		\end{tikzpicture}

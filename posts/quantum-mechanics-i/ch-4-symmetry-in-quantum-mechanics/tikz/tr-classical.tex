@@ -1,0 +1,18 @@
+\begin{tikzpicture}[>=Stealth,font=\small]
+			\begin{scope}
+				\draw[thick] plot[smooth,tension=0.8]
+					coordinates {(0,0) (0.9,0.85) (1.9,0.25) (3,1.05)};
+				\fill (0.9,0.85) circle (2.1pt);
+				\draw[->,very thick,blue] (0.9,0.85) -- ++(0.85,-0.42);
+				\node[blue,anchor=south west,inner sep=1pt,fill=white] at (1.38,0.70) {$\dot{\vec{x}}$};
+				\node[anchor=north] at (1.5,-0.45) {$\vec{x}(t)$};
+			\end{scope}
+			\begin{scope}[xshift=5.3cm]
+				\draw[thick] plot[smooth,tension=0.8]
+					coordinates {(0,0) (0.9,0.85) (1.9,0.25) (3,1.05)};
+				\fill (0.9,0.85) circle (2.1pt);
+				\draw[->,very thick,red] (0.9,0.85) -- ++(-0.85,0.42);
+				\node[red,anchor=south,inner sep=2pt] at (0.45,1.13) {$-\dot{\vec{x}}$};
+				\node[anchor=north] at (1.5,-0.45) {$\vec{x}(-t)$};
+			\end{scope}
+		\end{tikzpicture}

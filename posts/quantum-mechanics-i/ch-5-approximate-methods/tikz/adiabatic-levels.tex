@@ -1,0 +1,24 @@
+\begin{tikzpicture}[>=Stealth,font=\small]
+			\draw[->] (-0.4,0) -- (10.6,0) node[anchor=north,inner sep=5pt] {$t$};
+			\draw[->] (0,-0.4) -- (0,4.5) node[anchor=east,inner sep=5pt] {$E$};
+			\draw (-0.12,1.5) -- (0.12,1.5);
+			\node[anchor=east,inner sep=4pt] at (-0.12,1.5) {$1$};
+			\draw (-0.12,3.0) -- (0.12,3.0);
+			\node[anchor=east,inner sep=4pt] at (-0.12,3.0) {$2$};
+			\draw[very thick,cyan!60!blue,domain=0:8.6,samples=250,smooth]
+			plot (\x,{1.5+0.30*sin(60*\x)+0.15*sin(145*\x)});
+			\draw[very thick,cyan!60!blue,domain=0:8.6,samples=250,smooth]
+			plot (\x,{3.0+0.25*sin(75*\x)+0.12*sin(170*\x)});
+			\node[anchor=south,inner sep=4pt] at (6.6,1.05) {$E_{1}(t)$};
+			\node[anchor=south,inner sep=4pt] at (6.6,3.35) {$E_{2}(t)$};
+			\draw[->,thick] (0.35,1.85) to[out=35,in=175] (1.55,2.05);
+			\draw[->,thick] (0.35,3.35) to[out=35,in=175] (1.55,3.50);
+			\draw[->,red!75!black,semithick] (2.55,1.80) -- (2.55,2.82);
+			\draw[red!75!black,line width=1.1pt] (2.18,2.03) -- (2.92,2.53);
+			\draw[red!75!black,line width=1.1pt] (2.18,2.53) -- (2.92,2.03);
+			\node[red!75!black,anchor=west,inner sep=5pt,align=left] at (3.05,2.28)
+			{no mixing between the levels};
+			\draw[<->,gray] (8.80,1.70) -- (8.80,2.76);
+			\node[gray,anchor=west,inner sep=3pt] at (8.80,2.23)
+			{$\hbar\omega_{21}(t)$};
+		\end{tikzpicture}

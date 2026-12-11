@@ -119,7 +119,7 @@ the CI build does not run TeX.
 
 ## Lecture-note series generated from LaTeX
 
-Two series are generated from the LaTeX notes by a converter; re-run it after editing the
+These series are generated from the LaTeX notes by a converter; re-run it after editing the
 notes, and never hand-edit the generated `.qmd` files.
 
 | Series | Converter | Notes |
@@ -127,6 +127,7 @@ notes, and never hand-edit the generated `.qmd` files.
 | Thermal and Statistical Physics | `tools/convert_thermal_statistical.py "<Lecture note(merged)>" [I,II,A]` | one post per chapter in `posts/thermal-statistical/` |
 | Topology (MAS331) | `tools/convert_topology.py "<Topology folder>"` | one post per chapter in `posts/topology/`; Definition/Theorem/Lemma/Proposition keep the PDF's numbering; figures with yellow or pale green strokes get `.paper` (not inverted in dark mode) |
 | Graduate Quantum Mechanics II (PH.50004) | `tools/convert_qm2.py "<Lecture Note folder>"` | one post per chapter in `posts/quantum-mechanics-ii/` (plus Concluding Remarks); lecture number and date from the comments of `QM2_master.tex`; equations that draw diagrams with the notes' TikZ macros become LaTeX-rendered SVGs (`tikz/eq-diagram-*.tex`, first line `% tikz2svg: math`); the macros are collected into `tools/tikz-preamble-qm2-macros.tex` |
+| Graduate Quantum Mechanics I (PH.50003) | `tools/convert_qm1.py "<Lecture Note (itemized) folder>"` | one post per chapter in `posts/quantum-mechanics-i/`; a "Lecture N" line (from the `%Lecture N` comments of `QM1_master.tex`) opens each lecture; `\thmitem`/`\remitem`/`\qitem` keep the PDF's numbering, `\hwitem` (homework) is left out, and a nested list that starts with *Proof.* becomes a collapsible proof; aligns with several labels are split into one display per label; drawing macros go to `tools/tikz-preamble-qm1-macros.tex` |
 
 Then run `tools/tikz2svg.sh` for the figures. Typos fixed in headings are listed in the
 converter's `SOURCE_PATCHES`; fix them in the `.tex` too and drop the patch.

@@ -1,0 +1,17 @@
+\begin{tikzpicture}[>=Stealth,font=\small]
+			\node (i) at (0,0) {$\ket{i}$};
+			\node[draw,red!75!black,thick,circle,inner sep=2.5pt] (m) at (3.4,2.1) {$\ket{m}$};
+			\node (n) at (6.8,0) {$\ket{n}$};
+			\draw[->,thick] (i) -- (m);
+			\draw[->,thick] (m) -- (n);
+			\node[anchor=east,inner sep=3pt] at (0.95,1.55) {virtual transition};
+			\node[red!75!black,anchor=south,inner sep=6pt] at (3.4,2.45)
+				{virtual intermediate state};
+			\node[align=center,inner sep=2pt] at (3.4,0.35)
+				{energy non-conserving:\\[2pt]
+				 amplitude $\propto\dfrac{1}{E_{i}-E_{m}}$};
+			\draw[->,very thick,red!75!black]
+				(0.25,-0.34) .. controls (2.2,-1.82) and (4.6,-1.82) .. (6.55,-0.34);
+			\node[red!75!black,anchor=north,inner sep=3pt] at (3.4,-1.50)
+				{real transition: $E_{n}=E_{i}$};
+		\end{tikzpicture}

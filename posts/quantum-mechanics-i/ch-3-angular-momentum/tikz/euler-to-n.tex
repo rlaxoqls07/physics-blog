@@ -1,0 +1,27 @@
+\begin{tikzpicture}[>=Stealth,font=\small]
+			\begin{scope}
+				\draw[thick] (0,0) circle (1.5);
+				\draw[thick] (-1.5,0) arc[start angle=180, end angle=360, x radius=1.5, y radius=0.46];
+				\draw[dashed] (1.5,0) arc[start angle=0, end angle=180, x radius=1.5, y radius=0.46];
+				\draw[->,thick] (0,0) -- (0,2.1) node[anchor=south] {$\hat{z}$};
+				\draw[->,thick] (0,0) -- (1.95,0) node[anchor=west] {$y$};
+				\node at (-0.75,-0.28) {$\times$};
+				\draw[very thick,->] (0,0) -- (52:1.8);
+				\draw[->] (0,0.8) arc[start angle=90, end angle=52, radius=0.8];
+				\node[anchor=south west,inner sep=1pt] at (0.2,0.8) {$\theta$};
+				\node[anchor=north,align=center] at (0,-1.8) {$\beta=\theta$,\\ $\phi=0$};
+			\end{scope}
+			\node at (3.05,0) {$\Longrightarrow$};
+			\begin{scope}[xshift=6.1cm]
+				\draw[thick] (0,0) circle (1.5);
+				\draw[thick] (-1.5,0) arc[start angle=180, end angle=360, x radius=1.5, y radius=0.46];
+				\draw[dashed] (1.5,0) arc[start angle=0, end angle=180, x radius=1.5, y radius=0.46];
+				\draw[->,thick] (0,0) -- (0,2.1) node[anchor=south] {$\hat{z}$};
+				\draw[->,thick] (0,0) -- (1.95,0) node[anchor=west] {$y$};
+				\node at (-0.75,-0.28) {$\times$};
+				\draw[very thick,->] (0,0) -- (33:1.55)
+				node[anchor=south west,inner sep=1pt] {$(\theta,\phi)$};
+				\draw[->] (0,0.7) arc[start angle=90, end angle=8, x radius=0.7, y radius=0.7];
+				\node[anchor=north,align=center] at (0,-1.8) {$\alpha=\phi$};
+			\end{scope}
+		\end{tikzpicture}

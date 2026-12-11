@@ -1,0 +1,16 @@
+\begin{tikzpicture}[>=Stealth,font=\small]
+			\draw[->] (-0.3,0) -- (4.9,0) node[anchor=north east] {$m_{1}$};
+			\draw[->] (0,-0.3) -- (0,4.3) node[anchor=north east] {$m_{2}$};
+			\foreach \x in {1.3,2.6,3.9} \draw[black!45] (\x,0.25) -- (\x,4.05);
+			\foreach \y in {1.3,2.6,3.9} \draw[black!45] (0.25,\y) -- (4.65,\y);
+			\node[circle,draw=blue,thick,fill=white,inner sep=1.7pt] (P) at (3.9,2.6) {};
+			\node[blue,anchor=west,inner sep=2pt,fill=white] at (4.02,2.88) {$(m_{1},m_{2})$};
+			\node[red] (L) at (2.6,2.6) {$\otimes$};
+			\node[red] (D) at (3.9,1.3) {$\otimes$};
+			\node[red,anchor=south,inner sep=2pt,fill=white] at (2.6,2.80) {$(m_{1}-1,m_{2})$};
+			\node[red,anchor=west,inner sep=2pt,fill=white] at (4.05,1.3) {$(m_{1},m_{2}-1)$};
+			\draw[->,blue,thick] (2.85,2.6) -- (3.65,2.6);
+			\draw[->,blue,thick] (3.9,1.55) -- (3.9,2.35);
+			\node[anchor=north,align=center,text width=5cm] at (2.4,-0.45)
+			{if the two $\textcolor{red}{\otimes}$ are known, the $\textcolor{blue}{\circ}$ is determined};
+		\end{tikzpicture}

@@ -1,0 +1,28 @@
+\begin{tikzpicture}[>=Stealth,font=\small]
+			\draw[very thick] (-2.6,0.95) -- (-2.6,2.35);
+			\draw[very thick] (-2.6,-0.35) -- (-2.6,0.35);
+			\draw[very thick] (-2.6,-2.35) -- (-2.6,-0.95);
+			\filldraw[fill=black,draw=black] (-0.6,0) circle (0.78);
+			\filldraw[fill=yellow!75,draw=none] (-0.6,0) circle (0.56);
+			\node[font=\scriptsize] at (-0.6,0) {$B\neq 0$};
+			\fill (-4.5,0) circle (2.4pt);
+			\node[anchor=south east,inner sep=2pt] at (-4.45,0.08) {source};
+			\node[anchor=north east,inner sep=3pt] at (-4.42,-0.08) {$A$};
+			\fill (3.3,0) circle (2.4pt);
+			\node[anchor=west,inner sep=5pt] at (3.35,0) {$B$};
+			\draw[cyan!65!black,very thick,->]
+			(-4.45,0.04) .. controls (-3.7,0.34) and (-3.2,0.56) .. (-2.6,0.66)
+			.. controls (-1.9,0.88) and (-1.4,1.12) .. (0.4,1.12);
+			\draw[cyan!65!black,very thick]
+			(0.4,1.12) .. controls (1.5,1.10) and (2.5,0.5) .. (3.25,0.04);
+			\node[cyan!55!black,anchor=south] at (-0.6,1.16) {$\Gamma_{1}$};
+			\draw[magenta!70!black,very thick,->]
+			(-4.45,-0.04) .. controls (-3.7,-0.34) and (-3.2,-0.56) .. (-2.6,-0.66)
+			.. controls (-1.9,-0.88) and (-1.4,-1.12) .. (0.4,-1.12);
+			\draw[magenta!70!black,very thick]
+			(0.4,-1.12) .. controls (1.5,-1.10) and (2.5,-0.5) .. (3.25,-0.04);
+			\node[magenta!70!black,anchor=north] at (-0.6,-1.16) {$\Gamma_{2}$};
+			\node[blue!70!black,anchor=west,align=left] at (4.1,0)
+			{the magnetic flux is localised\\ within the cylinder, and the\\
+				electron never touches it};
+		\end{tikzpicture}

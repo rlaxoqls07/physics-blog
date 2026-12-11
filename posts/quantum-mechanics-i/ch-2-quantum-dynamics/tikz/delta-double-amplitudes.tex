@@ -1,0 +1,22 @@
+\begin{tikzpicture}[>=Stealth,font=\small]
+			\draw[->] (-2.9,0) -- (7.3,0) node[below right] {$x$};
+			\draw[very thick,->] (0,0) -- (0,2.5);
+			\draw[very thick,->] (4.0,0) -- (4.0,2.5);
+			\node[below] at (0,-0.12) {$0$};
+			\node[below] at (4.0,-0.12) {$L$};
+			\draw[->] (-2.4,1.75) -- (-1.4,1.75);
+			\node[anchor=east] at (-2.45,1.75) {$\psi^{\mathrm{in}}$};
+			\draw[->] (-1.4,1.0) -- (-2.4,1.0);
+			\node[anchor=east] at (-2.45,1.0) {$\phi_{1}$};
+			\draw[->] (0.25,1.75) -- (1.15,1.75);
+			\node[anchor=south,inner sep=1pt] at (0.7,1.8) {$\phi_{2}$};
+			\draw[->] (1.15,1.0) -- (0.25,1.0);
+			\node[anchor=north,inner sep=1pt] at (0.7,0.95) {$\phi_{3}$};
+			\draw[->] (2.7,1.75) -- (3.75,1.75);
+			\node[anchor=south,inner sep=1pt] at (3.2,1.8) {$\phi_{2}e^{ikL}$};
+			\draw[->] (3.75,1.0) -- (2.7,1.0);
+			\node[anchor=north,inner sep=1pt] at (3.2,0.95) {$\phi_{3}e^{-ikL}$};
+			\draw[->] (4.25,1.75) -- (5.25,1.75);
+			\node[anchor=west] at (5.3,1.75) {$\psi^{\mathrm{out}}e^{ik(x-L)}$};
+			\node at (2.0,-0.75) {$\phi_{2}e^{ikx}+\phi_{3}e^{-ikx}$};
+		\end{tikzpicture}
