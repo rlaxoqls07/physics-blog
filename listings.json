@@ -2,6 +2,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/quantum-mechanics-ii/index.html",
       "/posts/talks/index.html",
       "/posts/topology/index.html",
       "/posts/thermal-statistical/index.html",
@@ -19,6 +20,7 @@
     "listing": "/courses.html",
     "items": [
       "/posts/gr-01-special-relativity/index.html",
+      "/posts/quantum-mechanics-ii/index.html",
       "/posts/talks/index.html",
       "/posts/thermal-statistical/index.html",
       "/posts/topology/index.html"

@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="External Potential, Impurity Scattering, Pair Interactions, Self-Energy and Dyson Equation, and Hartree–Fock Approximation.">
+
+<title>Feynman Diagrams – Taebin’s Physics Notes</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-571acde573a3a9828925b70c56ca5ce3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-d71b2ead70a5e20ce98063c7c661c97d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-571acde573a3a9828925b70c56ca5ce3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<!--
+  MathJax 3 configuration, loaded before Quarto's own MathJax script.
+  - `physics` gives \dd, \vb, \qty, \pdv, \dv, \ev, \bra, \ket, ... as in the LaTeX `physics` package.
+  - Site-wide macros go in `tex.macros` below (keep them in sync with tools/tikz-preamble.tex).
+-->
+<script>
+window.MathJax = {
+  loader: { load: ['[tex]/physics', '[tex]/mathtools', '[tex]/cancel'] },
+  tex: {
+    packages: { '[+]': ['physics', 'mathtools', 'cancel'] },
+    tags: 'none',
+    macros: {
+      Ham: '\\mathcal{H}',
+      Lag: '\\mathcal{L}',
+      Mid: '\\,\\middle|\\,',
+      R: '\\mathbb{R}',
+      C: '\\mathbb{C}',
+      Z: '\\mathbb{Z}',
+      ISO: '\\operatorname{ISO}',
+      tr: '\\operatorname{tr}',
+      sgn: '\\operatorname{sgn}',
+      // Thermal and Statistical Physics notes
+      // inexact differential, drawn with MathJax's own fonts like \\mathchar'26\\mkern-12mu d
+      dbar: '{\\,\\rlap{\\raise{0.55ex}{\\mkern3.5mu\\scriptstyle -}}d}',
+      mbf: ['\\mathbf{#1}', 1],
+      bm: ['\\boldsymbol{#1}', 1],
+      Tr: '\\operatorname{Tr}',
+      // Topology notes (macros of their preamble.tex)
+      N: '\\mathbb{N}',
+      Q: '\\mathbb{Q}',
+      O: '\\emptyset',
+      Top: '\\mathcal{T}',
+      Bas: '\\mathcal{B}',
+      Phomo: '\\simeq_p',
+      Homeo: '\\operatorname{Homeo}',
+      MCG: '\\operatorname{MCG}',
+      deck: '\\operatorname{Deck}',
+      Aut: '\\operatorname{Aut}',
+      Inn: '\\operatorname{Inn}',
+      Out: '\\operatorname{Out}',
+      SL: '\\operatorname{SL}',
+      Ker: '\\operatorname{ker}',
+      im: '\\operatorname{Im}',
+      notimplies: '\\nRightarrow',
+      // Talks (Feynman slash, as in the LaTeX slashed package)
+      slashed: ['{\\not{#1}}', 1]
+    }
+  }
+};
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../../styles.css">
+<meta property="og:title" content="Feynman Diagrams – Taebin’s Physics Notes">
+<meta property="og:description" content="External Potential, Impurity Scattering, Pair Interactions, Self-Energy and Dyson Equation, and Hartree–Fock Approximation.">
+<meta property="og:image" content="https://rlaxoqls07.github.io/physics-blog/posts/quantum-mechanics-ii/ch-7-feynman-diagrams/figures/impurity-dyson.svg">
+<meta property="og:site_name" content="Taebin’s Physics Notes">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Taebin’s Physics Notes</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../courses.html"> 
+<span class="menu-text">Courses</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../posts/talks/index.html"> 
+<span class="menu-text">Talks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../graph/index.html"> 
+<span class="menu-text">Term Graph</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../terms/index.html"> 
+<span class="menu-text">Glossary</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/rlaxoqls07/physics-blog"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../../index.xml"> <i class="bi bi-rss" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#sec-external-potential" id="toc-sec-external-potential" class="nav-link active" data-scroll-target="#sec-external-potential">I. External Potential</a></li>
+  <li><a href="#sec-impurity-scattering" id="toc-sec-impurity-scattering" class="nav-link" data-scroll-target="#sec-impurity-scattering">II. Impurity Scattering</a></li>
+  <li><a href="#sec-pair-interactions" id="toc-sec-pair-interactions" class="nav-link" data-scroll-target="#sec-pair-interactions">III. Pair Interactions</a></li>
+  <li><a href="#sec-self-energy-and-dyson-equation" id="toc-sec-self-energy-and-dyson-equation" class="nav-link" data-scroll-target="#sec-self-energy-and-dyson-equation">IV. Self-Energy and Dyson Equation</a></li>
+  <li><a href="#sec-hartree-fock-approximation" id="toc-sec-hartree-fock-approximation" class="nav-link" data-scroll-target="#sec-hartree-fock-approximation">V. Hartree–Fock Approximation</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Feynman Diagrams</h1>
+<p class="subtitle lead">Graduate Quantum Mechanics II · Chapter 7</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">Quantum Mechanics</div>
+    <div class="quarto-category">Lecture Notes</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    External Potential, Impurity Scattering, Pair Interactions, Self-Energy and Dyson Equation, and Hartree–Fock Approximation.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- Generated by tools/convert_qm2.py from the LaTeX notes; edit the source and re-run. -->
+<section id="sec-external-potential" class="level2">
+<h2 class="anchored" data-anchor-id="sec-external-potential">I. External Potential</h2>
+<section id="setup" class="level4">
+<h4 class="anchored" data-anchor-id="setup">Setup</h4>
+<ul>
+<li><p><span class="c-red">Feynman diagrams</span> with an external potential.</p>
+<div class="labelled-list">
+<ul>
+<li><span class="math inline">\(\longrightarrow\)</span> A mathematically exact formulation of perturbation theory to infinite order.</li>
+<li><span class="math inline">\(\longrightarrow\)</span> They elucidate the content of the physical processes in the equations.</li>
+</ul>
+</div></li>
+<li><p>Consider non-interacting fermions with translation invariance (<span class="math inline">\(= \Ham_0\)</span>) plus non-uniformity, i.e., <span class="c-red">disorder</span> (<span class="math inline">\(= V\)</span>): <span class="math display">\[
+\Ham = \Ham_0 + V \quad \text{(time independent)} ,
+\]</span></p>
+<p><span class="math display">\[
+\begin{aligned}
+  \Ham_0 &amp;= \sum_\sigma \int d\mbf{r} \, \psi_\sigma^\dagger(\mbf{r}) \Ham_0(\mbf{r}) \psi_\sigma(\mbf{r}) ,\\
+  V &amp;= \sum_\sigma \int d\mbf{r} \, \psi_\sigma^\dagger(\mbf{r}) V(\mbf{r}) \psi_\sigma(\mbf{r}) .
+\end{aligned}
+\]</span> Here, <span class="math inline">\(\psi_\sigma\)</span> and <span class="math inline">\(\psi_\sigma^\dagger\)</span> are the annihilation and creation operators of a spin-<span class="math inline">\(\sigma\)</span> electron.</p></li>
+<li><p>Assume that <span class="math inline">\(\Ham_0\)</span> is solvable with eigenvalues and eigenstates <span class="math inline">\(\ket{\nu}\)</span>, which give <span class="math inline">\(\mathcal{G}_0\)</span>.</p></li>
+<li><p>Introduce the shorthand notation <span class="math display">\[
+\int d1 = \sum_{\sigma_1} \int d\mbf{r}_1 \int_0^\beta d\tau_1 , \qquad 1 = (\mbf{r}_1 , \sigma_1 , \tau_1) .
+\]</span></p></li>
+</ul>
+</section>
+<section id="dyson-equation" class="level4">
+<h4 class="anchored" data-anchor-id="dyson-equation">Dyson equation</h4>
+<ul>
+<li>We want to get the <span id="term-full-greens-function" class="c-red term-def">full Green’s function</span> <span class="math display">\[
+\mathcal{G}(b , a) = - \left &lt; T_\tau \psi(b) \psi^\dagger(a) \right &gt; ,
+\]</span> the propagation w.r.t. <span class="math inline">\(\Ham\)</span>, in terms of <span class="math inline">\(\mathcal{G}_0(b , a) = (- 1) \left &lt; T_\tau \psi(b) \psi^\dagger(a) \right &gt;_0\)</span> and <span class="math inline">\(V\)</span>.</li>
+<li>The equations of motion of <span class="math inline">\(\mathcal{G}\)</span> and <span class="math inline">\(\mathcal{G}_0\)</span> are the following. <span class="math display">\[
+\begin{aligned}
+  \left [ - \partial_{\tau_b} - \Ham_0(b) \right ] \mathcal{G}_0(b , a) &amp;= \delta(b - a)\\
+  \left [ - \partial_{\tau_b} - \Ham(b) \right ] \mathcal{G}(b , a) &amp;= \delta(b - a) \implies \mathcal{G}(b , a) = \left [ - \partial_{\tau_b} - \Ham(b) \right ]^{- 1} \delta
+\end{aligned}
+\]</span> From the first equation, <span class="math display">\[
+\left [ - \partial_{\tau_b} - \Ham(b) + V(b) \right ] \mathcal{G}_0(b , a) = \delta(b - a) .
+\]</span></li>
+<li>Therefore, <span class="math display">\[
+\begin{aligned}
+  \left [ - \partial_{\tau_b} - \Ham(b) \right ] \mathcal{G}(b , a) &amp;= \left [ - \partial_{\tau_b} - \Ham(b) + V(b) \right ] \mathcal{G}_0(b , a)\\
+  &amp;= \left [ - \partial_{\tau_b} - \Ham(b) \right ] \mathcal{G}_0(b , a) + \int d1 \, \delta(b - 1) V(1) \mathcal{G}_0(1 , a) .
+\end{aligned}
+\]</span></li>
+<li>Multiplying both sides by <span class="math inline">\(\left [ - \partial_{\tau_b} - \Ham(b) \right ]^{- 1}\)</span>, <span class="math display">\[
+\begin{aligned}
+  \mathcal{G}(b , a) &amp;= \mathcal{G}_0(b , a) + \int d1 \, \underbrace{\left [ - \partial_{\tau_b} - \Ham(b) \right ]^{- 1} \delta(b - 1)}_{= \mathcal{G}(b , 1)} V(1) \mathcal{G}_0(1 , a)\\
+  &amp;= \mathcal{G}_0(b , a) + \int d1 \, \mathcal{G}(b , 1) V(1) \mathcal{G}_0(1 , a)\\
+  &amp;= \mathcal{G}_0(b , a) + \int d1 \, \mathcal{G}_0(b , 1) V(1) \mathcal{G}_0(1 , a)\\
+  &amp;\quad + \int d1 \, d2 \, \mathcal{G}_0(b , 1) V(1) \mathcal{G}_0(1 , 2) V(2) \mathcal{G}_0(2 , a) + \cdots ,
+\end{aligned}
+\]</span> which is the <span class="c-red">Dyson series</span>.</li>
+</ul>
+<div class="lecture-mark">
+<p>Lecture 17 · 11 November 2026</p>
+</div>
+<div class="keywords">
+<p><em>Keywords:</em> Elastic scattering, Random impurities, Dyson equation, Perturbative regime, Momentum space, Momentum transfer</p>
+</div>
+</section>
+</section>
+<section id="sec-impurity-scattering" class="level2">
+<h2 class="anchored" data-anchor-id="sec-impurity-scattering">II. Impurity Scattering</h2>
+<section id="elastic-scattering" class="level4">
+<h4 class="anchored" data-anchor-id="elastic-scattering">Elastic scattering</h4>
+<ul>
+<li>Now let’s focus on the case of <span id="term-elastic-scattering" class="c-red term-def">elastic scattering</span>, where no energy is lost in the process.</li>
+<li>For the time-independent case, we first note that <span class="math inline">\(\mathcal{G}(\mbf{r} \tau ; \mbf{r}' \tau') \sim f(\tau - \tau')\)</span>, and hence we can perform the Fourier transform in <span class="math inline">\(\tau - \tau'\)</span>. <span class="math display">\[
+\begin{aligned}
+  \mathcal{G}(\mbf{r} \tau ; \mbf{r}' \tau') &amp;= \frac{1}{\beta} \sum_n \mathcal{G}(\mbf{r} \mbf{r}' ; i k_n) e^{- i k_n (\tau - \tau')}\\
+  \mathcal{G}(\mbf{r} \mbf{r}' ; i k_n) &amp;= \int_0^\beta d\tau \, \mathcal{G}(\mbf{r} \tau ; \mbf{r}' \tau') e^{i k_n (\tau - \tau')}
+\end{aligned}
+\]</span></li>
+<li>We also note that <span class="math display">\[
+\mathcal{G}(\mbf{r}_b , \mbf{r}_a ; i k_n) = \mathcal{G}_0(\mbf{r}_b , \mbf{r}_a ; i k_n) + \int d\mbf{r}_1 \, \mathcal{G}_0(\mbf{r}_b , \mbf{r}_1 ; i k_n) V(\mbf{r}_1) \mathcal{G}(\mbf{r}_1 , \mbf{r}_a ; i k_n) ,
+\]</span> where the same <span class="math inline">\(i k_n\)</span> appears in every factor: there is no energy transfer.</li>
+<li>To further proceed, we work in the basis diagonalizing <span class="math inline">\(\Ham_0\)</span>, by defining <span class="math display">\[
+\begin{aligned}
+  \mathcal{G}_{\nu \nu'} &amp;= \int d\mbf{r} \, d\mbf{r}' \langle \nu | \mbf{r} \rangle \mathcal{G}(\mbf{r} , \mbf{r}') \langle \mbf{r}' | \nu' \rangle ,\\
+  \mathcal{G}(\mbf{r} , \mbf{r}') &amp;= \sum_{\nu \nu'} \langle \mbf{r} | \nu \rangle \mathcal{G}_{\nu \nu'} \langle \nu' | \mbf{r}' \rangle .
+\end{aligned}
+\]</span> Then, in this basis, <span class="math display">\[
+V_{\nu \nu'} = \int d\mbf{r} \langle \nu | \mbf{r} \rangle V(\mbf{r}) \langle \mbf{r} | \nu' \rangle .
+\]</span></li>
+<li>Now, we can easily identify <span class="math inline">\(\mathcal{G}^0_{\nu \nu'}(i k_n)\)</span> and <span class="math inline">\(\mathcal{G}_{\nu \nu'}(i k_n)\)</span>. <span class="math display">\[
+\begin{aligned}
+  \sum_{\nu''} \left [ (i k_n - \xi_\nu) \delta_{\nu \nu''} - V_{\nu \nu''} \right ] \mathcal{G}_{\nu'' \nu'}(i k_n) &amp;= \delta_{\nu \nu'}\\
+  \sum_{\nu''} (i k_n - \xi_\nu) \delta_{\nu \nu''} \mathcal{G}^0_{\nu'' \nu'}(i k_n) &amp;= \delta_{\nu \nu'}
+\end{aligned}
+\]</span> Then, <span class="math display">\[
+\mathcal{G}^0_{\nu \nu'}(i k_n) = \frac{1}{i k_n - \xi_\nu} \delta_{\nu \nu'} ,
+\]</span> and the corresponding Dyson equation is <span class="math display">\[
+\mathcal{G}(\nu_b , \nu_a ; i k_n) = \delta_{\nu_b \nu_a} \mathcal{G}_0(\nu_a ; i k_n) + \sum_{\nu_c} \mathcal{G}_0(\nu_b ; i k_n) V_{\nu_b \nu_c} \mathcal{G}(\nu_c , \nu_a ; i k_n) .
+\]</span></li>
+<li>Diagrammatically, as in fig. <a href="#fig-impurity-dyson" class="quarto-xref">Figure&nbsp;1</a>, <span class="math display">\[
+\mathcal{G}_0(\nu_b , \nu_a ; i k_n) = \delta_{\nu_b \nu_a} \frac{1}{i k_n - \xi_{\nu_a}} .
+\]</span></li>
+</ul>
+<div id="fig-impurity-dyson" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-impurity-dyson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/impurity-dyson.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-impurity-dyson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Diagrams for the impurity scattering. The double line is the full Green’s function <span class="math inline">\(\mathcal{G}\)</span>, the single line is <span class="math inline">\(\mathcal{G}_0\)</span>, and the star is the scattering <span class="math inline">\(V_{\nu_b \nu_c}\)</span> off the potential. The last line is the Dyson equation.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="random-impurities" class="level4">
+<h4 class="anchored" data-anchor-id="random-impurities">Random impurities</h4>
+<ul>
+<li>We’ll apply this to the <span id="term-random-impurities" class="c-red term-def">random impurities</span> <span class="math display">\[
+V(\mbf{r}) = \sum_{j = 1}^{N_\text{imp}} u(\mbf{r} - \mbf{P}_j) ,
+\]</span> with <span class="math inline">\(\mbf{P}_j\)</span> randomly distributed, where <span class="math inline">\(u\)</span> is nonzero only in a finite area.</li>
+<li>We’ll consider the perturbative regime: <span class="math display">\[
+n_\text{imp} = \frac{N_\text{imp}}{V} , \qquad \frac{n_\text{imp}}{n_\text{el}} \ll 1
+\]</span> (and also the perturbation strength <span class="math inline">\(\sim u\)</span> is small).</li>
+<li>With these in mind, let’s start with the Dyson series. <span class="math display">\[
+\mathcal{G}(\mbf{r}_b , \mbf{r}_a ; i k_n) = \mathcal{G}_0(\mbf{r}_b , \mbf{r}_a ; i k_n) + \sum_{j = 1}^{N_\text{imp}} \int d\mbf{r}_1 \, \mathcal{G}_0(\mbf{r}_b , \mbf{r}_1 ; i k_n) u(\mbf{r}_1 - \mbf{P}_j) \mathcal{G}(\mbf{r}_1 , \mbf{r}_a ; i k_n)
+\]</span></li>
+<li>We’ll use the fact that the unperturbed system is translation invariant, i.e., <span class="math display">\[
+\mathcal{G}_0(\mbf{r}_b , \mbf{r}_1 ; i k_n) = \mathcal{G}_0(\mbf{r}_b - \mbf{r}_1 ; i k_n) ,
+\]</span> and we want to perform the Feynman diagram expansion in terms of the <span class="math inline">\(n\)</span>th-order expansion of <span class="math inline">\(u(\mbf{r} - \mbf{P}_j)\)</span>: <span class="math display">\[
+\mathcal{G}(\mbf{r}_b , \mbf{r}_a ; i k_n) = \sum_n \mathcal{G}^{(n)}(\mbf{r}_b , \mbf{r}_a) , \qquad \mathcal{G}^{(0)}(\mbf{r}_b , \mbf{r}_a) = \mathcal{G}_0(\mbf{r}_b - \mbf{r}_a) .
+\]</span></li>
+<li>Then, <span class="math display">\[
+\begin{aligned}
+  \mathcal{G}^{(n)}(\mbf{r}_b , \mbf{r}_a) = \sum_{j_1} \sum_{j_2} \cdots \sum_{j_n} \int d\mbf{r}_1 \int d\mbf{r}_2 \cdots \int d\mbf{r}_n \, &amp;\mathcal{G}_0(\mbf{r}_b - \mbf{r}_n) u(\mbf{r}_n - \mbf{P}_{j_n}) \mathcal{G}_0(\mbf{r}_n - \mbf{r}_{n - 1})\\
+  &amp;\cdots u(\mbf{r}_1 - \mbf{P}_{j_1}) \mathcal{G}_0(\mbf{r}_1 - \mbf{r}_a) .
+\end{aligned}
+\]</span> This lists all the possible <span class="math inline">\(n\)</span>th-order scatterings, as in fig. <a href="#fig-impurity-path" class="quarto-xref">Figure&nbsp;2</a>, and they all add up.</li>
+</ul>
+<div id="fig-impurity-path" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-impurity-path-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/impurity-path.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-impurity-path-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: An <span class="math inline">\(n\)</span>th-order scattering process: the electron starts at <span class="math inline">\(\mbf{r}_a\)</span>, scatters off the impurities at <span class="math inline">\(\mbf{P}_1 , \mbf{P}_2 , \ldots , \mbf{P}_n\)</span>, and ends at <span class="math inline">\(\mbf{r}_b\)</span>.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="momentum-space" class="level4">
+<h4 class="anchored" data-anchor-id="momentum-space">Momentum space</h4>
+<ul>
+<li>While it’s impossible to solve the problem exactly, we can learn a great amount of the details in this perturbative expansion. For this, we proceed to <span class="c-red">momentum space</span>.</li>
+<li>The intuition behind it is that, in the limit that the disorder is sufficiently random and that the disorder is weak, the system will eventually act like a “translation invariant” system.</li>
+<li>Let’s do the calculation: <span class="math display">\[
+\mathcal{G}^0_\mbf{k}(i k_n) = \frac{1}{i k_n - \xi_\mbf{k}} , \qquad \mathcal{G}_0(\mbf{r} ; i k_n) = \frac{1}{V} \sum_\mbf{k} \mathcal{G}^0_\mbf{k}(i k_n) e^{i \mbf{k} \cdot \mbf{r}} .
+\]</span> Further, <span class="math display">\[
+u(\mbf{r} - \mbf{P}_j) = \frac{1}{V} \sum_\mbf{q} u_\mbf{q} e^{i \mbf{q} \cdot (\mbf{r} - \mbf{P}_j)} = \frac{1}{V} \sum_\mbf{q} e^{- i \mbf{q} \cdot \mbf{P}_j} u_\mbf{q} e^{i \mbf{q} \cdot \mbf{r}} .
+\]</span></li>
+<li>Then, <span class="math display">\[
+\begin{aligned}
+  \mathcal{G}^{(n)}(\mbf{r}_b , \mbf{r}_a) = &amp;\sum_{j_1 j_2 \cdots j_n}^{N_\text{imp}} \frac{1}{V^n} \sum_{\mbf{q}_1 \mbf{q}_2 \cdots \mbf{q}_n} \frac{1}{V^2} \sum_{\mbf{k}_a \mbf{k}_b} \frac{1}{V^{n - 1}} \sum_{\mbf{k}_1 \cdots \mbf{k}_{n - 1}} \int d\mbf{r}_1 \int d\mbf{r}_2 \cdots \int d\mbf{r}_n\\
+  &amp;\times \left \{ \mathcal{G}^0_{\mbf{k}_b} u_{\mbf{q}_n} \mathcal{G}^0_{\mbf{k}_{n - 1}} u_{\mbf{q}_{n - 1}} \cdots u_{\mbf{q}_2} \mathcal{G}^0_{\mbf{k}_1} u_{\mbf{q}_1} \mathcal{G}^0_{\mbf{k}_a} \right \}\\
+  &amp;\times \left \{ \exp \left ( - i \left [ \mbf{q}_n \cdot \mbf{P}_{j_n} + \mbf{q}_{n - 1} \cdot \mbf{P}_{j_{n - 1}} + \cdots + \mbf{q}_1 \cdot \mbf{P}_{j_1} \right ] \right ) \right \}\\
+  &amp;\times \Big \{ e^{i \mbf{k}_b \cdot (\mbf{r}_b - \mbf{r}_n)} e^{i \mbf{q}_n \cdot \mbf{r}_n} e^{i \mbf{k}_{n - 1} \cdot (\mbf{r}_n - \mbf{r}_{n - 1})} \cdots e^{i \mbf{q}_2 \cdot \mbf{r}_2}\\
+  &amp;\qquad e^{i \mbf{k}_1 \cdot (\mbf{r}_2 - \mbf{r}_1)} e^{i \mbf{q}_1 \cdot \mbf{r}_1} e^{i \mbf{k}_a \cdot (\mbf{r}_1 - \mbf{r}_a)} \Big \} .
+\end{aligned}
+\]</span></li>
+<li>This looks complicated, but actually it’s not. Performing the integral over <span class="math inline">\(\mbf{r}_j\)</span>, with <span class="math inline">\(\mbf{k}_0 = \mbf{k}_a\)</span> and <span class="math inline">\(\mbf{k}_n = \mbf{k}_b\)</span>, <span class="math display">\[
+\int d\mbf{r}_j \exp \left [ i (\mbf{k}_{j - 1} + \mbf{q}_j - \mbf{k}_j) \cdot \mbf{r}_j \right ] = V \delta_{\mbf{k}_j , \mbf{k}_{j - 1} + \mbf{q}_j} ,
+\]</span> where the momentum difference is absorbed by the impurity. (Or, equivalently, the impurity breaks the translation invariance, and thus the momentum of the electron doesn’t need to be conserved.)</li>
+<li>Then, <span class="math display">\[
+\begin{aligned}
+  \mathcal{G}^{(n)}(\mbf{r}_b , \mbf{r}_a) = &amp;\frac{1}{V^2} \sum_{\mbf{k}_a \mbf{k}_b} e^{i \mbf{k}_b \cdot \mbf{r}_b} e^{- i \mbf{k}_a \cdot \mbf{r}_a} \sum_{j_1 \cdots j_n}^{N_\text{imp}} \frac{1}{V^{n - 1}} \sum_{\mbf{k}_1 \cdots \mbf{k}_{n - 1}}\\
+  &amp;\times \left \{ \mathcal{G}^0_{\mbf{k}_b} u_{\mbf{k}_b - \mbf{k}_{n - 1}} \mathcal{G}^0_{\mbf{k}_{n - 1}} u_{\mbf{k}_{n - 1} - \mbf{k}_{n - 2}} \cdots u_{\mbf{k}_2 - \mbf{k}_1} \mathcal{G}^0_{\mbf{k}_1} u_{\mbf{k}_1 - \mbf{k}_a} \mathcal{G}^0_{\mbf{k}_a} \right \}\\
+  &amp;\times \left \{ \exp \left [ - i \left ( (\mbf{k}_b - \mbf{k}_{n - 1}) \cdot \mbf{P}_{j_n} + \cdots + (\mbf{k}_1 - \mbf{k}_a) \cdot \mbf{P}_{j_1} \right ) \right ] \right \} .
+\end{aligned}
+\]</span></li>
+<li>Introducing <span class="math display">\[
+\mathcal{G}^{(n)}(\mbf{r}_b , \mbf{r}_a) = \frac{1}{V^2} \sum_{\mbf{k}_a \mbf{k}_b} \mathcal{G}^{(n)}(\mbf{k}_b , \mbf{k}_a) e^{i \mbf{k}_b \cdot \mbf{r}_b} e^{- i \mbf{k}_a \cdot \mbf{r}_a} ,
+\]</span> then we have <span class="math display">\[
+\begin{aligned}
+  \mathcal{G}^{(n)}(\mbf{k}_b , \mbf{k}_a) = &amp;\sum_{j_1 \cdots j_n}^{N_\text{imp}} \frac{1}{V^{n - 1}} \sum_{\mbf{k}_1 \cdots \mbf{k}_{n - 1}}\\
+  &amp;\times \left \{ \mathcal{G}^0_{\mbf{k}_b} u_{\mbf{k}_b - \mbf{k}_{n - 1}} \mathcal{G}^0_{\mbf{k}_{n - 1}} u_{\mbf{k}_{n - 1} - \mbf{k}_{n - 2}} \cdots u_{\mbf{k}_2 - \mbf{k}_1} \mathcal{G}^0_{\mbf{k}_1} u_{\mbf{k}_1 - \mbf{k}_a} \mathcal{G}^0_{\mbf{k}_a} \right \}\\
+  &amp;\times \left \{ \exp \left [ - i \left ( (\mbf{k}_b - \mbf{k}_{n - 1}) \cdot \mbf{P}_{j_n} + \cdots + (\mbf{k}_1 - \mbf{k}_a) \cdot \mbf{P}_{j_1} \right ) \right ] \right \}
+\end{aligned}
+\]</span></li>
+</ul>
+<div class="lecture-mark">
+<p>Lecture 18 · 16 November 2026</p>
+</div>
+<div class="keywords">
+<p><em>Keywords:</em> Feynman rules, Impurity averaging, Self-averaging, Irreducible diagram, Self-energy, Born approximation, Lifetime</p>
+</div>
+</section>
+<section id="feynman-rules" class="level4">
+<h4 class="anchored" data-anchor-id="feynman-rules">Feynman rules</h4>
+<ul>
+<li><p>Now we can list the <span id="term-feynman-rules" class="c-red term-def">Feynman rules</span> for <span class="math inline">\(\mathcal{G}^{(n)}(\mbf{k}_b , \mbf{k}_a)\)</span>.</p>
+<div class="labelled-list">
+<ul>
+<li>(1) Let the dashed arrows <img src="figures/eq-diagram-1.svg" class="eq-img-inline img-fluid" alt="diagram"> be <span class="math inline">\(u_\mbf{q} e^{- i \mbf{q} \cdot \mbf{P}_j}\)</span>: a scattering event.</li>
+<li>(2) There exist <span class="math inline">\(n\)</span> scattering events.</li>
+<li>(3) The straight line <img src="figures/eq-diagram-2.svg" class="eq-img-inline img-fluid" alt="diagram"> is <span class="math inline">\(\mathcal{G}^0_\mbf{k}\)</span>.</li>
+<li>(4) <span class="math inline">\(\mathcal{G}^0_{\mbf{k}_a}\)</span> goes into the vertex <span class="math inline">\(1\)</span>, and <span class="math inline">\(\mathcal{G}^0_{\mbf{k}_b}\)</span> comes out from the vertex <span class="math inline">\(n\)</span>.</li>
+<li>(5) <span class="math inline">\(\mathcal{G}^0_{\mbf{k}_j}\)</span> connects the vertex <span class="math inline">\(j\)</span> to <span class="math inline">\(j + 1\)</span>.</li>
+<li>(6) Momentum is conserved at each vertex.</li>
+<li>(7) Perform the sum <span class="math inline">\(\frac{1}{V} \sum_{\mbf{k}_j}\)</span> over all internal momenta <span class="math inline">\(\mbf{k}_j\)</span>, and <span class="math inline">\(\sum_{j_1 \cdots j_n}^{N_\text{imp}}\)</span> over <span class="math inline">\(\mbf{P}_{j_n}\)</span>.</li>
+</ul>
+</div></li>
+<li><p>Then, the diagram corresponding to <span class="math inline">\(\mathcal{G}^{(n)}\)</span> is fig. <a href="#fig-impurity-feynman" class="quarto-xref">Figure&nbsp;3</a>.</p></li>
+</ul>
+<div id="fig-impurity-feynman" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-impurity-feynman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/impurity-feynman.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-impurity-feynman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The diagram for <span class="math inline">\(\mathcal{G}^{(n)}(\mbf{k}_b , \mbf{k}_a)\)</span>: the electron enters with <span class="math inline">\(\mbf{k}_a\)</span>, scatters off the impurities at <span class="math inline">\(\mbf{P}_1 , \mbf{P}_2 , \ldots , \mbf{P}_n\)</span>, and leaves with <span class="math inline">\(\mbf{k}_b\)</span>.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="impurity-averaging" class="level4">
+<h4 class="anchored" data-anchor-id="impurity-averaging">Impurity averaging</h4>
+<ul>
+<li>To proceed, we assume <span id="term-impurity-self-averaging" class="c-red term-def">impurity self-averaging</span>, which is about the distribution of <span class="math inline">\(\mbf{P}_j\)</span>, such that <span class="math display">\[
+\left &lt; \! \left &lt; e^{i \mbf{q} \cdot \mbf{P}_j} \right &gt; \! \right &gt;_\text{imp} = \frac{1}{V} \int d\mbf{P}_j \, e^{i \mbf{q} \cdot \mbf{P}_j} = \delta_{0 , \mbf{q}} ,
+\]</span> basically stating that the impurities are uniformly distributed (statistically) over the sample.</li>
+<li>When the sample is large enough and the disorder is dilute enough, the electron sees the impurities distributed almost uniformly for different random realizations.</li>
+<li>Note that this simplifies the Green’s function extremely, as it effectively restores the translational invariance (by the ensemble average over different random realizations, each of which breaks the translational invariance). <span class="math display">\[
+\left &lt; \sum_{j_1 j_2 \cdots j_n}^{N_\text{imp}} \exp \left [ - i \sum_{l = 1}^n \mbf{q}_l \cdot \mbf{P}_{j_l} \right ] \right &gt;_\text{imp} = \sum_{p = 1}^n \sum_{\bigcup_{h = 1}^p Q_h = Q} \prod_{h = 1}^p \left [ N_\text{imp} \delta_{0 , \sum_{\mbf{q}_{h_i} \in Q_h} \mbf{q}_{h_i}} \right ]
+\]</span> Here, <span class="math inline">\(Q = \{ \mbf{q}_1 , \mbf{q}_2 , \ldots , \mbf{q}_n \}\)</span> is the set of <span class="math inline">\(n\)</span> scattering vectors, <span class="math inline">\(Q_h\)</span> collects all the momenta connected by the same impurity <span class="math inline">\(\mbf{P}_h\)</span>, <span class="math inline">\(\mbf{q}_{h_i}\)</span> is the momentum at each vertex, and <span class="math inline">\(N_\text{imp}\)</span> comes from the sum over different impurities.</li>
+<li>For example, if <span class="math inline">\(\mbf{q}_1\)</span>, <span class="math inline">\(\mbf{q}_2\)</span>, and <span class="math inline">\(\mbf{q}_l\)</span> are connected to the same impurity <span class="math inline">\(\mbf{P}_1\)</span> as in fig. <a href="#fig-same-impurity" class="quarto-xref">Figure&nbsp;4</a>, then <span class="math inline">\(Q_1 = \{ \mbf{q}_1 , \mbf{q}_2 , \mbf{q}_l \}\)</span>.</li>
+</ul>
+<div id="fig-same-impurity" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-same-impurity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/same-impurity.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-same-impurity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Three scattering vectors connected by the same impurity <span class="math inline">\(\mbf{P}_1\)</span>.
+</figcaption>
+</figure>
+</div>
+<ul>
+<li>With this self-averaging, the expression is now <span class="math display">\[
+\begin{aligned}
+  \left &lt; \mathcal{G}^{(n)}(\mbf{k} , \mbf{k}) \right &gt;_\text{imp} = &amp;\frac{1}{V^{n - 1}} \sum_{\mbf{k}_1 \cdots \mbf{k}_{n - 1}} \sum_{p = 1}^n \sum_{\bigcup_h Q_h = Q} \prod_{h = 1}^p \left [ N_\text{imp} \delta_{0 , \sum_{Q_h} (\mbf{k}_{h_i} - \mbf{k}_{h_i - 1})} \right ]\\
+  &amp;\times \left ( \mathcal{G}^0_\mbf{k} u_{\mbf{k} - \mbf{k}_1} \mathcal{G}^0_{\mbf{k}_1} u_{\mbf{k}_1 - \mbf{k}_2} \mathcal{G}^0_{\mbf{k}_2} \cdots u_{\mbf{k}_{n - 1} - \mbf{k}} \mathcal{G}^0_\mbf{k} \right ) .
+\end{aligned}
+\]</span></li>
+<li>Now, each of the <span class="math inline">\(p\)</span> factors <span class="math inline">\(N_\text{imp}\)</span> merges with a factor <span class="math inline">\(\frac{1}{V}\)</span> into <span class="math inline">\(n_\text{imp} = N_\text{imp} / V\)</span>. Since <span class="math inline">\(\mathcal{G}(\mbf{k}_b , \mbf{k}_a) = V \delta_{\mbf{k}_b \mbf{k}_a} \mathcal{G}_\mbf{k}\)</span>, we also have <span class="math inline">\(\left &lt; \mathcal{G}_\mbf{k} \right &gt;_\text{imp} = \frac{1}{V} \left &lt; \mathcal{G}(\mbf{k} , \mbf{k}) \right &gt;_\text{imp}\)</span>. The remaining <span class="math inline">\(n - p\)</span> factors <span class="math inline">\(\frac{1}{V}\)</span> go with the <span class="math inline">\(n - p\)</span> internal momentum sums left free by the Kronecker deltas (one of the <span class="math inline">\(p\)</span> deltas is automatic): <span class="math display">\[
+\begin{aligned}
+  \left &lt; \mathcal{G}^{(n)}_\mbf{k} \right &gt;_\text{imp} = &amp;\sum_{p = 1}^n \frac{1}{V^{n - p}} \sum_{\mbf{k}_1 \cdots \mbf{k}_{n - 1}} \sum_{\bigcup_h Q_h = Q} \prod_{h = 1}^p \left [ n_\text{imp} \delta_{0 , \sum_{Q_h} (\mbf{k}_{h_i} - \mbf{k}_{h_i - 1})} \right ]\\
+  &amp;\times \left ( \mathcal{G}^0_\mbf{k} u_{\mbf{k} - \mbf{k}_1} \mathcal{G}^0_{\mbf{k}_1} u_{\mbf{k}_1 - \mbf{k}_2} \mathcal{G}^0_{\mbf{k}_2} \cdots u_{\mbf{k}_{n - 1} - \mbf{k}} \mathcal{G}^0_\mbf{k} \right ) .
+\end{aligned}
+\]</span></li>
+</ul>
+</section>
+<section id="modified-feynman-rules" class="level4">
+<h4 class="anchored" data-anchor-id="modified-feynman-rules">Modified Feynman rules</h4>
+<ul>
+<li><p>The modified rules are:</p>
+<div class="labelled-list">
+<ul>
+<li>(i) <img src="figures/eq-diagram-3.svg" class="eq-img-inline img-fluid" alt="diagram"> is <span class="math inline">\(u_\mbf{q}\)</span>.</li>
+<li>(ii) <img src="figures/eq-diagram-4.svg" class="eq-img-inline img-fluid" alt="diagram"> is a momentum-conserving impurity with <span class="math inline">\(n_\text{imp} \delta_{0 , \sum \mbf{q}}\)</span>.</li>
+<li>(iii) <img src="figures/eq-diagram-5.svg" class="eq-img-inline img-fluid" alt="diagram"> is <span class="math inline">\(\mathcal{G}^0_\mbf{k}\)</span>.</li>
+<li>(iv) Draw <span class="math inline">\(p\)</span> impurity stars, such that <span class="math inline">\(n_1\)</span> scattering lines go from star <span class="math inline">\(1\)</span>, <span class="math inline">\(n_2\)</span> scattering lines go from star <span class="math inline">\(2\)</span>, <span class="math inline">\(\ldots\)</span>, and <span class="math inline">\(n_p\)</span> scattering lines go from star <span class="math inline">\(p\)</span>.</li>
+<li>(v) Draw all topologically distinct diagrams with <span class="math inline">\(n + 1\)</span> fermion lines.</li>
+<li>(vi) Let the beginning and end fermion lines be <span class="math inline">\(\mathcal{G}^0_\mbf{k}\)</span>.</li>
+<li>(vii) Momentum is conserved at the vertices.</li>
+<li>(viii) All momenta leaving from a star are summed to become zero.</li>
+<li>(ix) Sum over all the <span class="math inline">\(n\)</span>-scattering events, <span class="math inline">\(1 \leq p \leq n\)</span>.</li>
+</ul>
+</div></li>
+<li><p>That is,</p>
+<div class="eq-diagram">
+<p><img src="figures/eq-diagram-6.svg" class="eq-img img-fluid" alt="Equation with diagrams"></p>
+</div>
+<p>These can be computed order by order, but we’ll take a detour.</p></li>
+</ul>
+</section>
+<section id="self-energy" class="level4">
+<h4 class="anchored" data-anchor-id="self-energy">Self-energy</h4>
+<ul>
+<li><p>The Feynman diagrams also hint us to do the approximation over the perturbative expansion. For this, we introduce the <span id="term-self-energy" class="c-red term-def">self-energy</span>.</p>
+<div class="eq-diagram">
+<p><img src="figures/eq-diagram-7.svg" class="eq-img img-fluid" alt="Equation with diagrams"></p>
+</div></li>
+<li><p>Then, what we see is that</p>
+<div class="eq-diagram">
+<p><img src="figures/eq-diagram-8.svg" class="eq-img img-fluid" alt="Equation with diagrams"></p>
+</div></li>
+<li><p>Hence, <span class="math display">\[
+\left &lt; \mathcal{G}_\mbf{k} \right &gt;_\text{imp} = \frac{\mathcal{G}^0_\mbf{k}}{1 - \mathcal{G}^0_\mbf{k} \Sigma_\mbf{k}} = \frac{1}{(\mathcal{G}^0_\mbf{k})^{- 1} - \Sigma_\mbf{k}} = \frac{1}{i k_n - \xi_\mbf{k} - \Sigma_\mbf{k}} ,
+\]</span> i.e., it enters as <span class="math inline">\(\xi_\mbf{k} \to \xi_\mbf{k} + \Sigma_\mbf{k}\)</span>, hence the name self-energy.</p></li>
+<li><p>Hence, computing <span class="math inline">\(\left &lt; \mathcal{G}_\mbf{k} \right &gt;_\text{imp}\)</span> becomes the problem of computing <span class="math inline">\(\Sigma_\mbf{k}\)</span>, which we’ll do approximately.</p></li>
+</ul>
+</section>
+<section id="born-approximation" class="level4">
+<h4 class="anchored" data-anchor-id="born-approximation">Born approximation</h4>
+<ul>
+<li><p>Truncate <span class="math inline">\(\Sigma_\mbf{k}\)</span> to a finite order in <span class="math inline">\(u\)</span>.</p></li>
+<li><p>First order:</p>
+<div class="eq-diagram">
+<p><img src="figures/eq-diagram-9.svg" class="eq-img img-fluid" alt="Equation with diagrams"></p>
+</div>
+<p>(This has no dynamical effect.)</p></li>
+<li><p>Second order:</p>
+<div class="eq-diagram">
+<p><img src="figures/eq-diagram-10.svg" class="eq-img img-fluid" alt="Equation with diagrams"></p>
+</div></li>
+</ul>
+</section>
+<section id="quasiparticle-lifetime" class="level4">
+<h4 class="anchored" data-anchor-id="quasiparticle-lifetime">Quasiparticle lifetime</h4>
+<ul>
+<li>By analytic continuation, <span class="math display">\[
+\Sigma_\mbf{k}(i k_n \to \omega + i \eta) = n_\text{imp} \int d\mbf{k}' \frac{|u_{\mbf{k} - \mbf{k}'}|^2}{\omega - \xi_{\mbf{k}'} + i \eta} .
+\]</span> At <span class="math inline">\(\omega = \xi_\mbf{k}\)</span>, <span class="math display">\[
+\operatorname{Im} \Sigma_\mbf{k} \propto n_\text{imp} \int d\mbf{k}' \, \delta(\xi_{\mbf{k}'} - \xi_\mbf{k}) |u_{\mbf{k} - \mbf{k}'}|^2 \neq 0 , \qquad \operatorname{Im} \Sigma_\mbf{k} := - \frac{1}{2 \tau_\mbf{k}} .
+\]</span></li>
+<li>Then, <span class="math display">\[
+\begin{aligned}
+  \mathcal{G}^R &amp;= \frac{1}{\omega - \xi_\mbf{k} - \operatorname{Re} \Sigma_\mbf{k} - i \operatorname{Im} \Sigma_\mbf{k}}\\
+  &amp;= \frac{1}{\omega - (\xi_\mbf{k} + \operatorname{Re} \Sigma_\mbf{k}) + i / 2 \tau_\mbf{k}}\\
+  &amp;\sim e^{- i (\xi_\mbf{k} + \operatorname{Re} \Sigma_\mbf{k}) t} \underbrace{e^{- t / 2 \tau_\mbf{k}}}_{\text{lifetime!}} .
+\end{aligned}
+\]</span></li>
+</ul>
+<div class="lecture-mark">
+<p>Lecture 19 · 18 November 2026</p>
+</div>
+<div class="keywords">
+<p><em>Keywords:</em> Pair interaction, Coulomb interaction, Perturbation expansion, Wick’s theorem, Fermion loop, Connected diagram</p>
+</div>
+</section>
+</section>
+<section id="sec-pair-interactions" class="level2">
+<h2 class="anchored" data-anchor-id="sec-pair-interactions">III. Pair Interactions</h2>
+<section id="setup-1" class="level4">
+<h4 class="anchored" data-anchor-id="setup-1">Setup</h4>
+<ul>
+<li><p>Impurity potential to the non-interacting particles:</p>
+<div class="eq-diagram">
+<p><img src="figures/eq-diagram-11.svg" class="eq-img img-fluid" alt="Equation with diagrams"></p>
+</div></li>
+<li><p><span class="c-red">Pair interactions</span> <span class="math inline">\(\longleftarrow\)</span> perturbation.</p></li>
+<li><p>Two-particle interaction, e.g., Coulomb interactions (in the Hamiltonian, a <span class="math inline">\(4\)</span>-fermion operator): <span class="math display">\[
+W = \frac{1}{2} \sum_{\sigma_1 , \sigma_2} \int d\mbf{r}_1 \int d\mbf{r}_2 \, \Psi^\dagger(\mbf{r}_1 , \sigma_1) \Psi^\dagger(\mbf{r}_2 , \sigma_2) W(\mbf{r}_1 , \sigma_1 ; \mbf{r}_2 , \sigma_2) \Psi(\mbf{r}_2 , \sigma_2) \Psi(\mbf{r}_1 , \sigma_1) ,
+\]</span> with respect to <span class="math display">\[
+\Ham_0 = \sum_\sigma \int d\mbf{r} \, \Psi^\dagger(\mbf{r} , \sigma) h_0(\mbf{r} , \sigma) \Psi(\mbf{r} , \sigma) .
+\]</span></p></li>
+<li><p>The full Hamiltonian is <span class="math inline">\(\Ham = \Ham_0 + W\)</span>.</p></li>
+</ul>
+</section>
+<section id="perturbation-expansion" class="level4">
+<h4 class="anchored" data-anchor-id="perturbation-expansion">Perturbation expansion</h4>
+<ul>
+<li>Our goal is <span class="math display">\[
+\mathcal{G}(b , a) = - \left &lt; T_\tau \Psi(b) \Psi^\dagger(a) \right &gt; , \qquad a = (\mbf{r}_a , \sigma_a , \tau_a) , \quad b = (\mbf{r}_b , \sigma_b , \tau_b) .
+\]</span></li>
+<li>Then, <span class="math display">\[
+\mathcal{G}(b , a) = - \frac{\Tr \left ( T_\tau \hat{U}(\beta , 0) \Psi(b) \Psi^\dagger(a) \right )}{\Tr \left ( \hat{U}(\beta , 0) \right )} = - \frac{\left &lt; T_\tau \hat{U}_I(\beta , 0) \Psi(b) \Psi^\dagger(a) \right &gt;_0}{\left &lt; \hat{U}_I(\beta , 0) \right &gt;_0} .
+\]</span></li>
+<li>Substituting <span class="math display">\[
+\hat{U}(\beta , 0) = T_\tau \exp \left ( - \int_0^\beta d\tau \, W(\tau) \right ) ,
+\]</span> we get <span class="math display">\[
+\mathcal{G}(b , a) = - \frac{\displaystyle \sum_{n = 0}^\infty \frac{(- 1)^n}{n!} \int_0^\beta d\tau_1 \cdots \int_0^\beta d\tau_n \left &lt; T_\tau W(\tau_1) \cdots W(\tau_n) \Psi(b) \Psi^\dagger(a) \right &gt;_0}{\displaystyle \sum_{n = 0}^\infty \frac{(- 1)^n}{n!} \int_0^\beta d\tau_1 \cdots \int_0^\beta d\tau_n \left &lt; T_\tau W(\tau_1) \cdots W(\tau_n) \right &gt;_0} .
+\]</span></li>
+<li>cf. <span class="math display">\[
+\begin{aligned}
+  W(\tau) = \frac{1}{2} \sum_{\sigma_1 , \sigma_2} \int d\mbf{r}_1 \int d\mbf{r}_2 \, &amp;\Psi^\dagger(\mbf{r}_1 , \sigma_1 , \tau + \eta) \Psi^\dagger(\mbf{r}_2 , \sigma_2 , \tau + \eta)\\
+  &amp;\times W(\mbf{r}_1 , \sigma_1 ; \mbf{r}_2 , \sigma_2) \Psi(\mbf{r}_2 , \sigma_2 , \tau) \Psi(\mbf{r}_1 , \sigma_1 , \tau) , \qquad \eta \to 0^+ .
+\end{aligned}
+\]</span> The <span class="math inline">\(\tau + \eta\)</span> is to keep the operators in time-ordered ordering.</li>
+<li>Now we use Wick’s theorem. Introduce <span class="math display">\[
+\int dj = \sum_{\sigma_j} \int d\mbf{r}_j \int d\tau_j , \qquad j = (\mbf{r}_j , \sigma_j , \tau_j) , \quad j_+ = (\mbf{r}_j , \sigma_j , \tau_j + \eta) .
+\]</span> Then, <span class="math display">\[
+\mathcal{G}(b , a) = - \frac{\begin{aligned} &amp;\sum_{n = 0}^\infty \frac{(- 1)^n}{2^n n!} \int d1 \, d1' \cdots dn \, dn' \, W_{11'} \cdots W_{nn'}\\ &amp;\times \left &lt; T_\tau \Psi_{1_+}^\dagger \Psi_{1'_+}^\dagger \Psi_{1'} \Psi_1 \cdots \Psi_{n_+}^\dagger \Psi_{n'_+}^\dagger \Psi_{n'} \Psi_n \Psi(b) \Psi^\dagger(a) \right &gt;_0 \end{aligned}}{\begin{aligned} &amp;\sum_{n = 0}^\infty \frac{(- 1)^n}{2^n n!} \int d1 \, d1' \cdots dn \, dn' \, W_{11'} \cdots W_{nn'}\\ &amp;\times \left &lt; T_\tau \Psi_{1_+}^\dagger \Psi_{1'_+}^\dagger \Psi_{1'} \Psi_1 \cdots \Psi_{n_+}^\dagger \Psi_{n'_+}^\dagger \Psi_{n'} \Psi_n \right &gt;_0 \end{aligned}} .
+\]</span></li>
+<li>The expectation values are <span class="math display">\[
+\begin{aligned}
+  \text{Num} &amp;= (2n + 1)\text{-propagator} = (- 1)^{2n + 1} \mathcal{G}_0^{(2n + 1)}(b 1 1' 2 2' \cdots n n' , a 1 1' \cdots n n') ,\\
+  \text{Den} &amp;= (2n)\text{-propagator} = (- 1)^{2n} \mathcal{G}_0^{(2n)}(1 1' \cdots n n' , 1 1' \cdots n n') .
+\end{aligned}
+\]</span></li>
+<li>Therefore, <span class="math display">\[
+\begin{aligned}
+  &amp;\mathcal{G}(b , a)\\
+  &amp;= \frac{\displaystyle \sum_{n = 0}^\infty \frac{(- 1)^n}{2^n n!} \int d1 \, d1' \cdots dn \, dn' \, W_{11'} \cdots W_{nn'} \underbrace{\begin{vmatrix} \mathcal{G}_0(b , a) &amp; \mathcal{G}_0(b , 1) &amp; \cdots &amp; \mathcal{G}_0(b , n') \\ \mathcal{G}_0(1 , a) &amp; \mathcal{G}_0(1 , 1) &amp; \cdots &amp; \\ \vdots &amp; \vdots &amp; \ddots &amp; \\ \mathcal{G}_0(n' , a) &amp; &amp; &amp; \mathcal{G}_0(n' , n') \end{vmatrix}}_{(2n + 1) \times (2n + 1)}}{\displaystyle \sum_{n = 0}^\infty \frac{(- 1)^n}{2^n n!} \int d1 \, d1' \cdots dn \, dn' \, W_{11'} \cdots W_{nn'} \underbrace{\begin{vmatrix} \mathcal{G}_0(1 , 1) &amp; \mathcal{G}_0(1 , 1') &amp; \cdots &amp; \mathcal{G}_0(1 , n') \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ \mathcal{G}_0(n' , 1) &amp; \mathcal{G}_0(n' , 1') &amp; \cdots &amp; \mathcal{G}_0(n' , n') \end{vmatrix}}_{(2n) \times (2n)}} .
+\end{aligned}
+\]</span></li>
+<li>Strategy: find the Feynman rules for the numerator and the denominator, respectively. Then, look at the ratio to find the Feynman rules for <span class="math inline">\(\mathcal{G}(b , a)\)</span>.</li>
+</ul>
+</section>
+<section id="denominator" class="level4">
+<h4 class="anchored" data-anchor-id="denominator">Denominator</h4>
+<ul>
+<li><p>The Feynman rules for the denominator are the following.</p>
+<div class="labelled-list">
+<ul>
+<li>(i) <img src="figures/eq-diagram-12.svg" class="eq-img-inline img-fluid" alt="diagram"> is <span class="math inline">\(\mathcal{G}_0(i , j)\)</span>: <span class="c-red">fermion lines</span>.</li>
+<li>(ii) <img src="figures/eq-diagram-13.svg" class="eq-img-inline img-fluid" alt="diagram"> is <span class="math inline">\(W(i , j)\)</span>: Coulomb interaction.</li>
+<li>(iii) <img src="figures/eq-diagram-14.svg" class="eq-img-inline img-fluid" alt="diagram"> is <span class="math inline">\(\int d\mbf{r}_i \, \delta_{\sigma_i^\text{in} , \sigma_i^\text{out}}\)</span>: <span class="c-red">vertex</span>.</li>
+<li>(iv) There are <span class="math inline">\(2n\)</span> fermion lines in the diagram, connecting the vertices.</li>
+<li>(v) There are <span class="math inline">\(n\)</span> interaction lines.</li>
+</ul>
+</div>
+<ol start="4" type="i">
+<li>and (v) give <span class="math inline">\((2n)!\)</span> possibilities.</li>
+</ol>
+<div class="labelled-list">
+<ul>
+<li>(vi) Multiply <span class="math inline">\(\dfrac{(- 1)^n (- 1)^F}{2^n n!} \times (\cdots)\)</span>, where <span class="math inline">\(F\)</span> is the number of <span class="c-red">fermion loops</span>.</li>
+</ul>
+</div></li>
+<li><p>The expansion of the denominator is fig. <a href="#fig-denominator-diagrams" class="quarto-xref">Figure&nbsp;5</a>.</p>
+<div id="fig-denominator-diagrams" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-denominator-diagrams-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/denominator-diagrams.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-denominator-diagrams-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: The diagrams of the denominator up to <span class="math inline">\(n = 2\)</span>. The <span class="math inline">\(n = 2\)</span> bracket contains the <span class="math inline">\(4!\)</span> terms in the second row.
+</figcaption>
+</figure>
+</div></li>
+</ul>
+</section>
+<section id="numerator" class="level4">
+<h4 class="anchored" data-anchor-id="numerator">Numerator</h4>
+<ul>
+<li><p>We instead need <span class="math inline">\((2n + 1)\)</span> fermion lines for (iv), so (iv) and (v) give <span class="math inline">\((2n + 1)!\)</span> possibilities.</p></li>
+<li><p>The expansion of the numerator is fig. <a href="#fig-numerator-diagrams" class="quarto-xref">Figure&nbsp;6</a>.</p>
+<div id="fig-numerator-diagrams" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-numerator-diagrams-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/numerator-diagrams.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-numerator-diagrams-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: The diagrams of the numerator. The <span class="math inline">\(n = 1\)</span> bracket contains <span class="math inline">\(3! = 6\)</span> diagrams, and the <span class="math inline">\(n = 2\)</span> order has <span class="math inline">\(5! = 120\)</span> terms.
+</figcaption>
+</figure>
+</div></li>
+</ul>
+</section>
+<section id="connected-diagrams" class="level4">
+<h4 class="anchored" data-anchor-id="connected-diagrams">Connected diagrams</h4>
+<ul>
+<li><p>We can find that <span class="math display">\[
+\mathcal{G}(b , a) = \frac{(\text{connected diagrams}) \times (\text{denominator})}{(\text{denominator})} \overset{!}{=} (\textcolor{red}{\text{connected diagrams}}) .
+\]</span></p></li>
+<li><p>The connected diagrams are drawn in fig. <a href="#fig-connected-diagrams" class="quarto-xref">Figure&nbsp;7</a>.</p>
+<div id="fig-connected-diagrams" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-connected-diagrams-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/connected-diagrams.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-connected-diagrams-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: The connected diagrams of <span class="math inline">\(\mathcal{G}(b , a)\)</span>.
+</figcaption>
+</figure>
+</div></li>
+</ul>
+<div class="lecture-mark">
+<p>Lecture 20 · 23 November 2026</p>
+</div>
+<div class="keywords">
+<p><em>Keywords:</em> Self-energy, Irreducible diagram, Dyson equation, Momentum space, Feynman rules, Hartree correction, Fock correction</p>
+</div>
+</section>
+</section>
+<section id="sec-self-energy-and-dyson-equation" class="level2">
+<h2 class="anchored" data-anchor-id="sec-self-energy-and-dyson-equation">IV. Self-Energy and Dyson Equation</h2>
+<section id="self-energy-1" class="level4">
+<h4 class="anchored" data-anchor-id="self-energy-1">Self-energy</h4>
+<ul>
+<li><p>The <span class="c-red">self-energy</span> is defined as <span class="math display">\[
+\Sigma(l , j) = \left ( \begin{array}{l} \text{sum of all irreducible diagrams in } \mathcal{G}(b , a)\\ \text{without the external fermion lines}\\ \mathcal{G}_0(j , a) , \ \mathcal{G}_0(b , l) \end{array} \right ) .
+\]</span></p></li>
+<li><p>The diagrams of the self-energy are drawn in fig. <a href="#fig-self-energy-pair" class="quarto-xref">Figure&nbsp;8</a>.</p>
+<div id="fig-self-energy-pair" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-self-energy-pair-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/self-energy-pair.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-self-energy-pair-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: The self-energy <span class="math inline">\(\Sigma(l , j)\)</span> of the pair interaction. The hatched blob denotes the sum of all irreducible diagrams.
+</figcaption>
+</figure>
+</div></li>
+</ul>
+</section>
+<section id="dyson-equation-1" class="level4">
+<h4 class="anchored" data-anchor-id="dyson-equation-1">Dyson equation</h4>
+<ul>
+<li><p>Dyson’s equation is <span class="math display">\[
+\mathcal{G}(b , a) = \mathcal{G}_0(b , a) + \int_{l , j} \mathcal{G}_0(b , l) \Sigma(l , j) \mathcal{G}(j , a) ,
+\]</span> which is drawn in fig. <a href="#fig-dyson-pair" class="quarto-xref">Figure&nbsp;9</a>.</p>
+<div id="fig-dyson-pair" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dyson-pair-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/dyson-pair.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dyson-pair-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: Dyson’s equation. The double line is <span class="math inline">\(\mathcal{G}\)</span>, the single line is <span class="math inline">\(\mathcal{G}_0\)</span>, and the hatched blob is <span class="math inline">\(\Sigma\)</span>.
+</figcaption>
+</figure>
+</div></li>
+<li><p>This is hard to invert.</p></li>
+<li><p>We perform Fourier transform and continue in the momentum space.</p></li>
+</ul>
+</section>
+<section id="feynman-rules-in-momentum-space" class="level4">
+<h4 class="anchored" data-anchor-id="feynman-rules-in-momentum-space">Feynman rules in momentum space</h4>
+<ul>
+<li><p>The interaction is <span class="math display">\[
+W_{ij} \propto f(\mbf{r}_i - \mbf{r}_j) .
+\]</span></p></li>
+<li><p>We change the variables as <span class="math inline">\((\mbf{r} , \tau) \mapsto (\mbf{k} , ik_n)\)</span>.</p></li>
+<li><p>Let <span class="math display">\[
+W(\mbf{q}) = \frac{4 \pi e^2}{q^2} ,
+\]</span> such that <span class="math display">\[
+W(\mbf{r} \tau , \mbf{r}' \tau') = \frac{1}{\beta V} \sum_{\mbf{q} , iq_n} W(\mbf{q}) e^{i (\mbf{q} \cdot (\mbf{r} - \mbf{r}') - q_n (\tau - \tau'))} .
+\]</span></p></li>
+<li><p>Similarly, <span class="math display">\[
+\mathcal{G}_0(\mbf{r} \tau , \mbf{r}' \tau') = \frac{1}{\beta V} \sum_{\mbf{k} , ik_n} \mathcal{G}_0(\mbf{k} , ik_n) \exp \left ( i \mbf{k} \cdot (\mbf{r} - \mbf{r}') - ik_n (\tau - \tau') \right ) .
+\]</span></p></li>
+<li><p>The <span class="c-red">Feynman rules</span> in momentum space are the following.</p>
+<div class="labelled-list">
+<ul>
+<li><p>(i) Fermion lines: <span class="math inline">\(\mathcal{G}^0_\sigma(\mbf{k} , ik_n)\)</span>,</p>
+<div class="eq-diagram">
+<p><img src="figures/eq-diagram-15.svg" class="eq-img img-fluid" alt="Equation with diagrams"></p>
+</div></li>
+<li><p>(ii) Interaction lines: <span class="math inline">\(- W(\mbf{q} , iq_n)\)</span>,</p>
+<div class="eq-diagram">
+<p><img src="figures/eq-diagram-16.svg" class="eq-img img-fluid" alt="Equation with diagrams"></p>
+</div>
+<p>Both lines are oriented.</p></li>
+<li><p>(iii) Conservation of four-momentum <span class="math inline">\((\mbf{k} , ik_n)\)</span>. Spins are conserved.</p></li>
+<li><p>(iv) At <span class="math inline">\(\mathcal{O}(n)\)</span>, there exist <span class="math inline">\(n\)</span> interaction lines with <span class="math inline">\(2\)</span> external fermion lines.</p></li>
+<li><p>(v) <span class="math inline">\((- 1)^F\)</span>, where <span class="math inline">\(F\)</span> is the number of fermion loops.</p></li>
+<li><p>(vi) <span class="math inline">\(\mathcal{G}^0_\sigma(\mbf{k} , ik_n) \times \left . \exp(ik_n \eta) \right |_{\eta \to 0^+}\)</span> when fermions act on the same line.</p></li>
+<li><p>(vii) Multiply <span class="math inline">\(\displaystyle \frac{1}{\beta V} \sum_{\mbf{k} , ik_n}\)</span>.</p></li>
+</ul>
+</div></li>
+<li><p>For (vi), e.g.,</p>
+<div class="eq-diagram">
+<p><img src="figures/eq-diagram-17.svg" class="eq-img img-fluid" alt="Equation with diagrams"></p>
+</div></li>
+</ul>
+</section>
+<section id="dyson-equation-in-momentum-space" class="level4">
+<h4 class="anchored" data-anchor-id="dyson-equation-in-momentum-space">Dyson equation in momentum space</h4>
+<ul>
+<li>In momentum space, <span class="math display">\[
+\Sigma_\sigma(\mbf{k} , \mbf{k}' ; ik_n , ik_n') = \delta_{\mbf{k} , \mbf{k}'} \delta_{ik_n , ik_n'} \Sigma_\sigma(\mbf{k} , ik_n) .
+\]</span></li>
+<li>Then, we get an algebraic equation <span class="math display">\[
+\mathcal{G}_\sigma(\mbf{k} , ik_n) = \mathcal{G}^0_\sigma(\mbf{k} , ik_n) + \mathcal{G}^0_\sigma(\mbf{k} , ik_n) \Sigma_\sigma(\mbf{k} , ik_n) \mathcal{G}_\sigma(\mbf{k} , ik_n) .
+\]</span></li>
+<li>So, <span class="math display">\[
+\mathcal{G}_\sigma(\mbf{k} , ik_n) = \frac{1}{\left [ \mathcal{G}^0_\sigma(\mbf{k} , ik_n) \right ]^{-1} - \Sigma_\sigma(\mbf{k} , ik_n)} = \frac{1}{ik_n - \xi_\mbf{k} - \Sigma_\sigma(\mbf{k} , ik_n)} .
+\]</span></li>
+</ul>
+</section>
+</section>
+<section id="sec-hartree-fock-approximation" class="level2">
+<h2 class="anchored" data-anchor-id="sec-hartree-fock-approximation">V. Hartree–Fock Approximation</h2>
+<section id="hartree-correction" class="level4">
+<h4 class="anchored" data-anchor-id="hartree-correction">Hartree correction</h4>
+<ul>
+<li><p>We calculate <span class="math inline">\(\Sigma_\sigma(\mbf{k} , ik_n)\)</span>. The lowest-order diagrams are the <span id="term-hartree-correction" class="c-red term-def">Hartree correction</span> and the <span id="term-fock-correction" class="c-red term-def">Fock correction</span>, drawn in fig. <a href="#fig-hartree-fock" class="quarto-xref">Figure&nbsp;10</a>.</p>
+<div id="fig-hartree-fock" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hartree-fock-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/hartree-fock.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hartree-fock-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10: The lowest-order diagrams of <span class="math inline">\(\Sigma_\sigma(\mbf{k} , ik_n)\)</span>.
+</figcaption>
+</figure>
+</div></li>
+<li><p>The Hartree correction is <span class="math display">\[
+\begin{aligned}
+  &amp;\frac{1}{\beta V} \sum_{\mbf{p} , ip_n , \sigma'} \left ( - W(\mbf{0}) \right ) \mathcal{G}^0_{\sigma'}(\mbf{p} , ip_n) e^{ip_n \eta} (- 1)\\
+  &amp;= \frac{2 W(\mbf{0})}{\beta V} \sum_{\mbf{p} , ip_n} \mathcal{G}^0_\sigma(\mbf{p} , ip_n) e^{ip_n \eta} ,
+\end{aligned}
+\]</span> where the <span class="math inline">\(2\)</span> is from the sum of <span class="math inline">\(\sigma'\)</span>.</p></li>
+<li><p>Here, <span class="math display">\[
+\begin{aligned}
+  \frac{1}{\beta V} \sum_{\mbf{p} , ip_n} \mathcal{G}^0_\sigma(\mbf{p} , ip_n) e^{ip_n \eta} &amp;= \int \frac{d^3 \mbf{p}}{(2 \pi)^3} \Bigg [ \underbrace{\frac{1}{\beta} \sum_{ip_n} \frac{1}{ip_n - \xi_\mbf{p}} e^{ip_n \eta}}_{\text{Matsubara sum}} \Bigg ]\\
+  &amp;= \int \frac{d^3 \mbf{p}}{(2 \pi)^3} n_F(\xi_\mbf{p}) \underbrace{e^{\xi_\mbf{p} \eta}}_{\to 1} .
+\end{aligned}
+\]</span></p></li>
+<li><p>Then, the Hartree correction is <span class="math display">\[
+2 W(\mbf{0}) \int \frac{d^3 \mbf{p}}{(2 \pi)^3} n_F(\xi_\mbf{p}) = \frac{N_e W(\mbf{0})}{V} ,
+\]</span> which is the analog of the density-density interaction of the Coulomb interaction.</p></li>
+</ul>
+</section>
+<section id="fock-correction" class="level4">
+<h4 class="anchored" data-anchor-id="fock-correction">Fock correction</h4>
+<ul>
+<li><p>The Fock correction is</p>
+<div class="eq-diagram">
+<p><img src="figures/eq-diagram-18.svg" class="eq-img img-fluid" alt="Equation with diagrams"></p>
+</div>
+<p>which is the analog of the exchange interaction.</p></li>
+<li><p>Then, we have the self-energy <span class="math inline">\(\Sigma_\sigma\)</span>, and we can calculate the full propagator to the lowest order.</p></li>
+</ul>
+<div id="term-backlinks" class="term-backlinks">
+<p><strong>Defined here:</strong> <a href="../../../terms/elastic-scattering.html" class="term-chip">elastic scattering</a>, <a href="../../../terms/feynman-diagram.html" class="term-chip">Feynman diagram</a>, <a href="../../../terms/feynman-rules.html" class="term-chip">Feynman rules</a>, <a href="../../../terms/fock-correction.html" class="term-chip">Fock correction</a>, <a href="../../../terms/full-greens-function.html" class="term-chip">full Green’s function</a>, <a href="../../../terms/hartree-correction.html" class="term-chip">Hartree correction</a>, <a href="../../../terms/impurity-self-averaging.html" class="term-chip">impurity self-averaging</a>, <a href="../../../terms/random-impurities.html" class="term-chip">random impurities</a>, <a href="../../../terms/self-energy.html" class="term-chip">self-energy</a></p>
+<p><strong>Also used:</strong> <a href="../../../terms/analytic-continuation.html" class="term-chip">analytic continuation</a>, <a href="../../../terms/creation-operator.html" class="term-chip">creation operator</a>, <a href="../../../terms/dyson-series.html" class="term-chip">Dyson series</a>, <a href="../../../terms/ensemble-average.html" class="term-chip">ensemble average</a>, <a href="../../../terms/fermion.html" class="term-chip">fermion</a>, <a href="../../../terms/greens-function.html" class="term-chip">Green’s function</a>, <a href="../../../terms/mean-value.html" class="term-chip">mean value</a>, <a href="../../../terms/propagator.html" class="term-chip">propagator</a>, <a href="../../../terms/wicks-theorem.html" class="term-chip">Wick’s theorem</a></p>
+<p><a href="../../../graph/index.html">Open the term graph</a></p>
+</div>
+<div class="series-nav">
+<p><a href="../../../posts/quantum-mechanics-ii/ch-6-imaginary-time-green-s-functions/index.html">← Chapter 6. Imaginary-Time Green’s Functions</a></p>
+<p><a href="../../../posts/quantum-mechanics-ii/index.html">Contents</a></p>
+<p><a href="../../../posts/quantum-mechanics-ii/concluding-remarks/index.html">Concluding Remarks →</a></p>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<!--
+  Term graph: hover links in posts.
+  Loads graph/terms.json (tools/build_term_graph.py) and turns the first
+  occurrence of each term in a post's prose into a link to its term page,
+  with a hover card showing the defining sentence. Math, headings, code,
+  existing links and the defining span itself are never touched.
+-->
+<script>
+(function () {
+  "use strict";
+
+  function siteRoot() {
+    var s = document.querySelector('script[src*="site_libs/"]');
+    if (!s) return null;
+    var src = s.getAttribute("src");
+    return new URL(src.slice(0, src.indexOf("site_libs/")), document.baseURI);
+  }
+
+  var SKIP = "h1,h2,h3,h4,h5,h6,a,code,pre,script,style,.math,mjx-container,summary," +
+             ".term-backlinks,.series-nav,.quarto-title,#title-block-header,.term-def,.callout-title," +
+             "nav,.sidebar,.toc-actions,figcaption,.figure-caption,.keywords";
+
+  function textNodes(root) {
+    var out = [];
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !/\S/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if (!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (walker.nextNode()) out.push(walker.currentNode);
+    return out;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function card(t, data, root) {
+    var page = data.pages.find(function (p) { return p.path === t.defined_in.page; });
+    var subj = data.subjects.find(function (s) { return s.id === t.subject; });
+    var defUrl = new URL(page.url + (t.defined_in.anchor ? "#" + t.defined_in.anchor : ""), root);
+    var h = '<div class="term-card">' +
+      '<div class="term-card-head"><span class="term-card-dot" style="background:' + subj.color + '"></span>' +
+      '<strong>' + escapeHtml(t.name.replace(/\$/g, "")) + '</strong> <span class="term-card-subject">' + escapeHtml(subj.name) + '</span></div>';
+    if (t.definition_html) h += '<div class="term-card-def">' + t.definition_html + '</div>';
+    h += '<div class="term-card-foot">Defined in <a href="' + defUrl + '">' + escapeHtml(page.title) + '</a>' +
+      ' · used in ' + t.uses.length + ' page' + (t.uses.length === 1 ? '' : 's') +
+      (t.bridge ? ' · <span class="term-card-bridge">bridge term</span>' : '') +
+      ' · <a href="' + new URL(t.url, root) + '">term page</a></div></div>';
+    return h;
+  }
+
+  function run(data, root) {
+    var here = new URL(location.href);
+    var rel = decodeURI(here.pathname).slice(decodeURI(root.pathname).length);
+    if (rel === "" || rel.endsWith("/")) rel += "index.html";
+    var page = data.pages.find(function (p) { return p.url === rel; });
+    if (!page || !page.terms.length) return;
+    var main = document.querySelector("main#quarto-document-content") || document.querySelector("main");
+    if (!main) return;
+    var byId = {};
+    data.terms.forEach(function (t) { byId[t.id] = t; });
+
+    page.terms.forEach(function (id) {
+      var t = byId[id];
+      if (!t || !t.patterns.length) return;
+      var rx = new RegExp("(?<![\\w-])(?:" + t.patterns.join("|") + ")(?![\\w-])", t.case_sensitive ? "" : "i");
+      var nodes = textNodes(main);
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        var m = rx.exec(n.nodeValue);
+        if (!m) continue;
+        var after = n.splitText(m.index);
+        after.splitText(m[0].length);
+        var a = document.createElement("a");
+        a.className = "term-link";
+        a.href = new URL(t.url, root);
+        a.dataset.term = t.id;
+        a.textContent = after.nodeValue;
+        after.parentNode.replaceChild(a, after);
+        break;
+      }
+    });
+
+    var links = main.querySelectorAll("a.term-link");
+    if (window.tippy) {
+      window.tippy(links, {
+        content: function (el) { return card(byId[el.dataset.term], data, root); },
+        allowHTML: true, interactive: true, maxWidth: 460, theme: "quarto term",
+        placement: "bottom-start", appendTo: document.body, delay: [250, 0],
+        onShow: function (inst) {
+          if (window.MathJax && MathJax.typesetPromise) {
+            setTimeout(function () { MathJax.typesetPromise([inst.popper]); }, 0);
+          }
+        }
+      });
+    } else {
+      links.forEach(function (el) { el.title = byId[el.dataset.term].name.replace(/\$/g, ""); });
+    }
+  }
+
+  function start() {
+    var root = siteRoot();
+    if (!root) return;
+    fetch(new URL("graph/terms.json", root))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) { if (data) run(data, root); })
+      .catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/rlaxoqls07\.github\.io\/physics-blog\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<input type="hidden" id="giscus-base-theme" value="light">
+<input type="hidden" id="giscus-alt-theme" value="transparent_dark">
+<script>
+  function loadGiscus() {
+    // Function to get the theme based on body class
+    const getTheme = () => {
+      let baseTheme = document.getElementById('giscus-base-theme').value;
+      let altTheme = document.getElementById('giscus-alt-theme').value;
+      if (authorPrefersDark) {
+          [baseTheme, altTheme] = [altTheme, baseTheme];
+      }
+      return document.body.classList.contains('quarto-dark') ? altTheme : baseTheme;
+    };
+    const script = document.createElement("script");
+    script.src = "https://giscus.app/client.js";
+    script.async = true;
+    script.dataset.repo = "rlaxoqls07/physics-blog";
+    script.dataset.repoId = "R_kgDOTGor8w";
+    script.dataset.category = "Announcements";
+    script.dataset.categoryId = "DIC_kwDOTGor884DM5nT";
+    script.dataset.mapping = "pathname";
+    script.dataset.reactionsEnabled = "1";
+    script.dataset.emitMetadata = "0";
+    script.dataset.inputPosition = "top";
+    script.dataset.theme = getTheme();
+    script.dataset.lang = "en";
+    script.crossOrigin = "anonymous";
+    // Append the script to the desired div instead of at the end of the body
+    document.getElementById("quarto-content").appendChild(script);
+  }
+  loadGiscus();
+</script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
