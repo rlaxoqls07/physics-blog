@@ -30,7 +30,7 @@ Quoted from [Quantum Dynamics](../posts/quantum-mechanics-i/ch-2-quantum-dynamic
 
 ## Used in
 
-- [Approximate Methods](../posts/quantum-mechanics-i/ch-5-approximate-methods/index.qmd) · Quantum Mechanics · 33 mentions
+- [Approximate Methods](../posts/quantum-mechanics-i/ch-5-approximate-methods/index.qmd) · Quantum Mechanics · 34 mentions
 - [Quantum Dynamics](../posts/quantum-mechanics-i/ch-2-quantum-dynamics/index.qmd) (defined here) · Quantum Mechanics · 16 mentions
 - [Symmetry in Quantum Mechanics](../posts/quantum-mechanics-i/ch-4-symmetry-in-quantum-mechanics/index.qmd) · Quantum Mechanics · 9 mentions
 - [Ensemble Theory](../posts/thermal-statistical/sp-2-ensemble-theory/index.qmd) · Statistical Mechanics · 9 mentions

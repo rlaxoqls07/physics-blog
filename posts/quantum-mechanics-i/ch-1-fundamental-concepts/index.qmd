@@ -66,7 +66,7 @@ Lecture 1
 
 #### Sequential Stern--Gerlach experiments
 
-- Now filter the beam and repeat the measurement along a different axis. Block the $S_{z}-$ beam, so that only atoms with $\mu_{z}>0$ survive, and send the remaining beam through a second apparatus oriented along $\hat{x}$, as in @fig-sg-b.
+- Now filter the beam and repeat the measurement along a different axis. Block the $S_{z}-$ beam, so that only atoms with $S_{z}=+\hbar/2$ survive (for the electron, whose moment is antiparallel to its spin, these have $\mu_{z}<0$), and send the remaining beam through a second apparatus oriented along $\hat{x}$, as in @fig-sg-b.
 - We again find two spots of comparable intensity: a beam which is definitely $S_{z} = +$ nevertheless contains $S_{x} = +$ and $S_{x} = -$ at the same time.
 
   ![A beam prepared with $S_{z}=+$ is analysed along $\hat{x}$ and splits once more into two beams of equal intensity.](figures/sg-b.svg){#fig-sg-b}

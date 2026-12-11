@@ -2114,11 +2114,11 @@ terms:
 - id: dirac-string
   name: Dirac string
   defined_in: posts/quantum-mechanics-i/ch-2-quantum-dynamics/index.qmd
-  definition: We can now interpret $\vec{A}^{\mathrm{I}}$ and $\vec{A}^{\mathrm{II}}$ as the fields of a monopole together with a [Dirac string]{.c-red}, an infinitely thin solenoid delivering the flux $g$ to the origin along the singular direction, as drawn in @fig-dirac-string.
+  definition: We can now interpret $\vec{A}^{\mathrm{I}}$ and $\vec{A}^{\mathrm{II}}$ as the fields of a monopole together with a [Dirac string]{.c-red}, an infinitely thin solenoid delivering the total flux $4\pi g$ to the origin along the singular direction, as drawn in @fig-dirac-string.
 - id: flux-quantum
   name: flux quantum
   defined_in: posts/quantum-mechanics-i/ch-2-quantum-dynamics/index.qmd
-  definition: "Write $\\phi_{0}=hc/e$ for the [flux quantum]{.c-red}, and imagine that we attach to each electron an odd number of flux quanta, \n\n$$\n\\curl{\\vec{a}}=(2k+1)\\phi_{0},\n$$\n\nas drawn in the first panel of @fig-flux-attachment."
+  definition: "Write $\\phi_{0}=hc/e$ for the [flux quantum]{.c-red}, and imagine that we attach to each electron an odd number of flux quanta, \n\n$$\n\\curl{\\vec{a}}=(2k+1)\\phi_{0}\\,\\delta^{2}(\\vec{r}-\\vec{r}_{e}),\n$$\n\nas drawn in the first panel of @fig-flux-attachment."
 - id: statistical-transmutation
   name: statistical transmutation
   defined_in: posts/quantum-mechanics-i/ch-2-quantum-dynamics/index.qmd

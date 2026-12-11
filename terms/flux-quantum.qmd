@@ -12,7 +12,7 @@ search: true
 Write $\phi_{0}=hc/e$ for the [flux quantum]{.c-red}, and imagine that we attach to each electron an odd number of flux quanta, 
 
 $$
-\curl{\vec{a}}=(2k+1)\phi_{0},
+\curl{\vec{a}}=(2k+1)\phi_{0}\,\delta^{2}(\vec{r}-\vec{r}_{e}),
 $$
 
 as drawn in the first panel of [Figure](../posts/quantum-mechanics-i/ch-2-quantum-dynamics/index.qmd#fig-flux-attachment).

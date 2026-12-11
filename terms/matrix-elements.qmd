@@ -17,7 +17,7 @@ Quoted from [Fundamental Concepts](../posts/quantum-mechanics-i/ch-1-fundamental
 ## Used in
 
 - [Approximate Methods](../posts/quantum-mechanics-i/ch-5-approximate-methods/index.qmd) · Quantum Mechanics · 9 mentions
-- [Angular Momentum](../posts/quantum-mechanics-i/ch-3-angular-momentum/index.qmd) · Quantum Mechanics · 6 mentions
+- [Angular Momentum](../posts/quantum-mechanics-i/ch-3-angular-momentum/index.qmd) · Quantum Mechanics · 7 mentions
 - [Fundamental Concepts](../posts/quantum-mechanics-i/ch-1-fundamental-concepts/index.qmd) (defined here) · Quantum Mechanics · 2 mentions
 - [Symmetry in Quantum Mechanics](../posts/quantum-mechanics-i/ch-4-symmetry-in-quantum-mechanics/index.qmd) · Quantum Mechanics · 2 mentions
 - [Quantum Dynamics](../posts/quantum-mechanics-i/ch-2-quantum-dynamics/index.qmd) · Quantum Mechanics · 1 mention

@@ -1546,7 +1546,7 @@ Lecture 16
      since the sum contains $2j_{2}+1$ terms whose average value is $2j_{1}+1$.
 
    Thus @eq-add-dim-sum matches @eq-add-dim-product, and the dimensions of the two descriptions agree.
-- [**Remark 3.7.2** (Condon--Shortley convention).]{#rem-add-condon-shortley .thm-lead .rem-lead}  We take every Clebsch--Gordan coefficient $\braket{m_{1},m_{2}}{j,m}$ to be *real*. This is consistent, and it makes the change of basis @eq-add-basis-change a real orthogonal matrix rather than merely a unitary one; in particular the coefficients belonging to different $(j,m)$ are orthogonal as vectors. Explicitly, inserting the completeness relation into $\braket{j,m}{j',m'}=\delta_{jj'}\delta_{mm'}$ gives
+- [**Remark 3.7.2** (Condon--Shortley convention).]{#rem-add-condon-shortley .thm-lead .rem-lead}  We take every Clebsch--Gordan coefficient $\braket{m_{1},m_{2}}{j,m}$ to be *real*, and we fix the one remaining sign of each $j$-multiplet by demanding $\braket{j_{1},\,j-j_{1}}{j,\,j}>0$. This is consistent, and it makes the change of basis @eq-add-basis-change a real orthogonal matrix rather than merely a unitary one; in particular the coefficients belonging to different $(j,m)$ are orthogonal as vectors. Explicitly, inserting the completeness relation into $\braket{j,m}{j',m'}=\delta_{jj'}\delta_{mm'}$ gives
   $$
   \bra{j,m}\left(\sum_{m_{1},m_{2}}\dyad{m_{1},m_{2}}\right)\ket{j',m'}
   =\sum_{m_{1},m_{2}}\braket{j,m}{m_{1},m_{2}}\braket{m_{1},m_{2}}{j',m'}
@@ -1763,7 +1763,7 @@ Lecture 16
    the chain terminating at the top of the multiplet, where $m_{1}=l$ and $m=l+\frac{1}{2}$.
 - By @eq-add-step1, the final overlap is, by convention,
   $$
-  \braket{l,\tfrac{1}{2}}{l+\tfrac{1}{2},\,l+\tfrac{1}{2}}\equiv 1,
+  \braket{l,\tfrac{1}{2}}{l+\tfrac{1}{2},\,l+\tfrac{1}{2}}\equiv 1 .
   $$ {#eq-add-ls-top}
    Hence @eq-add-ls-telescope gives
   $$
@@ -1791,7 +1791,7 @@ Lecture 16
   $$
   \begin{pmatrix}\cos\alpha & \sin\alpha\\ -\sin\alpha & \cos\alpha\end{pmatrix},
   $$ {#eq-add-orthogonal-matrix}
-   and using the normalisation @eq-add-cg-normalisation, we read off the remaining entries as
+   and using the normalisation @eq-add-cg-normalisation, we read off the magnitudes of the remaining entries. Their signs follow from the conventions: applying $J_{-}=L_{-}+S_{-}$, whose matrix elements are nonnegative, to the stretched state shows that every coefficient of the $j=l+\frac{1}{2}$ multiplet is nonnegative, so $A\geq 0$; the coefficient $C$, which multiplies the state with $m_{1}=l$ in the top member $m=l-\frac{1}{2}$, is positive by [Remark 3.7.2](#rem-add-condon-shortley); and orthogonality then forces $B=-A$. Hence
   $$
   A=-B=\sqrt{\frac{l-m+\tfrac{1}{2}}{2l+1}},
   \qquad
