@@ -1,0 +1,14 @@
+\begin{tikzpicture}[>=Stealth,font=\small]
+			\draw[thick] (0,0) circle (1.7);
+			\draw[thick] (-1.7,0) arc[start angle=180, end angle=360, x radius=1.7, y radius=0.52];
+			\draw[dashed] (1.7,0) arc[start angle=0, end angle=180, x radius=1.7, y radius=0.52];
+			\draw[dashed] (0,0) -- (0,1.7);
+			\draw[very thick,->] (0,0) -- (48:2.1)
+			node[anchor=south west,inner sep=1pt] {$\hat{n}$};
+			\draw[->] (0,0.95) arc[start angle=90, end angle=48, radius=0.95];
+			\node[anchor=south west,inner sep=1pt] at (0.22,0.92) {$\theta$};
+			\draw[dashed] (0,0) -- (1.30,-0.34);
+			\draw[dashed] (0,0) -- (1.7,0);
+			\draw[->] (0.72,0) arc[start angle=0, end angle=-40, x radius=0.72, y radius=0.22];
+			\node[anchor=north west,inner sep=1pt] at (0.48,-0.16) {$\phi$};
+		\end{tikzpicture}

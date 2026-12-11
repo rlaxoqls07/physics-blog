@@ -1,0 +1,29 @@
+\begin{tikzpicture}[>=Stealth,font=\small]
+			
+			\begin{scope}
+				\draw[->] (-2.7,0) -- (2.8,0) node[below right] {$\xi$};
+				\draw[->] (0,-1.9) -- (0,2.1) node[above right] {$\eta$};
+				\poleat{-1.35}
+				\poleat{0.75}
+				\draw[red!80!black,thick,->] (-2.35,0.12) -- (0.3,0.12);
+				\draw[red!80!black,thick] (0.3,0.12) -- (2.35,0.12);
+				\draw[red!80!black,thick,->] (2.35,0.12)
+				arc[start angle=0, end angle=90, x radius=2.35, y radius=1.65];
+				\draw[red!80!black,thick,->] (0,1.77)
+				arc[start angle=90, end angle=180, x radius=2.35, y radius=1.65];
+				\node[red!80!black,anchor=west] at (-2.6,1.95) {for $t<0$};
+			\end{scope}
+			\begin{scope}[xshift=6.6cm]
+				\draw[->] (-2.7,0) -- (2.8,0) node[below right] {$\xi$};
+				\draw[->] (0,-2.1) -- (0,1.9) node[above right] {$\eta$};
+				\poleat{-1.35}
+				\poleat{0.75}
+				\draw[red!80!black,thick,->] (-2.35,0.12) -- (0.3,0.12);
+				\draw[red!80!black,thick] (0.3,0.12) -- (2.35,0.12);
+				\draw[red!80!black,thick,->] (2.35,0.12)
+				arc[start angle=0, end angle=-90, x radius=2.35, y radius=1.65];
+				\draw[red!80!black,thick,->] (0,-1.53)
+				arc[start angle=-90, end angle=-180, x radius=2.35, y radius=1.65];
+				\node[red!80!black,anchor=west] at (1.15,1.35) {for $t>0$};
+			\end{scope}
+		\end{tikzpicture}

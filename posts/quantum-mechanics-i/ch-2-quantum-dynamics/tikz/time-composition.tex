@@ -1,0 +1,12 @@
+\begin{tikzpicture}[>=Stealth]
+			\draw[very thick] (0.2,0) -- (7.2,0);
+			\foreach \xpos in {1,3.5,6}{\fill (\xpos,0) circle (2.4pt);}
+			\node[below] at (1,-0.22) {$t_{3}$};
+			\node[below] at (3.5,-0.22) {$t_{2}$};
+			\node[below] at (6,-0.22) {$t_{1}$};
+			\draw[->,thick,blue!75!black] (1.05,0.16) .. controls (1.8,0.85) and (2.7,0.85) .. (3.45,0.16);
+			\draw[->,thick,blue!75!black] (3.55,0.16) .. controls (4.3,0.85) and (5.2,0.85) .. (5.95,0.16);
+			\node[blue!75!black,anchor=east] at (0.1,0.6) {LHS:};
+			\draw[->,thick,red!75!black] (1,-0.75) .. controls (2.6,-1.6) and (4.4,-1.6) .. (5.95,-0.75);
+			\node[red!75!black,anchor=east] at (0.1,-1.25) {RHS:};
+		\end{tikzpicture}

@@ -1,0 +1,22 @@
+\begin{tikzpicture}[>=Stealth,font=\small]
+			
+			
+			\begin{scope}
+				\fluxplane
+				\composite{1.3}
+				\composite{3.1}
+				\node[blue!75!black,anchor=west] at (6.3,1.0) {$\uparrow\;:\;\phi_{0}$ along $\hat{z}$};
+			\end{scope}
+			\begin{scope}[yshift=-3.4cm]
+				\fluxplane
+				\composite{1.3}
+				\composite{3.1}
+				\draw[green!55!black,very thick,->]
+				(2.4,1.62) .. controls (2.8,1.92) and (3.2,1.92) .. (3.6,1.62);
+				\draw[green!55!black,very thick,->]
+				(3.6,0.42) .. controls (3.2,0.12) and (2.8,0.12) .. (2.4,0.42);
+				\node[green!55!black,anchor=south] at (3.0,2.1) {interchange};
+				\node[anchor=west,align=left] at (6.3,1.0)
+				{then the associated\\ phase factor is $(-1)$};
+			\end{scope}
+		\end{tikzpicture}

@@ -1,0 +1,19 @@
+\begin{tikzpicture}[>=Stealth,font=\small]
+			\draw[->] (0,-1.35) -- (0,1.85) node[anchor=south east,inner sep=2pt] {$E$};
+			\foreach \i in {0,1,2,3}{
+				\draw[thick] (0.5+\i*0.70,0.25) -- (1.08+\i*0.70,0.25);
+			}
+			\node[anchor=south,inner sep=3pt] at (0.79,0.30) {$s$};
+			\node[anchor=south,inner sep=3pt] at (1.49,0.30) {$p_{z}$};
+			\node[anchor=south,inner sep=3pt] at (2.19,0.30) {$p_{x}$};
+			\node[anchor=south,inner sep=3pt] at (2.89,0.30) {$p_{y}$};
+			\draw[->,thick] (3.45,0.25) -- (4.55,0.25);
+			\draw[thick] (4.95,1.15) -- (5.95,1.15)
+				node[anchor=west,inner sep=4pt] {$\tfrac{1}{\sqrt{2}}(\ket{2s}+\ket{2p_{0}})$};
+			\draw[thick] (4.95,0.25) -- (5.95,0.25)
+				node[anchor=west,inner sep=4pt] {$p_{x},\,p_{y}$};
+			\draw[thick] (4.95,-0.65) -- (5.95,-0.65)
+				node[anchor=west,inner sep=4pt] {$\tfrac{1}{\sqrt{2}}(\ket{2s}-\ket{2p_{0}})$};
+			\draw[<->] (4.60,0.25) -- (4.60,1.15);
+			\node[anchor=east,inner sep=4pt] at (4.55,0.70) {$\Delta\propto\mathcal{E}$};
+		\end{tikzpicture}

@@ -1,0 +1,9 @@
+\begin{tikzpicture}[>=Stealth]
+			\draw[thick] (0,0) circle (1.4);
+			\draw[dashed] (1.4,0) arc[start angle=0, end angle=180, x radius=1.4, y radius=0.42];
+			\draw (-1.4,0) arc[start angle=180, end angle=360, x radius=1.4, y radius=0.42];
+			\draw[->,thick] (0,0) -- (0,2.0) node[above] {$\hat{z}$};
+			\draw[->,very thick,blue!65!black] (0,0) -- (55:1.4) node[above right,inner sep=1pt] {$\vec{\mu}$};
+			\draw[->] (0,0.8) arc[start angle=90, end angle=55, radius=0.8];
+			\node at (0.33,0.93) {$\theta$};
+		\end{tikzpicture}

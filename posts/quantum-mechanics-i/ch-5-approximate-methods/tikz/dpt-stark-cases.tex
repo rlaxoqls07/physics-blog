@@ -1,0 +1,22 @@
+\begin{tikzpicture}[>=Stealth,font=\small]
+			\begin{scope}
+				\draw[->] (0,-0.4) -- (0,2.0) node[anchor=south east,inner sep=2pt] {$E$};
+				\draw[thick] (0.55,1.0) -- (1.55,1.0);
+				\node[anchor=west,inner sep=6pt] at (1.60,1.0)
+					{$s$-orbital};
+				\node[anchor=north,align=center,inner sep=8pt] at (2.05,0.30)
+					{\textcircled{1} only $s$: nondegenerate};
+			\end{scope}
+			\begin{scope}[xshift=6.6cm]
+				\draw[->] (0,-0.4) -- (0,2.0) node[anchor=south east,inner sep=2pt] {$E$};
+				\foreach \i in {0,1,2,3}{
+					\draw[thick] (0.55+\i*0.72,1.0) -- (1.15+\i*0.72,1.0);
+				}
+				\node[anchor=south,inner sep=3pt] at (0.85,1.05) {$s$};
+				\node[anchor=south,inner sep=3pt] at (1.57,1.05) {$p_{z}$};
+				\node[anchor=south,inner sep=3pt] at (2.29,1.05) {$p_{x}$};
+				\node[anchor=south,inner sep=3pt] at (3.01,1.05) {$p_{y}$};
+				\node[anchor=north,align=center,inner sep=8pt] at (2.30,0.60)
+					{\textcircled{2} $s$ and $p$ degenerate};
+			\end{scope}
+		\end{tikzpicture}

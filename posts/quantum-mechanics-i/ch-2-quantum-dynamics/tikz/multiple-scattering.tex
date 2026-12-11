@@ -1,0 +1,40 @@
+\begin{tikzpicture}[>=Stealth,font=\small]
+			\begin{scope}
+				\draw[->] (-1.9,0) -- (5.4,0) node[below right] {$x$};
+				\draw[very thick,->] (0,0) -- (0,2.4);
+				\draw[very thick,->] (3.2,0) -- (3.2,2.4);
+				\node[below] at (0,-0.12) {$0$};
+				\node[below] at (3.2,-0.12) {$L$};
+				\node[anchor=east] at (-1.95,1.35) {$\dfrac{\psi^{\mathrm{out}}}{\psi^{\mathrm{in}}}\;\sim$};
+				\draw[->,red!75!black,thick] (-1.55,1.35) -- (-0.12,1.35);
+				\draw[->,red!75!black,thick] (0.12,1.35) -- (3.08,1.35);
+				\draw[->,red!75!black,thick] (3.32,1.35) -- (4.8,1.35);
+				\node[red!75!black,anchor=south west,inner sep=1.5pt] at (0.05,1.4) {$c$};
+				\node[red!75!black,anchor=south west,inner sep=1.5pt] at (3.25,1.4) {$c$};
+				\node[red!75!black,anchor=north] at (1.6,1.3) {$e^{ikL}$};
+				\node[red!75!black,anchor=west] at (5.6,1.35) {$\sim c^{2}e^{ikL}$};
+			\end{scope}
+			\begin{scope}[yshift=-4.2cm]
+				\draw[->] (-1.9,0) -- (5.4,0) node[below right] {$x$};
+				\draw[very thick,->] (0,0) -- (0,2.4);
+				\draw[very thick,->] (3.2,0) -- (3.2,2.4);
+				\node[below] at (0,-0.12) {$0$};
+				\node[below] at (3.2,-0.12) {$L$};
+				\node[anchor=east] at (-1.95,1.05) {$+$};
+				\draw[->,red!75!black,thick] (-1.55,1.85) -- (-0.12,1.85);
+				\draw[->,red!75!black,thick] (0.12,1.85) -- (3.08,1.85);
+				\node[red!75!black,anchor=south west,inner sep=1.5pt] at (0.05,1.9) {$c$};
+				\node[red!75!black,anchor=south] at (1.6,1.9) {$e^{ikL}$};
+				\draw[->,red!75!black,thick] (3.08,1.25) -- (0.12,1.25);
+				\node[red!75!black,anchor=south east,inner sep=1.5pt] at (3.02,1.3) {$a$};
+				\node[red!75!black,anchor=south] at (1.6,1.3) {$e^{ikL}$};
+				\draw[->,red!75!black,thick] (0.12,0.65) -- (3.08,0.65);
+				\node[red!75!black,anchor=south west,inner sep=1.5pt] at (0.05,0.7) {$d$};
+				\node[red!75!black,anchor=north] at (1.6,0.6) {$e^{ikL}$};
+				\draw[->,red!75!black,thick] (3.32,0.65) -- (4.8,0.65);
+				\node[red!75!black,anchor=south west,inner sep=1.5pt] at (3.25,0.7) {$c$};
+				\node[red!75!black,anchor=west,align=left] at (5.6,1.25)
+				{$\sim c^{2}e^{2ikL}\,ad$\\[2pt] $=c^{2}e^{ikL}\bigl(ad\,e^{2ikL}\bigr)$};
+			\end{scope}
+			\node[anchor=east] at (-1.95,-5.6) {$+\;\cdots$};
+		\end{tikzpicture}

@@ -1,0 +1,21 @@
+\begin{tikzpicture}[>=Stealth,font=\small]
+			\draw[line width=4pt,magenta!20] (-5,0) -- (5,0);
+			\draw[->,line width=1.2pt] (-5.4,0) -- (5.5,0) node[anchor=west] {$t$};
+			\foreach \x in {-1,1}{
+				\draw[line width=1pt] (\x-0.13,-0.23) -- (\x+0.13,0.23);
+				\draw[line width=1pt] (\x-0.13,0.23) -- (\x+0.13,-0.23);
+			}
+			\draw[red!75!black,line width=1.4pt,decorate,
+			decoration={snake,amplitude=1.7pt,segment length=5pt}] (-0.95,0) -- (0.95,0);
+			\node[anchor=north,inner sep=6pt] at (-1,-0.15) {$t_{*}$};
+			\node[anchor=north,inner sep=6pt] at (1,-0.15) {$t_{*}+\delta t$};
+			\node[red!75!black,anchor=north] at (0,-1.15) {the change occurs};
+			\draw[->,red!75!black] (0,-1.05) -- (0,-0.20);
+			\node[anchor=south,inner sep=2pt] at (-2.9,0.55) {$\ket{\Phi_{i}(t_{*})}$};
+			\node[anchor=south,inner sep=2pt] at (3.0,0.55)
+			{$\ket{\Phi_{f}(t_{*}+\delta t)}\simeq\ket{\Phi_{i}(t_{*})}$};
+			\draw[->,decorate,decoration={snake,amplitude=1pt,segment length=4pt,post length=2mm}]
+			(-4.3,0.42) -- (-1.30,0.42);
+			\draw[->,decorate,decoration={snake,amplitude=1pt,segment length=4pt,post length=2mm}]
+			(1.30,0.42) -- (4.3,0.42);
+		\end{tikzpicture}

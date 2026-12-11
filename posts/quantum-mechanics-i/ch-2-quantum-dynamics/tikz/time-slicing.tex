@@ -1,0 +1,30 @@
+\begin{tikzpicture}[>=Stealth,font=\small]
+			\draw[->] (0,-0.15) -- (0,3.5) node[above] {$x$};
+			\draw[->] (-0.45,0) -- (7.6,0) node[right] {$t$};
+			\foreach \i in {0,1,2,3,4,5}{\draw[very thick] (\i*1.25,0) -- (\i*1.25,3.2);}
+			\node[below] at (1.25,-0.1) {$\delta t$};
+			\node[below] at (2.5,-0.1) {$2\delta t$};
+			\node[below] at (3.75,-0.1) {$3\delta t$};
+			\node[below] at (5.0,-0.1) {$\cdots$};
+			\node[below] at (6.25,-0.1) {$N\delta t$};
+			\draw[->,thin] (0,1.15) -- (1.25,2.45);
+			\draw[->,thin] (1.25,2.45) -- (2.5,1.65);
+			\draw[->,thin] (2.5,1.65) -- (3.75,2.7);
+			\draw[->,thin] (3.75,2.7) -- (5.0,2.05);
+			\draw[->,thin] (5.0,2.05) -- (6.25,1.5);
+			\draw[->,thin] (0,1.15) -- (1.25,1.75);
+			\draw[->,thin] (1.25,1.75) -- (2.5,0.95);
+			\draw[->,thin] (2.5,0.95) -- (3.75,1.3);
+			\draw[->,thin] (3.75,1.3) -- (5.0,1.25);
+			\draw[->,thin] (5.0,1.25) -- (6.25,1.5);
+			\draw[->,thin] (0,1.15) -- (1.25,0.55);
+			\draw[->,thin] (1.25,0.55) -- (2.5,1.25);
+			\draw[->,thin] (2.5,1.25) -- (3.75,0.65);
+			\draw[->,thin] (3.75,0.65) -- (5.0,1.0);
+			\draw[->,thin] (5.0,1.0) -- (6.25,1.5);
+			\fill[blue!70!black] (0,1.15) circle (3pt);
+			\node[blue!70!black,anchor=east] at (-0.15,1.15) {$i$};
+			\fill[red!80!black] (6.25,1.5) circle (3pt);
+			\node[red!80!black,anchor=south west,inner sep=2pt] at (6.35,1.55) {$f$};
+			\node[anchor=west,align=left] at (6.9,2.7) {all paths are\\ summed up!};
+		\end{tikzpicture}

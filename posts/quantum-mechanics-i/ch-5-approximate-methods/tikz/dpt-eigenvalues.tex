@@ -1,0 +1,15 @@
+\begin{tikzpicture}[>=Stealth,font=\small]
+			\foreach \i in {0,1,2,3}{
+				\draw[thick] (\i*0.62,0.35) -- (0.5+\i*0.62,0.35);
+			}
+			\node[anchor=north,align=center,inner sep=6pt] at (1.2,0.20)
+				{$H_{0}$, degenerate states};
+			\draw[->,thick] (3.15,0.35) -- (5.05,0.35);
+			\node[anchor=south,inner sep=4pt] at (4.10,0.40) {$V$};
+			\draw[thick] (5.35,1.15) -- (6.25,1.15);
+			\draw[thick] (5.35,-0.45) -- (6.25,-0.45);
+			\draw[->] (6.45,0.35) -- (6.45,1.15);
+			\draw[->] (6.45,0.35) -- (6.45,-0.45);
+			\node[anchor=west,inner sep=6pt] at (6.55,0.35)
+				{$\operatorname{eig}\bigl(P_{0}VP_{0}\bigr)$};
+		\end{tikzpicture}

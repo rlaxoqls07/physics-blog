@@ -1,0 +1,24 @@
+\begin{tikzpicture}[>=Stealth,font=\small]
+			\begin{scope}
+				\fill (0,1.35) circle (2.4pt);
+				\fill (0.9,1.35) circle (2.4pt);
+				\fill (0,-1.35) circle (2.4pt);
+				\fill (0.9,-1.35) circle (2.4pt);
+				\draw[thick] (0,1.35) .. controls (0,0.72) and (0.9,0.72) .. (0.9,0)
+				.. controls (0.9,-0.72) and (0,-0.72) .. (0,-1.35);
+				\draw[thick] (0.9,1.35) .. controls (0.9,0.72) and (0,0.72) .. (0,0)
+				.. controls (0,-0.72) and (0.9,-0.72) .. (0.9,-1.35);
+			\end{scope}
+			\node[anchor=west] at (1.6,0) {$\equiv$ \; twice of};
+			\begin{scope}[xshift=5.4cm]
+				\node at (-0.55,0) {$\Biggl($};
+				\node at (1.45,0) {$\Biggr)$};
+				\fill (0,0.62) circle (2.4pt);
+				\fill (0.9,0.62) circle (2.4pt);
+				\fill (0,-0.62) circle (2.4pt);
+				\fill (0.9,-0.62) circle (2.4pt);
+				\draw[thick] (0,0.62) .. controls (0,0.05) and (0.9,0.05) .. (0.9,-0.62);
+				\draw[thick] (0.9,0.62) .. controls (0.9,0.05) and (0,0.05) .. (0,-0.62);
+			\end{scope}
+			\node[anchor=west] at (7.2,0) {$=\;e^{i(2k+1)\cdot 2\pi}$};
+		\end{tikzpicture}

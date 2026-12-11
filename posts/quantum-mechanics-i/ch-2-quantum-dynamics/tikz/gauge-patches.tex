@@ -1,0 +1,21 @@
+\begin{tikzpicture}[>=Stealth,font=\small]
+			\begin{scope}
+				\filldraw[fill=magenta!22,draw=black,thick] (0,0) circle (1.3);
+				\draw[dashed] (1.3,0) arc[start angle=0,end angle=180,x radius=1.3,y radius=0.4];
+				\draw[thick] (-1.3,0) arc[start angle=180,end angle=360,x radius=1.3,y radius=0.4];
+				\draw[red!85!black,very thick] (0,-1.28) ellipse (0.46 and 0.15);
+				\node[anchor=south] at (0,1.4) {$\vec{A}^{\mathrm{I}}$};
+				\node[blue!70!black,anchor=east,inner sep=4pt] at (-1.4,0.85) {well defined};
+				\node[red!85!black,anchor=north,align=center] at (0,-1.75)
+				{ill-defined only\\ near $\theta\sim\pi$};
+			\end{scope}
+			\begin{scope}[xshift=5.2cm]
+				\filldraw[fill=cyan!22,draw=black,thick] (0,0) circle (1.3);
+				\draw[dashed] (1.3,0) arc[start angle=0,end angle=180,x radius=1.3,y radius=0.4];
+				\draw[thick] (-1.3,0) arc[start angle=180,end angle=360,x radius=1.3,y radius=0.4];
+				\draw[blue!75!black,very thick] (0,1.28) ellipse (0.46 and 0.15);
+				\node[anchor=north] at (0,-1.45) {$\vec{A}^{\mathrm{II}}$};
+				\node[blue!75!black,anchor=west,align=left] at (1.55,1.15)
+				{ill-defined only\\ near $\theta\sim 0$};
+			\end{scope}
+		\end{tikzpicture}

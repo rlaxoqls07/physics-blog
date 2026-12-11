@@ -1,0 +1,9 @@
+\begin{tikzpicture}[>=Stealth,font=\small]
+			\foreach \x in {-0.55,0,0.55}{
+				\draw[->,blue!70!black,thick] (\x,-1.2) -- (\x,1.2);
+			}
+			\draw[thick] (0,0) ellipse (1.05 and 0.78);
+			\node[anchor=north west,inner sep=3pt] at (0.75,-0.55) {atom};
+			\node[blue!70!black,anchor=west,inner sep=5pt] at (0.62,1.05)
+				{$\mathcal{E}$};
+		\end{tikzpicture}

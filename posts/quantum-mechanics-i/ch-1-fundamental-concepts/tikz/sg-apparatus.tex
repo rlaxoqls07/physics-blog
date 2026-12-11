@@ -1,0 +1,17 @@
+\begin{tikzpicture}[>=Stealth, line join=round]
+			\draw[->] (-1.5,-0.9) -- (-1.5,0.9) node[above] {$\hat{z}$};
+			\draw[thick] (-0.3,0) circle (0.17);
+			\draw[very thick,->] (-0.3,0) -- (0.15,0.62) node[above,inner sep=1pt] {$\vec{\mu}$};
+			\draw[thick,->] (0.05,0) -- (1.75,0);
+			\node[font=\footnotesize] at (-0.3,-0.7) {atom};
+			\filldraw[fill=black!8,draw=black,thick]
+			(2.0,1.55) -- (4.7,1.55) -- (4.7,0.78) -- (3.7,0.30) -- (3.0,0.30) -- (2.0,0.78) -- cycle;
+			\node at (3.35,1.05) {$N$};
+			\filldraw[fill=black!8,draw=black,thick]
+			(2.0,-1.55) -- (4.7,-1.55) -- (4.7,-0.62) -- (2.0,-0.62) -- cycle;
+			\node at (3.35,-1.1) {$S$};
+			\foreach \xpos in {2.35,2.85,3.35,3.85,4.35}{\draw[->,blue!65!black] (\xpos,-0.52) -- (\xpos,0.14);}
+			\node[blue!65!black,font=\footnotesize] at (3.35,-1.95) {$\vec{B}\parallel\hat{z}$};
+			\draw[very thick,->] (4.95,0.06) .. controls (5.9,0.35) .. (7.1,1.0);
+			\draw[very thick,->] (4.95,-0.06) .. controls (5.9,-0.35) .. (7.1,-1.0);
+		\end{tikzpicture}

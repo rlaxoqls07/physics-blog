@@ -1,0 +1,12 @@
+\begin{tikzpicture}[font=\small,scale=0.85]
+			\draw[thick] (0,0) rectangle (3,3);
+			\draw (1,0) -- (1,3);
+			\draw (2,0) -- (2,3);
+			\draw (0,1) -- (3,1);
+			\draw (0,2) -- (3,2);
+			\foreach \i/\j in {0/2,1/2,2/2,1/1,2/1,2/0}{
+				\fill (\i+0.5,\j+0.5) circle (2.6pt);
+			}
+			\node[anchor=west,align=left] at (3.4,1.5)
+				{$6$ independent entries,\\ minus $1$ for the trace,\\ giving $5$};
+		\end{tikzpicture}
