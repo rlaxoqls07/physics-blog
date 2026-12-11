@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Stern–Gerlach Experiment, Mathematical Formalism for Quantum Mechanics, Base Kets and Matrix Representations, Measurements, Spin-1/2 Systems, Compatible Observables, Uncertainty Relation, Change of Basis, Position, Momentum and Translation, and Wave Functions in Position and Momentum Space.">
+
+<title>Fundamental Concepts – Taebin’s Physics Notes</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-571acde573a3a9828925b70c56ca5ce3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-d71b2ead70a5e20ce98063c7c661c97d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-571acde573a3a9828925b70c56ca5ce3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<!--
+  MathJax 3 configuration, loaded before Quarto's own MathJax script.
+  - `physics` gives \dd, \vb, \qty, \pdv, \dv, \ev, \bra, \ket, ... as in the LaTeX `physics` package.
+  - Site-wide macros go in `tex.macros` below (keep them in sync with tools/tikz-preamble.tex).
+-->
+<script>
+window.MathJax = {
+  loader: { load: ['[tex]/physics', '[tex]/mathtools', '[tex]/cancel'] },
+  tex: {
+    packages: { '[+]': ['physics', 'mathtools', 'cancel'] },
+    tags: 'none',
+    macros: {
+      Ham: '\\mathcal{H}',
+      Lag: '\\mathcal{L}',
+      Mid: '\\,\\middle|\\,',
+      R: '\\mathbb{R}',
+      C: '\\mathbb{C}',
+      Z: '\\mathbb{Z}',
+      ISO: '\\operatorname{ISO}',
+      tr: '\\operatorname{tr}',
+      sgn: '\\operatorname{sgn}',
+      // Thermal and Statistical Physics notes
+      // inexact differential, drawn with MathJax's own fonts like \\mathchar'26\\mkern-12mu d
+      dbar: '{\\,\\rlap{\\raise{0.55ex}{\\mkern3.5mu\\scriptstyle -}}d}',
+      mbf: ['\\mathbf{#1}', 1],
+      bm: ['\\boldsymbol{#1}', 1],
+      Tr: '\\operatorname{Tr}',
+      // Topology notes (macros of their preamble.tex)
+      N: '\\mathbb{N}',
+      Q: '\\mathbb{Q}',
+      O: '\\emptyset',
+      Top: '\\mathcal{T}',
+      Bas: '\\mathcal{B}',
+      Phomo: '\\simeq_p',
+      Homeo: '\\operatorname{Homeo}',
+      MCG: '\\operatorname{MCG}',
+      deck: '\\operatorname{Deck}',
+      Aut: '\\operatorname{Aut}',
+      Inn: '\\operatorname{Inn}',
+      Out: '\\operatorname{Out}',
+      SL: '\\operatorname{SL}',
+      Ker: '\\operatorname{ker}',
+      im: '\\operatorname{Im}',
+      notimplies: '\\nRightarrow',
+      // Talks (Feynman slash, as in the LaTeX slashed package)
+      slashed: ['{\\not{#1}}', 1]
+    }
+  }
+};
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../../styles.css">
+<meta property="og:title" content="Fundamental Concepts – Taebin’s Physics Notes">
+<meta property="og:description" content="Stern–Gerlach Experiment, Mathematical Formalism for Quantum Mechanics, Base Kets and Matrix Representations, Measurements, Spin-1/2 Systems, Compatible Observables, Uncertainty Relation, Change of Basis, Position, Momentum and Translation, and Wave Functions in Position and Momentum Space.">
+<meta property="og:image" content="https://taebin-kim-phys.github.io/physics-blog/posts/quantum-mechanics-i/ch-1-fundamental-concepts/figures/sg-apparatus.svg">
+<meta property="og:site_name" content="Taebin’s Physics Notes">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Taebin’s Physics Notes</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../courses.html"> 
+<span class="menu-text">Courses</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../posts/talks/index.html"> 
+<span class="menu-text">Talks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../graph/index.html"> 
+<span class="menu-text">Term Graph</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../terms/index.html"> 
+<span class="menu-text">Glossary</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/taebin-kim-phys/physics-blog"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../../index.xml"> <i class="bi bi-rss" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#sec-stern-gerlach-experiment" id="toc-sec-stern-gerlach-experiment" class="nav-link active" data-scroll-target="#sec-stern-gerlach-experiment">I. Stern–Gerlach Experiment</a></li>
+  <li><a href="#sec-mathematical-formalism-for-quantum-mecha" id="toc-sec-mathematical-formalism-for-quantum-mecha" class="nav-link" data-scroll-target="#sec-mathematical-formalism-for-quantum-mecha">II. Mathematical Formalism for Quantum Mechanics</a></li>
+  <li><a href="#sec-base-kets-and-matrix-representations" id="toc-sec-base-kets-and-matrix-representations" class="nav-link" data-scroll-target="#sec-base-kets-and-matrix-representations">III. Base Kets and Matrix Representations</a></li>
+  <li><a href="#sec-measurements" id="toc-sec-measurements" class="nav-link" data-scroll-target="#sec-measurements">IV. Measurements</a></li>
+  <li><a href="#sec-spin-1-2-1-2-systems" id="toc-sec-spin-1-2-1-2-systems" class="nav-link" data-scroll-target="#sec-spin-1-2-1-2-systems">V. Spin-<span class="math inline">\(1/2\)</span> Systems</a></li>
+  <li><a href="#sec-compatible-observables" id="toc-sec-compatible-observables" class="nav-link" data-scroll-target="#sec-compatible-observables">VI. Compatible Observables</a></li>
+  <li><a href="#sec-uncertainty-relation" id="toc-sec-uncertainty-relation" class="nav-link" data-scroll-target="#sec-uncertainty-relation">VII. Uncertainty Relation</a></li>
+  <li><a href="#sec-change-of-basis" id="toc-sec-change-of-basis" class="nav-link" data-scroll-target="#sec-change-of-basis">VIII. Change of Basis</a></li>
+  <li><a href="#sec-position-momentum-and-translation" id="toc-sec-position-momentum-and-translation" class="nav-link" data-scroll-target="#sec-position-momentum-and-translation">IX. Position, Momentum and Translation</a></li>
+  <li><a href="#sec-wave-functions-in-position-and-momentum" id="toc-sec-wave-functions-in-position-and-momentum" class="nav-link" data-scroll-target="#sec-wave-functions-in-position-and-momentum">X. Wave Functions in Position and Momentum Space</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Fundamental Concepts</h1>
+<p class="subtitle lead">Graduate Quantum Mechanics I · Chapter 1</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">Quantum Mechanics</div>
+    <div class="quarto-category">Lecture Notes</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Stern–Gerlach Experiment, Mathematical Formalism for Quantum Mechanics, Base Kets and Matrix Representations, Measurements, Spin-1/2 Systems, Compatible Observables, Uncertainty Relation, Change of Basis, Position, Momentum and Translation, and Wave Functions in Position and Momentum Space.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- Generated by tools/convert_qm1.py from the LaTeX notes; edit the source and re-run. -->
+<div class="lecture-mark">
+<p>Lecture 1</p>
+</div>
+<div class="keywords">
+<p><em>Keywords:</em> Stern–Gerlach experiment, Hilbert space, Bra–ket notation, Inner product, Completeness relation, Projection operator, Measurement, Born rule, Spin-<span class="math inline">\(1/2\)</span>, Compatible observables</p>
+</div>
+<ul>
+<li>Let’s start with reviewing some basic concepts of quantum mechanics.</li>
+</ul>
+<section id="sec-stern-gerlach-experiment" class="level2">
+<h2 class="anchored" data-anchor-id="sec-stern-gerlach-experiment">I. Stern–Gerlach Experiment</h2>
+<section id="why-sterngerlach" class="level4">
+<h4 class="anchored" data-anchor-id="why-sterngerlach">Why Stern–Gerlach</h4>
+<ul>
+<li>The Stern–Gerlach experiment, carried out by O. Stern and W. Gerlach in 1922, is the cleanest single demonstration that classical mechanics is simply the wrong language for atomic phenomena.</li>
+<li>Almost every structural feature of the quantum formalism—the discreteness of measurement outcomes, the impossibility of assigning sharp values to all observables at once, and the disturbance caused by a measurement—is already visible in this one experiment.</li>
+</ul>
+</section>
+<section id="description-of-the-experiment" class="level4">
+<h4 class="anchored" data-anchor-id="description-of-the-experiment">Description of the experiment</h4>
+<ul>
+<li><p>A beam of neutral silver atoms is evaporated out of a hot oven, collimated, and sent through a region in which a magnetic field points along the <span class="math inline">\(\hat{z}\)</span> direction.</p></li>
+<li><p><span class="math inline">\(46\)</span> of the <span class="math inline">\(47\)</span> electrons of silver form a spherically symmetric closed shell carrying no net angular momentum. So, the magnetic moment of the entire atom is, to an excellent approximation, that of the single outermost <span class="math inline">\(5s\)</span> electron, which is proportional to its spin. <span id="eq-mu-prop-s"><span class="math display">\[
+\vec{\mu} \propto \vec{S},
+\tag{1}\]</span></span> Consequently, every statement we make about <span class="math inline">\(\vec{\mu}\)</span> is at the same time a statement about <span class="math inline">\(\vec{S}\)</span>.</p></li>
+<li><p>An atom carrying a magnetic moment <span class="math inline">\(\vec{\mu}\)</span> in a magnetic field <span class="math inline">\(\vec{B}\)</span> has the interaction energy <span class="math inline">\(-\vec{\mu}\cdot\vec{B}\)</span>, so it experiences the force <span class="math inline">\(\vec{F} = \grad(\vec{\mu}\cdot\vec{B})\)</span>. If the field is directed along <span class="math inline">\(\hat{z}\)</span> and varies appreciably only in the <span class="math inline">\(z\)</span> direction, the only component that survives is <span id="eq-sg-force"><span class="math display">\[
+F_{z} = \mu_{z}\,\pdv{B_{z}}{z}.
+\tag{2}\]</span></span></p></li>
+<li><p>The deflection of an atom is therefore proportional to <span class="math inline">\(\mu_{z}\)</span>, hence by <a href="#eq-mu-prop-s" class="quarto-xref">Eq.&nbsp;1</a> proportional to <span class="math inline">\(S_{z}\)</span>. The point at which the atom lands on the screen is a direct readout of the <span class="math inline">\(z\)</span> component of its spin. The apparatus is sketched in <a href="#fig-sg-apparatus" class="quarto-xref">Figure&nbsp;1</a>.</p>
+<div id="fig-sg-apparatus" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sg-apparatus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/sg-apparatus.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sg-apparatus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The Stern–Gerlach apparatus. A silver atom, whose magnetic moment <span class="math inline">\(\vec{\mu}\)</span> is that of its single valence electron, traverses the gap between two shaped pole pieces and is deflected along <span class="math inline">\(\hat{z}\)</span> by the force <a href="#eq-sg-force" class="quarto-xref">Eq.&nbsp;2</a>.
+</figcaption>
+</figure>
+</div></li>
+<li><p>The pole pieces are shaped asymmetrically on purpose. A perfectly homogeneous field would exert a torque on <span class="math inline">\(\vec{\mu}\)</span> but no net force, and the beam would not be deflected at all; it is precisely the gradient <span class="math inline">\(\partial B_{z}/\partial z\)</span> in <a href="#eq-sg-force" class="quarto-xref">Eq.&nbsp;2</a> that converts the value of <span class="math inline">\(\mu_{z}\)</span> into a measurable displacement.</p></li>
+</ul>
+</section>
+<section id="the-classical-expectation" class="level4">
+<h4 class="anchored" data-anchor-id="the-classical-expectation">The classical expectation</h4>
+<ul>
+<li><p>Classically, <span class="math inline">\(\vec{\mu}\)</span> is an ordinary vector of fixed length <span class="math inline">\(\abs{\vec{\mu}}\)</span> which may point in any direction whatsoever. Denoting by <span class="math inline">\(\theta\)</span> the angle between <span class="math inline">\(\vec{\mu}\)</span> and the <span class="math inline">\(\hat{z}\)</span> axis, as in <a href="#fig-mu-sphere" class="quarto-xref">Figure&nbsp;2</a>, we expect <span id="eq-mu-z-classical"><span class="math display">\[
+\mu_{z} = \abs{\vec{\mu}}\cos\theta ,
+\tag{3}\]</span></span> where <span class="math inline">\(\theta\)</span> is a continuous variable.</p></li>
+<li><p>If the moments of the atoms leaving the oven are randomly oriented—which is exactly what one expects of a thermal source—the values of <span class="math inline">\(\mu_{z}\)</span> fill the whole interval <span class="math inline">\([-\abs{\vec{\mu}},\,\abs{\vec{\mu}}]\)</span> continuously.</p></li>
+<li><p>The classical prediction is therefore that the beam is smeared into a single continuous band on the screen, as drawn in <a href="#fig-sg-classical" class="quarto-xref">Figure&nbsp;3</a>.</p>
+<div id="fig-mu-sphere" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mu-sphere-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/mu-sphere.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mu-sphere-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Classically the moment <span class="math inline">\(\vec{\mu}\)</span> may point anywhere on the sphere, so that <span class="math inline">\(\theta\)</span>, and with it <span class="math inline">\(\mu_{z}=\abs{\vec{\mu}}\cos\theta\)</span>, is continuous.
+</figcaption>
+</figure>
+</div>
+<div id="fig-sg-classical" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sg-classical-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/sg-classical.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sg-classical-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The classically expected pattern on the screen: a single continuous band.
+</figcaption>
+</figure>
+</div></li>
+<li><p><span id="q-theta-distribution" class="thm-lead q-lead"><strong>Question 1.1.1</strong>.</span> What is the actual distribution in <span class="math inline">\(\theta\)</span> if <span class="math inline">\(\vec{\mu}\)</span> points uniformly over the sphere? Model it yourself.</p></li>
+</ul>
+</section>
+<section id="what-is-actually-observed" class="level4">
+<h4 class="anchored" data-anchor-id="what-is-actually-observed">What is actually observed</h4>
+<ul>
+<li><p>Instead of a continuous band, the screen displays <span class="c-red">two well-separated spots</span> of comparable intensity, symmetrically placed about the undeflected position, with essentially nothing in between; see <a href="#fig-sg-quantum" class="quarto-xref">Figure&nbsp;4</a>.</p></li>
+<li><p>The two peaks tell us that <span class="math inline">\(\mu_{z}\)</span>—and therefore, by <a href="#eq-mu-prop-s" class="quarto-xref">Eq.&nbsp;1</a>, <span class="math inline">\(S_{z}\)</span>—takes only two possible values for an electron. The component of the spin along any chosen axis is <span class="c-red">quantised</span>, and <a href="#eq-mu-z-classical" class="quarto-xref">Eq.&nbsp;3</a> together with the continuity of <span class="math inline">\(\theta\)</span> must be abandoned.</p>
+<div id="fig-sg-quantum" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sg-quantum-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/sg-quantum.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sg-quantum-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: The observed pattern: two discrete spots, showing that <span class="math inline">\(S_{z}\)</span> admits exactly two values.
+</figcaption>
+</figure>
+</div></li>
+</ul>
+</section>
+<section id="sequential-sterngerlach-experiments" class="level4">
+<h4 class="anchored" data-anchor-id="sequential-sterngerlach-experiments">Sequential Stern–Gerlach experiments</h4>
+<ul>
+<li><p>Now filter the beam and repeat the measurement along a different axis. Block the <span class="math inline">\(S_{z}-\)</span> beam, so that only atoms with <span class="math inline">\(S_{z}=+\hbar/2\)</span> survive (for the electron, whose moment is antiparallel to its spin, these have <span class="math inline">\(\mu_{z}&lt;0\)</span>), and send the remaining beam through a second apparatus oriented along <span class="math inline">\(\hat{x}\)</span>, as in <a href="#fig-sg-b" class="quarto-xref">Figure&nbsp;5</a>.</p></li>
+<li><p>We again find two spots of comparable intensity: a beam which is definitely <span class="math inline">\(S_{z} = +\)</span> nevertheless contains <span class="math inline">\(S_{x} = +\)</span> and <span class="math inline">\(S_{x} = -\)</span> at the same time.</p>
+<div id="fig-sg-b" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sg-b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/sg-b.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sg-b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: A beam prepared with <span class="math inline">\(S_{z}=+\)</span> is analysed along <span class="math inline">\(\hat{x}\)</span> and splits once more into two beams of equal intensity.
+</figcaption>
+</figure>
+</div></li>
+<li><p>Classically there is nothing wrong with this outcome, because the value of <span class="math inline">\(S_{z}\)</span> places no restriction whatsoever on <span class="math inline">\(S_{x}\)</span>. What is already surprising is that only two peaks appear rather than a continuum.</p></li>
+<li><p>Next, block the <span class="math inline">\(S_{x}-\)</span> beam as well, so that the surviving atoms are definitely <span class="math inline">\(S_{x}=+\)</span>, and analyse this beam once more along <span class="math inline">\(\hat{z}\)</span>, as in <a href="#fig-sg-c" class="quarto-xref">Figure&nbsp;6</a>. Naively one would expect to recover the <span class="math inline">\(S_{z}=+\)</span> beam prepared at the first stage.</p></li>
+<li><p>Instead, both <span class="math inline">\(S_{z}=+\)</span> and <span class="math inline">\(S_{z}=-\)</span> reappear, again with equal intensities. Measuring the <span class="math inline">\(\hat{x}\)</span> component of <span class="math inline">\(\vec{\mu}\)</span> has scrambled the value of <span class="math inline">\(\mu_{z}\)</span>.</p></li>
+<li><p>This is completely unexpected classically, where the three components of a vector may be specified simultaneously and a measurement need not disturb the system at all.</p>
+<div id="fig-sg-c" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sg-c-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/sg-c.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sg-c-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: The three-stage sequential experiment. Although the beam entering the last apparatus was prepared with <span class="math inline">\(S_{z}=+\)</span> at the first stage, both <span class="math inline">\(S_{z}=\pm\)</span> emerge once an <span class="math inline">\(\hat{x}\)</span> measurement has been interposed.
+</figcaption>
+</figure>
+</div></li>
+<li><p>How can we explain this? We must give up the idea that a state is a list of simultaneously sharp numbers, and replace it by a vector in a complex vector space on which the observables act as operators that need not commute.</p></li>
+<li><p><span id="q-classical-limit" class="thm-lead q-lead"><strong>Question 1.1.2</strong>.</span> When is the classical expectation restored from quantum mechanics? (Hint: repeat the experiment with spin-<span class="math inline">\(1\)</span>, spin-<span class="math inline">\(2\)</span> and so on.) Justify why this is the “classical regime”.</p></li>
+</ul>
+</section>
+</section>
+<section id="sec-mathematical-formalism-for-quantum-mecha" class="level2">
+<h2 class="anchored" data-anchor-id="sec-mathematical-formalism-for-quantum-mecha">II. Mathematical Formalism for Quantum Mechanics</h2>
+<ul>
+<li>We will extensively use Dirac’s bra–ket notation, which is the most economical language for the linear algebra that the Stern–Gerlach experiment forces upon us.</li>
+</ul>
+<section id="kets-and-the-hilbert-space" class="level4">
+<h4 class="anchored" data-anchor-id="kets-and-the-hilbert-space">Kets and the Hilbert space</h4>
+<ul>
+<li>For a given physical configuration—for example, a specified set of measurement results—we assign a vector, or state, <span class="math display">\[
+\ket{\alpha}\in\mathcal{H},
+\]</span> called a <span id="term-ket" class="c-red term-def">ket</span>. Here <span class="math inline">\(\mathcal{H}\)</span> is the <span class="c-red">Hilbert space</span> of the system, which for our purposes is a complex vector space equipped with an inner product.</li>
+<li>Since <span class="math inline">\(\mathcal{H}\)</span> is a linear vector space, for any two kets <span class="math inline">\(\ket{\alpha}\)</span> and <span class="math inline">\(\ket{\beta}\)</span> in <span class="math inline">\(\mathcal{H}\)</span> the sum <span class="math inline">\(\ket{\alpha}+\ket{\beta}\)</span> is again a ket in <span class="math inline">\(\mathcal{H}\)</span>; more generally, <span id="eq-superposition"><span class="math display">\[
+c_{1}\ket{\alpha}+c_{2}\ket{\beta}\in\mathcal{H},
+\qquad c_{1},c_{2}\in\mathbb{C}.
+\tag{4}\]</span></span> This is the <span id="term-superposition-principle" class="c-red term-def">superposition principle</span>, and <a href="#eq-superposition" class="quarto-xref">Eq.&nbsp;4</a> is the precise sense in which an <span class="math inline">\(S_{z}=+\)</span> beam can “contain” both <span class="math inline">\(S_{x}=\pm\)</span>.</li>
+<li><span class="math inline">\(c\ket{\alpha}\)</span> and <span class="math inline">\(\ket{\alpha}\)</span> carry the same physical meaning for any nonzero <span class="math inline">\(c\in\mathbb{C}\)</span>. <span class="math display">\[
+c\ket{\alpha}\sim\ket{\alpha}.
+\]</span></li>
+<li>Mathematically, states therefore live in the projective, or “ray”, space obtained from <span class="math inline">\(\mathcal{H}\)</span> by this identification. Practically there is not much difference, and we shall work with kets throughout.</li>
+</ul>
+</section>
+<section id="operators" class="level4">
+<h4 class="anchored" data-anchor-id="operators">Operators</h4>
+<ul>
+<li>Given <span class="math inline">\(\mathcal{H}\)</span>, we endow it with <span class="c-red">operators</span>, also called observables, that is, linear maps <span class="math display">\[
+A:\mathcal{H}\longrightarrow\mathcal{H},
+\qquad
+\ket{\alpha}\longmapsto A\ket{\alpha},
+\]</span> which is basically a matrix once a basis has been chosen.</li>
+<li>Whenever an operator is diagonalizable—as it is, for instance, when it is Hermitian, <span class="math inline">\(A^{\dagger}=A\)</span>—we may define its <span class="c-red">eigenkets</span>. <span id="eq-eigen"><span class="math display">\[
+A\ket{\lambda_{i}} = \lambda_{i}\ket{\lambda_{i}},
+\tag{5}\]</span></span> We have <span class="math inline">\(\lambda_{i}\in\mathbb{R}\)</span> if <span class="math inline">\(A^{\dagger}=A\)</span>, whereas <span class="math inline">\(\abs{\lambda_{i}}^{2}=1\)</span> if <span class="math inline">\(A^{\dagger}A=1\)</span>, that is, if <span class="math inline">\(A\)</span> is unitary. The first case is the one relevant to measurement, since measurement outcomes are real numbers.</li>
+<li>If <span class="math inline">\(\mathcal{H}=\operatorname{span}\{\ket{a_{i}}\}\)</span>, then there exist coefficients <span class="math inline">\(\{c_{i}\}\)</span> such that every <span class="math inline">\(\ket{\alpha}\in\mathcal{H}\)</span> may be written as <span id="eq-expansion"><span class="math display">\[
+\ket{\alpha}=\sum_{i}c_{i}\ket{a_{i}} .
+\tag{6}\]</span></span></li>
+</ul>
+</section>
+<section id="bras-and-the-dual-space" class="level4">
+<h4 class="anchored" data-anchor-id="bras-and-the-dual-space">Bras and the dual space</h4>
+<ul>
+<li>Next, we endow <span class="math inline">\(\mathcal{H}\)</span> with its dual space <span class="math inline">\(\mathcal{H}^{*}\)</span>. To each ket we associate a <span id="term-bra" class="c-red term-def">bra</span>, <span class="math display">\[
+\bigl(\ket{\alpha}\bigr)^{\dagger}=\bra{\alpha}\in\mathcal{H}^{*},
+\]</span> where <span class="math inline">\(\dagger\)</span> denotes transposition together with complex conjugation.</li>
+<li>Because conjugation is antilinear, the dual of <span class="math inline">\(c_{1}\ket{\alpha_{1}}+c_{2}\ket{\alpha_{2}}\)</span> carries conjugated coefficients: <span id="eq-antilinear"><span class="math display">\[
+c_{1}^{*}\bra{\alpha_{1}}+c_{2}^{*}\bra{\alpha_{2}} .
+\tag{7}\]</span></span></li>
+</ul>
+</section>
+<section id="the-inner-product" class="level4">
+<h4 class="anchored" data-anchor-id="the-inner-product">The inner product</h4>
+<ul>
+<li>With the dual space, we can define the <span id="term-inner-product" class="c-red term-def">inner product</span> as the pairing <span class="math display">\[
+\mathcal{H}^{*}\times\mathcal{H}\longrightarrow\mathbb{C},
+\qquad
+\bigl(\bra{\beta},\ket{\alpha}\bigr)\longmapsto\braket{\beta}{\alpha}\in\mathbb{C}.
+\]</span></li>
+<li>In general <span class="math inline">\(\braket{\beta}{\alpha}\neq\braket{\alpha}{\beta}\)</span>; the two are related by complex conjugation, <span id="eq-herm-sym"><span class="math display">\[
+\braket{\beta}{\alpha}=\braket{\alpha}{\beta}^{*},
+\tag{8}\]</span></span> so the order in which the two states appear matters, as orders generally do in quantum mechanics.</li>
+<li>Setting <span class="math inline">\(\ket{\beta}=\ket{\alpha}\)</span> in <a href="#eq-herm-sym" class="quarto-xref">Eq.&nbsp;8</a> shows that <span class="math inline">\(\braket{\alpha}{\alpha}\)</span> is real, and we postulate in addition that it is positive definite, <span class="math display">\[
+\braket{\alpha}{\alpha}\geq 0,
+\]</span> with equality precisely when <span class="math inline">\(\ket{\alpha}\)</span> is the null ket. This defines the norm of <span class="math inline">\(\ket{\alpha}\)</span>.</li>
+<li>Two states are <span class="c-red">orthogonal</span> if <span class="math display">\[
+\braket{\alpha}{\beta}=0 .
+\]</span></li>
+<li>Given any nonzero <span class="math inline">\(\ket{\alpha}\)</span>, we may form the normalised ket <span id="eq-normalised"><span class="math display">\[
+\ket{\tilde{\alpha}}=\frac{\ket{\alpha}}{\sqrt{\braket{\alpha}{\alpha}}},
+\qquad\text{so that}\qquad
+\braket{\tilde{\alpha}}{\tilde{\alpha}}=1 .
+\tag{9}\]</span></span></li>
+</ul>
+</section>
+<section id="algebra-of-operators" class="level4">
+<h4 class="anchored" data-anchor-id="algebra-of-operators">Algebra of operators</h4>
+<ul>
+<li>A few almost trivial statements are worth recording. First, <span class="math inline">\(X=Y\)</span> if and only if <span class="math inline">\(X\ket{\alpha}=Y\ket{\alpha}\)</span> for every <span class="math inline">\(\ket{\alpha}\in\mathcal{H}\)</span>.</li>
+<li>Addition of operators is commutative and associative, <span class="math display">\[
+X+Y=Y+X,
+\qquad
+(X+Y)+Z=X+(Y+Z),
+\]</span> and operators are linear, <span class="math display">\[
+X\bigl[c_{1}\ket{\alpha}+c_{2}\ket{\beta}\bigr]
+= c_{1}X\ket{\alpha}+c_{2}X\ket{\beta}.
+\]</span></li>
+<li>Taking the dual of <span class="math inline">\(X\ket{\alpha}\)</span> gives the useful rule <span id="eq-dual-of-xket"><span class="math display">\[
+\bigl(X\ket{\alpha}\bigr)^{\dagger}=\bra{\alpha}X^{\dagger}.
+\tag{10}\]</span></span></li>
+<li>Multiplication of operators is associative, but crucially <span class="c-red">not commutative</span> in general: <span id="eq-noncommutative"><span class="math display">\[
+XY\neq YX
+\tag{11}\]</span></span> Under the dagger the order is reversed, <span class="math display">\[
+(XY)^{\dagger}=Y^{\dagger}X^{\dagger}.
+\]</span></li>
+<li>The failure of commutativity in <a href="#eq-noncommutative" class="quarto-xref">Eq.&nbsp;11</a> is exactly the algebraic fact that will account for the sequential Stern–Gerlach experiment of <a href="#fig-sg-c" class="quarto-xref">Figure&nbsp;6</a>.</li>
+</ul>
+</section>
+<section id="the-outer-product" class="level4">
+<h4 class="anchored" data-anchor-id="the-outer-product">The outer product</h4>
+<ul>
+<li>The <span id="term-outer-product" class="c-red term-def">outer product</span> <span id="eq-outer"><span class="math display">\[
+X=\dyad{\beta}{\alpha}
+\tag{12}\]</span></span> is an operator, since acting on an arbitrary ket it gives <span class="math display">\[
+X\ket{\gamma}=\ket{\beta}\braket{\alpha}{\gamma}
+=\bigl(\braket{\alpha}{\gamma}\bigr)\ket{\beta}\in\mathcal{H},
+\]</span> This agrees with the usual tensor product rule for a column vector times a row vector.</li>
+<li>For example, if <span class="math display">\[
+\ket{\alpha}=\begin{pmatrix}1\\0\end{pmatrix},
+\qquad
+\ket{\beta}=\begin{pmatrix}0\\1\end{pmatrix},
+\]</span> then <span class="math display">\[
+\dyad{\alpha}{\beta}
+=\begin{pmatrix}1\\0\end{pmatrix}\begin{pmatrix}0&amp;1\end{pmatrix}
+=\begin{pmatrix}1\cdot\begin{pmatrix}0&amp;1\end{pmatrix}\\[2pt]
+  0\cdot\begin{pmatrix}0&amp;1\end{pmatrix}\end{pmatrix}
+=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}.
+\]</span></li>
+<li>Using the rules above, one can show the associativity statement <span id="eq-assoc-mel"><span class="math display">\[
+\bra{\beta}\bigl(X\ket{\alpha}\bigr)
+=\bigl(\bra{\beta}X\bigr)\ket{\alpha}
+=\bigl(X^{\dagger}\ket{\beta}\bigr)^{\dagger}\ket{\alpha},
+\tag{13}\]</span></span> which is why the matrix element <span class="math inline">\(\mel{\beta}{X}{\alpha}\)</span> may be written without any brackets at all.</li>
+</ul>
+</section>
+<section id="functions-of-operators" class="level4">
+<h4 class="anchored" data-anchor-id="functions-of-operators">Functions of operators</h4>
+<ul>
+<li>Given an operator <span class="math inline">\(X\)</span>, we may define <span class="math inline">\(f(X)\)</span>, where <span class="math inline">\(f:\mathbb{C}\to\mathbb{C}\)</span> is an ordinary function such as <span class="math inline">\(e^{x}\)</span>, <span class="math inline">\(\sin x\)</span> or <span class="math inline">\(1/(1-x)\)</span>, by its Taylor series about the origin, <span id="eq-function-of-operator"><span class="math display">\[
+f(X)\coloneqq\sum_{n=0}^{\infty}\frac{1}{n!}
+\left.\dv[n]{f}{x}\right|_{x=0} X^{n},
+\tag{14}\]</span></span> with <span class="math inline">\(X^{0}=\mathrm{Id}\)</span>.</li>
+<li>Whenever <span class="math inline">\(X\)</span> is diagonalizable, <a href="#eq-function-of-operator" class="quarto-xref">Eq.&nbsp;14</a> is equivalent to <span class="math inline">\(f\)</span> acting on each eigenvalue separately, which is usually the more convenient way to compute.</li>
+</ul>
+</section>
+</section>
+<section id="sec-base-kets-and-matrix-representations" class="level2">
+<h2 class="anchored" data-anchor-id="sec-base-kets-and-matrix-representations">III. Base Kets and Matrix Representations</h2>
+<section id="orthonormal-bases-and-completeness" class="level4">
+<h4 class="anchored" data-anchor-id="orthonormal-bases-and-completeness">Orthonormal bases and completeness</h4>
+<ul>
+<li>Assume that there exists an orthonormal basis for <span class="math inline">\(\mathcal{H}\)</span>, <span id="eq-orthonormal"><span class="math display">\[
+\mathcal{H}=\operatorname{span}\{\ket{a_{i}}\},
+\qquad
+\braket{a_{i}}{a_{j}}=\delta_{ij}.
+\tag{15}\]</span></span></li>
+<li>Then any <span class="math inline">\(\ket{\alpha}\in\mathcal{H}\)</span> may be written as in <a href="#eq-expansion" class="quarto-xref">Eq.&nbsp;6</a>, with the coefficients determined by <span id="eq-coefficients"><span class="math display">\[
+c_{i}=\braket{a_{i}}{\alpha},
+\tag{16}\]</span></span> because <span class="math display">\[
+\braket{a_{j}}{\alpha}
+=\sum_{i}c_{i}\braket{a_{j}}{a_{i}}
+=\sum_{i}c_{i}\delta_{ji}
+=c_{j}.
+\]</span></li>
+<li>Substituting <a href="#eq-coefficients" class="quarto-xref">Eq.&nbsp;16</a> back into <a href="#eq-expansion" class="quarto-xref">Eq.&nbsp;6</a> gives <span class="math display">\[
+\ket{\alpha}=\sum_{i}\ket{a_{i}}\braket{a_{i}}{\alpha},
+\]</span> Since this holds for every <span class="math inline">\(\ket{\alpha}\)</span>, we obtain the <span id="term-completeness-relation" class="c-red term-def">completeness relation</span> <span id="eq-completeness"><span class="math display">\[
+\sum_{i}\dyad{a_{i}}=\mathrm{Id}.
+\tag{17}\]</span></span></li>
+<li>This identity is the single most frequently used technical device in the subject: one inserts it wherever convenient.</li>
+<li>As a first application, the norm of a state decomposes as <span id="eq-norm-decomposition"><span class="math display">\[
+\braket{\alpha}{\alpha}
+=\sum_{i}\braket{\alpha}{a_{i}}\braket{a_{i}}{\alpha}
+=\sum_{i}\abs{c_{i}}^{2},
+\tag{18}\]</span></span> so a normalised state has <span class="math inline">\(\sum_{i}\abs{c_{i}}^{2}=1\)</span>, as a probability distribution should.</li>
+</ul>
+</section>
+<section id="projection-operators" class="level4">
+<h4 class="anchored" data-anchor-id="projection-operators">Projection operators</h4>
+<ul>
+<li>The individual terms in <a href="#eq-completeness" class="quarto-xref">Eq.&nbsp;17</a> are of interest in their own right. Define the <span id="term-projector" class="c-red term-def">projector</span> onto the ray spanned by <span class="math inline">\(\ket{a_{i}}\)</span>, <span id="eq-projector"><span class="math display">\[
+\Lambda_{i}\coloneqq\dyad{a_{i}},
+\tag{19}\]</span></span></li>
+<li>From the orthonormality <a href="#eq-orthonormal" class="quarto-xref">Eq.&nbsp;15</a>, <span id="eq-projector-algebra"><span class="math display">\[
+\Lambda_{i}^{2}=\Lambda_{i},
+\qquad
+\Lambda_{i}\Lambda_{j}=\Lambda_{i}\delta_{ij},
+\tag{20}\]</span></span> Projecting twice onto the same ray achieves nothing new, and projections onto distinct rays annihilate one another.</li>
+</ul>
+</section>
+<section id="matrix-representation-of-operators" class="level4">
+<h4 class="anchored" data-anchor-id="matrix-representation-of-operators">Matrix representation of operators</h4>
+<ul>
+<li>Inserting <a href="#eq-completeness" class="quarto-xref">Eq.&nbsp;17</a> on both sides of an operator, <span id="eq-matrix-rep"><span class="math display">\[
+X=\mathrm{Id}\cdot X\cdot\mathrm{Id}
+=\sum_{i,j}\ket{a_{i}}\mel{a_{i}}{X}{a_{j}}\bra{a_{j}}
+=\sum_{i,j}X_{ij}\dyad{a_{i}}{a_{j}},
+\qquad
+X_{ij}\coloneqq\mel{a_{i}}{X}{a_{j}} .
+\tag{21}\]</span></span> The numbers <span class="math inline">\(X_{ij}\)</span> are the <span id="term-matrix-elements" class="c-red term-def">matrix elements</span> of <span class="math inline">\(X\)</span> in the basis <span class="math inline">\(\{\ket{a_{i}}\}\)</span>, and <a href="#eq-matrix-rep" class="quarto-xref">Eq.&nbsp;21</a> makes precise the remark that an operator “is basically a matrix”.</li>
+<li>If in addition <span class="math inline">\(X\)</span> is Hermitian, <span class="math inline">\(X=X^{\dagger}\)</span>, then it can be diagonalized by an orthonormal basis of eigenkets, <span class="math display">\[
+X\ket{\lambda_{i}}=\lambda_{i}\ket{\lambda_{i}},
+\qquad
+\lambda_{i}\in\mathbb{R},
+\qquad
+\braket{\lambda_{i}}{\lambda_{j}}=\delta_{ij},
+\]</span> and in that basis <a href="#eq-matrix-rep" class="quarto-xref">Eq.&nbsp;21</a> collapses to the <span id="term-spectral-decomposition" class="c-red term-def">spectral decomposition</span> <span id="eq-spectral"><span class="math display">\[
+X=\sum_{i}\lambda_{i}\dyad{\lambda_{i}}
+=\sum_{i}\lambda_{i}\Lambda_{i}.
+\tag{22}\]</span></span></li>
+</ul>
+</section>
+</section>
+<section id="sec-measurements" class="level2">
+<h2 class="anchored" data-anchor-id="sec-measurements">IV. Measurements</h2>
+<section id="measurement-as-projection" class="level4">
+<h4 class="anchored" data-anchor-id="measurement-as-projection">Measurement as projection</h4>
+<ul>
+<li><p>Measurement is realised as <span class="c-red">projection</span>. If <span class="math inline">\(X\)</span> has the spectral decomposition <a href="#eq-spectral" class="quarto-xref">Eq.&nbsp;22</a>, measuring <span class="math inline">\(X\)</span> on <span class="math inline">\(\ket{\alpha}\)</span> returns one of the eigenvalues <span class="math inline">\(\lambda_{i}\)</span> and leaves the system in the corresponding eigenket.</p></li>
+<li><p>The state after the measurement is obtained by applying the projector <span class="math inline">\(\Lambda_{i}=\dyad{\lambda_{i}}\)</span> and renormalising according to <a href="#eq-normalised" class="quarto-xref">Eq.&nbsp;9</a>.</p></li>
+<li><p>In the Stern–Gerlach language, the two spots of <a href="#fig-sg-measurement" class="quarto-xref">Figure&nbsp;7</a> are precisely the two projectors <span class="math inline">\(\dyad{\uparrow}\)</span> and <span class="math inline">\(\dyad{\downarrow}\)</span> associated with <span class="math inline">\(S_{z}\)</span>. This is why repeating the <span class="math inline">\(\hat{z}\)</span> measurement on an atom already found to be spin-up returns spin-up every time.</p>
+<div id="fig-sg-measurement" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sg-measurement-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/sg-measurement.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sg-measurement-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: Each spot on the screen realises a projection operator; a repeated measurement along <span class="math inline">\(\hat{z}\)</span> therefore always yields the same result.
+</figcaption>
+</figure>
+</div></li>
+</ul>
+</section>
+<section id="born-rule-and-expectation-values" class="level4">
+<h4 class="anchored" data-anchor-id="born-rule-and-expectation-values">Born rule and expectation values</h4>
+<ul>
+<li>For a normalised <span class="math inline">\(\ket{\alpha}\)</span>, the probability of finding <span class="math inline">\(\ket{\uparrow}\)</span>, that is, of the projection <span class="math inline">\(\Lambda_{\uparrow}\)</span> being the one that occurs, is <span id="eq-born"><span class="math display">\[
+\Pr\bigl[\ket{\uparrow}\bigr]=\abs{\braket{\uparrow}{\alpha}}^{2},
+\tag{23}\]</span></span> which is the <span id="term-born-rule" class="c-red term-def">Born rule</span>. By <a href="#eq-norm-decomposition" class="quarto-xref">Eq.&nbsp;18</a> these probabilities sum to unity, as they must.</li>
+<li>The <span class="c-red">expectation value</span> of <span class="math inline">\(X\)</span> in the state <span class="math inline">\(\ket{\alpha}\)</span> is <span id="eq-expectation"><span class="math display">\[
+\expval{X}=\ev{X}{\alpha}
+=\sum_{i}\lambda_{i}\abs{\braket{\lambda_{i}}{\alpha}}^{2},
+\tag{24}\]</span></span> the second equality following from <a href="#eq-spectral" class="quarto-xref">Eq.&nbsp;22</a> and <a href="#eq-born" class="quarto-xref">Eq.&nbsp;23</a>.</li>
+</ul>
+</section>
+</section>
+<section id="sec-spin-1-2-1-2-systems" class="level2">
+<h2 class="anchored" data-anchor-id="sec-spin-1-2-1-2-systems">V. Spin-<span class="math inline">\(1/2\)</span> Systems</h2>
+<section id="matrix-representation" class="level4">
+<h4 class="anchored" data-anchor-id="matrix-representation">Matrix representation</h4>
+<ul>
+<li><p>The simplest nontrivial application, which describes the Stern–Gerlach experiment itself, is a two dimensional Hilbert space. Choosing the eigenkets of <span class="math inline">\(S_{z}\)</span> as the basis, <span class="math display">\[
+\ket{\uparrow}=\begin{pmatrix}1\\0\end{pmatrix},
+\qquad
+\ket{\downarrow}=\begin{pmatrix}0\\1\end{pmatrix},
+\]</span> the spin operators along <span class="math inline">\(\hat{z}\)</span> and <span class="math inline">\(\hat{x}\)</span> are <span id="eq-spin-matrices"><span class="math display">\[
+S_{z}=\frac{\hbar}{2}\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix},
+\qquad
+S_{x}=\frac{\hbar}{2}\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}.
+\tag{25}\]</span></span></p></li>
+<li><p>The eigenkets of <span class="math inline">\(S_{x}\)</span>, denoted by <span class="math inline">\(\ket{\pm}\)</span>, are <span id="eq-sx-eigenkets"><span class="math display">\[
+\ket{+}=\frac{1}{\sqrt{2}}\begin{pmatrix}1\\1\end{pmatrix},
+\qquad
+\ket{-}=\frac{1}{\sqrt{2}}\begin{pmatrix}1\\-1\end{pmatrix},
+\tag{26}\]</span></span> and a direct computation gives <span id="eq-half-half"><span class="math display">\[
+\abs{\braket{\pm}{\uparrow}}^{2}=\frac{1}{2},
+\qquad
+\abs{\braket{\pm}{\downarrow}}^{2}=\frac{1}{2}.
+\tag{27}\]</span></span></p></li>
+<li><p>Together with the Born rule <a href="#eq-born" class="quarto-xref">Eq.&nbsp;23</a>, <a href="#eq-half-half" class="quarto-xref">Eq.&nbsp;27</a> accounts quantitatively for the sequential experiment: each stage transmits exactly one half of the incident intensity, and the final <span class="math inline">\(\hat{z}\)</span> analyser again produces both outcomes with equal weight. See <a href="#fig-sg-spinhalf" class="quarto-xref">Figure&nbsp;8</a>.</p>
+<div id="fig-sg-spinhalf" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sg-spinhalf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/sg-spinhalf.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sg-spinhalf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: The sequential experiment of <a href="#fig-sg-c" class="quarto-xref">Figure&nbsp;6</a> with the intensities supplied by <a href="#eq-half-half" class="quarto-xref">Eq.&nbsp;27</a>. Every analyser splits the incoming beam into two halves.
+</figcaption>
+</figure>
+</div></li>
+</ul>
+</section>
+<section id="spin-algebra" class="level4">
+<h4 class="anchored" data-anchor-id="spin-algebra">Spin algebra</h4>
+<ul>
+<li>The remaining component is <span class="math display">\[
+S_{y}=\frac{\hbar}{2}\begin{pmatrix}0&amp;-i\\i&amp;0\end{pmatrix},
+\]</span> and the three satisfy the angular momentum algebra <span id="eq-spin-algebra"><span class="math display">\[
+\comm{S_{i}}{S_{j}}=i\hbar\,\varepsilon_{ijk}S_{k}.
+\tag{28}\]</span></span></li>
+<li>The total spin squared is proportional to the identity, <span id="eq-s-squared"><span class="math display">\[
+\vec{S}^{\,2}=S_{x}^{2}+S_{y}^{2}+S_{z}^{2}=\frac{3}{4}\hbar^{2}\,\mathrm{Id},
+\tag{29}\]</span></span> and therefore commutes with every component, <span id="eq-s2-commutes"><span class="math display">\[
+\comm{\vec{S}^{\,2}}{S_{i}}=0 .
+\tag{30}\]</span></span></li>
+</ul>
+</section>
+</section>
+<section id="sec-compatible-observables" class="level2">
+<h2 class="anchored" data-anchor-id="sec-compatible-observables">VI. Compatible Observables</h2>
+<section id="compatibility" class="level4">
+<h4 class="anchored" data-anchor-id="compatibility">Compatibility</h4>
+<ul>
+<li>The distinction between <a href="#eq-spin-algebra" class="quarto-xref">Eq.&nbsp;28</a> and <a href="#eq-s2-commutes" class="quarto-xref">Eq.&nbsp;30</a> is the formal heart of the matter. Two observables <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are <span id="term-compatible" class="c-red term-def">compatible</span> if <span id="eq-compatible"><span class="math display">\[
+\comm{A}{B}=0,
+\tag{31}\]</span></span> in which case they can be simultaneously diagonalized: there exists a single orthonormal basis of eigenkets of both.</li>
+<li>Consequently, measuring <span class="math inline">\(A\)</span> does not scramble the result of a subsequent measurement of <span class="math inline">\(B\)</span>, since the projection performed by the <span class="math inline">\(A\)</span> measurement leaves the system inside an eigenspace of <span class="math inline">\(B\)</span> as well.</li>
+<li>This is exactly what fails for <span class="math inline">\(S_{z}\)</span> and <span class="math inline">\(S_{x}\)</span>. By <a href="#eq-spin-algebra" class="quarto-xref">Eq.&nbsp;28</a> they do not commute, so they cannot be diagonalized in a common basis, and the <span class="math inline">\(\hat{x}\)</span> analyser in <a href="#fig-sg-spinhalf" class="quarto-xref">Figure&nbsp;8</a> necessarily destroys the <span class="math inline">\(\hat{z}\)</span> information prepared at the first stage.</li>
+<li>By contrast, <a href="#eq-s2-commutes" class="quarto-xref">Eq.&nbsp;30</a> shows that <span class="math inline">\(\vec{S}^{\,2}\)</span> and any one component may be measured together, which is why a spin state is labelled by the pair of quantum numbers <span class="math inline">\((s,m)\)</span>.</li>
+<li><span id="q-non-hermitian" class="thm-lead q-lead"><strong>Question 1.6.1</strong>.</span> A non-Hermitian <span class="math inline">\(X\)</span> can also be diagonalizable; an example is <span class="math display">\[
+X=\begin{pmatrix}1&amp;4\\1&amp;1\end{pmatrix}.
+\]</span> However, it works out in an interesting way. For <span class="math inline">\(H^{\dagger}=H\)</span>, if <span class="math inline">\(H\ket{a}=a\ket{a}\)</span>, then <span class="math inline">\(\bra{a}H=a\bra{a}\)</span>. Does this work in the present case, too? Can you interpret the result?</li>
+</ul>
+<div class="lecture-mark">
+<p>Lecture 2</p>
+</div>
+<div class="keywords">
+<p><em>Keywords:</em> Uncertainty relation, Schwarz inequality, Change of basis, Unitary transformation, Continuous spectra, Translation operator, Canonical commutator, Wave functions, Momentum-space wave function</p>
+</div>
+</section>
+</section>
+<section id="sec-uncertainty-relation" class="level2">
+<h2 class="anchored" data-anchor-id="sec-uncertainty-relation">VII. Uncertainty Relation</h2>
+<section id="variance" class="level4">
+<h4 class="anchored" data-anchor-id="variance">Variance</h4>
+<ul>
+<li>The Stern–Gerlach experiment already told us that two incompatible observables cannot both be sharp. The uncertainty relation is the quantitative version of that statement; let’s derive it in full generality.</li>
+<li>For a given observable <span class="math inline">\(A\)</span>, define the <span id="term-deviation-operator" class="c-red term-def">deviation operator</span> <span id="eq-deviation"><span class="math display">\[
+\Delta A \coloneqq A-\expval{A},
+\tag{32}\]</span></span> where <span class="math inline">\(\expval{A}\)</span> is the expectation value in whichever state we have in mind.</li>
+<li>The <span class="c-red">variance</span>, or mean square deviation, is <span id="eq-variance"><span class="math display">\[
+\expval{(\Delta A)^{2}}
+=\expval{\bigl(A-\expval{A}\bigr)\bigl(A-\expval{A}\bigr)}
+=\expval{A^{2}}-\expval{A}^{2},
+\tag{33}\]</span></span> the second equality following by expanding the product and using the fact that <span class="math inline">\(\expval{A}\)</span> is an ordinary number.</li>
+<li><a href="#eq-variance" class="quarto-xref">Eq.&nbsp;33</a> measures how badly the state fails to be an eigenstate of <span class="math inline">\(A\)</span>; it vanishes precisely when the state is an eigenket of <span class="math inline">\(A\)</span>.</li>
+</ul>
+</section>
+<section id="the-uncertainty-relation" class="level4">
+<h4 class="anchored" data-anchor-id="the-uncertainty-relation">The uncertainty relation</h4>
+<ul>
+<li><p><span id="thm-uncertainty" class="thm-lead"><strong>Theorem 1.7.1</strong> (Uncertainty relation).</span> Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be observables. Then, in any state, <span id="eq-uncertainty"><span class="math display">\[
+\expval{(\Delta A)^{2}}\expval{(\Delta B)^{2}}
+\geq\frac{1}{4}\abs{\expval{\comm{A}{B}}}^{2}.
+\tag{34}\]</span></span></p></li>
+<li><p>This generalises the familiar uncertainty relation for <span class="math inline">\(x\)</span> and <span class="math inline">\(p\)</span>: two observables can be simultaneously sharp only to the extent that they commute, which is exactly the criterion <a href="#eq-compatible" class="quarto-xref">Eq.&nbsp;31</a> for compatibility.</p></li>
+<li><p>The proof rests on three lemmas.</p></li>
+<li><p><span id="thm-schwarz" class="thm-lead"><strong>Lemma 1.7.2</strong> (Schwarz inequality).</span> For any two kets <span class="math inline">\(\ket{\alpha}\)</span> and <span class="math inline">\(\ket{\beta}\)</span>, <span id="eq-schwarz"><span class="math display">\[
+\braket{\alpha}{\alpha}\braket{\beta}{\beta}
+\geq\abs{\braket{\alpha}{\beta}}^{2}.
+\tag{35}\]</span></span></p>
+<details class="collapsible proof"><summary><span class="collapsible-title">
+Proof
+</span></summary><div class="collapsible-body">
+<ul>
+<li>The starting point is positivity of the norm: for any <span class="math inline">\(\lambda\in\mathbb{C}\)</span>, <span id="eq-schwarz-start"><span class="math display">\[
+\bigl(\bra{\alpha}+\lambda^{*}\bra{\beta}\bigr)
+\bigl(\ket{\alpha}+\lambda\ket{\beta}\bigr)\geq 0 ,
+\tag{36}\]</span></span> since the left hand side is the norm of the ket <span class="math inline">\(\ket{\alpha}+\lambda\ket{\beta}\)</span>.</li>
+<li>The inequality holds for every <span class="math inline">\(\lambda\)</span>, so we choose the value that makes it sharpest, <span class="math display">\[
+\lambda\coloneqq-\frac{\braket{\beta}{\alpha}}{\braket{\beta}{\beta}} .
+\]</span></li>
+<li>Expanding <a href="#eq-schwarz-start" class="quarto-xref">Eq.&nbsp;36</a> with this choice, the four terms are <span class="math display">\[
+\braket{\alpha}{\alpha}
++\underbrace{\frac{\braket{\alpha}{\beta}\braket{\beta}{\alpha}}{\braket{\beta}{\beta}^{2}}
+  \braket{\beta}{\beta}}_{\text{from }\abs{\lambda}^{2}}
+-\underbrace{\frac{\braket{\beta}{\alpha}}{\braket{\beta}{\beta}}\braket{\alpha}{\beta}}_{\text{from }\lambda}
+-\underbrace{\frac{\braket{\alpha}{\beta}}{\braket{\beta}{\beta}}\braket{\beta}{\alpha}}_{\text{from }\lambda^{*}}
+\geq 0 ,
+\]</span> in which the last three cancel down to a single term, leaving <span class="math display">\[
+\braket{\alpha}{\alpha}-\frac{\abs{\braket{\alpha}{\beta}}^{2}}{\braket{\beta}{\beta}}\geq 0 .
+\]</span></li>
+<li>Multiplying through by <span class="math inline">\(\braket{\beta}{\beta}\geq 0\)</span> gives <span class="math display">\[
+\braket{\alpha}{\alpha}\braket{\beta}{\beta}-\abs{\braket{\alpha}{\beta}}^{2}\geq 0,
+\]</span> which is <a href="#eq-schwarz" class="quarto-xref">Eq.&nbsp;35</a>.</li>
+</ul>
+</div></details></li>
+<li><p><span id="thm-hermitian-real" class="thm-lead"><strong>Lemma 1.7.3</strong>.</span> If <span class="math inline">\(H^{\dagger}=H\)</span>, then <span class="math inline">\(\expval{H}\in\mathbb{R}\)</span>.</p></li>
+<li><p><span id="thm-antihermitian-imaginary" class="thm-lead"><strong>Lemma 1.7.4</strong>.</span> If <span class="math inline">\(H^{\dagger}=-H\)</span>, then <span class="math inline">\(\expval{H}\in i\mathbb{R}\)</span>.</p></li>
+<li><p>Both follow immediately from <a href="#eq-herm-sym" class="quarto-xref">Eq.&nbsp;8</a>: taking the complex conjugate of <span class="math inline">\(\expval{H}=\mel{\psi}{H}{\psi}\)</span> turns it into <span class="math inline">\(\mel{\psi}{H^{\dagger}}{\psi}\)</span>, so that <span class="math inline">\(\expval{H}^{*}=\expval{H}\)</span> in the Hermitian case and <span class="math inline">\(\expval{H}^{*}=-\expval{H}\)</span> in the anti-Hermitian case.</p></li>
+<li><p>A number equal to its own conjugate is real, and a number equal to minus its own conjugate is purely imaginary.</p></li>
+</ul>
+</section>
+<section id="proof-of-the-uncertainty-relation" class="level4">
+<h4 class="anchored" data-anchor-id="proof-of-the-uncertainty-relation">Proof of the uncertainty relation</h4>
+<ul>
+<li>Implement Lemma <a href="#thm-schwarz">Lemma 1.7.2</a> with the particular choice <span id="eq-uncertainty-choice"><span class="math display">\[
+\ket{\alpha}=\Delta A\ket{\psi},
+\qquad
+\ket{\beta}=\Delta B\ket{\psi},
+\tag{37}\]</span></span> where <span class="math inline">\(\ket{\psi}\)</span> is the normalised state in which all expectation values are taken.</li>
+<li>Since <span class="math inline">\(\Delta A\)</span> and <span class="math inline">\(\Delta B\)</span> are Hermitian, <a href="#eq-dual-of-xket" class="quarto-xref">Eq.&nbsp;10</a> gives <span class="math inline">\(\bra{\alpha}=\bra{\psi}\Delta A\)</span> and <span class="math inline">\(\bra{\beta}=\bra{\psi}\Delta B\)</span>, and therefore <span class="math display">\[
+\braket{\alpha}{\alpha}=\expval{(\Delta A)^{2}},
+\qquad
+\braket{\beta}{\beta}=\expval{(\Delta B)^{2}},
+\qquad
+\braket{\alpha}{\beta}=\expval{\Delta A\,\Delta B}.
+\]</span> Substituting these into <a href="#eq-schwarz" class="quarto-xref">Eq.&nbsp;35</a> results in <span id="eq-uncertainty-intermediate"><span class="math display">\[
+\expval{(\Delta A)^{2}}\expval{(\Delta B)^{2}}
+-\abs{\expval{\Delta A\,\Delta B}}^{2}\geq 0 .
+\tag{38}\]</span></span></li>
+<li>It remains to bound the cross term from below. Split the product into its antisymmetric and symmetric parts, <span id="eq-comm-acomm-split"><span class="math display">\[
+\Delta A\,\Delta B
+=\frac{1}{2}\comm{\Delta A}{\Delta B}+\frac{1}{2}\acomm{\Delta A}{\Delta B},
+\tag{39}\]</span></span> The commutator is anti-Hermitian and the anticommutator is Hermitian, <span class="math display">\[
+\comm{\Delta A}{\Delta B}^{\dagger}=-\comm{\Delta A}{\Delta B},
+\qquad
+\acomm{\Delta A}{\Delta B}^{\dagger}=\acomm{\Delta A}{\Delta B}.
+\]</span></li>
+<li>Thus, by Lemmas <a href="#thm-hermitian-real">Lemma 1.7.3</a> and <a href="#thm-antihermitian-imaginary">Lemma 1.7.4</a>, <span id="eq-re-im-split"><span class="math display">\[
+\expval{\Delta A\,\Delta B}
+=\underbrace{\frac{1}{2}\expval{\comm{\Delta A}{\Delta B}}}_{\text{purely imaginary}}
++\underbrace{\frac{1}{2}\expval{\acomm{\Delta A}{\Delta B}}}_{\text{purely real}} .
+\tag{40}\]</span></span></li>
+<li>Because the two contributions in <a href="#eq-re-im-split" class="quarto-xref">Eq.&nbsp;40</a> are orthogonal in the complex plane, their squared moduli simply add, <span class="math display">\[
+\abs{\expval{\Delta A\,\Delta B}}^{2}
+=\frac{1}{4}\abs{\expval{\comm{\Delta A}{\Delta B}}}^{2}
++\frac{1}{4}\abs{\expval{\acomm{\Delta A}{\Delta B}}}^{2}
+\geq\frac{1}{4}\abs{\expval{\comm{\Delta A}{\Delta B}}}^{2},
+\]</span> where we have discarded the manifestly non-negative anticommutator term.</li>
+<li>Finally, the constant shifts in <a href="#eq-deviation" class="quarto-xref">Eq.&nbsp;32</a> are ordinary numbers and commute with everything, so <span class="math inline">\(\comm{\Delta A}{\Delta B}=\comm{A}{B}\)</span>. Chaining this with <a href="#eq-uncertainty-intermediate" class="quarto-xref">Eq.&nbsp;38</a> gives <span class="math display">\[
+\expval{(\Delta A)^{2}}\expval{(\Delta B)^{2}}
+\geq\abs{\expval{\Delta A\,\Delta B}}^{2}
+\geq\frac{1}{4}\abs{\expval{\comm{A}{B}}}^{2},
+\]</span> which is <a href="#eq-uncertainty" class="quarto-xref">Eq.&nbsp;34</a>.</li>
+</ul>
+</section>
+</section>
+<section id="sec-change-of-basis" class="level2">
+<h2 class="anchored" data-anchor-id="sec-change-of-basis">VIII. Change of Basis</h2>
+<section id="unitary-transformation-between-bases" class="level4">
+<h4 class="anchored" data-anchor-id="unitary-transformation-between-bases">Unitary transformation between bases</h4>
+<ul>
+<li>Since <span class="math inline">\(\mathcal{H}\)</span> is a complex vector space, we can consider changes between its bases. Given two orthonormal bases <span class="math inline">\(\{\ket{a_{i}}\}\)</span> and <span class="math inline">\(\{\ket{b_{j}}\}\)</span> of the same space, the unitary matrix relating them is <span id="eq-basis-change-u"><span class="math display">\[
+U=\sum_{i}\dyad{b_{i}}{a_{i}},
+\tag{41}\]</span></span> which by construction carries each old base ket to the corresponding new one, <span class="math inline">\(U\ket{a_{i}}=\ket{b_{i}}\)</span>.</li>
+<li><span class="math inline">\(U\)</span> is indeed unitary. Its adjoint is <span class="math inline">\(U^{\dagger}=\sum_{j}\dyad{a_{j}}{b_{j}}\)</span>, and therefore <span id="eq-u-unitary"><span class="math display">\[
+U^{\dagger}U
+=\sum_{j,i}\ket{a_{j}}\braket{b_{j}}{b_{i}}\bra{a_{i}}
+=\sum_{i,j}\delta_{ij}\dyad{a_{j}}{a_{i}}
+=\sum_{i}\dyad{a_{i}}
+=\mathrm{Id},
+\tag{42}\]</span></span> where the orthonormality of <span class="math inline">\(\{\ket{b_{j}}\}\)</span> was used in the second step and the completeness relation <a href="#eq-completeness" class="quarto-xref">Eq.&nbsp;17</a> for <span class="math inline">\(\{\ket{a_{i}}\}\)</span> in the last.</li>
+</ul>
+</section>
+<section id="transformation-of-operators" class="level4">
+<h4 class="anchored" data-anchor-id="transformation-of-operators">Transformation of operators</h4>
+<ul>
+<li>Under this transformation an operator <span class="math inline">\(X\)</span> also transforms. Its matrix representation <a href="#eq-matrix-rep" class="quarto-xref">Eq.&nbsp;21</a> in the two bases reads <span id="eq-x-two-bases"><span class="math display">\[
+X=\sum_{i,j}X_{ij}\dyad{a_{i}}{a_{j}}
+\qquad\longmapsto\qquad
+X=\sum_{k,l}\widetilde{X}_{kl}\dyad{b_{k}}{b_{l}},
+\tag{43}\]</span></span> where <span class="math inline">\(X_{ij}=\mel{a_{i}}{X}{a_{j}}\)</span> and <span class="math inline">\(\widetilde{X}_{kl}=\mel{b_{k}}{X}{b_{l}}\)</span>.</li>
+<li>Since <span class="math inline">\(\ket{b_{k}}=U\ket{a_{k}}\)</span>, the new matrix elements are <span class="math inline">\(\widetilde{X}_{kl}=\mel{a_{k}}{U^{\dagger}XU}{a_{l}}\)</span>, that is, <span id="eq-similarity"><span class="math display">\[
+\widetilde{X}=U^{\dagger}XU .
+\tag{44}\]</span></span></li>
+<li>A change of basis acts on operators by a <span id="term-similarity-transformation" class="c-red term-def">similarity transformation</span> with a unitary matrix. <a href="#eq-similarity" class="quarto-xref">Eq.&nbsp;44</a> is the precise statement that the operator itself is basis independent while its matrix is not.</li>
+<li><span id="rem-unitary-invariants" class="thm-lead rem-lead"><strong>Remark 1.8.1</strong>.</span> Quantities that survive a unitary transformation <span class="math inline">\(A\mapsto UAU^{\dagger}\)</span> untouched are the ones that carry physical meaning. The trace is invariant by cyclicity, <span class="math display">\[
+\tr\bigl(UAU^{\dagger}\bigr)=\tr\bigl(U^{\dagger}UA\bigr)=\tr A,
+\]</span> The spectrum is invariant, since <span class="math inline">\(\det\bigl(UAU^{\dagger}-\lambda\bigr)=\det\bigl(U(A-\lambda)U^{\dagger}\bigr)=\det(A-\lambda)\)</span>, so that the characteristic polynomial and hence the eigenvalues are unchanged. The determinant is invariant, <span class="math display">\[
+\det\bigl(UAU^{\dagger}\bigr)=\det\bigl(U^{\dagger}UA\bigr)=\det A .
+\]</span></li>
+</ul>
+</section>
+</section>
+<section id="sec-position-momentum-and-translation" class="level2">
+<h2 class="anchored" data-anchor-id="sec-position-momentum-and-translation">IX. Position, Momentum and Translation</h2>
+<ul>
+<li>So far everything was written for a discrete basis. We now take a short sidewalk through continuous variables, such as <span class="math inline">\(x\)</span> and <span class="math inline">\(p\)</span>, the observables of primary interest in what follows.</li>
+</ul>
+<section id="continuous-spectra" class="level4">
+<h4 class="anchored" data-anchor-id="continuous-spectra">Continuous spectra</h4>
+<ul>
+<li>The passage to a continuous spectrum consists of two replacements. Orthonormality becomes a Dirac delta rather than a Kronecker delta, <span id="eq-continuous-orthonormality"><span class="math display">\[
+\braket{a_{i}}{a_{j}}=\delta_{ij}
+\qquad\longmapsto\qquad
+\braket{\xi}{\xi'}=\delta(\xi-\xi'),
+\tag{45}\]</span></span> and the sum in the completeness relation becomes an integral, <span id="eq-continuous-completeness"><span class="math display">\[
+\sum_{i}\dyad{a_{i}}=1
+\qquad\longmapsto\qquad
+\int\dd{\xi}\dyad{\xi}=1 .
+\tag{46}\]</span></span></li>
+<li>With <a href="#eq-continuous-completeness" class="quarto-xref">Eq.&nbsp;46</a>, the norm of a state is computed exactly as before, <span id="eq-continuous-norm"><span class="math display">\[
+\braket{\alpha}{\alpha}
+=\bra{\alpha}\int\dd{\xi}\dyad{\xi}\ket{\alpha}
+=\int\dd{\xi}\abs{\braket{\xi}{\alpha}}^{2},
+\tag{47}\]</span></span> In the following, <span class="math inline">\(\xi\)</span> is either <span class="math inline">\(x\)</span> or <span class="math inline">\(p\)</span>.</li>
+<li>If one is careful enough, one may basically forget whether the spectrum is continuous or not; every manipulation of the previous sections goes through with sums replaced by integrals.</li>
+<li>The integrand of <a href="#eq-continuous-norm" class="quarto-xref">Eq.&nbsp;47</a> is a probability density rather than a probability: the probability of finding the particle between <span class="math inline">\(x\)</span> and <span class="math inline">\(x+\dd{x}\)</span> is <span id="eq-position-probability"><span class="math display">\[
+\abs{\braket{x}{\alpha}}^{2}\dd{x}.
+\tag{48}\]</span></span></li>
+<li>We further assume that the position operators along different axes are mutually compatible, <span id="eq-x-commute"><span class="math display">\[
+\comm{\hat{x}_{i}}{\hat{x}_{j}}=0,
+\tag{49}\]</span></span> so that a particle may be assigned a definite position in all three directions at once.</li>
+</ul>
+</section>
+<section id="the-translation-operator" class="level4">
+<h4 class="anchored" data-anchor-id="the-translation-operator">The translation operator</h4>
+<ul>
+<li>Define the <span id="term-translation-operator" class="c-red term-def">translation operator</span> <span class="math inline">\(\mathcal{T}(\dd{x})\)</span> by its action on the position eigenkets, <span id="eq-translation-def"><span class="math display">\[
+\mathcal{T}(\dd{x})\ket{x}=\ket{x+\dd{x}},
+\tag{50}\]</span></span> Such an operator, if it exists, should satisfy the following four requirements.</li>
+<li>First, <span class="math inline">\(\mathcal{T}(\dd{x})\)</span> is unitary, as it is just a relabelling of the position, <span class="math inline">\(x\to x+\dd{x}\)</span>, and a relabelling cannot change any probability. <span id="eq-translation-unitary"><span class="math display">\[
+\bigl(\mathcal{T}(\dd{x})\bigr)^{\dagger}\mathcal{T}(\dd{x})=\mathrm{Id}.
+\tag{51}\]</span></span></li>
+<li>Second, translating backwards must undo a translation forwards. <span id="eq-translation-inverse"><span class="math display">\[
+\bigl[\mathcal{T}(\dd{x})\bigr]^{\dagger}=\mathcal{T}(-\dd{x}).
+\tag{52}\]</span></span></li>
+<li>Third, two successive translations must compose additively. <span id="eq-translation-composition"><span class="math display">\[
+\mathcal{T}(\dd{x_{1}})\,\mathcal{T}(\dd{x_{2}})=\mathcal{T}(\dd{x_{1}}+\dd{x_{2}}).
+\tag{53}\]</span></span></li>
+<li>Fourth, a vanishing translation must do nothing. <span id="eq-translation-identity"><span class="math display">\[
+\left.\mathcal{T}(\dd{x})\right|_{\dd{x}\to 0}\longrightarrow 1 .
+\tag{54}\]</span></span></li>
+<li>All four properties are satisfied, up to terms of order <span class="math inline">\(\dd{x}^{2}\)</span>, by <span id="eq-translation-generator"><span class="math display">\[
+\mathcal{T}(\dd{x})=1-iK\dd{x},
+\tag{55}\]</span></span> with <span class="math inline">\(K\)</span> Hermitian. Indeed, <a href="#eq-translation-identity" class="quarto-xref">Eq.&nbsp;54</a> is manifest, <a href="#eq-translation-composition" class="quarto-xref">Eq.&nbsp;53</a> holds to first order, and unitarity <a href="#eq-translation-unitary" class="quarto-xref">Eq.&nbsp;51</a> follows because <span class="math display">\[
+\bigl(1+iK^{\dagger}\dd{x}\bigr)\bigl(1-iK\dd{x}\bigr)
+=1+i\bigl(K^{\dagger}-K\bigr)\dd{x}+\order{\dd{x}^{2}},
+\]</span> which reduces to the identity precisely when <span class="math inline">\(K^{\dagger}=K\)</span>.</li>
+</ul>
+</section>
+<section id="the-generator-and-the-canonical-commutator" class="level4">
+<h4 class="anchored" data-anchor-id="the-generator-and-the-canonical-commutator">The generator and the canonical commutator</h4>
+<ul>
+<li>Compute the commutator of <span class="math inline">\(\hat{x}\)</span> with a translation, acting on a position eigenket: <span id="eq-x-t-commutator"><span class="math display">\[
+\begin{aligned}
+  \comm{\hat{x}}{\mathcal{T}(\dd{x})}\ket{x}
+  &amp;=\Bigl[\hat{x}\,\mathcal{T}(\dd{x})\ket{x}-\mathcal{T}(\dd{x})\,\hat{x}\ket{x}\Bigr] \\
+  &amp;=\hat{x}\ket{x+\dd{x}}-\mathcal{T}(\dd{x})\,x\ket{x} \\
+  &amp;=(x+\dd{x})\ket{x+\dd{x}}-x\ket{x+\dd{x}} \\
+  &amp;=\dd{x}\ket{x+\dd{x}} ,
+\end{aligned}
+\tag{56}\]</span></span> Since the result already carries one power of <span class="math inline">\(\dd{x}\)</span>, we may replace <span class="math inline">\(\ket{x+\dd{x}}\)</span> by <span class="math inline">\(\ket{x}\)</span> to first order.</li>
+<li>As this holds for every position eigenket, and these span the space, <span id="eq-x-t-result"><span class="math display">\[
+\comm{\hat{x}}{\mathcal{T}(\dd{x})}=\dd{x}.
+\tag{57}\]</span></span></li>
+<li>In terms of the generator <span class="math inline">\(K\)</span> through <a href="#eq-translation-generator" class="quarto-xref">Eq.&nbsp;55</a>, the left hand side is <span class="math inline">\(-i\dd{x}\comm{\hat{x}}{K}\)</span>, and hence <span id="eq-xk-commutator"><span class="math display">\[
+\comm{\hat{x}}{K}=i .
+\tag{58}\]</span></span> That is, <span class="math inline">\(K\)</span> is the <span class="c-red">generator</span> of the translational symmetry.</li>
+<li>In fact we know which operator <span class="math inline">\(K\)</span> is. Writing <span id="eq-k-is-p"><span class="math display">\[
+K=\frac{\hat{p}}{\hbar},
+\qquad
+\comm{\hat{x}}{\hat{p}}=i\hbar,
+\tag{59}\]</span></span> identifies <span class="math inline">\(\hat{p}\)</span> as the <span id="term-momentum-operator" class="c-red term-def">momentum operator</span>, and <a href="#eq-translation-generator" class="quarto-xref">Eq.&nbsp;55</a> becomes <span id="eq-translation-infinitesimal"><span class="math display">\[
+\mathcal{T}(\dd{x})=1-i\frac{\hat{p}}{\hbar}\dd{x}.
+\tag{60}\]</span></span></li>
+<li>For a finite translation <span class="math inline">\(\Delta x\)</span>, compose <span class="math inline">\(N\)</span> infinitesimal ones by <a href="#eq-translation-composition" class="quarto-xref">Eq.&nbsp;53</a> and let <span class="math inline">\(N\to\infty\)</span>. This exponentiates <a href="#eq-translation-infinitesimal" class="quarto-xref">Eq.&nbsp;60</a> into <span id="eq-translation-finite"><span class="math display">\[
+\mathcal{T}(\Delta x)=\exp\!\left(-i\frac{\hat{p}}{\hbar}\Delta x\right).
+\tag{61}\]</span></span></li>
+<li>One can guess this identification from classical mechanics, where momentum is likewise the generator of translations and <span class="math inline">\(\{x,p\}_{\mathrm{PB}}=1\)</span>, which is now elevated to <span id="eq-poisson-to-commutator"><span class="math display">\[
+\frac{\comm{x}{p}}{i\hbar}=1 .
+\tag{62}\]</span></span></li>
+<li>While this provides one way to guess the canonical commutator, it is not a derivation, and in more complicated situations there are ordering ambiguities. Anyway, we assume <span id="eq-canonical"><span class="math display">\[
+\comm{\hat{x}}{\hat{p}}=i\hbar
+\tag{63}\]</span></span> as given.</li>
+</ul>
+</section>
+</section>
+<section id="sec-wave-functions-in-position-and-momentum" class="level2">
+<h2 class="anchored" data-anchor-id="sec-wave-functions-in-position-and-momentum">X. Wave Functions in Position and Momentum Space</h2>
+<section id="position-space" class="level4">
+<h4 class="anchored" data-anchor-id="position-space">Position space</h4>
+<ul>
+<li>The position eigenkets are defined by <span id="eq-position-eigen"><span class="math display">\[
+\hat{x}\ket{x}=x\ket{x} .
+\tag{64}\]</span></span></li>
+<li>Expanding an arbitrary state in this basis by means of <a href="#eq-continuous-completeness" class="quarto-xref">Eq.&nbsp;46</a>, <span id="eq-psi-def"><span class="math display">\[
+\ket{\alpha}=\int\dd{x}\ket{x}\braket{x}{\alpha}
+=\int\dd{x}\,\psi_{\alpha}(x)\ket{x},
+\qquad
+\psi_{\alpha}(x)\coloneqq\braket{x}{\alpha},
+\tag{65}\]</span></span> we take <span class="math inline">\(\psi_{\alpha}(x)\)</span> as the real space <span id="term-wave-function" class="c-red term-def">wave function</span>.</li>
+<li>In this language the norm <a href="#eq-continuous-norm" class="quarto-xref">Eq.&nbsp;47</a> reads <span id="eq-psi-norm"><span class="math display">\[
+\braket{\alpha}{\alpha}=\int\dd{x}\abs{\psi_{\alpha}(x)}^{2},
+\tag{66}\]</span></span> and thus, in view of <a href="#eq-position-probability" class="quarto-xref">Eq.&nbsp;48</a>, the probability density is <span id="eq-psi-probability"><span class="math display">\[
+P(x)=\abs{\psi_{\alpha}(x)}^{2} .
+\tag{67}\]</span></span></li>
+<li>Inserting the identity once more, a general inner product becomes an overlap integral, <span id="eq-psi-overlap"><span class="math display">\[
+\braket{\beta}{\alpha}=\int\dd{x}\,\psi_{\beta}^{*}(x)\,\psi_{\alpha}(x).
+\tag{68}\]</span></span></li>
+<li>The same device converts an expansion in any discrete basis into an expansion of the wave function. If <span class="math inline">\(\ket{\alpha}=\sum_{k}c_{k}\ket{a_{k}}\)</span>, then <span class="math display">\[
+\ket{\alpha}=\sum_{k}c_{k}\int\dd{x}\ket{x}\braket{x}{a_{k}}
+=\sum_{k}c_{k}\int\dd{x}\,u_{k}(x)\ket{x},
+\qquad
+u_{k}(x)\coloneqq\braket{x}{a_{k}},
+\]</span> so that <span id="eq-psi-expansion"><span class="math display">\[
+\psi_{\alpha}(x)=\sum_{k}c_{k}u_{k}(x),
+\qquad\text{where}\qquad
+c_{k}=\braket{a_{k}}{\alpha}=\int\dd{x}\,u_{k}^{*}(x)\,\psi_{\alpha}(x).
+\tag{69}\]</span></span></li>
+<li>The functions <span class="math inline">\(u_{k}\)</span> are the wave functions of the base kets. <a href="#eq-psi-expansion" class="quarto-xref">Eq.&nbsp;69</a> is the familiar statement that expanding a state in a basis is the same as expanding its wave function in the corresponding functions.</li>
+</ul>
+</section>
+<section id="the-momentum-operator-in-position-space" class="level4">
+<h4 class="anchored" data-anchor-id="the-momentum-operator-in-position-space">The momentum operator in position space</h4>
+<ul>
+<li>We can read off how <span class="math inline">\(\hat{p}\)</span> acts on wave functions by applying the translation operator to an arbitrary state and expanding in position eigenkets: <span id="eq-translate-alpha"><span class="math display">\[
+\begin{aligned}
+  \mathcal{T}(\dd{x})\ket{\alpha}
+  &amp;=\int\dd{\xi}\,\mathcal{T}(\dd{x})\ket{\xi}\braket{\xi}{\alpha} \\
+  &amp;=\int\dd{\xi}\ket{\xi+\dd{x}}\braket{\xi}{\alpha} \\
+  &amp;=\int\dd{\xi}\ket{\xi}\braket{\xi-\dd{x}}{\alpha} \\
+  &amp;=\int\dd{\xi}\ket{\xi}\Bigl(\braket{\xi}{\alpha}-\dd{x}\,\partial_{\xi}\braket{\xi}{\alpha}\Bigr),
+\end{aligned}
+\tag{70}\]</span></span> The third line is a shift of the integration variable, and the fourth is a Taylor expansion to first order.</li>
+<li>On the other hand, by <a href="#eq-translation-infinitesimal" class="quarto-xref">Eq.&nbsp;60</a> the same object equals <span class="math display">\[
+\left(1-i\frac{\hat{p}\dd{x}}{\hbar}\right)\ket{\alpha}.
+\]</span></li>
+<li>Taking <span class="math inline">\(\bra{\xi'}\)</span> on both sides and comparing, <span class="math display">\[
+\braket{\xi'}{\alpha}-\dd{x}\,\partial_{\xi'}\braket{\xi'}{\alpha}
+=\braket{\xi'}{\alpha}-i\frac{\dd{x}}{\hbar}\mel{\xi'}{\hat{p}}{\alpha},
+\]</span> Since <span class="math inline">\(\dd{x}\)</span> is arbitrary, the coefficients must agree: <span id="eq-p-in-position"><span class="math display">\[
+\mel{\xi'}{\hat{p}}{\alpha}=-i\hbar\,\partial_{\xi'}\psi_{\alpha}(\xi') .
+\tag{71}\]</span></span></li>
+<li>That is, in the position representation the momentum operator is the derivative, <span id="eq-p-derivative"><span class="math display">\[
+\hat{p}\;\doteq\;-i\hbar\,\partial_{x},
+\tag{72}\]</span></span> which we have now obtained from the translation property rather than postulated.</li>
+</ul>
+</section>
+<section id="momentum-space-wave-functions" class="level4">
+<h4 class="anchored" data-anchor-id="momentum-space-wave-functions">Momentum-space wave functions</h4>
+<ul>
+<li>Everything said about position may be repeated verbatim for momentum. The momentum eigenkets satisfy <span id="eq-momentum-eigen"><span class="math display">\[
+\hat{p}\ket{p'}=p'\ket{p'},
+\qquad
+\braket{p'}{p''}=\delta(p'-p''),
+\tag{73}\]</span></span> and the <span id="term-momentum-space-wave-function" class="c-red term-def">momentum-space wave function</span> is <span id="eq-phi-def"><span class="math display">\[
+\phi_{\alpha}(p)\coloneqq\braket{p}{\alpha}.
+\tag{74}\]</span></span></li>
+<li>The two descriptions are connected by the transformation function <span class="math inline">\(\braket{x}{p}\)</span>. Evaluate <span class="math inline">\(\mel{x}{\hat{p}}{p}\)</span> in two ways, once letting <span class="math inline">\(\hat{p}\)</span> act to the right on its eigenket and once using <a href="#eq-p-derivative" class="quarto-xref">Eq.&nbsp;72</a> to let it act to the left on <span class="math inline">\(\bra{x}\)</span>: <span id="eq-xp-ode"><span class="math display">\[
+\mel{x}{\hat{p}}{p}=p\braket{x}{p}=-i\hbar\,\partial_{x}\braket{x}{p},
+\tag{75}\]</span></span> This is a first order differential equation in <span class="math inline">\(x\)</span> whose solution is <span id="eq-xp-unnormalised"><span class="math display">\[
+\braket{x}{p}=\frac{1}{N}e^{\,\frac{i}{\hbar}px},
+\tag{76}\]</span></span> with <span class="math inline">\(N\)</span> a normalisation constant still to be determined.</li>
+<li>To fix <span class="math inline">\(N\)</span>, insert a complete set of momentum eigenkets into the position orthonormality relation: <span id="eq-fix-n"><span class="math display">\[
+\braket{x}{x'}
+=\bra{x}\int\dd{p}\dyad{p}\ket{x'}
+=\frac{1}{N^{2}}\int\dd{p}\exp\!\left(\frac{i}{\hbar}p(x-x')\right)
+=\frac{2\pi\hbar}{N^{2}}\,\delta(x-x') .
+\tag{77}\]</span></span> The left hand side is <span class="math inline">\(\delta(x-x')\)</span> by <a href="#eq-continuous-orthonormality" class="quarto-xref">Eq.&nbsp;45</a>, which forces <span class="math display">\[
+N=\sqrt{2\pi\hbar},
+\]</span> This is a matter of convention, since a different distribution of the <span class="math inline">\(2\pi\hbar\)</span> between the two spaces would do just as well.</li>
+<li>Thus the momentum eigenstate has the position-space wave function <span id="eq-plane-wave"><span class="math display">\[
+\braket{x}{p}=\frac{1}{\sqrt{2\pi\hbar}}\exp\!\left(\frac{i}{\hbar}px\right).
+\tag{78}\]</span></span></li>
+<li>Inserting <a href="#eq-plane-wave" class="quarto-xref">Eq.&nbsp;78</a> into the completeness relation shows that <span class="math inline">\(\psi_{\alpha}\)</span> and <span class="math inline">\(\phi_{\alpha}\)</span> are related by <span id="eq-fourier-pair"><span class="math display">\[
+\psi_{\alpha}(x)=\frac{1}{\sqrt{2\pi\hbar}}\int\dd{p}\,e^{\,\frac{i}{\hbar}px}\phi_{\alpha}(p),
+\qquad
+\phi_{\alpha}(p)=\frac{1}{\sqrt{2\pi\hbar}}\int\dd{x}\,e^{-\frac{i}{\hbar}px}\psi_{\alpha}(x),
+\tag{79}\]</span></span> so the position and momentum representations are <span id="term-fourier-transforms" class="c-red term-def">Fourier transforms</span> of one another. The generalisation to higher dimensions is trivial.</li>
+<li><span id="q-trajectory-momentum" class="thm-lead q-lead"><strong>Question 1.10.1</strong>.</span> Is there really an “uncertainty” in determining <span class="math inline">\(x\)</span> and <span class="math inline">\(p\)</span>? Imagine that you prepare a particle with momentum <span class="math inline">\(p\)</span>, and then you keep measuring the particle’s position at <span class="math inline">\(\dd{t}\)</span>, <span class="math inline">\(2\dd{t}\)</span>, <span class="math inline">\(3\dd{t},\dots\)</span>, and then from this trajectory you calculate the velocity of the particle at <span class="math inline">\(t^{*}\)</span>, for example <span class="math display">\[
+\bar{v}_{n}=\frac{x(n\dd{t})-x\bigl((n-1)\dd{t}\bigr)}{\dd{t}},
+\]</span> from which you can define the momentum. It seems that there is no uncertainty in simultaneously defining the position and the momentum. What is wrong with this thought experiment?</li>
+</ul>
+<div id="term-backlinks" class="term-backlinks">
+<p><strong>Defined here:</strong> <a href="../../../terms/born-rule.html" class="term-chip">Born rule</a>, <a href="../../../terms/bra.html" class="term-chip">bra</a>, <a href="../../../terms/compatible.html" class="term-chip">compatible</a>, <a href="../../../terms/completeness-relation.html" class="term-chip">completeness relation</a>, <a href="../../../terms/deviation-operator.html" class="term-chip">deviation operator</a>, <a href="../../../terms/fourier-transforms.html" class="term-chip">Fourier transforms</a>, <a href="../../../terms/inner-product.html" class="term-chip">inner product</a>, <a href="../../../terms/ket.html" class="term-chip">ket</a>, <a href="../../../terms/matrix-elements.html" class="term-chip">matrix elements</a>, <a href="../../../terms/momentum-operator.html" class="term-chip">momentum operator</a>, <a href="../../../terms/momentum-space-wave-function.html" class="term-chip">momentum-space wave function</a>, <a href="../../../terms/outer-product.html" class="term-chip">outer product</a>, <a href="../../../terms/projector.html" class="term-chip">projector</a>, <a href="../../../terms/similarity-transformation.html" class="term-chip">similarity transformation</a>, <a href="../../../terms/spectral-decomposition.html" class="term-chip">spectral decomposition</a>, <a href="../../../terms/superposition-principle.html" class="term-chip">superposition principle</a>, <a href="../../../terms/translation-operator.html" class="term-chip">translation operator</a>, <a href="../../../terms/wave-function.html" class="term-chip">wave function</a></p>
+<p><strong>Also used:</strong> <a href="../../../terms/angular-momentum.html" class="term-chip">angular momentum</a>, <a href="../../../terms/hilbert-space.html" class="term-chip">Hilbert space</a>, <a href="../../../terms/mean-value.html" class="term-chip">mean value</a>, <a href="../../../terms/null.html" class="term-chip">null</a>, <a href="../../../terms/variance.html" class="term-chip">variance</a></p>
+<p><a href="../../../graph/index.html">Open the term graph</a></p>
+</div>
+<div class="series-nav">
+<p><a href="../../../posts/quantum-mechanics-i/index.html">Contents</a></p>
+<p><a href="../../../posts/quantum-mechanics-i/ch-2-quantum-dynamics/index.html">Chapter 2. Quantum Dynamics →</a></p>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<!--
+  Term graph: hover links in posts.
+  Loads graph/terms.json (tools/build_term_graph.py) and turns the first
+  occurrence of each term in a post's prose into a link to its term page,
+  with a hover card showing the defining sentence. Math, headings, code,
+  existing links and the defining span itself are never touched.
+-->
+<script>
+(function () {
+  "use strict";
+
+  function siteRoot() {
+    var s = document.querySelector('script[src*="site_libs/"]');
+    if (!s) return null;
+    var src = s.getAttribute("src");
+    return new URL(src.slice(0, src.indexOf("site_libs/")), document.baseURI);
+  }
+
+  var SKIP = "h1,h2,h3,h4,h5,h6,a,code,pre,script,style,.math,mjx-container,summary," +
+             ".term-backlinks,.series-nav,.quarto-title,#title-block-header,.term-def,.callout-title," +
+             "nav,.sidebar,.toc-actions,figcaption,.figure-caption,.keywords";
+
+  function textNodes(root) {
+    var out = [];
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !/\S/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if (!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (walker.nextNode()) out.push(walker.currentNode);
+    return out;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function card(t, data, root) {
+    var page = data.pages.find(function (p) { return p.path === t.defined_in.page; });
+    var subj = data.subjects.find(function (s) { return s.id === t.subject; });
+    var defUrl = new URL(page.url + (t.defined_in.anchor ? "#" + t.defined_in.anchor : ""), root);
+    var h = '<div class="term-card">' +
+      '<div class="term-card-head"><span class="term-card-dot" style="background:' + subj.color + '"></span>' +
+      '<strong>' + escapeHtml(t.name.replace(/\$/g, "")) + '</strong> <span class="term-card-subject">' + escapeHtml(subj.name) + '</span></div>';
+    if (t.definition_html) h += '<div class="term-card-def">' + t.definition_html + '</div>';
+    h += '<div class="term-card-foot">Defined in <a href="' + defUrl + '">' + escapeHtml(page.title) + '</a>' +
+      ' · used in ' + t.uses.length + ' page' + (t.uses.length === 1 ? '' : 's') +
+      (t.bridge ? ' · <span class="term-card-bridge">bridge term</span>' : '') +
+      ' · <a href="' + new URL(t.url, root) + '">term page</a></div></div>';
+    return h;
+  }
+
+  function run(data, root) {
+    var here = new URL(location.href);
+    var rel = decodeURI(here.pathname).slice(decodeURI(root.pathname).length);
+    if (rel === "" || rel.endsWith("/")) rel += "index.html";
+    var page = data.pages.find(function (p) { return p.url === rel; });
+    if (!page || !page.terms.length) return;
+    var main = document.querySelector("main#quarto-document-content") || document.querySelector("main");
+    if (!main) return;
+    var byId = {};
+    data.terms.forEach(function (t) { byId[t.id] = t; });
+
+    page.terms.forEach(function (id) {
+      var t = byId[id];
+      if (!t || !t.patterns.length) return;
+      var rx = new RegExp("(?<![\\w-])(?:" + t.patterns.join("|") + ")(?![\\w-])", t.case_sensitive ? "" : "i");
+      var nodes = textNodes(main);
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        var m = rx.exec(n.nodeValue);
+        if (!m) continue;
+        var after = n.splitText(m.index);
+        after.splitText(m[0].length);
+        var a = document.createElement("a");
+        a.className = "term-link";
+        a.href = new URL(t.url, root);
+        a.dataset.term = t.id;
+        a.textContent = after.nodeValue;
+        after.parentNode.replaceChild(a, after);
+        break;
+      }
+    });
+
+    var links = main.querySelectorAll("a.term-link");
+    if (window.tippy) {
+      window.tippy(links, {
+        content: function (el) { return card(byId[el.dataset.term], data, root); },
+        allowHTML: true, interactive: true, maxWidth: 460, theme: "quarto term",
+        placement: "bottom-start", appendTo: document.body, delay: [250, 0],
+        onShow: function (inst) {
+          if (window.MathJax && MathJax.typesetPromise) {
+            setTimeout(function () { MathJax.typesetPromise([inst.popper]); }, 0);
+          }
+        }
+      });
+    } else {
+      links.forEach(function (el) { el.title = byId[el.dataset.term].name.replace(/\$/g, ""); });
+    }
+  }
+
+  function start() {
+    var root = siteRoot();
+    if (!root) return;
+    fetch(new URL("graph/terms.json", root))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) { if (data) run(data, root); })
+      .catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/taebin-kim-phys\.github\.io\/physics-blog\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<input type="hidden" id="giscus-base-theme" value="light">
+<input type="hidden" id="giscus-alt-theme" value="transparent_dark">
+<script>
+  function loadGiscus() {
+    // Function to get the theme based on body class
+    const getTheme = () => {
+      let baseTheme = document.getElementById('giscus-base-theme').value;
+      let altTheme = document.getElementById('giscus-alt-theme').value;
+      if (authorPrefersDark) {
+          [baseTheme, altTheme] = [altTheme, baseTheme];
+      }
+      return document.body.classList.contains('quarto-dark') ? altTheme : baseTheme;
+    };
+    const script = document.createElement("script");
+    script.src = "https://giscus.app/client.js";
+    script.async = true;
+    script.dataset.repo = "taebin-kim-phys/physics-blog";
+    script.dataset.repoId = "R_kgDOTGor8w";
+    script.dataset.category = "Announcements";
+    script.dataset.categoryId = "DIC_kwDOTGor884DM5nT";
+    script.dataset.mapping = "pathname";
+    script.dataset.reactionsEnabled = "1";
+    script.dataset.emitMetadata = "0";
+    script.dataset.inputPosition = "top";
+    script.dataset.theme = getTheme();
+    script.dataset.lang = "en";
+    script.crossOrigin = "anonymous";
+    // Append the script to the desired div instead of at the end of the body
+    document.getElementById("quarto-content").appendChild(script);
+  }
+  loadGiscus();
+</script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
