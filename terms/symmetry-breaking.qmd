@@ -20,4 +20,8 @@ Quoted from [Transverse-Field Ising Model](../posts/quantum-mechanics-ii/ch-3-tr
 - [Second Quantization](../posts/quantum-mechanics-ii/ch-2-second-quantization/index.qmd) · Quantum Many-Body Physics · 1 mention
 - [Concluding Remarks](../posts/quantum-mechanics-ii/concluding-remarks/index.qmd) · Quantum Many-Body Physics · 1 mention
 
+## Builds on
+
+[Hamiltonian](hamiltonian.qmd)
+
 [Show in the term graph](../graph/index.qmd#symmetry-breaking){.btn .btn-outline-primary .btn-sm}

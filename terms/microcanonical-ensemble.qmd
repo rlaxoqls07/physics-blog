@@ -27,6 +27,6 @@ Quoted from [Ensemble Theory](../posts/thermal-statistical/sp-2-ensemble-theory/
 
 ## Builds on
 
-[statistical ensemble](statistical-ensemble.qmd)
+[compatible](compatible.qmd), [statistical ensemble](statistical-ensemble.qmd)
 
 [Show in the term graph](../graph/index.qmd#microcanonical-ensemble){.btn .btn-outline-primary .btn-sm}
