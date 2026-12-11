@@ -1,0 +1,15 @@
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1.2]
+			\foreach \y in {0,1,2} \draw (-0.7,\y) -- (2.7,\y);
+			\foreach \x in {0,1,2} \draw (\x,-0.5) -- (\x,2.5);
+			\draw[red, thick] plot[domain=0.5:1.5, samples=50] (\x, {1.5 + 0.04*sin(\x*360*5)});
+			\draw[red, thick] plot[domain=0.5:1.5, samples=50] (\x, {0.5 + 0.04*sin(\x*360*5)});
+			\draw[red, thick] plot[domain=0.5:1.5, samples=50] ({0.5 + 0.04*sin(\x*360*5)}, \x);
+			\draw[red, thick] plot[domain=0.5:1.5, samples=50] ({1.5 + 0.04*sin(\x*360*5)}, \x);
+			\foreach \p in {(0.5,0.5),(1.5,0.5),(0.5,1.5),(1.5,1.5)} \node at \p {$\times$};
+			\node[above right] at (1.5,1.5) {$\underline{1}$};
+			\node[below right] at (1.5,0.5) {$\underline{2}$};
+			\node[below left] at (0.5,0.5) {$\underline{3}$};
+			\node[above left] at (0.5,1.5) {$\underline{4}$};
+			\fill (1,1) circle (0.05);
+			\node[above right, inner sep=2pt] at (1,1) {$\mbf{r}$};
+		\end{tikzpicture}

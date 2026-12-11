@@ -1,0 +1,46 @@
+\begin{tikzpicture}[line cap=round]
+			\node at (-0.2,0) {$\Sigma(l , j) =$};
+			\pdot{0.8,0}
+			\node at (0.8,0.3) {$l$};
+			\node at (0.8,-0.3) {$j$};
+			\draw[wig] (0.8,0) -- (1.8,0);
+			\floop{2.25,0}{0.45}{90}{1}
+			\node at (3.1,0) {$+$};
+			\draw[wig] (3.7,0.3) -- (5.3,0.3);
+			\draw[arrowmid] (3.7,0.3) to[out=-70, in=-110] (5.3,0.3);
+			\pdot{3.7,0.3}
+			\pdot{5.3,0.3}
+			\node[left] at (3.7,0.3) {$j$};
+			\node[right] at (5.3,0.3) {$l$};
+			\node at (5.9,0) {$+$};
+			\draw[arrowmid] (6.5,-0.5) -- (6.5,0.5);
+			\draw[wig] (6.5,0.5) -- (7.5,0.5);
+			\draw[wig] (6.5,-0.5) -- (7.5,-0.5);
+			\draw[arrowmid] (7.5,-0.5) -- (7.5,0.5);
+			\draw[arrowmid] (7.5,0.5) arc (90:-90:0.5);
+			\pdot{6.5,0.5}
+			\pdot{6.5,-0.5}
+			\node[above left] at (6.5,0.5) {$l$};
+			\node[below left] at (6.5,-0.5) {$j$};
+			\begin{scope}[shift={(0,-2.1)}]
+				\node at (5.9,0) {$+$};
+				\draw[wig] (6.5,0.5) -- (7.5,0.5);
+				\draw[wig] (6.5,-0.5) -- (7.5,-0.5);
+				\draw[arrowmid] (7.5,0.5) -- (7.5,-0.5);
+				\draw[arrowat=0.8] (6.5,-0.5) -- (7.5,0.5);
+				\draw[arrowat=0.35, preaction={draw, white, line width=3.5pt, shorten <=0.2cm, shorten >=0.2cm}] (7.5,-0.5) -- (6.5,0.5);
+				\pdot{6.5,0.5}
+				\pdot{6.5,-0.5}
+				\node[above left] at (6.5,0.5) {$l$};
+				\node[below left] at (6.5,-0.5) {$j$};
+				\node at (8.5,0) {$+ \cdots$};
+			\end{scope}
+			\begin{scope}[shift={(0,-3.9)}]
+				\node at (0.3,0) {$=$};
+				\hblob{1.6,0}{0.6}
+				\pdot{1.0,0}
+				\pdot{2.2,0}
+				\node[left] at (1.0,0) {$j$};
+				\node[right] at (2.2,0) {$l$};
+			\end{scope}
+		\end{tikzpicture}

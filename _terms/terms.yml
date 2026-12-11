@@ -37,12 +37,17 @@ subjects:
     name: Topology
     color: "#66a61e"
     pages: ["posts/topology/ch-*"]
+  - id: qm2
+    name: Quantum Many-Body Physics
+    color: "#a6761d"
+    pages: ["posts/quantum-mechanics-ii/ch-*", "posts/quantum-mechanics-ii/concluding-remarks*"]
 
 # Pages that are not scanned (series index, notation tables).
 exclude_pages:
   - posts/thermal-statistical/index.qmd
   - posts/thermal-statistical/notation/index.qmd
   - posts/topology/index.qmd
+  - posts/quantum-mechanics-ii/index.qmd
   # Talks are summaries of slide decks, not lecture notes; they have no subject yet.
   - posts/talks/*
 
@@ -1605,3 +1610,275 @@ terms:
   name: Debye temperature
   defined_in: posts/thermal-statistical/sp-6-ideal-quantum-gas/index.qmd
   definition: "Defining the [Debye temperature]{.c-red} as \n\n$$\n\\beta \\hbar \\omega_D = \\frac{\\hbar \\omega_D}{k_B T} = \\frac{T_D}{T},\n$$\n\nwe get the energy as \n\n$$\nE - E_0 \\simeq \\begin{cases}\n\\displaystyle 3N k_B T \\left ( 1 - \\frac{3}{8} \\left ( \\frac{T_D}{T} \\right ) + \\cdots \\right ) & T \\gg T_D\\\\[12pt]\n\\displaystyle 3N k_B T \\, \\frac{\\pi^4}{5} \\left ( \\frac{T}{T_D} \\right )^3 & T \\ll T_D.\n\\end{cases}\n$$"
+# Graduate Quantum Mechanics II (posts/quantum-mechanics-ii), added 2026-12-10
+- id: symmetrization-postulate
+  name: symmetrization postulate
+  defined_in: posts/quantum-mechanics-ii/ch-1-identical-particles/index.qmd
+  definition: From $P_{12}^2 = I$, we get the [symmetrization postulate]{.c-red}.
+- id: helium-atom
+  name: helium atom
+  defined_in: posts/quantum-mechanics-ii/ch-1-identical-particles/index.qmd
+  definition: We will consider the [helium atom]{.c-red}, which is the simplest two-particle problem, yet not exactly solvable.
+- id: permanent
+  name: permanent
+  defined_in: posts/quantum-mechanics-ii/ch-1-identical-particles/index.qmd
+  definition: An easy way to construct this is called the [permanent]{.c-red}.
+- id: second-quantization
+  name: second quantization
+  defined_in: posts/quantum-mechanics-ii/ch-2-second-quantization/index.qmd
+  definition: This leads to the concept of [second quantization]{.c-red} (Sakurai § 7.7).
+- id: fock-space
+  name: Fock space
+  defined_in: posts/quantum-mechanics-ii/ch-2-second-quantization/index.qmd
+  definition: The set of these vectors is called the [Fock space]{.c-red}.
+- id: creation-operator
+  name: creation operator
+  aliases:
+  - creation operators
+  defined_in: posts/quantum-mechanics-ii/ch-2-second-quantization/index.qmd
+  definition: To build a multiparticle state, introduce the [creation]{.c-red} and [annihilation operators]{.c-red}.
+- id: annihilation-operator
+  name: annihilation operator
+  aliases:
+  - annihilation operators
+  defined_in: posts/quantum-mechanics-ii/ch-2-second-quantization/index.qmd
+  definition: To build a multiparticle state, introduce the [creation]{.c-red} and [annihilation operators]{.c-red}.
+- id: number-operator
+  name: number operator
+  defined_in: posts/quantum-mechanics-ii/ch-2-second-quantization/index.qmd
+  definition: "In both cases, the [number operator]{.c-red} is \n\n$$\nn_i = a_i^\\dagger a_i , \\qquad N = \\sum_i n_i .\n$$"
+- id: jellium-model
+  name: jellium model
+  defined_in: posts/quantum-mechanics-ii/ch-2-second-quantization/index.qmd
+  definition: Consider a uniform charge background, the [jellium model]{.c-red}, as in @fig-jellium.
+- id: normal-mode
+  name: normal mode
+  defined_in: posts/quantum-mechanics-ii/ch-2-second-quantization/index.qmd
+  definition: We solve for [normal modes]{.c-red}.
+- id: occupation-number-representation
+  name: occupation number representation
+  defined_in: posts/quantum-mechanics-ii/ch-2-second-quantization/index.qmd
+  definition: "In second quantization (Bruus § 1.3), we use the [occupation number representation]{.c-red} \n\n$$\n\\ket{n_{\\nu_1} , n_{\\nu_2} , \\cdots} \\quad \\text{with} \\quad \\sum_j n_{\\nu_j} = N.\n$$"
+- id: quantum-field-operator
+  name: quantum field operator
+  defined_in: posts/quantum-mechanics-ii/ch-2-second-quantization/index.qmd
+  definition: "We define the [quantum field operators]{.c-red} as \n\n$$\n\\begin{aligned}\n\\Psi^\\dagger (\\mbf{r}) &= \\sum_\\nu \\langle \\mbf{r} | \\psi_\\nu \\rangle^* a_\\nu^\\dagger\\\\\n&= \\sum_\\nu \\psi_\\nu^* (\\mbf{r}) a_\\nu^\\dagger,\n\\end{aligned}\n$$"
+- id: bloch-theorem
+  name: Bloch theorem
+  defined_in: posts/quantum-mechanics-ii/ch-2-second-quantization/index.qmd
+  definition: which is the Bloch function ([Bloch theorem]{.c-red}).
+- id: transverse-field-ising-model
+  name: transverse-field Ising model
+  defined_in: posts/quantum-mechanics-ii/ch-3-transverse-field-ising-model/index.qmd
+  definition: Application of the second quantization $\simeq$ [transverse-field Ising model]{.c-red} (TFIM).
+- id: symmetry-breaking
+  name: symmetry breaking
+  defined_in: posts/quantum-mechanics-ii/ch-3-transverse-field-ising-model/index.qmd
+  definition: '[Symmetry breaking]{.c-red} (concept): when we have the Hamiltonian with global symmetry $G$, what behavior can its ground state have?'
+- id: paramagnet
+  name: paramagnet
+  defined_in: posts/quantum-mechanics-ii/ch-3-transverse-field-ising-model/index.qmd
+  definition: At $J = 0$, $h \neq 0$, the GS has the $\mathbb{Z}_2$ symmetry ([paramagnet]{.c-red}, PM).
+- id: ferromagnet
+  name: ferromagnet
+  defined_in: posts/quantum-mechanics-ii/ch-3-transverse-field-ising-model/index.qmd
+  definition: At $J \neq 0$, $h = 0$, the GS breaks the $\mathbb{Z}_2$ symmetry ([ferromagnet]{.c-red}, FM).
+- id: fermionization
+  name: fermionization
+  defined_in: posts/quantum-mechanics-ii/ch-3-transverse-field-ising-model/index.qmd
+  definition: 'For this, the spin operators $\sigma$ are mapped to fermions: [fermionization]{.c-red} (Jordan--Wigner transformation).'
+- id: kramers-wannier-duality
+  name: Kramers–Wannier duality
+  aliases:
+  - Kramers--Wannier duality
+  defined_in: posts/quantum-mechanics-ii/ch-3-transverse-field-ising-model/index.qmd
+  definition: We use the [Kramers--Wannier duality]{.c-red}.
+- id: jordan-wigner-transformation
+  name: Jordan–Wigner transformation
+  aliases:
+  - Jordan--Wigner transformation
+  - Jordan-Wigner transformation
+  defined_in: posts/quantum-mechanics-ii/ch-3-transverse-field-ising-model/index.qmd
+  definition: We use the [Jordan--Wigner transformation]{.c-red} (TFIM $\to$ spinless fermion superconductor) from Kitaev's paper.
+- id: majorana-fermion
+  name: Majorana fermion
+  defined_in: posts/quantum-mechanics-ii/ch-3-transverse-field-ising-model/index.qmd
+  definition: Actually, this is called [Majorana fermions]{.c-red} ([p-wave superconductor]{.c-red}, Kitaev).
+- id: p-wave-superconductor
+  name: p-wave superconductor
+  defined_in: posts/quantum-mechanics-ii/ch-3-transverse-field-ising-model/index.qmd
+  definition: Actually, this is called [Majorana fermions]{.c-red} ([p-wave superconductor]{.c-red}, Kitaev).
+- id: ising-conformal-field-theory
+  name: Ising conformal field theory
+  defined_in: posts/quantum-mechanics-ii/ch-3-transverse-field-ising-model/index.qmd
+  definition: This leads to the [Ising conformal field theory]{.c-red}.
+- id: z2-gauge-symmetry
+  name: $\mathbb{Z}_2$ gauge symmetry
+  defined_in: posts/quantum-mechanics-ii/ch-3-transverse-field-ising-model/index.qmd
+  definition: "Consider the [$\\mathbb{Z}_2$ gauge symmetry]{.c-red} \n\n$$\n\\begin{aligned}\n\\tau_{ij}^x &\\longmapsto \\tau_{ij}^x,\\\\\n\\tau_{ij}^z &\\longmapsto \\varepsilon_i \\tau_{ij}^z \\varepsilon_j , \\qquad \\varepsilon_i \\in \\mathbb{Z}_2 = \\{ +1 , -1 \\}.\n\\end{aligned}\n$$"
+- id: gauss-law
+  name: Gauss law
+  defined_in: posts/quantum-mechanics-ii/ch-3-transverse-field-ising-model/index.qmd
+  definition: This is the [Gauss law]{.c-red}.
+- id: confined-phase
+  name: confined phase
+  defined_in: posts/quantum-mechanics-ii/ch-3-transverse-field-ising-model/index.qmd
+  definition: This is the [confined phase]{.c-red}.
+- id: deconfined-phase
+  name: deconfined phase
+  defined_in: posts/quantum-mechanics-ii/ch-3-transverse-field-ising-model/index.qmd
+  definition: This is the [deconfined phase]{.c-red}.
+- id: quantum-to-classical-mapping
+  name: quantum-to-classical mapping
+  defined_in: posts/quantum-mechanics-ii/ch-3-transverse-field-ising-model/index.qmd
+  definition: "The [quantum-to-classical mapping]{.c-red} states \n\n$$\n\\begin{bmatrix} (d+1)\\text{D}\\\\ \\text{QFT} \\end{bmatrix} = \\begin{bmatrix} (d+1)\\text{D}\\\\ \\text{Classical SM} \\end{bmatrix},\n$$\n\nwhere the classical side is without the time domain."
+- id: wick-rotation
+  name: Wick rotation
+  defined_in: posts/quantum-mechanics-ii/ch-3-transverse-field-ising-model/index.qmd
+  definition: We use the [Wick rotation]{.c-red} $t \to - i \tau$.
+- id: superfluid
+  name: superfluid
+  defined_in: posts/quantum-mechanics-ii/ch-4-bosons-on-a-lattice/index.qmd
+  definition: "(i) $J n_0 \\gg U$ ([superfluid]{.c-red}): the ground state is \n\n$$\n\\phi_i = \\phi_0 \\ (\\text{mod } 2 \\pi) \\quad \\forall i \\implies \\text{breaking } U(1) \\text{ symmetry}.\n$$"
+- id: goldstone-theorem
+  name: Goldstone theorem
+  defined_in: posts/quantum-mechanics-ii/ch-4-bosons-on-a-lattice/index.qmd
+  definition: '2) [Goldstone theorem]{.c-red}: when a continuous symmetry is broken, there exists a gapless mode.'
+- id: landau-ginzburg-theory
+  name: Landau–Ginzburg theory
+  aliases:
+  - Landau--Ginzburg theory
+  defined_in: posts/quantum-mechanics-ii/ch-4-bosons-on-a-lattice/index.qmd
+  definition: "To use the [Landau--Ginzburg theory]{.c-red}, let $\\Psi = \\left < b_i \\right >$ over some length scale. \n\n$$\n\\implies \\Lag_E = \\frac{1}{2} \\left | \\partial_\\tau \\Psi \\right |^2 + \\frac{1}{2} \\left | \\nabla \\Psi \\right |^2 + \\frac{m}{2} \\left | \\Psi \\right |^2 + \\frac{\\left | u \\right |}{4} \\left | \\Psi \\right |^4\n$$\n\n$\\Lag_E$ is invariant under $\\Psi \\xrightarrow{U(1)} \\Psi e^{i \\varepsilon}$."
+- id: particle-vortex-duality
+  name: particle–vortex duality
+  aliases:
+  - particle--vortex duality
+  defined_in: posts/quantum-mechanics-ii/ch-4-bosons-on-a-lattice/index.qmd
+  definition: Consider the [particle--vortex duality]{.c-red} in $(2+1)$D.
+- id: hubbard-stratonovich-transformation
+  name: Hubbard–Stratonovich transformation
+  aliases:
+  - Hubbard--Stratonovich technique
+  - Hubbard--Stratonovich transformation
+  defined_in: posts/quantum-mechanics-ii/ch-4-bosons-on-a-lattice/index.qmd
+  definition: "In @eq-superfluid-current, we can make use of the [Hubbard--Stratonovich technique]{.c-red}, \n\n$$\n\\int e^{- \\frac{1}{2} x^2} \\, dx = \\# \\int dy dx \\, e^{- \\left ( \\frac{1}{2} y^2 - i y x \\right )} .\n$$"
+- id: interaction-picture
+  name: interaction picture
+  aliases:
+  - Interaction picture
+  defined_in: posts/quantum-mechanics-ii/ch-5-real-time-green-s-functions/index.qmd
+  definition: "In the [interaction picture]{.c-red}, \n\n$$\n\\ket{\\Psi_I(t)} = e^{i \\Ham_0 t} \\ket{\\Psi_S(t)} , \\qquad A_I(t) = e^{i \\Ham_0 t} A_S e^{- i \\Ham_0 t} .\n$$"
+- id: time-ordering
+  name: time ordering
+  aliases:
+  - time-ordering
+  defined_in: posts/quantum-mechanics-ii/ch-5-real-time-green-s-functions/index.qmd
+  definition: Here, $T_t$ is the [time-ordering]{.c-red} operator.
+- id: heisenberg-equation-of-motion
+  name: Heisenberg equation of motion
+  defined_in: posts/quantum-mechanics-ii/ch-5-real-time-green-s-functions/index.qmd
+  definition: "From the [Heisenberg equation of motion]{.c-red}, \n\n$$\n\\dot{a}_\\nu = i \\left [ \\Ham , a_\\nu^H(t) \\right ] , \\quad \\text{where } a_\\nu^H(t) = e^{i \\Ham t} a_\\nu e^{- i \\Ham t} .\n$$"
+- id: greens-function
+  name: Green's function
+  aliases:
+  - Green's functions
+  defined_in: posts/quantum-mechanics-ii/ch-5-real-time-green-s-functions/index.qmd
+  definition: First, we look at one example of a ‘classical' [Green's function]{.c-red}.
+- id: propagator
+  name: propagator
+  defined_in: posts/quantum-mechanics-ii/ch-5-real-time-green-s-functions/index.qmd
+  definition: Now we look for the 1-particle [propagator]{.c-red}.
+- id: dyson-series
+  name: Dyson series
+  defined_in: posts/quantum-mechanics-ii/ch-5-real-time-green-s-functions/index.qmd
+  definition: This is the [Dyson series]{.c-red}.
+- id: retarded-greens-function
+  name: retarded Green's function
+  defined_in: posts/quantum-mechanics-ii/ch-5-real-time-green-s-functions/index.qmd
+  definition: "The [retarded Green's function]{.c-red} is \n\n$$\nG^R(\\mbf{r} , t ; \\mbf{r}' , t') = - i \\theta(t - t') \\left < \\left [ \\psi(\\mbf{r} , t) , \\psi^\\dagger(\\mbf{r}' , t') \\right ]_{B , F} \\right > ,\n$$\n\nwhere $\\left < \\cdots \\right >$ is the expectation value w.r.t."
+- id: greater-greens-function
+  name: greater Green's function
+  defined_in: posts/quantum-mechanics-ii/ch-5-real-time-green-s-functions/index.qmd
+  definition: "Define the [greater Green's function]{.c-red} as \n\n$$\nG^>(\\mbf{r} , t ; \\mbf{r}' , t') = - i \\left < \\psi(\\mbf{r} , t) \\psi^\\dagger(\\mbf{r}' , t') \\right >\n$$\n\nand the [lesser Green's function]{.c-red} as \n\n$$\nG^<(\\mbf{r} , t ; \\mbf{r}' , t') = - i (\\pm 1) \\left < \\psi^\\dagger(\\mbf{r}' , t') \\psi(\\mbf{r} , t) \\right > , \\qquad \\left \\{ \\begin{aligned}\n&B : +1\\\\\n&F : -1\n\\end{aligned} \\right . .\n$$"
+- id: lesser-greens-function
+  name: lesser Green's function
+  defined_in: posts/quantum-mechanics-ii/ch-5-real-time-green-s-functions/index.qmd
+  definition: "and the [lesser Green's function]{.c-red} as \n\n$$\nG^<(\\mbf{r} , t ; \\mbf{r}' , t') = - i (\\pm 1) \\left < \\psi^\\dagger(\\mbf{r}' , t') \\psi(\\mbf{r} , t) \\right > , \\qquad \\left \\{ \\begin{aligned}\n&B : +1\\\\\n&F : -1\n\\end{aligned} \\right . .\n$$"
+- id: spectral-function
+  name: spectral function
+  defined_in: posts/quantum-mechanics-ii/ch-5-real-time-green-s-functions/index.qmd
+  definition: "The [spectral function]{.c-red} is \n\n$$\nA(\\mbf{k} ; \\omega) = - 2 \\operatorname{Im} \\left ( \\frac{1}{\\omega - \\xi_{\\mbf{k}} + i \\eta} \\right )_{\\eta \\to 0} = 2 \\pi \\delta(\\omega - \\xi_{\\mbf{k}}) .\n$$"
+- id: wavefunction-renormalization
+  name: wavefunction renormalization
+  defined_in: posts/quantum-mechanics-ii/ch-5-real-time-green-s-functions/index.qmd
+  definition: '-- $Z$: [wavefunction renormalization]{.c-red}, $Z \sim \langle \Psi^\text{pot} | \Psi^0 \rangle$,'
+- id: imaginary-time-ordering
+  name: imaginary-time ordering
+  defined_in: posts/quantum-mechanics-ii/ch-6-imaginary-time-green-s-functions/index.qmd
+  definition: "The [imaginary-time ordering]{.c-red} is \n\n$$\nT_\\tau \\left [ A(\\tau_1) B(\\tau_2) \\right ] = \\theta(\\tau_1 - \\tau_2) A(\\tau_1) B(\\tau_2) (\\pm) \\theta(\\tau_2 - \\tau_1) B(\\tau_2) A(\\tau_1) .\n$$"
+- id: correlator
+  name: correlator
+  defined_in: posts/quantum-mechanics-ii/ch-6-imaginary-time-green-s-functions/index.qmd
+  definition: "Now we define the [correlator]{.c-red} as \n\n$$\n\\begin{aligned}\nC_{AB}(\\tau , \\tau') &= - \\left < T_\\tau \\left [ A(\\tau) B(\\tau') \\right ] \\right >\\\\\n&= - \\frac{1}{Z} \\Tr \\left ( e^{- \\beta \\Ham} T_\\tau \\left [ A(\\tau) B(\\tau') \\right ] \\right ) .\n\\end{aligned}\n$$"
+- id: matsubara-frequency
+  name: Matsubara frequency
+  defined_in: posts/quantum-mechanics-ii/ch-6-imaginary-time-green-s-functions/index.qmd
+  definition: which are the [Matsubara frequencies]{.c-red}.
+- id: retarded-correlation-function
+  name: retarded correlation function
+  defined_in: posts/quantum-mechanics-ii/ch-6-imaginary-time-green-s-functions/index.qmd
+  definition: "The [retarded correlation function]{.c-red} is obtained by \n\n$$\nC_{AB}(i \\omega_n \\to \\omega + i \\eta) \\big |_{\\eta \\to 0^+} = C^R_{AB}(\\omega) .\n$$"
+- id: analytic-continuation
+  name: analytic continuation
+  defined_in: posts/quantum-mechanics-ii/ch-6-imaginary-time-green-s-functions/index.qmd
+  definition: "Then, by [analytic continuation]{.c-red}, \n\n$$\ni \\omega_n \\longrightarrow \\omega + i \\eta \\leadsto C^R_{AB}(\\omega) \\text{ (retarded)} .\n$$"
+- id: matsubara-sum
+  name: Matsubara sum
+  defined_in: posts/quantum-mechanics-ii/ch-6-imaginary-time-green-s-functions/index.qmd
+  definition: We now evaluate [Matsubara sums]{.c-red}.
+- id: wicks-theorem
+  name: Wick's theorem
+  defined_in: posts/quantum-mechanics-ii/ch-6-imaginary-time-green-s-functions/index.qmd
+  definition: "This is [Wick's theorem]{.c-red}: \n\n$$\n\\text{multipoint correlator} \\xrightarrow{\\text{Wick's thm}} \\text{2-point correlator} .\n$$"
+- id: polarizability
+  name: polarizability
+  defined_in: posts/quantum-mechanics-ii/ch-6-imaginary-time-green-s-functions/index.qmd
+  definition: "Example: the [polarizability]{.c-red}, with $\\mbf{q} \\neq 0$, \n\n$$\n\\begin{aligned}\n\\chi_0(\\mbf{q} ; \\tau) &= - \\frac{1}{V} \\left < T_\\tau \\left [ \\rho(\\mbf{q} ; \\tau) \\rho(- \\mbf{q}) \\right ] \\right >\\\\\n&= - \\frac{1}{V} \\sum_{\\mbf{k} , \\mbf{k}'} \\left < T_\\tau \\Big [ c_\\mbf{k}^\\dagger(\\tau) c_{\\mbf{q} + \\mbf{k}}(\\tau) \\underbrace{c_{\\mbf{k}'}^\\dagger c_{\\mbf{k}' - \\mbf{q}}}_{\\tau = 0} \\Big ] \\right >\\\\\n&= - \\frac{1}{V} \\sum_{\\mbf{k} , \\mbf{k}'} \\left < T_\\tau \\left [ c_{\\mbf{k}' - \\mbf{q}} c_{\\mbf{k} + \\mbf{q}}(\\tau) c_\\mbf{k}^\\dagger(\\tau) c_{\\mbf{k}'}^\\dagger \\right ] \\right >\\\\\n&= - \\frac{1}{V} \\sum_{\\mbf{k} , \\mbf{k}'} \\Big ( - \\mathcal{G}_0(\\mbf{k}' - \\mbf{q} , \\mbf{k} ; - \\tau) \\mathcal{G}_0(\\mbf{k} + \\mbf{q} , \\mbf{k}' ; \\tau) + \\underbrace{\\left < c_{\\mbf{k} + \\mbf{q}}(\\tau) c_\\mbf{k}^\\dagger(\\tau) \\right > \\left < c_{\\mbf{k}' - \\mbf{q}} c_{\\mbf{k}'}^\\dagger \\right >}_{=\
+    \ 0 \\ (\\because \\mbf{q} \\neq 0)} \\Big )\\\\\n&= - \\frac{1}{V} \\sum_{\\mbf{k} , \\mbf{k}'} - \\mathcal{G}_0(\\mbf{k} ; - \\tau) \\delta_{\\mbf{k} , \\mbf{k}' - \\mbf{q}} \\mathcal{G}_0(\\mbf{k} + \\mbf{q} ; \\tau) \\delta_{\\mbf{k} + \\mbf{q} , \\mbf{k}'}\\\\\n&= \\frac{1}{V} \\sum_\\mbf{k} \\mathcal{G}_0(\\mbf{k} ; - \\tau) \\mathcal{G}_0(\\mbf{k} + \\mbf{q} ; \\tau) .\n\\end{aligned}\n$$"
+- id: feynman-diagram
+  name: Feynman diagram
+  defined_in: posts/quantum-mechanics-ii/ch-7-feynman-diagrams/index.qmd
+  definition: '[Feynman diagrams]{.c-red} with an external potential.'
+- id: elastic-scattering
+  name: elastic scattering
+  defined_in: posts/quantum-mechanics-ii/ch-7-feynman-diagrams/index.qmd
+  definition: Now let's focus on the case of [elastic scattering]{.c-red}, where no energy is lost in the process.
+- id: random-impurities
+  name: random impurities
+  defined_in: posts/quantum-mechanics-ii/ch-7-feynman-diagrams/index.qmd
+  definition: "We'll apply this to the [random impurities]{.c-red} \n\n$$\nV(\\mbf{r}) = \\sum_{j = 1}^{N_\\text{imp}} u(\\mbf{r} - \\mbf{P}_j) ,\n$$\n\nwith $\\mbf{P}_j$ randomly distributed, where $u$ is nonzero only in a finite area."
+- id: feynman-rules
+  name: Feynman rules
+  defined_in: posts/quantum-mechanics-ii/ch-7-feynman-diagrams/index.qmd
+  definition: Now we can list the [Feynman rules]{.c-red} for $\mathcal{G}^{(n)}(\mbf{k}_b , \mbf{k}_a)$.
+- id: impurity-self-averaging
+  name: impurity self-averaging
+  defined_in: posts/quantum-mechanics-ii/ch-7-feynman-diagrams/index.qmd
+  definition: "To proceed, we assume [impurity self-averaging]{.c-red}, which is about the distribution of $\\mbf{P}_j$, such that \n\n$$\n\\left < \\! \\left < e^{i \\mbf{q} \\cdot \\mbf{P}_j} \\right > \\! \\right >_\\text{imp} = \\frac{1}{V} \\int d\\mbf{P}_j \\, e^{i \\mbf{q} \\cdot \\mbf{P}_j} = \\delta_{0 , \\mbf{q}} ,\n$$\n\nbasically stating that the impurities are uniformly distributed (statistically) over the sample."
+- id: self-energy
+  name: self-energy
+  defined_in: posts/quantum-mechanics-ii/ch-7-feynman-diagrams/index.qmd
+  definition: For this, we introduce the [self-energy]{.c-red}.
+- id: full-greens-function
+  name: full Green's function
+  defined_in: posts/quantum-mechanics-ii/ch-7-feynman-diagrams/index.qmd
+  definition: "We want to get the [full Green's function]{.c-red} \n\n$$\n\\mathcal{G}(b , a) = - \\left < T_\\tau \\psi(b) \\psi^\\dagger(a) \\right > ,\n$$\n\nthe propagation w.r.t. $\\Ham$, in terms of $\\mathcal{G}_0(b , a) = (- 1) \\left < T_\\tau \\psi(b) \\psi^\\dagger(a) \\right >_0$ and $V$."
+- id: hartree-correction
+  name: Hartree correction
+  defined_in: posts/quantum-mechanics-ii/ch-7-feynman-diagrams/index.qmd
+  definition: The lowest-order diagrams are the [Hartree correction]{.c-red} and the [Fock correction]{.c-red}, drawn in fig. @fig-hartree-fock.
+- id: fock-correction
+  name: Fock correction
+  defined_in: posts/quantum-mechanics-ii/ch-7-feynman-diagrams/index.qmd
+  definition: The lowest-order diagrams are the [Hartree correction]{.c-red} and the [Fock correction]{.c-red}, drawn in fig. @fig-hartree-fock.

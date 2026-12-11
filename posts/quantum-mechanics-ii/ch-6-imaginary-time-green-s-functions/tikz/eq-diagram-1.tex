@@ -1,0 +1,18 @@
+% tikz2svg: math
+$\displaystyle
+\begin{aligned}
+\mathcal{G} &= \left < T_\tau \left [ c(1) c(2) c^\dagger(2') c^\dagger(1') \right ] \right >\\
+&= \wickfour{
+\draw (o1.center |- 0,0.32) -- (o1.center |- 0,0.5) -| (o3.center |- 0,0.32);
+\draw (o2.center |- 0,0.32) -- (o2.center |- 0,0.68) -| (o4.center |- 0,0.32);
+\draw[red, thick] (o2.center |- 0,0.5) circle (2.5pt);
+} + \wickfour{
+\draw (o1.center |- 0,0.32) -- (o1.center |- 0,0.68) -| (o4.center |- 0,0.32);
+\draw (o2.center |- 0,0.32) -- (o2.center |- 0,0.5) -| (o3.center |- 0,0.32);
+}\\
+&= (- 1) \mathcal{G}(1 ; 2') \mathcal{G}(2 ; 1') + \mathcal{G}(1 ; 1') \mathcal{G}(2 ; 2')\\
+&= \begin{vmatrix}
+\mathcal{G}(1 ; 1') & \mathcal{G}(1 ; 2')\\
+\mathcal{G}(2 ; 1') & \mathcal{G}(2 ; 2')
+\end{vmatrix} ,
+\end{aligned}$

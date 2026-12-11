@@ -13,7 +13,9 @@ Every term below links to its own page with the defining sentence and the list o
 
 - [adiabatic expansion](adiabatic-expansion.qmd) · Thermodynamics · 1 page
 - [adiabatic exponent](adiabatic-exponent.qmd) ◆ · Thermodynamics · 2 pages
+- [analytic continuation](analytic-continuation.qmd) · Quantum Many-Body Physics · 2 pages
 - [angular momentum quantum number](angular-momentum-quantum-number.qmd) · Thermodynamics · 1 page
+- [annihilation operator](annihilation-operator.qmd) · Quantum Many-Body Physics · 2 pages
 - [average occupation number](average-occupation-number.qmd) · Statistical Mechanics · 1 page
 
 ## B
@@ -27,6 +29,7 @@ Every term below links to its own page with the defining sentence and the list o
 - [bit](bit.qmd) · Statistical Mechanics · 1 page
 - [black hole](black-hole.qmd) ◆ · Statistical Mechanics · 2 pages
 - [blackbody radiation](blackbody-radiation.qmd) · Statistical Mechanics · 1 page
+- [Bloch theorem](bloch-theorem.qmd) · Quantum Many-Body Physics · 1 page
 - [Boltzmann distribution](boltzmann-distribution.qmd) ◆ · Statistical Mechanics · 2 pages
 - [Boltzmann factor](boltzmann-factor.qmd) · Statistical Mechanics · 1 page
 - [boost](boost.qmd) · General Relativity · 1 page
@@ -34,7 +37,7 @@ Every term below links to its own page with the defining sentence and the list o
 - [Bose--Einstein distribution](bose-einstein-distribution.qmd) · Statistical Mechanics · 1 page
 - [Bose-Einstein function](bose-einstein-function.qmd) · Statistical Mechanics · 1 page
 - [Bose--Einstein statistics](bose-einstein-statistics.qmd) · Statistical Mechanics · 1 page
-- [boson](boson.qmd) · Statistical Mechanics · 2 pages
+- [boson](boson.qmd) ◆ · Statistical Mechanics · 8 pages
 - [bounded](bounded.qmd) · Topology · 1 page
 
 ## C
@@ -56,16 +59,19 @@ Every term below links to its own page with the defining sentence and the list o
 - [compact](compact.qmd) · Topology · 1 page
 - [completely regular space](completely-regular-space.qmd) · Topology · 1 page
 - [concatenation](concatenation.qmd) · Topology · 2 pages
+- [confined phase](confined-phase.qmd) · Quantum Many-Body Physics · 1 page
 - [connected](connected.qmd) · Topology · 1 page
 - [continuous](continuous.qmd) · Topology · 1 page
 - [continuous probability distribution](continuous-probability-distribution.qmd) · Thermodynamics · 1 page
 - [convergence](convergence.qmd) · Topology · 1 page
 - [convex](convex.qmd) · Topology · 1 page
 - [coordination number](coordination-number.qmd) · Thermodynamics · 1 page
+- [correlator](correlator.qmd) · Quantum Many-Body Physics · 1 page
 - [covariance](covariance.qmd) ◆ · Thermodynamics · 2 pages
 - [cover](cover.qmd) · Topology · 1 page
 - [covering map](covering-map.qmd) · Topology · 6 pages
-- [critical point](critical-point.qmd) · Thermodynamics · 2 pages
+- [creation operator](creation-operator.qmd) · Quantum Many-Body Physics · 2 pages
+- [critical point](critical-point.qmd) ◆ · Thermodynamics · 3 pages
 - [critical point opalescence](critical-point-opalescence.qmd) · Thermodynamics · 1 page
 - [critical temperature](critical-temperature.qmd) ◆ · Statistical Mechanics · 2 pages
 - [cumulant](cumulant.qmd) ◆ · Thermodynamics · 4 pages
@@ -78,21 +84,24 @@ Every term below links to its own page with the defining sentence and the list o
 - [Debye length](debye-length.qmd) · Thermodynamics · 1 page
 - [Debye temperature](debye-temperature.qmd) · Statistical Mechanics · 1 page
 - [deck transformation](deck-transformation.qmd) · Topology · 1 page
+- [deconfined phase](deconfined-phase.qmd) · Quantum Many-Body Physics · 1 page
 - [deformation retraction](deformation-retraction.qmd) · Topology · 1 page
 - [degenerate Bose gas](degenerate-bose-gas.qmd) · Statistical Mechanics · 1 page
 - [degenerate Fermi gas](degenerate-fermi-gas.qmd) · Statistical Mechanics · 1 page
 - [density of states](density-of-states.qmd) ◆ · Statistical Mechanics · 4 pages
 - [density operator](density-operator.qmd) · Statistical Mechanics · 2 pages
 - [discrete probability distribution](discrete-probability-distribution.qmd) ◆ · Thermodynamics · 2 pages
+- [Dyson series](dyson-series.qmd) · Quantum Many-Body Physics · 3 pages
 
 ## E
 
 - [effective potential](effective-potential.qmd) · Statistical Mechanics · 1 page
 - [Einstein summation convention](einstein-summation-convention.qmd) · General Relativity · 1 page
 - [Einstein synchronization](einstein-synchronization.qmd) · General Relativity · 1 page
+- [elastic scattering](elastic-scattering.qmd) · Quantum Many-Body Physics · 1 page
 - [embedding](embedding.qmd) · Topology · 2 pages
 - [engine](engine.qmd) · Thermodynamics · 1 page
-- [ensemble average](ensemble-average.qmd) ◆ · Statistical Mechanics · 4 pages
+- [ensemble average](ensemble-average.qmd) ◆ · Statistical Mechanics · 5 pages
 - [ensemble equivalence](ensemble-equivalence.qmd) · Statistical Mechanics · 1 page
 - [enthalpy](enthalpy.qmd) · Thermodynamics · 1 page
 - [entropy](entropy.qmd) ◆ · Thermodynamics · 15 pages
@@ -108,25 +117,33 @@ Every term below links to its own page with the defining sentence and the list o
 
 ## F
 
-- [Fermi energy](fermi-energy.qmd) · Statistical Mechanics · 1 page
+- [Fermi energy](fermi-energy.qmd) ◆ · Statistical Mechanics · 2 pages
 - [Fermi momentum](fermi-momentum.qmd) · Statistical Mechanics · 1 page
 - [Fermi temperature](fermi-temperature.qmd) · Statistical Mechanics · 1 page
 - [Fermi wavenumber](fermi-wavenumber.qmd) · Statistical Mechanics · 1 page
 - [Fermi--Dirac distribution](fermi-dirac-distribution.qmd) · Statistical Mechanics · 2 pages
 - [Fermi-Dirac function](fermi-dirac-function.qmd) · Statistical Mechanics · 1 page
 - [Fermi--Dirac statistics](fermi-dirac-statistics.qmd) · Statistical Mechanics · 1 page
-- [fermion](fermion.qmd) · Statistical Mechanics · 2 pages
+- [fermion](fermion.qmd) ◆ · Statistical Mechanics · 9 pages
+- [fermionization](fermionization.qmd) · Quantum Many-Body Physics · 1 page
+- [ferromagnet](ferromagnet.qmd) · Quantum Many-Body Physics · 1 page
+- [Feynman diagram](feynman-diagram.qmd) · Quantum Many-Body Physics · 3 pages
+- [Feynman rules](feynman-rules.qmd) · Quantum Many-Body Physics · 2 pages
 - [finite intersection property](finite-intersection-property.qmd) · Topology · 2 pages
 - [first countable](first-countable.qmd) · Topology · 1 page
 - [first law of thermodynamics](first-law-of-thermodynamics.qmd) ◆ · Thermodynamics · 7 pages
 - [Flory-Huggins interaction parameter](flory-huggins-interaction-parameter.qmd) · Thermodynamics · 1 page
+- [Fock correction](fock-correction.qmd) · Quantum Many-Body Physics · 1 page
+- [Fock space](fock-space.qmd) ◆ · Quantum Many-Body Physics · 5 pages
 - [fugacity](fugacity.qmd) · Statistical Mechanics · 3 pages
+- [full Green's function](full-greens-function.qmd) · Quantum Many-Body Physics · 2 pages
 - [fundamental definition of temperature](fundamental-definition-of-temperature.qmd) ◆ · Thermodynamics · 2 pages
 - [fundamental group](fundamental-group.qmd) · Topology · 6 pages
 - [fundamental thermodynamic relation](fundamental-thermodynamic-relation.qmd) · Thermodynamics · 2 pages
 
 ## G
 
+- [Gauss law](gauss-law.qmd) · Quantum Many-Body Physics · 1 page
 - [generalized equipartition theorem](generalized-equipartition-theorem.qmd) · Statistical Mechanics · 1 page
 - [generalized solid angle](generalized-solid-angle.qmd) · Statistical Mechanics · 1 page
 - [Gibbs canonical ensemble](gibbs-canonical-ensemble.qmd) ◆ · Statistical Mechanics · 2 pages
@@ -136,24 +153,31 @@ Every term below links to its own page with the defining sentence and the list o
 - [Gibbs partition function](gibbs-partition-function.qmd) · Statistical Mechanics · 1 page
 - [Gibbs phase law](gibbs-phase-law.qmd) · Thermodynamics · 1 page
 - [Gibbs-Duhem relation](gibbs-duhem-relation.qmd) ◆ · Thermodynamics · 2 pages
+- [Goldstone theorem](goldstone-theorem.qmd) · Quantum Many-Body Physics · 1 page
 - [grand canonical ensemble](grand-canonical-ensemble.qmd) ◆ · Statistical Mechanics · 3 pages
 - [grand partition function](grand-partition-function.qmd) · Statistical Mechanics · 3 pages
 - [grand potential](grand-potential.qmd) ◆ · Thermodynamics · 2 pages
+- [greater Green's function](greater-greens-function.qmd) · Quantum Many-Body Physics · 1 page
+- [Green's function](greens-function.qmd) · Quantum Many-Body Physics · 5 pages
 
 ## H
 
+- [Hartree correction](hartree-correction.qmd) · Quantum Many-Body Physics · 1 page
 - [Hausdorff space](hausdorff-space.qmd) · Topology · 5 pages
 - [Hawaiian earring](hawaiian-earring.qmd) · Topology · 1 page
 - [heat capacity](heat-capacity.qmd) ◆ · Thermodynamics · 5 pages
 - [heat capacity at constant pressure](constant-pressure-heat-capacity.qmd) ◆ · Thermodynamics · 2 pages
 - [heat capacity at constant volume](constant-volume-heat-capacity.qmd) ◆ · Thermodynamics · 3 pages
 - [heat reservoir](heat-reservoir.qmd) · Thermodynamics · 2 pages
+- [Heisenberg equation of motion](heisenberg-equation-of-motion.qmd) · Quantum Many-Body Physics · 1 page
+- [helium atom](helium-atom.qmd) · Quantum Many-Body Physics · 1 page
 - [Helmholtz free energy](helmholtz-free-energy.qmd) ◆ · Thermodynamics · 5 pages
-- [Hilbert space](hilbert-space.qmd) ◆ · Statistical Mechanics · 2 pages
+- [Hilbert space](hilbert-space.qmd) ◆ · Statistical Mechanics · 3 pages
 - [homeomorphism](homeomorphism.qmd) · Topology · 7 pages
 - [homotopic](homotopic.qmd) · Topology · 3 pages
 - [homotopy equivalence](homotopy-equivalence.qmd) · Topology · 2 pages
 - [homotopy inverse](homotopy-inverse.qmd) · Topology · 1 page
+- [Hubbard–Stratonovich transformation](hubbard-stratonovich-transformation.qmd) · Quantum Many-Body Physics · 1 page
 - [hydrodynamic density field](hydrodynamic-density-field.qmd) · Thermodynamics · 1 page
 - [hydrodynamic kinetic energy](hydrodynamic-kinetic-energy.qmd) · Thermodynamics · 1 page
 - [hydrodynamic temperature field](hydrodynamic-temperature-field.qmd) · Thermodynamics · 1 page
@@ -164,27 +188,39 @@ Every term below links to its own page with the defining sentence and the list o
 - [ideal Fermi gas](ideal-fermi-gas.qmd) · Statistical Mechanics · 1 page
 - [ideal gas](ideal-gas.qmd) ◆ · Thermodynamics · 12 pages
 - [ideal gas law](ideal-gas-law.qmd) · Thermodynamics · 1 page
+- [imaginary-time ordering](imaginary-time-ordering.qmd) · Quantum Many-Body Physics · 1 page
+- [impurity self-averaging](impurity-self-averaging.qmd) · Quantum Many-Body Physics · 1 page
 - [inertial frame](inertial-frame.qmd) · General Relativity · 1 page
 - [inexact differential](inexact-differential.qmd) · Thermodynamics · 2 pages
 - [information content](information-content.qmd) · Statistical Mechanics · 1 page
 - [information theory](information-theory.qmd) · Statistical Mechanics · 1 page
 - [integrating factor](integrating-factor.qmd) · Thermodynamics · 2 pages
+- [interaction picture](interaction-picture.qmd) · Quantum Many-Body Physics · 2 pages
 - [interior](interior.qmd) · Topology · 1 page
+- [Ising conformal field theory](ising-conformal-field-theory.qmd) · Quantum Many-Body Physics · 1 page
 - [isobaric thermal expansion coefficient](isobaric-thermal-expansion-coefficient.qmd) · Thermodynamics · 1 page
 - [isolated point](isolated-point.qmd) · Topology · 1 page
 - [isothermal compressibility](isothermal-compressibility.qmd) ◆ · Thermodynamics · 2 pages
 - [isothermal expansion](isothermal-expansion.qmd) · Thermodynamics · 3 pages
 
+## J
+
+- [jellium model](jellium-model.qmd) · Quantum Many-Body Physics · 1 page
+- [Jordan–Wigner transformation](jordan-wigner-transformation.qmd) · Quantum Many-Body Physics · 1 page
+
 ## K
 
 - [kinetic theory](kinetic-theory.qmd) ◆ · Thermodynamics · 5 pages
+- [Kramers–Wannier duality](kramers-wannier-duality.qmd) · Quantum Many-Body Physics · 1 page
 
 ## L
 
+- [Landau–Ginzburg theory](landau-ginzburg-theory.qmd) · Quantum Many-Body Physics · 1 page
 - [latent heat](latent-heat.qmd) ◆ · Thermodynamics · 2 pages
 - [Le Chatelier's principle](le-chateliers-principle.qmd) · Thermodynamics · 1 page
 - [Lebesgue number](lebesgue-number.qmd) · Topology · 3 pages
 - [Legendre transformation](legendre-transformation.qmd) · Thermodynamics · 1 page
+- [lesser Green's function](lesser-greens-function.qmd) · Quantum Many-Body Physics · 1 page
 - [light cone](light-cone.qmd) · General Relativity · 1 page
 - [limit point](limit-point.qmd) · Topology · 3 pages
 - [limit point compact](limit-point-compact.qmd) · Topology · 1 page
@@ -201,16 +237,20 @@ Every term below links to its own page with the defining sentence and the list o
 
 ## M
 
+- [$\mathbb{Z}_2$ gauge symmetry](z2-gauge-symmetry.qmd) · Quantum Many-Body Physics · 1 page
 - [$\mu$-state](mu-state.qmd) ◆ · Statistical Mechanics · 7 pages
 - [$M$-state](m-state.qmd) ◆ · Statistical Mechanics · 3 pages
 - [magnetic susceptibility](magnetic-susceptibility.qmd) · Thermodynamics · 1 page
 - [main sequence](main-sequence.qmd) · Statistical Mechanics · 1 page
+- [Majorana fermion](majorana-fermion.qmd) · Quantum Many-Body Physics · 1 page
 - [manifold](manifold.qmd) ◆ · Topology · 5 pages
 - [mapping class group](mapping-class-group.qmd) · Topology · 1 page
+- [Matsubara frequency](matsubara-frequency.qmd) · Quantum Many-Body Physics · 2 pages
+- [Matsubara sum](matsubara-sum.qmd) · Quantum Many-Body Physics · 2 pages
 - [maximal topology](maximal-topology.qmd) · Topology · 1 page
 - [Maxwell's relations](maxwells-relations.qmd) · Thermodynamics · 1 page
 - [Maxwell's velocity distribution](maxwells-velocity-distribution.qmd) · Thermodynamics · 1 page
-- [mean value](mean-value.qmd) ◆ · Thermodynamics · 7 pages
+- [mean value](mean-value.qmd) ◆ · Thermodynamics · 10 pages
 - [metastable region](metastable-region.qmd) · Thermodynamics · 1 page
 - [metric](metric.qmd) · Topology · 1 page
 - [metric topology](metric-topology.qmd) · Topology · 1 page
@@ -228,13 +268,16 @@ Every term below links to its own page with the defining sentence and the list o
 
 - [neighborhood](neighborhood.qmd) ◆ · Topology · 8 pages
 - [neutron star](neutron-star.qmd) · Statistical Mechanics · 1 page
+- [normal mode](normal-mode.qmd) ◆ · Quantum Many-Body Physics · 3 pages
 - [normal ordering](normal-ordering.qmd) · Statistical Mechanics · 1 page
 - [normal space](normal-space.qmd) · Topology · 1 page
 - [nucleus spin degree of freedom](nucleus-spin-degree-of-freedom.qmd) · Thermodynamics · 1 page
 - [null](null.qmd) · General Relativity · 1 page
+- [number operator](number-operator.qmd) ◆ · Quantum Many-Body Physics · 2 pages
 
 ## O
 
+- [occupation number representation](occupation-number-representation.qmd) · Quantum Many-Body Physics · 1 page
 - [one-point compactification](one-point-compactification.qmd) · Topology · 1 page
 - [open rays](open-rays.qmd) · Topology · 1 page
 - [open set](open-set.qmd) ◆ · Topology · 8 pages
@@ -243,14 +286,18 @@ Every term below links to its own page with the defining sentence and the list o
 
 ## P
 
-- [partition function](partition-function.qmd) · Statistical Mechanics · 4 pages
+- [p-wave superconductor](p-wave-superconductor.qmd) · Quantum Many-Body Physics · 1 page
+- [paramagnet](paramagnet.qmd) · Quantum Many-Body Physics · 1 page
+- [particle–vortex duality](particle-vortex-duality.qmd) · Quantum Many-Body Physics · 1 page
+- [partition function](partition-function.qmd) ◆ · Statistical Mechanics · 5 pages
 - [path](path.qmd) · Topology · 1 page
 - [path-connected](path-connected.qmd) · Topology · 4 pages
 - [path-homotopic](path-homotopic.qmd) · Topology · 2 pages
 - [path-homotopy](path-homotopy.qmd) · Topology · 1 page
 - [path-homotopy class](path-homotopy-class.qmd) · Topology · 1 page
-- [Pauli exclusion principle](pauli-exclusion-principle.qmd) · Statistical Mechanics · 1 page
-- [permutation operator](permutation-operator.qmd) · Statistical Mechanics · 1 page
+- [Pauli exclusion principle](pauli-exclusion-principle.qmd) ◆ · Statistical Mechanics · 2 pages
+- [permanent](permanent.qmd) · Quantum Many-Body Physics · 2 pages
+- [permutation operator](permutation-operator.qmd) ◆ · Statistical Mechanics · 2 pages
 - [phase space probability density](phase-space-probability-density.qmd) · Statistical Mechanics · 1 page
 - [phonon](phonon.qmd) · Statistical Mechanics · 1 page
 - [plasma](plasma.qmd) · Thermodynamics · 1 page
@@ -260,13 +307,17 @@ Every term below links to its own page with the defining sentence and the list o
 - [Poincaré recurrence theorem](poincare-recurrence-theorem.qmd) ◆ · Thermodynamics · 2 pages
 - [Poincaré transformation](poincare-transformation.qmd) · General Relativity · 1 page
 - [Poisson bracket](poisson-bracket.qmd) ◆ · Thermodynamics · 2 pages
+- [polarizability](polarizability.qmd) · Quantum Many-Body Physics · 1 page
 - [product topology](product-topology.qmd) · Topology · 3 pages
+- [propagator](propagator.qmd) · Quantum Many-Body Physics · 2 pages
 - [proper length](proper-length.qmd) · General Relativity · 1 page
 - [proper time](proper-time.qmd) · General Relativity · 1 page
 - [pure state](pure-state.qmd) · Statistical Mechanics · 1 page
 
 ## Q
 
+- [quantum field operator](quantum-field-operator.qmd) · Quantum Many-Body Physics · 1 page
+- [quantum-to-classical mapping](quantum-to-classical-mapping.qmd) · Quantum Many-Body Physics · 1 page
 - [quasi-ergodic hypothesis](quasi-ergodic-hypothesis.qmd) · Statistical Mechanics · 1 page
 - [quasi-isometric](quasi-isometric.qmd) · Topology · 1 page
 - [quasi-isometry](quasi-isometry.qmd) · Topology · 1 page
@@ -277,6 +328,7 @@ Every term below links to its own page with the defining sentence and the list o
 
 ## R
 
+- [random impurities](random-impurities.qmd) · Quantum Many-Body Physics · 1 page
 - [random phase approximation](random-phase-approximation.qmd) · Statistical Mechanics · 1 page
 - [rapidity](rapidity.qmd) · General Relativity · 1 page
 - [Rayleigh--Jeans law](rayleigh-jeans-law.qmd) · Statistical Mechanics · 1 page
@@ -284,6 +336,8 @@ Every term below links to its own page with the defining sentence and the list o
 - [reduced distribution function](reduced-distribution-function.qmd) ◆ · Thermodynamics · 2 pages
 - [regular space](regular-space.qmd) · Topology · 1 page
 - [response function](response-function.qmd) · Thermodynamics · 1 page
+- [retarded correlation function](retarded-correlation-function.qmd) · Quantum Many-Body Physics · 2 pages
+- [retarded Green's function](retarded-greens-function.qmd) · Quantum Many-Body Physics · 1 page
 - [retraction](retraction.qmd) · Topology · 2 pages
 - [reversible process](reversible-process.qmd) ◆ · Thermodynamics · 4 pages
 - [Riemannian metric](riemannian-metric.qmd) · General Relativity · 1 page
@@ -292,6 +346,8 @@ Every term below links to its own page with the defining sentence and the list o
 
 - [saturated](saturated.qmd) · Topology · 1 page
 - [second countable](second-countable.qmd) · Topology · 2 pages
+- [second quantization](second-quantization.qmd) · Quantum Many-Body Physics · 4 pages
+- [self-energy](self-energy.qmd) · Quantum Many-Body Physics · 1 page
 - [semi-locally simply connected](semi-locally-simply-connected.qmd) · Topology · 2 pages
 - [separation](separation.qmd) · Topology · 1 page
 - [sequentially compact](sequentially-compact.qmd) · Topology · 1 page
@@ -303,6 +359,7 @@ Every term below links to its own page with the defining sentence and the list o
 - [spacelike](spacelike.qmd) · General Relativity · 1 page
 - [specific heat capacity at constant pressure](specific-heat-capacity-at-constant-pressure.qmd) · Thermodynamics · 1 page
 - [specific heat capacity at constant volume](specific-heat-capacity-at-constant-volume.qmd) · Thermodynamics · 1 page
+- [spectral function](spectral-function.qmd) · Quantum Many-Body Physics · 1 page
 - [spectral radiation density](spectral-radiation-density.qmd) · Statistical Mechanics · 1 page
 - [spin degeneracy factor](spin-degeneracy-factor.qmd) · Statistical Mechanics · 1 page
 - [spinodal decomposition](spinodal-decomposition.qmd) · Thermodynamics · 1 page
@@ -324,21 +381,26 @@ Every term below links to its own page with the defining sentence and the list o
 - [subspace topology](subspace-topology.qmd) · Topology · 2 pages
 - [supercooled gas](supercooled-gas.qmd) · Thermodynamics · 1 page
 - [supercritical fluid](supercritical-fluid.qmd) · Thermodynamics · 1 page
+- [superfluid](superfluid.qmd) · Quantum Many-Body Physics · 1 page
 - [supernova](supernova.qmd) · Statistical Mechanics · 1 page
+- [symmetrization postulate](symmetrization-postulate.qmd) ◆ · Quantum Many-Body Physics · 2 pages
+- [symmetry breaking](symmetry-breaking.qmd) · Quantum Many-Body Physics · 3 pages
 
 ## T
 
-- [temperature](temperature.qmd) ◆ · Thermodynamics · 11 pages
+- [temperature](temperature.qmd) ◆ · Thermodynamics · 13 pages
 - [theoretical probability](theoretical-probability.qmd) · Thermodynamics · 1 page
 - [thermal contact](thermal-contact.qmd) ◆ · Thermodynamics · 4 pages
 - [thermal equilibrium](thermal-equilibrium.qmd) ◆ · Thermodynamics · 5 pages
 - [thermodynamic potential](thermodynamic-potential.qmd) · Thermodynamics · 4 pages
 - [thermodynamic process](thermodynamic-process.qmd) · Thermodynamics · 1 page
 - [third law of thermodynamics](third-law-of-thermodynamics.qmd) ◆ · Thermodynamics · 2 pages
+- [time ordering](time-ordering.qmd) ◆ · Quantum Many-Body Physics · 3 pages
 - [timelike](timelike.qmd) · General Relativity · 1 page
 - [topological property](topological-property.qmd) · Topology · 3 pages
 - [topology generated by a basis](topology-generated-by-a-basis.qmd) · Topology · 1 page
 - [total magnetic moment](total-magnetic-moment.qmd) · Thermodynamics · 1 page
+- [transverse-field Ising model](transverse-field-ising-model.qmd) · Quantum Many-Body Physics · 4 pages
 - [triple point](triple-point.qmd) · Thermodynamics · 1 page
 - [trivial topology](trivial-topology.qmd) · Topology · 1 page
 - [twin paradox](twin-paradox.qmd) · General Relativity · 1 page
@@ -364,7 +426,10 @@ Every term below links to its own page with the defining sentence and the list o
 
 ## W
 
+- [wavefunction renormalization](wavefunction-renormalization.qmd) · Quantum Many-Body Physics · 1 page
 - [white dwarf](white-dwarf.qmd) · Statistical Mechanics · 1 page
+- [Wick rotation](wick-rotation.qmd) · Quantum Many-Body Physics · 1 page
+- [Wick's theorem](wicks-theorem.qmd) · Quantum Many-Body Physics · 3 pages
 - [Wien's law](wiens-law.qmd) · Statistical Mechanics · 1 page
 - [worldline](worldline.qmd) · General Relativity · 1 page
 

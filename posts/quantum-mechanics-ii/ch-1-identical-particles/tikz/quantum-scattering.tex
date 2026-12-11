@@ -1,0 +1,36 @@
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth,
+			mid/.style={decoration={markings, mark=at position 0.55 with {\arrow{>}}}, postaction={decorate}}]
+			\draw[thick, mid] (-2.6,1.3) -- (-0.9,0.35);
+			\draw[thick, mid] (-2.6,-1.3) -- (-0.9,-0.35);
+			\draw[thick, mid] (0.9,0.35) -- (2.6,1.3);
+			\draw[thick, mid] (0.9,-0.35) -- (2.6,-1.3);
+			\draw[fill=white] plot[smooth cycle, tension=0.8] coordinates
+				{(-1.15,0.1) (-0.7,0.75) (0.1,0.6) (0.75,0.8) (1.15,0.15) (0.95,-0.6) (0.1,-0.8) (-0.8,-0.6)};
+			\node at (0,0) {Scattering};
+			\node[above left] at (-2.6,1.3) {$1$};
+			\node[below left] at (-2.6,-1.3) {$2$};
+			\node[above right] at (2.6,1.3) {$1'$};
+			\node[below right] at (2.6,-1.3) {$2'$};
+
+			\begin{scope}[yshift=-3.6cm]
+				\node at (-3.4,0) {$=$};
+				\draw[thick, mid] (-2.7,0.9) .. controls (-1.9,0.15) and (-0.9,0.15) .. (-0.1,0.9);
+				\draw[thick, mid] (-2.7,-0.9) .. controls (-1.9,-0.15) and (-0.9,-0.15) .. (-0.1,-0.9);
+				\node[left] at (-2.7,0.9) {$1$};
+				\node[left] at (-2.7,-0.9) {$2$};
+				\node[right] at (-0.1,0.9) {$1'$};
+				\node[right] at (-0.1,-0.9) {$2'$};
+
+				\node at (0.75,0) {$+$};
+
+				\draw[thick, mid] (1.7,0.9) .. controls (2.6,-0.2) and (3.3,-0.9) .. (4.4,-0.9);
+				\draw[line width=4pt, white] (2.3,-0.55) .. controls (2.9,0.1) and (3.4,0.9) .. (3.9,0.9);
+				\draw[thick, mid] (1.7,-0.9) .. controls (2.3,-0.55) and (3.0,0.9) .. (4.4,0.9);
+				\node[left] at (1.7,0.9) {$1$};
+				\node[left] at (1.7,-0.9) {$2$};
+				\node[right] at (4.4,0.9) {$1'$};
+				\node[right] at (4.4,-0.9) {$2'$};
+
+				\node at (0.75,-1.6) {superposition};
+			\end{scope}
+		\end{tikzpicture}

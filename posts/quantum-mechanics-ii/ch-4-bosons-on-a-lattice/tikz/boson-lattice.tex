@@ -1,0 +1,7 @@
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth]
+			\foreach \y in {0,1,2} \draw (-0.3,\y) -- (2.8,\y);
+			\foreach \x in {0.3,1.3,2.3} \draw (\x,-0.6) -- (\x,2.6);
+			\fill (1.3,2) circle (0.1);
+			\node (bos) at (4.0,2.6) {Boson};
+			\draw[->] (bos.west) .. controls (2.6,2.7) and (1.8,2.5) .. (1.4,2.08);
+		\end{tikzpicture}

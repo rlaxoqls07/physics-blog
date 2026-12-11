@@ -1,0 +1,22 @@
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth]
+			\draw[->] (-4.5,0) -- (4.5,0) node[right] {$m^2$};
+			\draw[->] (4.5,0.35) -- (-4.5,0.35) node[left] {$m_\phi^2$};
+			\node at (0,0.175) {$\times$};
+			\node[align=center, font=\small] at (-2.4,0.95) {$m^2 < 0$, $m_\phi^2 > 0$};
+			\node[align=center, font=\small] at (2.4,0.95) {$m^2 > 0$, $m_\phi^2 < 0$};
+			\node[font=\small] (xy) at (0,1.75) {3D XY universality};
+			\draw[->] (xy) -- (0,0.3);
+			\draw[densely dashed] (0,-0.4) -- (0,-3.5);
+			\node at (-2.4,-0.6) {$\left < \Psi \right > \neq 0$};
+			\begin{scope}[shift={(-2.4,-2.6)}]
+				\draw[->] (-1.8,0) -- (1.8,0);
+				\draw[->] (0,-0.75) -- (0,1.2) node[right] {$F$};
+				\draw[thick, domain=-1.6:1.6, samples=100] plot (\x, {-1.2*\x*\x + 0.6*\x*\x*\x*\x});
+			\end{scope}
+			\node at (2.4,-0.6) {$\left < \Psi \right > = 0$};
+			\begin{scope}[shift={(2.4,-2.6)}]
+				\draw[->] (-1.8,0) -- (1.8,0);
+				\draw[->] (0,-0.75) -- (0,1.2) node[right] {$F$};
+				\draw[thick, domain=-1.15:1.15, samples=60] plot (\x, {0.8*\x*\x});
+			\end{scope}
+		\end{tikzpicture}

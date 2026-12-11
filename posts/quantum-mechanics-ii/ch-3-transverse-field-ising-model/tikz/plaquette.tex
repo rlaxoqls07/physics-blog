@@ -1,0 +1,27 @@
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth]
+			\draw (-0.5,0) -- (3.5,0);
+			\draw[fill=white] (1,0) circle (0.07);
+			\draw[fill=white] (2,0) circle (0.07);
+			\node[below] at (1,-0.1) {$i$};
+			\node[below] at (2,-0.1) {$i+1$};
+			\node[above] at (1.5,0.05) {$\tau^x$};
+			\node at (1.5,-1.6) {(a)};
+			\begin{scope}[xshift=6cm, yshift=-0.6cm]
+				\draw (-0.6,0) -- (1.6,0);
+				\draw (-0.6,1) -- (1.6,1);
+				\draw (0,-0.6) -- (0,1.6);
+				\draw (1,-0.6) -- (1,1.6);
+				\foreach \p in {(0,0),(1,0),(0,1),(1,1)} \draw[fill=white] \p circle (0.06);
+				\fill (0.5,0.5) circle (0.05);
+				\node[left] at (0.5,0.5) {$\mbf{r}$};
+				\node[above right] at (1,1) {\small $1$};
+				\node[below right] at (1,0) {\small $2$};
+				\node[below left] at (0,0) {\small $3$};
+				\node[above left] at (0,1) {\small $4$};
+				\node at (1.4,0.5) {$\underline{1}$};
+				\node at (0.5,-0.4) {$\underline{2}$};
+				\node at (-0.4,0.5) {$\underline{3}$};
+				\node at (0.5,1.4) {$\underline{4}$};
+				\node at (0.5,-1.0) {(b)};
+			\end{scope}
+		\end{tikzpicture}

@@ -1,0 +1,34 @@
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth]
+			\draw[->] (0,0) -- (4.2,0) node[right] {$h$};
+			\draw[->] (0,0) -- (0,2.8) node[above] {$T$};
+			\node[left] at (0,1.6) {PM};
+			\node[below] at (0,-0.1) {$T = 0$};
+			\node[below] at (1.2,-0.1) {FM};
+			\node at (2.0,0) {$\times$};
+			\node[below] at (3.0,-0.1) {PM};
+			\node (ssb) at (1.1,1.4) {SSB};
+			\draw[->] (ssb) -- (0.08,0.08);
+			\node[align=center, font=\small] (u2) at (2.9,1.7) {2D Ising\\ universality};
+			\draw[->] (u2) -- (2.05,0.12);
+			\node at (2,-1.1) {(a) 1D Ising model};
+			\begin{scope}[xshift=7cm]
+				\draw[->] (0,0) -- (4.2,0) node[right] {$h$};
+				\draw[->] (0,0) -- (0,2.8) node[above] {$T$};
+				\draw[thick, domain=0:2.4, samples=80] plot (\x, {1.6*(1-(\x/2.4)^2)^0.6});
+				\node at (0,1.6) {$\times$};
+				\node at (2.4,0) {$\times$};
+				\node[left] at (0,1.6) {$T_c$};
+				\node[left] at (0,2.25) {PM};
+				\node[left] at (0,0.8) {FM};
+				\node[below] at (2.4,-0.1) {$h_c$};
+				\node[below] at (1.1,-0.1) {FM};
+				\node[below] at (3.4,-0.1) {PM};
+				\node at (0.75,0.6) {FM};
+				\node at (3.0,1.6) {PM};
+				\node[font=\small] (u2b) at (2.3,2.6) {2D Ising universality};
+				\draw[->] (u2b) -- (0.1,1.68);
+				\node[font=\small] (u3) at (4.0,0.8) {3D Ising universality};
+				\draw[->] (u3) -- (2.48,0.1);
+				\node at (2,-1.1) {(b) 2D Ising model};
+			\end{scope}
+		\end{tikzpicture}
