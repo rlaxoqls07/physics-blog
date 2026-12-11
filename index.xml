@@ -6,14 +6,14 @@
       version="2.0">
 <channel>
 <title>Taebin&#39;s Physics Notes</title>
-<link>https://rlaxoqls07.github.io/physics-blog/</link>
-<atom:link href="https://rlaxoqls07.github.io/physics-blog/index.xml" rel="self" type="application/rss+xml"/>
+<link>https://taebin-kim-phys.github.io/physics-blog/</link>
+<atom:link href="https://taebin-kim-phys.github.io/physics-blog/index.xml" rel="self" type="application/rss+xml"/>
 <description>Lecture notes and reviews in theoretical physics and mathematics.</description>
 <generator>quarto-1.11.9</generator>
 <lastBuildDate>Thu, 10 Dec 2026 00:00:00 GMT</lastBuildDate>
 <item>
   <title>Graduate Quantum Mechanics II</title>
-  <link>https://rlaxoqls07.github.io/physics-blog/posts/quantum-mechanics-ii/</link>
+  <link>https://taebin-kim-phys.github.io/physics-blog/posts/quantum-mechanics-ii/</link>
   <description><![CDATA[ 
 
 
@@ -115,12 +115,12 @@
  ]]></description>
   <category>Quantum Mechanics</category>
   <category>Lecture Notes</category>
-  <guid>https://rlaxoqls07.github.io/physics-blog/posts/quantum-mechanics-ii/</guid>
+  <guid>https://taebin-kim-phys.github.io/physics-blog/posts/quantum-mechanics-ii/</guid>
   <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Talks</title>
-  <link>https://rlaxoqls07.github.io/physics-blog/posts/talks/</link>
+  <link>https://taebin-kim-phys.github.io/physics-blog/posts/talks/</link>
   <description><![CDATA[ 
 
 
@@ -131,7 +131,7 @@
 <div id="listing-talks" class="quarto-listing quarto-listing-container-custom">
 <div class="course-grid">
 
-  <a class="course-card talk-card" href="../../posts/talks/ph504-duality-web/index.html" data-index="0" data-categories="VGFsa3MlMkNRdWFudHVtJTIwRmllbGQlMjBUaGVvcnk=" data-listing-date-sort="1796688000000" data-listing-file-modified-sort="1796968690462" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1036">
+  <a class="course-card talk-card" href="../../posts/talks/ph504-duality-web/index.html" data-index="0" data-categories="VGFsa3MlMkNRdWFudHVtJTIwRmllbGQlMjBUaGVvcnk=" data-listing-date-sort="1796688000000" data-listing-file-modified-sort="1796999234941" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1036">
     <div class="course-card-subject">Quantum Field Theory · Dec 8, 2026</div>
     <h3 class="course-card-title anchored">A Duality Web in 2+1 Dimensions</h3>
     <div class="course-card-subtitle">Course presentation, PH.50004 Graduate Quantum Mechanics II, KAIST, Fall 2026</div>
@@ -139,7 +139,7 @@
     <span class="course-card-open">View talk →</span>
   </a>
 
-  <a class="course-card talk-card" href="../../posts/talks/ph450-charm-quark-mass/index.html" data-index="1" data-categories="VGFsa3MlMkNQYXJ0aWNsZSUyMFBoeXNpY3M=" data-listing-date-sort="1796169600000" data-listing-file-modified-sort="1796968690460" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1002">
+  <a class="course-card talk-card" href="../../posts/talks/ph450-charm-quark-mass/index.html" data-index="1" data-categories="VGFsa3MlMkNQYXJ0aWNsZSUyMFBoeXNpY3M=" data-listing-date-sort="1796169600000" data-listing-file-modified-sort="1796999234939" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1002">
     <div class="course-card-subject">Particle Physics · Dec 2, 2026</div>
     <h3 class="course-card-title anchored">Predicting the Charm-Quark Mass from Neutral Kaons</h3>
     <div class="course-card-subtitle">Course presentation, PH.40050 Nuclear and Elementary Particle Physics, KAIST, Fall 2026</div>
@@ -156,12 +156,12 @@
 
  ]]></description>
   <category>Talks</category>
-  <guid>https://rlaxoqls07.github.io/physics-blog/posts/talks/</guid>
+  <guid>https://taebin-kim-phys.github.io/physics-blog/posts/talks/</guid>
   <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Topology</title>
-  <link>https://rlaxoqls07.github.io/physics-blog/posts/topology/</link>
+  <link>https://taebin-kim-phys.github.io/physics-blog/posts/topology/</link>
   <description><![CDATA[ 
 
 
@@ -255,12 +255,12 @@
  ]]></description>
   <category>Topology</category>
   <category>Lecture Notes</category>
-  <guid>https://rlaxoqls07.github.io/physics-blog/posts/topology/</guid>
+  <guid>https://taebin-kim-phys.github.io/physics-blog/posts/topology/</guid>
   <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Thermal and Statistical Physics</title>
-  <link>https://rlaxoqls07.github.io/physics-blog/posts/thermal-statistical/</link>
+  <link>https://taebin-kim-phys.github.io/physics-blog/posts/thermal-statistical/</link>
   <description><![CDATA[ 
 
 
@@ -454,12 +454,12 @@
  ]]></description>
   <category>Thermal and Statistical Physics</category>
   <category>Lecture Notes</category>
-  <guid>https://rlaxoqls07.github.io/physics-blog/posts/thermal-statistical/</guid>
+  <guid>https://taebin-kim-phys.github.io/physics-blog/posts/thermal-statistical/</guid>
   <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
 </item>
 <item>
   <title>GR Lecture 1: Special Relativity and Flat Spacetime</title>
-  <link>https://rlaxoqls07.github.io/physics-blog/posts/gr-01-special-relativity/</link>
+  <link>https://taebin-kim-phys.github.io/physics-blog/posts/gr-01-special-relativity/</link>
   <description><![CDATA[ 
 
 
@@ -485,7 +485,7 @@
 <div id="fig-einstein-synchronization" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-einstein-synchronization-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="https://rlaxoqls07.github.io/physics-blog/posts/gr-01-special-relativity/figures/einstein-synchronization.svg" class="img-fluid figure-img" style="width:70.0%">
+<img src="https://taebin-kim-phys.github.io/physics-blog/posts/gr-01-special-relativity/figures/einstein-synchronization.svg" class="img-fluid figure-img" style="width:70.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-einstein-synchronization-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: A freely floating spatial lattice equipped with clocks. The two-way light signal implements the synchronization rule in Eq.&nbsp;1.
@@ -505,7 +505,7 @@ Figure&nbsp;1: A freely floating spatial lattice equipped with clocks. The two-w
 <div id="fig-minkowski-light-cone" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-minkowski-light-cone-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="https://rlaxoqls07.github.io/physics-blog/posts/gr-01-special-relativity/figures/minkowski-light-cone.svg" class="img-fluid figure-img" style="width:65.0%">
+<img src="https://taebin-kim-phys.github.io/physics-blog/posts/gr-01-special-relativity/figures/minkowski-light-cone.svg" class="img-fluid figure-img" style="width:65.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-minkowski-light-cone-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: The light cone of an event in a <img src="https://latex.codecogs.com/png.latex?1+1">-dimensional slice of Minkowski spacetime. The cone is the null region, its interior is timelike, and its exterior is spacelike.
@@ -520,7 +520,7 @@ Figure&nbsp;2: The light cone of an event in a <img src="https://latex.codecogs.
 <div id="fig-twin-worldlines" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-twin-worldlines-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="https://rlaxoqls07.github.io/physics-blog/posts/gr-01-special-relativity/figures/twin-worldlines.svg" class="img-fluid figure-img" style="width:55.0%">
+<img src="https://taebin-kim-phys.github.io/physics-blog/posts/gr-01-special-relativity/figures/twin-worldlines.svg" class="img-fluid figure-img" style="width:55.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-twin-worldlines-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: Worldlines for the twin effect. Observer <img src="https://latex.codecogs.com/png.latex?A"> follows the inertial path, whereas observer <img src="https://latex.codecogs.com/png.latex?B"> follows two inertial segments joined by a turnaround.
@@ -1579,7 +1579,7 @@ Figure&nbsp;4: A Minkowski diagram of the boost Eq.&nbsp;11. Drag the slider to 
  ]]></description>
   <category>General Relativity</category>
   <category>Lecture Notes</category>
-  <guid>https://rlaxoqls07.github.io/physics-blog/posts/gr-01-special-relativity/</guid>
+  <guid>https://taebin-kim-phys.github.io/physics-blog/posts/gr-01-special-relativity/</guid>
   <pubDate>Tue, 01 Sep 2026 00:00:00 GMT</pubDate>
 </item>
 </channel>
