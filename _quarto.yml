@@ -8,8 +8,8 @@ project:
 website:
   title: "Taebin's Physics Notes"
   description: "Lecture notes and reviews in theoretical physics and mathematics."
-  site-url: https://rlaxoqls07.github.io/physics-blog/
-  repo-url: https://github.com/rlaxoqls07/physics-blog
+  site-url: https://taebin-kim-phys.github.io/physics-blog/
+  repo-url: https://github.com/taebin-kim-phys/physics-blog
   open-graph: true
   navbar:
     left:
@@ -29,7 +29,7 @@ website:
         text: About
     right:
       - icon: github
-        href: https://github.com/rlaxoqls07/physics-blog
+        href: https://github.com/taebin-kim-phys/physics-blog
       - icon: rss
         href: index.xml
 

@@ -1,7 +1,7 @@
 # physics-blog
 
 Lecture notes and paper reviews in theoretical physics, built with [Quarto](https://quarto.org)
-and published at <https://rlaxoqls07.github.io/physics-blog/>.
+and published at <https://taebin-kim-phys.github.io/physics-blog/>.
 
 Every push to `main` renders the site and publishes it to the `gh-pages` branch
 (`.github/workflows/publish.yml`).
@@ -133,8 +133,8 @@ converter's `SOURCE_PATCHES`; fix them in the `.tex` too and drop the patch.
 
 ## Term graph
 
-The [term graph](https://rlaxoqls07.github.io/physics-blog/graph/), the
-[glossary](https://rlaxoqls07.github.io/physics-blog/terms/), the hover cards on terms in posts,
+The [term graph](https://taebin-kim-phys.github.io/physics-blog/graph/), the
+[glossary](https://taebin-kim-phys.github.io/physics-blog/terms/), the hover cards on terms in posts,
 and the "Defined here / Also used" box at the end of each post all come from one file,
 `_terms/terms.yml`.
 

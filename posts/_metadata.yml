@@ -9,7 +9,7 @@ toc: true
 # turns comments off for the build instead of showing a broken widget.
 comments:
   giscus:
-    repo: rlaxoqls07/physics-blog
+    repo: taebin-kim-phys/physics-blog
     repo-id: R_kgDOTGor8w
     category: Announcements
     category-id: ""
